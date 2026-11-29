@@ -1,0 +1,30 @@
+{
+  "schema": "edcm.molweni-correction-window-protocol/1",
+  "standing": "bounded Stack-local external-label comparison; not a corpus-wide measurement seal or canon selection",
+  "source": {
+    "repository": "https://github.com/HIT-SCIR/Molweni",
+    "commit": "2eb681d7e610ee3fda4ab3b4cc364554bd17ee67",
+    "paper": "https://aclanthology.org/2020.coling-main.238/",
+    "license_notice": "Apache-2.0 repository notice; source Ubuntu chat may contain personal or sensitive strings; no raw text, speaker handles, per-dialogue scores, or source-derived identifiers published; no redistribution of upstream data",
+    "files": {
+      "LICENSE": "58ab9ed8873493e68f68b803f3fe4c75381e3e7170b44d5cdbab70efde625766",
+      "README.md": "a3f7cb47620065bf66b4e49ed5bc48a96eb6086a837f24667b8065f01a7f7828",
+      "DP/train.json": "b204d9379dd3f00362152076e1bfe885a1c2a960d962902c8915071ea8724f2b",
+      "DP/dev.json": "472b23659fe390cf8bfd129902154b5e789cb95138a80f70e23f43dce838bbbb",
+      "DP/test.json": "8657ca02410f33a5fd8cd1423d86aeef774daa45642c37050b8bd456d76039a6"
+    },
+    "expected_inventory": {"train": [9000, 79487, 70454], "dev": [500, 4386, 3880], "test": [500, 4430, 3911]},
+    "inventory_fields": ["dialogues", "utterances", "relation_occurrences"]
+  },
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "stack_baseline": "aacd39d7b295af5b9690d7bb52efb9a74cc8345c",
+  "semantic_consultation": "The-Interdependency/metapat@0da0efda82ff5220e52f90874918a33c6b5bff1b: direction and bounded participation remain source-specific; annotation semantics do not transfer to EDCM C",
+  "decision": "Does a directed role-local C-origin cosine difference distinguish source-native Correction links from Comment links?",
+  "eligible": "All unique directed x-to-y links with x<y, known nonempty distinct speaker strings, nonempty exact source text, and exactly one relation occurrence on that ordered pair. Positive=Correction; negative=Comment. Account for all other relations, duplicates, backward/nonforward links, unknown and same speakers. Do not infer addressee beyond the supplied edge.",
+  "partition_policy": "Verify immutable bytes, schema and complete inventory for all three DP partitions. Score every eligible test edge only; train/dev remain inventory-only and there is no fit, calibration, tuning or threshold selection. Label counts and schema were audited before this freeze; no geometric or marker outcome inspected. Test was not independently blinded.",
+  "observation": "Each endpoint is one exact raw EDU string, closed using existing native maximal whitespace/non-whitespace run construction with no synthetic speaker tokens. Recover raw text through independent UCHC graph replay. Use only x or y; no other EDUs, speaker spelling, labels, later text or corpus metadata in a score. The edge is observed and supplied externally; this is conditional contemporaneous discrimination, not prediction or link recovery.",
+  "primary_score": "cosine(recursive y field, C origin) minus cosine(recursive x field, C origin), aligned at parent-local ordinal depth. Union-space zero-extension and full recursive norms retain off-origin support. Both cosines must be defined; otherwise record typed absence and fail completeness for that eligible edge.",
+  "controls": {"response_only": "y cosine", "antecedent_only": "x cosine; role ablation", "reversed_roles": "x cosine minus y cosine; exact sign reversal", "maintained_c_response": "existing C explicit-contradiction marker proxy applied to exact y text only; not a canonical round readout", "length_response": "number of Unicode scalar occurrences in y"},
+  "analysis": {"primary": "Unweighted tie-aware ROC AUC; a larger score predicts Correction; no fit", "uncertainty": "95% percentile bootstrap interval with 2000 resamples of eligible test dialogues, replacement, NumPy PCG64 seed 272729; each selected dialogue contributes its complete edge cluster with multiplicity; omit undefined one-class resamples and count them", "decision": "SURVIVED_LOCALLY if lower interval > 0.5; FALSIFIED_DIRECTION if upper interval < 0.5; otherwise UNRESOLVED. Secondary controls and contrasts are descriptive, not further confirmatory tests."},
+  "hmmm": ["Correction is an external discourse annotation, not measured constraint strain or external truth.", "A negative result does not falsify all possible role-window relations. No claims about refusal, integration, scope, cognition or other metrics.", "No EDCM general-corpus admission, canonical geometry change or model inference; train/dev are not geometrically scored.", "Public source annotation quality and independent replication remain unqualified."]
+}

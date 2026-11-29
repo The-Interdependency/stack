@@ -95,6 +95,92 @@ python -m research.edcm.multiwoz_projection   --archive /path/to/MULTIWOZ2.1.zip
 
 Use the same command and source-bound checkpoint to resume. The native numerical evaluator caches exact Point evaluation and child endpoint units; focused tests compare it to the released native display, including exact endpoint records, full recursive norms, Unicode and future-response exclusion. The local resource preflight estimated 0.113 s/dialogue on one worker, and eight workers completed the corpus in approximately five minutes. All 21 focused and inherited tests passed. A separate full source-to-checkpoint reconciliation confirmed every dialogue, turn, round and eligible event; re-aggregating the verified checkpoint produced a byte-identical report (without repeating the native execution). The aggregate receipt SHA-256 is `7e896f6062eabc08d8cc5c68e46caf7e25042dddf987e201da6ab67dc41197e0`.
 
+## Molweni DP — a bounded role-local correction comparison
+
+The [frozen protocol](MOLWENI_CORRECTION_PROTOCOL.json) tests a single C-origin
+candidate against an independent source-native annotation in the original
+[Molweni discourse-parsing release](https://github.com/HIT-SCIR/Molweni/tree/2eb681d7e610ee3fda4ab3b4cc364554bd17ee67/DP).
+Li et al., [COLING 2020](https://aclanthology.org/2020.coling-main.238/), supply
+the discourse labels, not EDCM measurement truth. The repository's Apache-2.0
+notice and exact README are bound by hash. Ubuntu chat may carry personal or
+sensitive content: only aggregate evidence is committed, never source turns,
+speaker handles, source dialogue IDs or row-level predictions. No upstream
+corpus redistribution occurs here.
+
+The adapter verifies all three files and reconciles 9,000/500/500 dialogues,
+88,303 utterances and all 78,245 relation occurrences. It uses every uniquely
+labelled forward, cross-speaker `Correction` or `Comment` edge in the test
+partition. All other relation occurrences remain accounted for. The 1,097
+eligible edges contain 51 corrections and 1,046 comments in 402 dialogue
+resampling clusters. Independence is assumed at that grain, not established
+for repeated participants or adjacent source segments. There are 1,756 participating endpoint
+occurrences. Train/dev topology is read for inventory only: no score fitting,
+threshold selection or calibration. The test partition was not independently
+blinded; the protocol and instrument were frozen before scoring it.
+
+For each source-supplied ordered edge `x → y`, independently construct and
+replay the exact raw utterances. Align the recursive native coordinates at
+parent-local ordinal depth, then subtract the antecedent's cosine against
+C's origin from the response's cosine. No unrelated utterance, speaker
+spelling, or label enters the score. This measures an already observed
+relation conditional on the supplied edge. It does not predict a future
+response or independently identify the dialogue link.
+
+| Frozen score | Test ROC AUC | 95% dialogue-cluster bootstrap interval |
+|---|---:|---:|
+| Response minus antecedent C cosine (primary) | 0.58046 | 0.51482–0.64924 |
+| Response C cosine | 0.57275 | 0.50200–0.64756 |
+| Antecedent C cosine | 0.48088 | 0.40600–0.55532 |
+| Reversed role difference | 0.41954 | 0.35076–0.48518 |
+| Maintained response-local C marker proxy | 0.50000 | 0.50000–0.50000 |
+| Response scalar length | 0.51753 | 0.44979–0.58744 |
+
+Under the frozen primary criterion, this bounded candidate
+**SURVIVED_LOCALLY**: the interval excludes 0.5 in the declared direction.
+The response-only score also has a positive descriptive interval; these
+results do **not** establish an incremental benefit of role subtraction over
+response-only scoring. The antecedent-only and length intervals span 0.5;
+reversing the roles inverts the score exactly, and the maintained C marker
+proxy has chance-level discrimination on this contrast. All 2,000 bootstrap
+resamples were defined. This is not C calibration, general correction
+recognition, EDCM validity, or independently replicated evidence. In
+particular, `Correction` cannot be silently redefined as constraint strain.
+No train/dev native geometry or other labels were evaluated; this is not a
+full-corpus measurement seal or broad Molweni admission into EDCM.
+
+### Run and independently replay
+
+Obtain the pinned public source outside this repository. Use the same exact
+released-producer environment described above, with Python 3.12.14, NumPy
+2.2.6, and one OpenBLAS thread:
+
+```sh
+git clone https://github.com/HIT-SCIR/Molweni.git /tmp/molweni-source
+git -C /tmp/molweni-source checkout 2eb681d7e610ee3fda4ab3b4cc364554bd17ee67
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python -m pytest -q research/edcm/tests
+python -m research.edcm.molweni_correction --source-root /tmp/molweni-source --output /tmp/molweni-report.json
+python -m research.edcm.molweni_correction --source-root /tmp/molweni-source --verify /tmp/molweni-report.json
+```
+
+The protocol and code were frozen before empirical measurement in local
+commit `899eb61358ca1e530d3cf51aef335a1b8ceb99e7`. The
+[aggregate receipt](evidence/molweni-correction-window-v1.json) binds the
+frozen instrument and protocol hashes, native evaluator, source identities,
+producer work graph, numeric runtime, complete source inventory and an
+aggregate chain of source-position-bound edge measurements. Receipt digest:
+`d4740c6e55c7a096cf7c0790e8bcab7cbb864fe4c1c067194adf525e1e46f401`.
+An independently repeated native run reproduced all report bytes. All 25
+EDCM tests and root Stack consistency passed. Test fixtures separately
+verify directed role isolation and native cosine equivalence, source drift
+and invalid-link rejection, tie handling and whole-dialogue resampling. The
+frozen protocol's interpretation intentionally confines the result to this
+external-label contrast; this experiment does not retune the failed
+MultiWOZ booking test. METAPAT domain restraint is separately bound to
+`0da0efda82ff5220e52f90874918a33c6b5bff1b` in the protocol. A useful next
+experiment must predeclare another independently labelled role/window
+contrast or independently replicate this one, not tune Molweni test scores.
+
 ## hmmm
 
 The next measurement question is how to compare role-aligned and window-local structures against a particular metric origin, rather than simply resolve eleven nearly collinear directions over entire histories. Freeze that relation and its falsifier using development evidence, then test it on separately admitted source-native labels. EDCM's existing corpus queue after MultiWOZ lists Molweni, PRISM, ICSI, AMI, WildChat-1M, and LMSYS-Chat-1M; these each still require admission and adapters. Prioritize adequate representation of contradiction, refusal, integration and scope before claiming broader metric validity. Do not tune the MultiWOZ test partition or transfer its task-success labels to other semantics.
