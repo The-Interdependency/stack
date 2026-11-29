@@ -1,0 +1,9 @@
+{
+  "schema": "interdependency.ahbg.projection-source/1",
+  "repository": "The-Interdependency/ucns",
+  "commit": "eeea2c6ad00ea91a070cadf7168968bb44b5d549",
+  "package_tree": "5eca33dce7029a48b1958e3b146d5ba7dce1dce4",
+  "projection_blob": "1d7a422bc55dc26bfb3ca27eba6354cdeb1fb28a",
+  "module": "ucns.mobius_seed_projection",
+  "standing": "nonselecting-center-projection-candidate"
+}

@@ -96,6 +96,51 @@ inconsistent-decision controls are now part of the campaign regression suite.
 python3 -m unittest discover -s ahbg/campaign/tests -v
 ```
 
+## Opt-in projection expedition (November 29)
+
+The separate research CLI consumes [UCNS PR #256](https://github.com/The-Interdependency/ucns/pull/256)'s
+nonselecting center projection candidate at commit
+`eeea2c6ad00ea91a070cadf7168968bb44b5d549`. It does not replace the canonical
+seven-tile UCNS pin. The complete external package tree and projection module
+are bound by [`projection-source.json`](projection-source.json). The consumer
+materializes the pinned Git blobs in a temporary isolated interpreter; neither
+uncommitted source files nor the vendored canonical UCNS package can supply the
+projection API.
+
+From Stack root, with a local UCNS Git checkout containing the pinned revision:
+
+```sh
+python3 -m ahbg.campaign.projection_explorer --ucns-source /path/to/ucns record > /tmp/projection.json
+python3 -m ahbg.campaign.projection_explorer --ucns-source /path/to/ucns replay /tmp/projection.json
+AHBG_UCNS_PROJECTION_SOURCE=/path/to/ucns python3 -m unittest discover -s ahbg/campaign/projection_tests -v
+```
+
+The default explicit demonstration traces RING_1's projection origin `(0,1)`
+out twice to `(0,2)` and `(0,3)` and returns by the exact inverse edges. The
+receipt preserves all native source IDs, exact rational / √3 coordinates and
+witness relation IDs, three distinct visited projection sites, the report at
+step two, and each role's inbox. The report is delivered through the existing
+Builder diary / observation boundary of a disposable canonical Plane; no
+rival or fauna inbox receives it. The operator receipt includes all synthetic
+role-view records for replay. The unit's projected research position is not a
+new game tile; the actual Builder remains at RING_0, actual Explorer remains
+at RING_1, and canonical field, construction ledger, journal and ordinary
+scouting history remain unchanged. Reports expressly leave exterior band
+occupancy unresolved, not empty or captured.
+
+For another explicit projected walk, supply complete native site identities
+after `record`, and select an exterior visited site via `--report-step N`
+(zero-based, including the entry). The producer decides adjacency; invalid
+identity, skipped/nonadjacent step, or wrong Seed entry is refused. Replay in
+a fresh process recomputes the full receipt and refuses disagreement.
+
+**hmmm:** This is a source-bound exploratory chart witness, not physical
+Möbius-band generation, canonical exterior admission, territorial ownership,
+full gameplay movement, or an authenticated handset feature. No game service,
+APK, canonical pin, historical receipt or default rules changed. UCNS #255 and
+Stack #126 remain open. Resume canonical Explorer movement only when UCNS
+establishes the exterior geometric admission and its source/frame/lift laws.
+
 ## Open obligations recorded at November 26
 
 | Obligation | Current boundary and condition to resume |

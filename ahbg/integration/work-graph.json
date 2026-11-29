@@ -12,7 +12,14 @@
       "authority": "geometry and mathematical representation",
       "relation": "producer",
       "integration": "partial",
-      "decision": "Movement and construction consume structural-vesica relations from the pinned UCNS view. Native Mobius frame comparison/lift advances are reviewed but not consumed until the stack pin advances coherently."
+      "decision": "Canonical movement and construction consume structural-vesica relations from the pinned UCNS view. Native Mobius frame comparison/lift advances are reviewed but not consumed until the stack pin advances coherently.",
+      "opt_in_projection_expedition": {
+        "source_commit": "eeea2c6ad00ea91a070cadf7168968bb44b5d549",
+        "source_lock": "ahbg/campaign/projection-source.json",
+        "consumer": "ahbg/campaign/projection_explorer.py",
+        "standing": "nonselecting-projection-overlay; no canonical movement or admission",
+        "decision": "Materialize exact UCNS Git objects in an isolated interpreter. Keep the canonical plane, construction ledger, occupancy and previous game receipts unchanged."
+      }
     },
     {
       "repository": "The-Interdependency/tiwcg",
