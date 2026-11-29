@@ -36,6 +36,17 @@ jobs:
         run: python -m unittest discover -s ahbg/runtime/tests -q
       - name: Campaign fork and replay tests
         run: python -m unittest discover -s ahbg/campaign/tests -q
+      - name: Checkout exact UCNS projection experiment source
+        uses: actions/checkout@v6
+        with:
+          repository: The-Interdependency/ucns
+          ref: eeea2c6ad00ea91a070cadf7168968bb44b5d549
+          path: .ucns-projection-source
+          persist-credentials: false
+      - name: Opt-in projection expedition cross-source replay
+        env:
+          AHBG_UCNS_PROJECTION_SOURCE: ${{ github.workspace }}/.ucns-projection-source
+        run: python -m unittest discover -s ahbg/campaign/projection_tests -v
       - name: Runtime CLI smoke
         env:
           PYTHONPATH: ".:libs/ucns/src"
