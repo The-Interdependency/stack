@@ -67,7 +67,36 @@ python -m ahbg.campaign.readers /path/to/verified/input/construct.db /tmp/reader
 python -m ahbg.campaign.inspector /path/to/exact/edcm/source /tmp/metric-contrasts.json
 ```
 
-## Open campaign obligations
+## Current consumption and historical standing
+
+The measurements above are frozen November 26 receipts, not new model runs.
+Stack's subsequent [UCNS source correction](https://github.com/The-Interdependency/stack/pull/125)
+replayed the saved contested turn against the exact pinned UCNS package and
+reconciled the three historical source discrepancies. The original comparison
+and coverage register are retained with their original source identities; they
+must not be rewritten to imply those old runs used the corrected source.
+
+The [phone alpha](../play/README.md) now supplies deliberate human multiplayer,
+private Explorer reports, independent fauna forks, and signed Android emulator
+acceptance. It is a separate deployment slice of #126. This local two-exit lab
+retains its historical one-turn experiment and does not supersede the phone
+kernel or claim that the entire organization dependency matrix has been tested.
+
+Replay rebuilds the addressed observation and submitted decision from the
+recorded raw response and measured elapsed time, then repeats the resolver.
+It checks that the reported choice, menu, status, report and committed rival
+move agree with the original mission, and binds the reported state digest and
+separately persisted construction ledger to the reproduced turn. This rejects
+an inconsistent receipt; it
+cannot independently establish that a model actually produced the raw text or
+that the elapsed time was measured correctly. The frozen contested turn and
+inconsistent-decision controls are now part of the campaign regression suite.
+
+```sh
+python3 -m unittest discover -s ahbg/campaign/tests -v
+```
+
+## Open obligations recorded at November 26
 
 | Obligation | Current boundary and condition to resume |
 |---|---|

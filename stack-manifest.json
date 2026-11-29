@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "91e47343d59ed8c9938b25658dfd72af33f416939696a886098729c160cd8338",
+  "work_graph_sha256": "bc665a98c81e80743a5e5e7bcf187dfb62fbebfa2b493bdd9f5c08a872db5714",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -153,8 +153,80 @@
       "workspace": "research/python-gonol/",
       "participant_id": "python-gonol",
       "repository": "The-Interdependency/stack",
-      "commit": "0e8384bbb60e4c2189016a212bdd0030d04aed7d",
-      "relation": "stack-local bottom-up Python 3.12 source gonol construction; applies METAPAT affixiation semantics, consumes optional UCNS geometry, and transfers no language authority to UCNS or EDCM",
+      "commit": "3dd568e4b40561c11146df789db972a4e789582e",
+      "relation": "Python 3.12 source construction with native Unicode scalar identities and original-byte replay",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/python-gonol/",
+      "participant_id": "python-unicode-geometry",
+      "repository": "The-Interdependency/ucns",
+      "commit": "ee8addc0af36f02b64b42cb355734cb72a126ea5",
+      "relation": "UCNS supplies the native Unicode glyph, SPACE-relative bearing and optional Public Gonol position",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "7160e8d7cfcb9d237f22427f58121e4772661241",
+      "relation": "C++23 physical source and portable local integer binding construction",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native UTF-32BE glyphs, optional Public Gonol positions and ordinal disc geometry",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp-uchc-halving",
+      "repository": "The-Interdependency/uchc",
+      "commit": "4776e293d88ef3e70c516e6b9d9b18a0874eb1ae",
+      "relation": "Existing UCHC ordinal-halving API used by the C++ source forge",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp-uchc-package",
+      "repository": "The-Interdependency/uchc",
+      "commit": "455c74cfab50f346380a7327feb01fe871b4c346",
+      "relation": "0.2.0a5 package source for the hash-locked C++ consumer",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp-affixiation",
+      "repository": "The-Interdependency/metapat",
+      "commit": "510e0171f4ecc6d1889e66bb66a8734c49c3b1fa",
+      "relation": "Affixiation semantics consulted without root impact",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp23-profile",
+      "repository": "cplusplus/draft",
+      "commit": "4e4de1df8ee941255b653b61d0a62050b34cf8c9",
+      "relation": "WG21 N4950 language profile for physical translation and declarations",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp-fmt-corpus",
+      "repository": "fmtlib/fmt",
+      "commit": "40626af88bd7df9a5fb80be7b25ac85b122d6c21",
+      "relation": "fmt 11.2.0 Git corpus for physical source replay",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -831,6 +903,16 @@
       "authority": "released UCHC ordinal-halving/1 implementation",
       "relation": "Stack installs the hash-locked release and replays both epicycle results",
       "canonical_release": true,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/",
+      "participant_id": "skill-resolver-catalog",
+      "repository": "The-Interdependency/skill-lib",
+      "commit": "0375a146a05cd61bb924290c5427752a2c0ded67",
+      "authority": "skill definitions and declared loading relations",
+      "relation": "catalog source for the UCHC resolver and typed-graph control",
+      "canonical_release": false,
       "authority_transfer": false
     },
     {

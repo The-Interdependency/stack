@@ -78,6 +78,65 @@ class MissionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "decision"):
             replay(dest.parent)
 
+    def test_frozen_contested_turn_replays_on_current_runtime(self):
+        fixture = Path(__file__).resolve().parents[1] / "evidence/contested-turn"
+        result = replay(fixture)
+        self.assertEqual((result["choice"], result["outcome"]), ("A", "displaced"))
+        self.assertEqual(
+            result["state_digest"],
+            "5a72f33bc2a6b13db13d7015331f90b0d53d5bcd625f7d97e5cea4e428aadcbd",
+        )
+
+    def test_replay_binds_recorded_observation_and_decision(self):
+        # The resolved board alone cannot validate a reported model decision.
+        self.run_case(Case(competitor=True))
+        source = self.root / "1" / "result.json"
+        original = source.read_text()
+        for field, value in (
+            ("choice", "B"),
+            ("raw", "B"),
+            ("status", "hold"),
+            ("elapsed_ms", -1),
+            ("builder_view", {"center": "clear"}),
+            ("rival_commit", []),
+        ):
+            with self.subTest(field=field):
+                changed = json.loads(original)
+                changed["turn_records"][0]["agent_provenance"][field] = value
+                source.write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, "decision"):
+                    replay(source.parent)
+        source.write_text(original)
+        self.assertEqual(replay(source.parent)["outcome"], "displaced")
+
+    def test_replay_binds_digest_and_persisted_construction(self):
+        self.run_case(Case(competitor=True))
+        directory = self.root / "1"
+        source = directory / "result.json"
+        original = source.read_text()
+        changed = json.loads(original)
+        changed["state_digest"] = changed["turn_records"][0]["state_digest"] = "0" * 64
+        source.write_text(json.dumps(changed))
+        with self.subTest(field="state_digest"):
+            with self.assertRaisesRegex(ValueError, "digest"):
+                replay(directory)
+        source.write_text(original)
+
+        ledger = directory / "construction.json"
+        original_ledger = ledger.read_text()
+        changed = json.loads(original_ledger)
+        changed["built"].append("RING_0")
+        ledger.write_text(json.dumps(changed))
+        with self.subTest(field="construction"):
+            with self.assertRaisesRegex(ValueError, "construction"):
+                replay(directory)
+        ledger.unlink()
+        with self.subTest(field="missing construction"):
+            with self.assertRaisesRegex(ValueError, "construction"):
+                replay(directory)
+        ledger.write_text(original_ledger)
+        self.assertEqual(replay(directory)["outcome"], "displaced")
+
     def test_reopen_fork_without_changing_parent_and_gate(self):
         free = Campaign(self.root, EntitlementGate())
         parent = free.save(Case())

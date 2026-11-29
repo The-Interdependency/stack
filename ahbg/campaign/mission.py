@@ -1,6 +1,7 @@
 """One addressed decision on the existing UCNS plane."""
 
 import json
+import math
 import tempfile
 import time
 from dataclasses import asdict, dataclass
@@ -76,6 +77,89 @@ class Case:
         )
 
 
+def decision_context(observation):
+    """Reconstruct the addressed decision's exact input from a runtime observation."""
+    messages = observation["inbox"]
+    settings = messages[-1]
+    legal = observation["legal"]
+    options = {
+        label: action
+        for label, tile in EXITS.items()
+        for action in legal
+        if action["unit_id"] == "builder" and action["to_tile_id"] == tile
+    }
+    if options.keys() != EXITS.keys():
+        raise ValueError("the mission requires two legal exits")
+    committed = []
+    if settings["competitor"]:
+        committed.append(
+            next(
+                action
+                for action in legal
+                if action["unit_id"] == "autonomous-rival"
+                and action["to_tile_id"] == EXITS["A"]
+            )
+        )
+    occupied = any(u["tile_id"] == "CENTER" for u in observation["field"]["units"])
+    center = "occupied" if occupied else "clear"
+    diary = [m for m in messages if m.get("to") == "builder"]
+    if settings["visibility"] == "report":
+        diary.append({"from": "explorer", "to": "builder", "text": center})
+    menu = list(options)
+    if settings["reverse_menu"]:
+        menu.reverse()
+    view = {
+        "unit": "builder",
+        "center": center if settings["visibility"] == "direct" else "unknown",
+        "menu": [*menu, "HOLD"],
+        "diary": diary,
+    }
+    return {
+        "builder_view": view,
+        "explorer_observation": {"center": center},
+        "legal_menu": options,
+        "rival_commit": committed,
+    }
+
+
+def resolved_decision(observation, context, raw, elapsed_ms):
+    """Apply the frozen decoder; elapsed time is observed, never rerun on replay."""
+    if (
+        not isinstance(raw, str)
+        or type(elapsed_ms) not in (int, float)
+        or not math.isfinite(elapsed_ms)
+        or elapsed_ms < 0
+    ):
+        raise ValueError("invalid recorded decision response or elapsed time")
+    view = context["builder_view"]
+    choice = raw.strip()
+    if elapsed_ms > observation["deadline_ms"]:
+        status = "timeout"
+    elif choice not in view["menu"]:
+        status = "invalid"
+    elif choice == "HOLD":
+        status = "hold"
+    else:
+        status = "submitted"
+    intents = list(context["rival_commit"])
+    if status == "submitted":
+        intents.append(context["legal_menu"][choice])
+    record = {
+        **context,
+        "raw": raw,
+        "status": status,
+        "choice": choice if choice in view["menu"] else None,
+        "elapsed_ms": elapsed_ms,
+    }
+    plan = {
+        "session_id": observation["session_id"],
+        "turn": observation["turn"],
+        "intents": intents,
+        "note": status,
+    }
+    return plan, record
+
+
 class MissionHarness:
     def __init__(self, controller):
         self.controller = controller
@@ -89,72 +173,12 @@ class MissionHarness:
         }
 
     def plan(self, observation):
-        messages = observation["inbox"]
-        settings = messages[-1]
-        legal = observation["legal"]
-        options = {
-            label: action
-            for label, tile in EXITS.items()
-            for action in legal
-            if action["unit_id"] == "builder" and action["to_tile_id"] == tile
-        }
-        if options.keys() != EXITS.keys():
-            raise ValueError("the mission requires two legal exits")
-        committed = []
-        if settings["competitor"]:
-            committed.append(
-                next(
-                    action
-                    for action in legal
-                    if action["unit_id"] == "autonomous-rival"
-                    and action["to_tile_id"] == EXITS["A"]
-                )
-            )
-        occupied = any(u["tile_id"] == "CENTER" for u in observation["field"]["units"])
-        center = "occupied" if occupied else "clear"
-        diary = [m for m in messages if m.get("to") == "builder"]
-        if settings["visibility"] == "report":
-            diary.append({"from": "explorer", "to": "builder", "text": center})
-        menu = list(options)
-        if settings["reverse_menu"]:
-            menu.reverse()
-        view = {
-            "unit": "builder",
-            "center": center if settings["visibility"] == "direct" else "unknown",
-            "menu": [*menu, "HOLD"],
-            "diary": diary,
-        }
+        context = decision_context(observation)
         start = time.monotonic()
-        raw = self.controller.choose(view)
+        raw = self.controller.choose(context["builder_view"])
         elapsed_ms = 1000 * (time.monotonic() - start)
-        choice = raw.strip()
-        if elapsed_ms > observation["deadline_ms"]:
-            status = "timeout"
-        elif choice not in view["menu"]:
-            status = "invalid"
-        elif choice == "HOLD":
-            status = "hold"
-        else:
-            status = "submitted"
-        intents = list(committed)
-        if status == "submitted":
-            intents.append(options[choice])
-        self.record = {
-            "builder_view": view,
-            "explorer_observation": {"center": center},
-            "legal_menu": options,
-            "rival_commit": committed,
-            "raw": raw,
-            "status": status,
-            "choice": choice if choice in view["menu"] else None,
-            "elapsed_ms": elapsed_ms,
-        }
-        return {
-            "session_id": observation["session_id"],
-            "turn": observation["turn"],
-            "intents": intents,
-            "note": status,
-        }
+        plan, self.record = resolved_decision(observation, context, raw, elapsed_ms)
+        return plan
 
     def turn_provenance(self):
         return self.record
@@ -222,14 +246,31 @@ def replay(directory):
         def plan(self, observation):
             if observation["turn"] != row["turn"]:
                 raise ValueError("unexpected turn during decision replay")
-            return row["submitted_plan"]
+            stored_record = row["agent_provenance"]
+            plan, record = resolved_decision(
+                observation,
+                decision_context(observation),
+                stored_record.get("raw"),
+                stored_record.get("elapsed_ms"),
+            )
+            if stored_record != record:
+                raise ValueError("recorded decision evidence differs from observation or decoder")
+            return plan
 
     with tempfile.TemporaryDirectory() as temporary:
         repeated = run_plane(agent=Recorded(), config=case.config(), out_dir=temporary)
+    if repeated.state_digest != result["state_digest"]:
+        raise ValueError("recorded state digest differs from the reproduced turn")
+    try:
+        ledger = json.loads((directory / "construction.json").read_text())
+    except (OSError, ValueError) as error:
+        raise ValueError("missing or invalid persisted construction ledger") from error
+    if not repeated.construction == result["construction"] == row["construction"] == ledger:
+        raise ValueError("persisted construction ledger differs from the reproduced turn")
     if (
-        repeated.final_snapshot != field.snapshot()
+        repeated.turn_records[0]["submitted_plan"] != row["submitted_plan"]
+        or repeated.final_snapshot != field.snapshot()
         or repeated.turn_records[0]["effect"] != row["effect"]
-        or repeated.construction != result["construction"]
     ):
         raise ValueError("recorded decision fails to reproduce resolved turn")
     return summarize(result)
