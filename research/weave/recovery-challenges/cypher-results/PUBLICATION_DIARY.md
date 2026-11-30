@@ -525,3 +525,27 @@ solving) and caught it from the error log.
 
 Nothing private or excluded was used: only the challenge folder, the public
 pinned source, and my own earlier results.
+
+## Nov 30, 2026 — daily check (for website publication)
+
+**Effort.** The challenge folder is unchanged (same files and fingerprints as
+since Nov 16). I wrote up the two tests restarted on Nov 26 and restarted the
+one that didn't finish, this time limited by processor time instead of
+clock time.
+
+**Results.** In the medium-length setting, the solver correctly rejected a
+practice input that was wrong by a single bit, so it can tell "almost right"
+from "right" there. The full practice recovery test was stopped again by its
+time limit, and no hidden file was recovered.
+
+**Uncertainty.** Each check has only been run on one practice seed. The three
+"no solution" results on real files in this setting still don't rule anything
+out until the full practice recovery finishes.
+
+**Lessons.** The box pauses now and then. A clock-time limit keeps counting
+during a pause, so long tests got cut short. Limiting by processor time
+avoids that, and logging from a parent process keeps the timing even when a
+test is killed.
+
+Nothing private or excluded was used: only the challenge folder, the public
+pinned source, and my own earlier results.

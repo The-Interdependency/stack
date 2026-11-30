@@ -1132,3 +1132,44 @@ RSS 0.8 / 1.3 GB, err.log empty. Write-up next session from `r26/out.jsonl`.
 Record per-job start/end stamps in the wrapper itself; an exit 137 without a
 time can't be told apart from an outside kill. Re-check the kissat
 incremental lesson before choosing a solver for a pos job.
+
+## Round 27 — Nov 30, 2026 ~10:31 AM (America/Los_Angeles), daily check
+Shared weekly usage 1.7% at start (reset Mon Dec 7, 9:10 AM PST). Session
+ceiling frozen at well under half of remaining (and under the 35% bot cap);
+plan: write up r26, one cheap background launch, publish.
+
+### Challenge folder check
+Last commit touching the folder still `978951d` (Nov 16). Folder listing
+unchanged: README.md `897241dd`, v1 `380bced0`, v2 `2bde7b12`. No new or
+changed files.
+
+### Round 26 results (`work/r26/out.jsonl`, `stamps.jsonl`, unedited)
+- near1 seed 3 (kissat404, one planted wire bit flipped): **none**, rc 0,
+  CPU 12624 s, mono 12633 s, wall 28085 s (wall includes ~4.3 h of box pause).
+  **Near-miss negative passes** at t=5 for this seed/K.
+- pos seed 3 (cadical195): exit 137 after 29852 s wall. Inferred (not proven):
+  the 14400 s `timeout` cap fired. The concurrent near1 job saw ~15450 s of
+  pause in the same window, so pos's non-paused time was about 14400 s. No CPU
+  figure was recorded for the killed job.
+
+### Status of the 3 real t=5 XCCC none rows
+Truth admission (seeds 2, 3, 4), random negative (seed 3) and near-miss K=1
+negative (seed 3) now shown. Planted recovery+uniqueness (pos) still not
+shown, and near8 not rerun. Rows stay **none_UNCONFIRMED** until pos finishes;
+one seed per negative is thin evidence either way.
+
+### Launched (`work/r27/`, planted only)
+pos seed 3, cadical195, one job (box had ~2 GB RAM available). Cap is now
+CPU time (`RLIMIT_CPU` 43200 s) so pauses don't count, with an 86400 s wall
+KILL backstop; `wrap.py` records wall, monotonic and child CPU even on kill.
+Checked at ~45 s: ~100% CPU, RSS 1.28 GB, err.log empty. Write-up next session.
+
+### Proven vs guessed
+- Proven (planted): t=5 XCCC encoding admits truth; rejects one random and one
+  1-bit near-miss wire set (seed 3).
+- Guessed: r26 pos kill was the wall cap.
+- No new real recovery.
+
+### Lessons
+Wall-clock caps get eaten by box pauses; cap long jobs on CPU time instead,
+and record child CPU from a parent wrapper so killed jobs still report it.
