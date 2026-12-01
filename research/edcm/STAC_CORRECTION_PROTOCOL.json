@@ -1,0 +1,111 @@
+{
+  "analysis": "Tie-aware ROC AUC with paired delta from frozen Molweni incremental instrument. 2000 PCG64 seed 272729 percentile whole-game-cluster bootstrap; same sampled weights for two scores. Dependence across games acknowledged. Separately report whole speaker-connected-game-component sensitivity (union all games sharing any exact known emitter string, including ineligible game bridges); both intervals descriptive because few independent groups. Count undefined resamples. No score-based selection or changed thresholds.",
+  "decision": "Compare role AUC vs chance descriptively and paired role-response difference and 95% conditional interval against zero and unchanged provisional +0.02 AUC practical margin. Never emit generalized SURVIVED/FALSIFIED based on this corpus: only 5 scored speaker components (4 positive), one dominates, public labels/custody. Record conditional diagnostics and sensitivity even when contrary. Molweni public outcomes and STAC annotation counts were known but no STAC geometry or scores inspected before this freeze.",
+  "hmmm": [
+    "Public external annotations and source-domain differences do not constitute independently held, blinded replication; speaker-dependent game clusters limit uncertainty and inference.",
+    "The 2018-05-04 release physically contains 41 of the 45 games described previously; no claim about unavailable games.",
+    "Correction annotations are not EDCM C validity, external truth, diagnosis or inferred intent.",
+    "No commercial use or raw STAC redistribution; license and attribution remain attached; no canon or production activation.",
+    "Exact emitter-string overlap is a dependence proxy, not proof of persistent persons or alias resolution."
+  ],
+  "molweni_instrument_sha256": "1a2296c6c81ed28ecdfc644c8171a9577a7186d20c67390ba065e7b6df8d71bd",
+  "paired_instrument_sha256": "5808f9f33a3423dec17378309c1ecbac401dbb8f36b419eae38e560c0e52007a",
+  "provenance_repair": {
+    "prior_candidate_commit": "f8d30093fc966adf7ccb26afe25fc0eb6a6deb93",
+    "prior_frozen_protocol_sha256": "584e2af31983458a004dbf15d09654d71ac3ae5545be8c9a91acd0b17b62eb5c",
+    "prior_paired_instrument_sha256": "adc604137fc9e60e0c8d83a58e3987e10cbd5a063f279bc2d482b307d2636294",
+    "reason": "PR #137 output-path immutability review repair; only Molweni CLI output guard and exclusive creation changed. Original pre-outcome science protocol, selection, estimator, and decision rules remain unchanged at the cited commit; derived aggregate replay uses the exact repaired module identity."
+  },
+  "resources": "1525 endpoint occurrences, 24471 Unicode scalar occurrences total, maximum endpoint 100; no whitespace-only endpoint. Prior same-runtime Molweni 1756 endpoint replay took ~17s; estimated 15\u201325s per run, bounded to two complete runs, no sampled-only report. Matrix rank kernel has 52\u00d7853 pairs. If any incomplete native endpoint, identity mismatch or resource failure, block receipt.",
+  "schema": "edcm.stac-gold-correction-cross-corpus-protocol/1",
+  "score": "Use unchanged Molweni native_endpoint and role_scores C-origin recursive cosine, exact per-endpoint replay; role score y cosine minus x cosine, response score y cosine; source role/edge observed, not future prediction. No speaker or label enters geometry, no fit or tuning, no source leakage from other EDUs. Existing controls descriptive only.",
+  "selection": "Census of every available GOLD linguistic archive relation; native term order; unique ordered direct Segment pair, forward and nonoverlapping, both exact nonempty slice strings, unique containing Turn each with distinct known emitters, and exactly one common Dialogue. No CDU flattening or text normalization, no inferred missing links. All relation occurrences accounted. Verify GOLD units IDs/spans/emitter and exact text equality across all three layers. Record two prior unannotated unit revisions, no supplementary scalar source admitted.",
+  "source": {
+    "annotation_manual": "https://www.cs.brandeis.edu/~cs140b/CS140b_docs/stac-annotation-manual.pdf",
+    "archive_root": "stac-linguistic-2018-05-04/",
+    "archive_scope": "every available linguistic GOLD discourse subdocument; source archive contains 41 physical game groups despite original corpus README describing 45; no whole-original-corpus claim",
+    "archive_sha256": "d652b42513e0e3fba4a9e0a2e5f510357134a61dcef6a7c3490d5f6ee4ed4630",
+    "expected_inventory": {
+      "all_speaker_components": 6,
+      "available_games": 41,
+      "component_class_sizes": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          90
+        ],
+        [
+          5,
+          85
+        ],
+        [
+          7,
+          89
+        ],
+        [
+          39,
+          587
+        ]
+      ],
+      "eligibility": {
+        "Comment": 853,
+        "Correction": 52,
+        "ambiguous_pair": 25,
+        "non_segment_endpoint": 424,
+        "nonforward_or_overlap": 58,
+        "other_label": 9060,
+        "same_speaker": 671
+      },
+      "eligible_games": 39,
+      "eligible_speaker_components": 5,
+      "eligible_subdocuments": 210,
+      "gold_subdocuments": 265,
+      "label_counts": {
+        "Acknowledgement": 1395,
+        "Alternation": 122,
+        "Background": 85,
+        "Clarification_question": 423,
+        "Comment": 1872,
+        "Conditional": 137,
+        "Continuation": 1081,
+        "Contrast": 493,
+        "Correction": 211,
+        "Elaboration": 943,
+        "Explanation": 496,
+        "Narration": 90,
+        "Parallel": 197,
+        "Q-Elab": 573,
+        "Question-answer_pair": 2609,
+        "Result": 416
+      },
+      "maximum_endpoint_scalars": 100,
+      "negative_components": 5,
+      "negative_games": 39,
+      "positive_components": 4,
+      "positive_games": 24,
+      "relation_occurrences": 11143,
+      "scored_endpoint_occurrences": 1525,
+      "total_endpoint_scalars": 24471,
+      "unannotated_unit_revisions": 2,
+      "unit_counts": {
+        "Dialogue": 1026,
+        "Segment": 11432,
+        "Turn": 9580,
+        "paragraph": 9580
+      },
+      "whitespace_only_endpoints": 0
+    },
+    "license": "CC BY-NC-SA 4.0; noncommercial research only; no raw data, participant identifiers, source-derived IDs, excerpts, or per-edge outputs redistributed",
+    "notice_sha256": {
+      "LICENSE.txt": "cd9832c492786274823efa8d026ba57f45b51fabf37fc67b85069e1ed0c062b7",
+      "README.md": "adf5fa97a087728f4b6cd18e784341aa7bf393cef327170d8fc00a8d8f7766a9"
+    },
+    "paper": "Asher et al. (2016), Discourse Structure and Dialogue Acts in Multiparty Dialogue: the STAC Corpus, https://aclanthology.org/L16-1432/",
+    "url": "https://www.irit.fr/STAC/stac-linguistic-2018-05-04.zip"
+  },
+  "standing": "Descriptive independent-source cross-corpus contrast on public GOLD labels; not independently blinded or generalized confirmatory replication; no tuning",
+  "work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd"
+}

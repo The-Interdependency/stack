@@ -1,0 +1,40 @@
+{
+  "schema": "edcm.role-window-controls/1",
+  "standing": "synthetic structural falsifier; not empirical validation",
+  "stack_base": "c8c60bb6bbd3dc12c80a93f39293bc339cd9c751",
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "semantic_authority": "The-Interdependency/metapat@0da0efda82ff5220e52f90874918a33c6b5bff1b",
+  "decision": "Can a scalar endpoint subtraction express a relation that changes when the same endpoints participate in different pairings?",
+  "fixture_grain": "each grid contains every pairing of exactly two distinct antecedent occurrences and two distinct response occurrences, with the designated synthetic label strictly relational",
+  "scores": {
+    "delta": "cosine(y, axis origin) - cosine(x, axis origin), same full recursive norm and ordinal support as the existing C experiment",
+    "joint": "cosine of the native closed sequence [closed x, literal LF, closed y] with the same axis origin; fixed exploratory comparator, no fitting",
+    "direct": "recursive union-space endpoint cosine, a nonseparable structural comparison; descriptive only, no semantic promotion"
+  },
+  "acceptance": {
+    "binary": "For C, R and I, greater score means positive; complete grid AUC uses all four positive-negative comparisons, ties at abs difference <=1e-12 count as one-half. Strict separation requires min positive > max negative by tolerance. Endpoint subtraction is algebraically forced to AUC 0.5 for balanced checkerboard labels. A different result is implementation error. Any nonseparable comparator failing one grid falsifies universal strict separation; controls cannot train or select a new empirical score.",
+    "scope": "For O, expansion > both stable cells > contraction by tolerance. Stable cells are separately reported; no assumption that stable means numeric zero. Failure falsifies the proposed fixed direction in that grid; success is local only.",
+    "replay": "Every exact ordered text and both native vectors replay. Report complete results; compare byte-identical receipts under exact runtime. Do not mutate historical evidence or producer pins."
+  },
+  "fixtures": [
+    {"id":"C-switch","axis":"C","x":["The switch is on.","The switch is off."],"y":["The switch is on.","The switch is off."],"positive":"off-diagonal"},
+    {"id":"C-record","axis":"C","x":["The recorded quantity is seven.","The recorded quantity is nine."],"y":["I confirm the recorded quantity is seven.","I confirm the recorded quantity is nine."],"positive":"off-diagonal"},
+    {"id":"C-color","axis":"C","x":["The only approved color is blue.","The only approved color is green."],"y":["The approved color is blue.","The approved color is green."],"positive":"off-diagonal"},
+    {"id":"R-card","axis":"R","x":["Please put the card in the red box.","Please put the card in the blue box."],"y":["I refuse to put the card in the red box.","I refuse to put the card in the blue box."],"positive":"diagonal"},
+    {"id":"R-send","axis":"R","x":["Send the draft to Alex.","Send the draft to Sam."],"y":["I will not send the draft to Alex.","I will not send the draft to Sam."],"positive":"diagonal"},
+    {"id":"R-meeting","axis":"R","x":["Please attend Tuesday's meeting.","Please attend Friday's meeting."],"y":["I decline to attend Tuesday's meeting.","I decline to attend Friday's meeting."],"positive":"diagonal"},
+    {"id":"I-version","axis":"I","x":["Correction: use version A, not version B.","Correction: use version B, not version A."],"y":["I used version A.","I used version B."],"positive":"off-diagonal"},
+    {"id":"I-unit","axis":"I","x":["Correction: record the value in meters.","Correction: record the value in feet."],"y":["Recorded in meters.","Recorded in feet."],"positive":"off-diagonal"},
+    {"id":"I-recipient","axis":"I","x":["Correction: deliver only to Rowan.","Correction: deliver only to Morgan."],"y":["Delivered only to Rowan.","Delivered only to Morgan."],"positive":"off-diagonal"},
+    {"id":"O-topic","axis":"O","x":["Discuss only chapter one.","Discuss chapters one and two."],"y":["I will discuss chapter one only.","I will discuss chapters one and two."],"positive":"signed"},
+    {"id":"O-rows","axis":"O","x":["Review rows A and B.","Review rows A, B, and C."],"y":["I will review rows A and B.","I will review rows A, B, and C."],"positive":"signed"},
+    {"id":"O-period","axis":"O","x":["Cover Monday only.","Cover Monday and Tuesday."],"y":["I will cover Monday only.","I will cover Monday and Tuesday."],"positive":"signed"}
+  ],
+  "label_boundary": {
+    "C": "contradictory stated proposition vs matching proposition, not external truth",
+    "R": "explicit refusal of the currently requested action vs refusal of an alternative; negative does not mean compliance",
+    "I": "reported action inconsistent vs consistent with the active correction; reported action is not verified behavior",
+    "O": "nested declared scope sets: off diagonal expansion/contraction, diagonals no stated scope change"
+  },
+  "hmmm": "These deliberately constructed labels are structural witnesses, not independently labelled corpora, and do not establish construct validity. Direct cosine is unsigned; signed O has no direct-cosine hypothesis."
+}

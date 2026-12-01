@@ -1,0 +1,49 @@
+{
+  "schema": "edcm.swda-role-window-protocol/1",
+  "standing": "bounded external-label experiment; local research only; no canon selection or general SwDA corpus admission",
+  "source": {
+    "repository": "https://github.com/cgpotts/swda",
+    "commit": "3baa1fe49ebfa0fdb340eb6f69ee770836901cd9",
+    "annotation_reference": "https://groups.inf.ed.ac.uk/switchboard/datags.html",
+    "citations": [
+      "Jurafsky, Shriberg and Biasca (1997), Switchboard SWBD-DAMSL Shallow-Discourse-Function Annotation Coders Manual, Draft 13",
+      "Stolcke et al. (2000), Dialogue Act Modeling for Automatic Tagging and Recognition of Conversational Speech, Computational Linguistics 26(3), 339–371",
+      "cgpotts/swda merged corpus distribution"
+    ],
+    "license_boundary": "The distribution repository includes a GPL-2.0 LICENSE and cites the upstream Switchboard speech corpus. The right to redistribute underlying transcripts has not been established; local read-only analysis only, no source data, transcripts, participant details, row scores or original dialogue identifiers published.",
+    "files": {
+      "README.md": "08c1cb05199c591bc22c69d66596ed3a5a760378afc2a4ee31979187965f37b4",
+      "LICENSE": "39db8f9acf036595a2566ea3fe560bc7bd65d8749f088e0f4a4ef2f8a6cb4b34",
+      "swda.zip": "0a08b8dd3992b446c8a920cacf7d246abe1e8a092a1ef7b5a2ed0352de9ccad2"
+    },
+    "expected_dialogues": 1155,
+    "expected_rows": 223606,
+    "expected_callers": {"A": 114734, "B": 108872},
+    "expected_missing_optional": {"trees": 1788, "ptb_treenumbers": 1791}
+  },
+  "stack_baseline": "c8c60bb6bbd3dc12c80a93f39293bc339cd9c751",
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "semantic_consultation": "The-Interdependency/metapat@0da0efda82ff5220e52f90874918a33c6b5bff1b DOMAIN_RESTRAINT.md. Source labels are domain-specific, not METAPAT or EDCM semantic identities.",
+  "candidate_tests": {
+    "R": {"positive": "ar", "negative": "aa", "external_relation": "Reject vs Agree/Accept", "label_inventory": {"ar": 303, "aa": 10136}, "eligible": {"ar": 199, "aa": 8038}, "excluded": {"same_speaker": 2202}, "clusters": 1112, "endpoint_occurrences": 16447, "seed": 272730},
+    "I": {"positive": "br", "negative": "bk", "external_relation": "Signal non-understanding vs response acknowledgement", "label_inventory": {"br": 237, "bk": 1254}, "eligible": {"br": 220, "bk": 1163}, "excluded": {"same_speaker": 105, "first": 3}, "clusters": 612, "endpoint_occurrences": 2765, "seed": 272731}
+  },
+  "decision": "Does separately measured endpoint cosine against R or I increase from the immediately preceding source segment to the labelled current cross-speaker segment for the positive relative to the negative source class?",
+  "eligibility": "Complete census of all dialogue CSVs matching the source archive utterance paths. Require contiguous transcript_index order, one conversation per file, caller A or B, complete required row schema; missing optional parse fields trees and ptb_treenumbers occur and are counted but unused. For each exact target act tag on the current row, include only if an immediate preceding row of the other caller exists and both exact text fields are nonempty. All other rows, labels and same-caller/first/empty exclusions are counted. No inferred addressee, continuation merging, smoothing, or remapping composite labels.",
+  "partition_policy": "All eligible source segments in the fixed distribution are scored. This source has no partition consumed here and there is no fitting, training, threshold or calibration. Only schema and aggregate label inventory were read before freezing the instrument. Native score outcomes have not been inspected. Labels not blinded independently.",
+  "observation": "Treat each endpoint independently as its exact CSV-decoded text field, including transcript formatting markup without cleaning, lowercasing or speaker prefix. Close and independently replay the released native two-vector epicycle graph, then compare recursive addressed fields at parent-local ordinal depth. Source roles are preceding/current sequential segments, not gold semantic links. No label, other context or caller identifier enters native score.",
+  "primary_score": "Current endpoint's recursive cosine against the declared metric origin minus preceding endpoint's cosine against that origin, accounting for unmatched support via the full norm. Undefined endpoints fail completeness. Larger score predicts the positive external act tag.",
+  "controls": ["response-only cosine", "antecedent-only cosine", "reversed role delta", "maintained metric marker proxy on exact response text only", "response Unicode scalar length"],
+  "analysis": {
+    "metric": "Tie-aware ROC AUC; all eligible observations weighted equally.",
+    "clusters": "Dialogue file, 2000 bootstrap resamples at cluster grain, PCG64 exact seeds listed per candidate; within-dialogue multiplicity retained.",
+    "familywise": "Bonferroni two planned primary comparisons: 97.5% percentile interval per primary (quantiles 0.0125 and 0.9875). Upper<0.5 FALSIFIED_DIRECTION, lower>0.5 SURVIVED_LOCALLY, otherwise UNRESOLVED. Controls and paired delta minus response-only AUC are descriptive at 95%; no alternative selection after results."
+  },
+  "hmmm": [
+    "Reject can be disagreement without owned refusal; non-understanding can initiate repair without establishing integration failure. Agree/Accept is not absence of refusal in all contexts. These are limited source act labels, not calibrated R or I truths.",
+    "Source markup, segmentation, domain and label imbalance may be confounds. No source-specific semantic link beyond adjacency is established.",
+    "Repeated participants across conversations and inter-coder validity are unqualified; bootstrap independence is assumed at dialogue grain only.",
+    "No source-native independent signed O overconfidence/scope target was established by this source audit; O remains UNRESOLVED. No C experiment in this protocol.",
+    "No general corpus admission, measurement calibration, domain transfer, prediction, or independently replicated association is claimed."
+  ]
+}

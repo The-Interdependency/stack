@@ -1,0 +1,60 @@
+{
+  "schema": "edcm.uchc-release-equivalence-protocol/1",
+  "standing": "Stack-local release compatibility research; not measurement validation",
+  "source_context": {
+    "stack": "c8c60bb6bbd3dc12c80a93f39293bc339cd9c751",
+    "edcm": "acadaae913846613c9bbb9ef82d5ce6cf57214b3",
+    "ucns": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+    "baseline_uchc": {
+      "version": "0.2.0a3",
+      "commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+      "sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+      "url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a3/uchc-0.2.0a3-py3-none-any.whl"
+    },
+    "candidate_uchc": {
+      "version": "0.2.0a5",
+      "commit": "455c74cfab50f346380a7327feb01fe871b4c346",
+      "sha256": "ccab34c1983fe82af1015bba356bf43ac9f34ae09df6802b17a76bcd87367d96",
+      "url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a5/uchc-0.2.0a5-py3-none-any.whl"
+    },
+    "identity_note": "Candidate wheel pinned by GitHub release asset digest before download and public tag; compare release checksum and source bytes as separate checks."
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.2.6",
+    "mpmath": "1.3.0",
+    "openblas_num_threads": 1
+  },
+  "frozen_scope": [
+    "Baseline must satisfy unmodified Stack historical producer verification and full frozen epicycle experiment.",
+    "Candidate must satisfy its separately checked wheel digest, exact public tag, installed RECORD integrity and geometry authority; the unmodified historical release gate must reject candidate (negative control).",
+    "Compute the identical frozen native origin fields, source replay, projection readouts, controls, fixtures, and numerical comparisons on the same instrument code and runtime. Compare complete canonical payload after excluding only the explicitly version-dependent identity and self-digest fields.",
+    "Check exact source bytes, Unicode scalar distinctions, repetition, whitespace, CRLF, decomposition and astral glyphs on frozen additional probes; compare all generated native graphs, recursive values and readouts, including typed absence."
+  ],
+  "additional_probes": [
+    [
+      "A: e \u00e9 e\u0301 \u00eb\r\nB: A a 0\r\n"
+    ],
+    [
+      "A: aaaaa\ud83d\ude00\nB: \ud83d\ude00aaaaa",
+      "A: \u96f6 \ud834\udd1e\nB: a\t\tA"
+    ],
+    [
+      "A: null space\nB:    "
+    ],
+    [
+      "A: \ud800\udc00 \ud800\udc00\nB: \udbff\udfff"
+    ]
+  ],
+  "decision": {
+    "SURVIVED": "Every predeclared gate executes and passes, both complete receipts replay, and canonical semantic payloads plus added probes are byte-identical.",
+    "FALSIFIED": "Any observable incompatibility in the first three frozen-scope claims or difference in payload/probe evidence after identity-only exclusion.",
+    "BLOCKED": "A required artifact, dependency or runtime identity cannot be obtained and verified; no equivalence inference from a source diff alone.",
+    "nonclaims": [
+      "No empirical validity, improved metric discrimination, domain-correction claim, or broad language-domain equivalence follows from this compatibility experiment.",
+      "Historical receipts and Stack EDCM producer pins are not rewritten; results are a separate candidate-release qualification."
+    ]
+  },
+  "hmmm": "A consumer migration, if warranted, requires its own approved current-release graph and canonical release pin; no historical relabeling.",
+  "fixture_note": "Additional two-round probe uses no trailing separator in the first declared round because the frozen transcript instrument inserts separators itself. The CRLF probe retains interior and terminal line endings."
+}
