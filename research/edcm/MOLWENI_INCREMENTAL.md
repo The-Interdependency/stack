@@ -46,9 +46,17 @@ reconstruction and verification. No threshold or score was tuned.
 The [aggregate receipt](evidence/molweni-role-subtraction-incremental-v1.json)
 binds the original report, exact source/producer identities, protocol hash,
 published instrument hash and paired statistics. Its internal receipt digest is
-`d01c5a4727f0916e310d60d81df09902b4f4109427009d4ab810afc2bccc4646`. A complete independent rerun reproduced
+`564b454ff1f7b17fffeacb7eb2205a36b42e4083a74490e0cd6b1685209fd12e`. A complete independent rerun reproduced
 all aggregate bytes. All 33 Stack EDCM tests passed, including the eight new
 replay, paired-cluster ranking, missing-evidence and immutability witnesses.
+
+PR #137 review required exclusive aggregate creation. The previous candidate
+receipt `d01c5a4727f0916e310d60d81df09902b4f4109427009d4ab810afc2bccc4646`
+and exact source are retained at commit `f8d30093fc966adf7ccb26afe25fc0eb6a6deb93`.
+Only the output preflight/creation path changed; every scientific and replay
+function is AST-identical. Fresh output and independent replay preserved the
+comparison and original historical receipt byte-for-byte; only the candidate
+instrument and receipt digests changed.
 
 The paired contrast subtracts the two AUCs within each resample of the same 402
 eligible dialogue clusters, instead of comparing the two marginal AUC intervals.
@@ -92,7 +100,9 @@ cmp /tmp/molweni-incremental.json research/edcm/evidence/molweni-role-subtractio
 ```
 
 The paired command itself fully reconstructs and compares the original report
-bytes before emitting a separate aggregate. Never commit raw source data,
+bytes before emitting a separate aggregate. Supply a new output path; any
+existing destination or alias is refused, and exclusive creation protects files
+that exist by write time. Never commit raw source data,
 speaker handles, row-level scores or source-derived identifiers.
 
 ## hmmm

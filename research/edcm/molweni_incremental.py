@@ -1,4 +1,4 @@
-# ratios: loc_comments=151:47 imports_exports=8:9 calls_definitions=70:9
+# ratios: loc_comments=157:48 imports_exports=8:10 calls_definitions=73:10
 """Retrospective role-subtraction increment on the frozen public Molweni test.
 
 Run from Stack with the exact released producers:
@@ -41,7 +41,7 @@ Raw source texts and row scores remain in process only.
 #   class: provenance
 # id: molweni_incremental_immutable_inputs
 #   given: explicit aggregate destination path
-#   then: reject writes to upstream corpus checkout and frozen historical evidence/protocol
+#   then: refuse existing or alias destinations and writes inside upstream corpus; create the new aggregate exclusively
 #   class: provenance
 # === END CONTRACTS ===
 from __future__ import annotations
@@ -196,13 +196,22 @@ def experiment(source_root, historical_receipt=ORIGINAL_REPORT_PATH):
 
 
 def validate_output_path(destination, source_root, historical_receipt):
-    """Keep raw upstream bytes and the immutable original evidence read-only."""
-    path = Path(destination).resolve()
+    """Reject existing/alias destinations before computing the native aggregate."""
+    destination = Path(destination)
+    require(
+        not destination.exists() and not destination.is_symlink(),
+        "aggregate destination already exists",
+    )
+    path = destination.resolve()
     require(not path.is_relative_to(Path(source_root).resolve()), "output is inside upstream corpus checkout")
     for frozen in (Path(historical_receipt), ORIGINAL_REPORT_PATH, PROTOCOL_PATH, c.PROTOCOL_PATH):
         require(path != frozen.resolve(), "output would overwrite frozen evidence")
-        if path.exists() and frozen.exists():
-            require(not path.samefile(frozen), "output aliases frozen evidence")
+
+
+def write_aggregate(destination, raw):
+    """Exclusive creation preserves pre-existing files even after preflight."""
+    with Path(destination).open("xb") as handle:
+        handle.write(raw)
 
 
 def main():
@@ -217,11 +226,11 @@ def main():
         validate_output_path(args.output, args.source_root, args.historical_receipt)
     raw = c.e.canonical(experiment(args.source_root, args.historical_receipt)) + b"\n"
     if args.output is not None:
-        args.output.write_bytes(raw)
+        write_aggregate(args.output, raw)
     else:
         require(args.verify.read_bytes() == raw, "independent aggregate replay differs")
 
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=151:47 imports_exports=8:9 calls_definitions=70:9
+# ratios: loc_comments=157:48 imports_exports=8:10 calls_definitions=73:10

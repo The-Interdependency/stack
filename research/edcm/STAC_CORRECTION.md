@@ -71,6 +71,13 @@ The final protocol and instrument were frozen before STAC native scoring on
 `584e2af31983458a004dbf15d09654d71ac3ae5545be8c9a91acd0b17b62eb5c`.
 The original Molweni results and STAC annotation inventory were known; no STAC
 geometry, comparison scores or outcomes were inspected before the freeze.
+PR #137 review later changed only the Molweni CLI output immutability path;
+the post-outcome provenance repin in the current protocol is SHA-256
+`ccf3c4e0c8d25251b40adaaf3929a3fa60ecf1f03bf4d4978b7c003c3602be4a`.
+The original frozen bytes are retained at commit
+`f8d30093fc966adf7ccb26afe25fc0eb6a6deb93`; the repair metadata binds their
+original protocol and paired module identities. The scientific estimator,
+selection, decision, margins and all observed results remain unchanged.
 
 The exact released UCHC/UCNS/EDCM producers close and replay each observed
 endpoint; the instrument imports the unchanged frozen Molweni score and paired
@@ -111,9 +118,14 @@ The [aggregate receipt](evidence/stac-gold-correction-cross-corpus-v1.json) bind
 the exact source, producer and code identities, every relation and eligible
 endpoint inventory, source-position aggregate evidence chain, paired uncertainty
 and interpretation boundary. Internal receipt SHA-256
-`a8d1323a57c83a6a493533b7f8b3bc78c7c054c418dc7fd85a8f57db2587c076`;
+`eefcc092a1d2814d95da3a073aaccd47a5b76944ae4650babc23e2b789670408`;
 file SHA-256
-`c224122d4c0776308fb3191c870405ec90ae308594ef2de5ea98a1e10b894725`.
+`7fa482546c41d07a8e401852c31695778703ca579218ad08d6b7a9f2bf309ff5`.
+The prior candidate receipt
+`a8d1323a57c83a6a493533b7f8b3bc78c7c054c418dc7fd85a8f57db2587c076`
+remains available at the same recorded review commit; regeneration to a new
+destination followed by exact replay altered only the protocol, paired-module
+and receipt digests.
 A second native execution independently reproduced every report byte in the
 same runtime. Both passes took under ten seconds; all 40 EDCM tests, both ratio
 gates and the root Stack consistency gate passed. The earlier Molweni evidence

@@ -9,7 +9,13 @@
     "Exact emitter-string overlap is a dependence proxy, not proof of persistent persons or alias resolution."
   ],
   "molweni_instrument_sha256": "1a2296c6c81ed28ecdfc644c8171a9577a7186d20c67390ba065e7b6df8d71bd",
-  "paired_instrument_sha256": "adc604137fc9e60e0c8d83a58e3987e10cbd5a063f279bc2d482b307d2636294",
+  "paired_instrument_sha256": "5808f9f33a3423dec17378309c1ecbac401dbb8f36b419eae38e560c0e52007a",
+  "provenance_repair": {
+    "prior_candidate_commit": "f8d30093fc966adf7ccb26afe25fc0eb6a6deb93",
+    "prior_frozen_protocol_sha256": "584e2af31983458a004dbf15d09654d71ac3ae5545be8c9a91acd0b17b62eb5c",
+    "prior_paired_instrument_sha256": "adc604137fc9e60e0c8d83a58e3987e10cbd5a063f279bc2d482b307d2636294",
+    "reason": "PR #137 output-path immutability review repair; only Molweni CLI output guard and exclusive creation changed. Original pre-outcome science protocol, selection, estimator, and decision rules remain unchanged at the cited commit; derived aggregate replay uses the exact repaired module identity."
+  },
   "resources": "1525 endpoint occurrences, 24471 Unicode scalar occurrences total, maximum endpoint 100; no whitespace-only endpoint. Prior same-runtime Molweni 1756 endpoint replay took ~17s; estimated 15\u201325s per run, bounded to two complete runs, no sampled-only report. Matrix rank kernel has 52\u00d7853 pairs. If any incomplete native endpoint, identity mismatch or resource failure, block receipt.",
   "schema": "edcm.stac-gold-correction-cross-corpus-protocol/1",
   "score": "Use unchanged Molweni native_endpoint and role_scores C-origin recursive cosine, exact per-endpoint replay; role score y cosine minus x cosine, response score y cosine; source role/edge observed, not future prediction. No speaker or label enters geometry, no fit or tuning, no source leakage from other EDUs. Existing controls descriptive only.",

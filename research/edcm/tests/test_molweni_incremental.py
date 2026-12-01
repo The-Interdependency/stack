@@ -1,4 +1,4 @@
-# ratios: loc_comments=107:47 imports_exports=7:8 calls_definitions=58:8
+# ratios: loc_comments=123:53 imports_exports=7:9 calls_definitions=66:9
 """Falsifiers for the paired comparison and byte-exact historical replay gate.
 
 Run from Stack: python -m pytest -q research/edcm/tests/test_molweni_incremental.py
@@ -38,6 +38,11 @@ Run from Stack: python -m pytest -q research/edcm/tests/test_molweni_incremental
 # id: molweni_incremental_immutable_path
 #   proves: molweni_incremental_immutable_inputs
 #   call: self::test_output_path_guard
+#   mutates: test tempdir only
+#   cleanup: pytest tempdir
+# id: molweni_incremental_exclusive_write
+#   proves: molweni_incremental_immutable_inputs
+#   call: self::test_exclusive_aggregate_creation
 #   mutates: test tempdir only
 #   cleanup: pytest tempdir
 # id: molweni_incremental_published_receipt_identity
@@ -148,14 +153,33 @@ def test_output_path_guard(tmp_path):
     i.validate_output_path(tmp_path / "result.json", source, original)
     with pytest.raises(ValueError, match="inside upstream corpus"):
         i.validate_output_path(source / "DP" / "train.json", source, original)
-    with pytest.raises(ValueError, match="overwrite frozen evidence"):
-        i.validate_output_path(original, source, original)
+    retained = tmp_path / "retained-receipt.json"
+    retained.write_bytes(b"retained")
     symlink = tmp_path / "alias.json"
-    symlink.symlink_to(original)
-    with pytest.raises(ValueError, match="overwrite frozen evidence"):
-        i.validate_output_path(symlink, source, original)
-    with pytest.raises(ValueError, match="overwrite frozen evidence"):
-        i.validate_output_path(i.PROTOCOL_PATH, source, original)
+    symlink.symlink_to(retained)
+    dangling = tmp_path / "dangling.json"
+    dangling.symlink_to(tmp_path / "absent.json")
+    hardlink = tmp_path / "hardlink.json"
+    hardlink.hardlink_to(retained)
+    for destination in (original, i.PROTOCOL_PATH, retained, symlink, dangling, hardlink):
+        with pytest.raises(ValueError, match="aggregate destination already exists"):
+            i.validate_output_path(destination, source, original)
+    assert retained.read_bytes() == b"retained"
+    assert dangling.is_symlink() and not dangling.exists()
+
+
+def test_exclusive_aggregate_creation(tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    output = tmp_path / "result.json"
+    original = i.ORIGINAL_REPORT_PATH
+    i.validate_output_path(output, source, original)
+    i.write_aggregate(output, b"first")
+    assert output.read_bytes() == b"first"
+    # A destination that now exists must not be replaced at write time.
+    with pytest.raises(FileExistsError):
+        i.write_aggregate(output, b"second")
+    assert output.read_bytes() == b"first"
 
 
 def test_published_receipt_source_identity():
@@ -169,4 +193,4 @@ def test_published_receipt_source_identity():
     assert report["historical_replay"]["report_file_sha256"] == i.ORIGINAL_FILE_SHA256
     digest = report.pop("receipt_sha256")
     assert digest == c.e.digest(report)
-# ratios: loc_comments=107:47 imports_exports=7:8 calls_definitions=58:8
+# ratios: loc_comments=123:53 imports_exports=7:9 calls_definitions=66:9
