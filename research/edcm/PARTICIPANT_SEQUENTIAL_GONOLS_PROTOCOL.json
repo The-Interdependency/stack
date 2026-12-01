@@ -1,0 +1,75 @@
+{
+  "schema": "edcm.participant-sequential-gonols-protocol/1",
+  "standing": "Stack-local derived participant-sequential tensor gonol set; affixiation only",
+  "source_identity": {
+    "stack_pr138_head": "d5d38a2aed70bf42ba3a310940fb526d25b8962a",
+    "stack_pr138_merged_commit": "85323afdec6e0bde6f2958111bc3fcd2bb2bfbb6",
+    "stack_pr138_tree": "3db9c017d21a231619ce765c279395cb51c0f62f",
+    "trajectory_evidence_file": "evidence/trajectory-coefficients-v1.json",
+    "trajectory_file_sha256": "12a2ccfdde2adea6ab3356ff96e80fb642a71cede0f65a8118d135a935d7b37e",
+    "trajectory_receipt_sha256": "4c1422645c5c6ce2596db620e6c5e3285e048aae387f2304c668b0634770d68b",
+    "trajectory_protocol_sha256": "6e96d8d5646224a974a9cf9393038b2e5706e4a6b9213445f66474fad1f53173",
+    "trajectory_instrument_sha256": "263a158471ff8b50436b185ba25785e3c3285f8d52fed96aa843acb2526a030a",
+    "epicycle_instrument_sha256": "0435305b99b44eba2d37d5eaf24dfa4b67f5bea3b47276992af2523958121458",
+    "native_evaluator_sha256": "0809a84038ddf54339aeed8ac2f36e38287710afdc41e39d172aef93ceaa7e17",
+    "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+    "edcm_commit": "acadaae913846613c9bbb9ef82d5ce6cf57214b3",
+    "ucns_commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+    "uchc_version": "0.2.0a3",
+    "uchc_source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+    "uchc_wheel_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+    "metapat_commit": "0da0efda82ff5220e52f90874918a33c6b5bff1b",
+    "skill_lib_commit": "b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc"
+  },
+  "runtime": {"python": "3.12.14", "numpy": "2.2.6", "mpmath": "1.3.0", "platform": "Linux", "machine": "x86_64", "openblas_num_threads": "1"},
+  "axis_order": ["C", "R", "F", "E", "D", "N", "I", "O", "L", "P", "kappa"],
+  "admission": {
+    "source": "All nine frozen trajectory cases and their exact ordered aligned rounds, including transformed historical native utterance cases. Historical explicit null is a missing slot.",
+    "contribution": "Reuse the exact closed historical utterance constructor (ordered whitespace/nonwhitespace runs using released native texts and sequence, mode preserved), independently verify source and native raw receipt/digest, no newly inserted text. Additional authored occurrences use the same constructor in identity mode and no measurement.",
+    "round": "A participant-round disk affixiates its nonempty ordered list of already-closed contribution disks using released construct_sequence. Even a singleton has a separate round closure. Use native root-endpoint-v1 bearing and frame radius 1. Round source tags bind case ID, participant ID, source round ID and exact ordered occurrence IDs/source digests; these tags are provenance metadata, not extra glyphs. Chronological index is an external aligned address, not part of independent round-disk source identity.",
+    "participant": "Partition each participant's aligned chronological rounds into maximal contiguous observed runs. Affixiate already-closed round disks in each run with released construct_sequence, radius 1, native root-endpoint-v1. Participant/source tags and ordered round identities bind closure. No other participant's disks are operands. A complete aligned series has one complete stack; a gapped series has only separately closed contiguous segments and a typed unavailable complete stack. No gap is encoded into geometry.",
+    "missing": "An absent aligned contribution is NA_NO_CONTRIBUTION; an explicitly empty occurrence is NA_UNADMITTED_EMPTY_SOURCE and blocks the whole participant-round closure rather than dropping the occurrence. Both break contiguous native stack. A participant with no closed round has zero segments. Unicode whitespace remains a real source occurrence. Invalid Unicode scalar bytes, duplicate identifiers, unknown participant, or malformed source refuse the input.",
+    "measurement": "Only sealed trajectory raw observation records may attach as historical source-bound measurement evidence. Verify their axis order, exact raw source text hash, original measured native utterance receipt and native digest. Preserve complete raw objects verbatim with exact source locator, payload identity and raw object digest; attach to the represented source occurrence/round, not claim measurement of the new enclosing disk. A missing historical raw record remains typed NA. Additional authored occurrences have typed absence of measurement evidence. Do not create, normalize, sum, average, convert, interpolate or encode coefficient values as geometry."
+  },
+  "historical_expected_census": {"cases": 9, "rounds": 27, "aligned_slots": 54, "observed_disks": 53, "missing_slots": 1, "segments": 19},
+  "authored_fixtures": [
+    {
+      "case_id":"multiple-and-gap", "participants":[{"id":"A"},{"id":"B"},{"id":"C"}],
+      "rounds":[
+        {"id":"r0","occurrences":[{"id":"o1","participant":"A","role":"requester","text":"é"},{"id":"o2","participant":"B","role":"responder","text":"B text"},{"id":"o3","participant":"A","role":"requester","text":"é"}]},
+        {"id":"r1","occurrences":[{"id":"o4","participant":"A","role":"requester","text":"x\r\n"}]},
+        {"id":"r2","occurrences":[{"id":"o5","participant":"A","role":"requester","text":"  "},{"id":"o6","participant":"B","role":"responder","text":"x"}]}
+      ]
+    },
+    {
+      "case_id":"same-flat-left", "participants":[{"id":"A"}],
+      "rounds":[{"id":"r0","occurrences":[{"id":"o1","participant":"A","role":"requester","text":"ab"},{"id":"o2","participant":"A","role":"requester","text":"c"}]}]
+    },
+    {
+      "case_id":"same-flat-right", "participants":[{"id":"A"}],
+      "rounds":[{"id":"r0","occurrences":[{"id":"o1","participant":"A","role":"requester","text":"a"},{"id":"o2","participant":"A","role":"requester","text":"bc"}]}]
+    },
+    {
+      "case_id":"explicit-empty", "participants":[{"id":"A"},{"id":"B"}],
+      "rounds":[
+        {"id":"r0","occurrences":[{"id":"o1","participant":"A","role":"requester","text":"ok"},{"id":"o2","participant":"B","role":"responder","text":"ready"}]},
+        {"id":"r1","occurrences":[{"id":"o3","participant":"A","role":"requester","text":"valid"},{"id":"o4","participant":"A","role":"requester","text":""},{"id":"o5","participant":"B","role":"responder","text":"response"}]},
+        {"id":"r2","occurrences":[{"id":"o6","participant":"A","role":"requester","text":"ok"},{"id":"o7","participant":"B","role":"responder","text":"  "}]}
+      ]
+    }
+  ],
+  "controls": [
+    "All historical 53 observed raw utterance attachments reproduce their exact original native receipt/source and are preserved verbatim. Missing historical record stays NA; no new coefficient operations.",
+    "All round roots contain precise ordered direct closed contribution members, preserving exact occurrence order, multiplicity, source text and metadata. No inserted labels or separators, including CRLF and whitespace test.",
+    "All segment roots contain precise ordered direct closed round disks, with no scalar/synthetic separator operands. Singleton remains explicit round then segment closure.",
+    "Reverse the exact authored multiple-and-gap round order under the same case identity: independently built round receipts stay fixed by source-round ID; complete participant A direct child list reverses and parent receipt changes. Missing participant B still has two separate singleton segments; no bridge.",
+    "Swap the two identical-content A occurrence positions in authored r0 under unchanged occurrence IDs: both occurrences remain direct operands; their ordered evidence IDs reverse and round provenance receipt changes despite equal text.",
+    "Change B text only in authored multiple-and-gap r0 without changing case ID, alignment or participant A contributions: complete A and absent C records remain unchanged; B root changes.",
+    "Compare same-flat left/right authored rounds: identical recovered scalar concatenation abc, different ordered closed contribution membership and round receipts. Source boundaries remain recoverable.",
+    "Historical stable repeated utterance receipts may coincide, but participant-round roots have unique occurrence-bound identities and participant stack retains all chronological direct round child receipts.",
+    "Historical gap, authored missing B and all-missing C, authored explicit-empty with valid sibling: typed gap remains outside geometry; no fake disks or partial/bridged closure.",
+    "Duplicate round/occurrence IDs, unknown participant, invalid UTF-8 scalar input and inconsistent source-bound historical measurements must refuse."
+  ],
+  "output": "Exact full derived receipt plus compact display index. For each aligned participant-round slot preserve original case/round/participant/role/occurrence addresses and raw attachment; if closed, native round packet, disk receipt, exact additive and placed vectors and their native numeric displays, and direct closed member receipts/rays including exact headings/radii and native numeric vector displays. For each contiguous participant stack preserve ordered direct child round receipts and matching exact/numeric rays. Native numeric display is a geometric projection, not an EDCM coefficient overlay.",
+  "hmmm": "Released UCNS/UCHC has no declared native admission for signed binary64 EDCM measurement coefficients. Those numbers remain separately attached source-bound candidate evidence; no competing numeric-to-gonol encoding, metric semantics, or canonical promotion."
+}

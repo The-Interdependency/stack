@@ -322,6 +322,24 @@ fails numerical invariance and the separate anti-length extension.
 Native radius scaling and algebraic coordinate scaling are separate
 experiments. Follow the individual documents for replay and evidence.
 
+## Participant-sequential tensor gonol set
+
+The [derived sequential set](PARTICIPANT_SEQUENTIAL_GONOLS.md) is a separate
+Stack-local construction, not the legacy per-metric cylinder readout.
+Affixiate already-closed contribution objects into one independently closed
+round disk per participant, then affixiate the ordered closed round disks in
+that participant's contiguous observed lane. Retain every source occurrence,
+even repeated identical text. An unavailable aligned slot is a typed gap,
+not a zero disk, not an invented separator, and not a native bridge between
+two observed segments.
+
+The existing signed coefficient readouts stay verbatim evidence linked to
+their original measured native contribution. They neither resize nor
+reconstruct the new round disk; the new round and stack geometry are separate,
+unmeasured objects. Native local ray geometry and coefficient annotations
+therefore have distinct display and authority boundaries. See the frozen
+protocol for exact admission, lineage, controls, and replay.
+
 ## hmmm
 
 The next measurement question is how to compare role-aligned and window-local structures against a particular metric origin, rather than simply resolve eleven nearly collinear directions over entire histories. Freeze that relation and its falsifier using development evidence, then test it on separately admitted source-native labels. EDCM's existing corpus queue after MultiWOZ lists Molweni, PRISM, ICSI, AMI, WildChat-1M, and LMSYS-Chat-1M; these each still require admission and adapters. Prioritize adequate representation of contradiction, refusal, integration and scope before claiming broader metric validity. Do not tune the MultiWOZ test partition or transfer its task-success labels to other semantics.

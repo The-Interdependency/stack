@@ -49,6 +49,10 @@ jobs:
           python -m research.edcm.coefficient_relationship --verify "$w/relation.json.gz"
           python -m research.edcm.coefficient_o_antilength --output "$w/anti-length.json"
           python -m research.edcm.coefficient_o_antilength --verify "$w/anti-length.json"
+          python -m research.edcm.participant_sequential_gonols --output "$w/participant-tensors.json" --display-index "$w/participant-display.json"
+          python -m research.edcm.participant_sequential_gonols --verify "$w/participant-tensors.json" --display-index "$w/participant-display-repeat.json"
+          cmp "$w/participant-display.json" "$w/participant-display-repeat.json"
+          cp "$w/participant-display.json" "$RUNNER_TEMP/participant-tensor-display.json"
           cp "$w/origin-summary.json" "$RUNNER_TEMP/coefficient-origin-summary.json"
           cp "$w/relation-summary.json" "$RUNNER_TEMP/coefficient-relation-summary.json"
       - uses: actions/upload-artifact@v7.0.1
@@ -60,3 +64,4 @@ jobs:
             ${{ runner.temp }}/role-window-receipt.json
             ${{ runner.temp }}/coefficient-origin-summary.json
             ${{ runner.temp }}/coefficient-relation-summary.json
+            ${{ runner.temp }}/participant-tensor-display.json
