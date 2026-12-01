@@ -1,0 +1,42 @@
+{
+  "schema": "edcm.anli-c-role-protocol/1",
+  "standing": "bounded external-label sensitivity test in Stack; nonconversational entailment/contradiction labels do not validate EDCM constraint strain",
+  "source": {
+    "repository": "https://github.com/facebookresearch/anli",
+    "commit": "b5ce27af54a53bd495af7260fdc485000eed15f8",
+    "paper": "https://arxiv.org/abs/1910.14599",
+    "annotation_release_paper": "https://arxiv.org/abs/2010.12729",
+    "license_boundary": "CC BY-NC 4.0 noncommercial research: user obtains pinned source separately, aggregate research statistics and file/receipt hashes only; no redistribution of dataset rows, contexts, statements, labels, IDs or per-example scores",
+    "files": {
+      "README.md": "8bccd7bc1d70f593223bd44837dbdbadd254b2c28c28d76d11c88a3a6483deb5",
+      "LICENSE": "82656a050544ab820c9aa7b61433f5181f8e80cacd042377140962a3e3eb5721",
+      "anlizinganli/anli_annot_v0.2/ANLI_analysis_r1_dev.csv": "5d8b94096aad2b7a067c41e07c02ea1350bf2c1ae9a1c7d444ffadd3bdc8e43e"
+    },
+    "csv_path": "anlizinganli/anli_annot_v0.2/ANLI_analysis_r1_dev.csv",
+    "expected_inventory": {"rows":1000,"labels":{"c":333,"e":334,"n":333},"unique_uids":1000,"unique_pairs":1000,"unique_contexts":845,"eligible":667,"eligible_context_clusters":618,"eligible_unique_endpoints":1285}
+  },
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "stack_baseline": "c8c60bb6bbd3dc12c80a93f39293bc339cd9c751",
+  "decision": "Does the fixed Molweni C-origin direction distinguish independent ANLI R1 dev contradiction from entailment labels when x is exact context and y is exact hypothesis?",
+  "population": "All distinct source context/statement pairs in the single frozen annotation CSV; gold_label c positive, e negative, n excluded but inventoried. IDs validate uniqueness only. No train/test or other rounds; no annotator reasons, predictions, auxiliary annotations or metadata enter the scoring procedure.",
+  "partition_policy": "Public development set, labels were not separately blinded. Aggregate counts audited before this freeze. No geometric or marker outcome inspected before freezing the unchanged score, direction and tests. No fitting, calibration, reversal, threshold selection or tuning on these rows. This is not a held-out ANLI test-set benchmark or conversational relation detection.",
+  "observation": "Use unchanged Molweni native endpoint scorer: exact raw context and statement strings from CSV decode, each closed by native whitespace/non-whitespace run construction and replayed. No synthetic speaker tokens. Role labels are premise/hypothesis, not speakers.",
+  "scores": {
+    "role_delta": "cos(recursive y, C origin) - cos(recursive x, C origin); existing frozen direction, higher predicts source contradiction",
+    "response_only": "hypothesis cosine",
+    "antecedent_only": "premise cosine",
+    "reversed_roles": "negative of role_delta",
+    "maintained_c_response": "existing C explicit-contradiction marker proxy on hypothesis only",
+    "length_response": "Unicode scalar length of hypothesis"
+  },
+  "analysis": {
+    "primary": "unweighted tie-aware AUC, contradict vs entail; no fit",
+    "uncertainty": "95% percentile bootstrap, 2000 resamples of exact context clusters, replacement, NumPy PCG64 seed 272729; include every eligible pair of each drawn context with multiplicity, omit undefined one-class resamples and count them",
+    "decision": "SURVIVED_LOCALLY if lower bound > 0.5, FALSIFIED_DIRECTION if upper bound < 0.5, otherwise UNRESOLVED; secondary scores descriptive only"
+  },
+  "hmmm": [
+    "Natural-language inference is not dialogue correction, and source contradiction is not measured constraint strain. A result here only adjudicates this bounded external-label contrast.",
+    "Shared exact context clusters account for repeated identical contexts, not possible hidden dependence between different passages or repeated annotators.",
+    "No empirical generalization, calibration, canonical measurement selection or licensed-data redistribution."
+  ]
+}

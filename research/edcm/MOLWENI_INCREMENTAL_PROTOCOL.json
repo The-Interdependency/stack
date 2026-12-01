@@ -1,0 +1,19 @@
+{
+  "schema": "edcm.molweni-role-subtraction-incremental-protocol/1",
+  "standing": "Exploratory retrospective comparison on publicly known original test; prospectively frozen replication design for independently held fresh source",
+  "original_receipt_sha256": "d4740c6e55c7a096cf7c0790e8bcab7cbb864fe4c1c067194adf525e1e46f401",
+  "original_protocol_sha256": "61f61437112c705740f538c88fa077de1d5383dfc8e9c4307acc2d98df71b964",
+  "original_instrument_sha256": "1a2296c6c81ed28ecdfc644c8171a9577a7186d20c67390ba065e7b6df8d71bd",
+  "question": "Does fixed directed role subtraction incrementally distinguish source-native Correction from Comment, compared with the fixed response C-origin cosine alone?",
+  "endpoint": "Tie-aware unweighted ROC AUC(role_delta) - AUC(response_only) on the identical eligible forward cross-speaker edges defined by the frozen original protocol; no label-informed fit, calibration, threshold, score selection, or tuning",
+  "comparison": "Use exactly the same whole-dialogue resample weights for both scores; differences calculated inside each replicate; 2000 replicates with NumPy PCG64 seed 272729; percentile interval [0.025,0.975] across defined replicate differences; count undefined samples. Resample dialogues, not edges or independent score bootstraps.",
+  "decision": {
+    "incremental_direction": "On a fresh independently held source, lower 95% bound > 0 supports positive incremental direction, upper bound <= 0 rejects positive incremental direction, otherwise unresolved.",
+    "practical_effect": "Provisional absolute minimum worthwhile increase 0.02 AUC (two percentage points, chosen as a nontrivial discrimination gain rather than infinitesimal improvement; requires owner endorsement before fresh confirmatory evaluation): lower bound > 0.02 supports, upper bound <= 0.02 rejects an improvement exceeding the margin, otherwise unresolved.",
+    "public_original_test": "Always descriptive; report intervals and potential rules' classifications labelled diagnostic only, never a new confirmed claim.",
+    "fresh_independent_replication": "Independent annotations and custody; comparable pre-existing directed Correction and Comment semantics adjudicated without score access; independently sampled dialogues with no original-dialogue or speaker overlap where identifiable; freeze source hashes, ordered eligible edge inventory, annotator adjudication rule, sampling and stopping plan before score execution; no adaptation once holdout outcomes are known. If clustering above dialogue is observable, predeclare the higher independent unit instead. Preserve all typed absence and incompletion.",
+    "no_canon": true
+  },
+  "already_known": "Original aggregate is public, including observed role_delta AUC and response_only AUC. Declaring this protocol before rerunning original scores cannot make the result blindly confirmed. Exact replay establishes computational reproducibility, not a new independent empirical trial.",
+  "privacy": "Only aggregate evidence and exact code/hash identities may be shared; no raw source strings, participant handles, row IDs or per-edge predictions."
+}

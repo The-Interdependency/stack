@@ -181,6 +181,133 @@ MultiWOZ booking test. METAPAT domain restraint is separately bound to
 experiment must predeclare another independently labelled role/window
 contrast or independently replicate this one, not tune Molweni test scores.
 
+## Molweni independent replay and paired advantage
+
+The original native execution was independently repeated with the exact public
+source and a3 producer environment. The original full report reproduced
+byte-for-byte. A separate paired whole-dialogue bootstrap compared the published
+role-delta and response-only scores on the same test edges: ΔAUC **+0.0077044**,
+95% interval **−0.0557657 to +0.0745643**. The incremental direction and a
+provisional +0.02 AUC benefit margin remain UNRESOLVED. This same-source
+reanalysis is retrospective; it is not a fresh empirical replication. See the
+[full protocol, replay instructions and receipt](MOLWENI_INCREMENTAL.md).
+
+## Independent STAC correction comparison
+
+The exact official STAC archive provides a separate source of Correction
+versus Comment discourse annotations. Of 265 GOLD subdocuments across 41
+available games, 52 Correction and 853 Comment directed cross-speaker
+links were eligible under the frozen relation scope. The unchanged C-origin
+role delta achieved AUC 0.63243, versus 0.69162 for response-only. Paired
+delta **−0.05919**, game-cluster conditional 95% interval
+**−0.10970 to −0.01207**. Resampling the five eligible recurring-emitter
+components gave a sensitivity interval −0.12852 to −0.01565. The incremental
+gain direction failed on this fixed corpus. Role-vs-chance discrimination
+survived under game clustering but not under the coarser component sensitivity
+(interval 0.49263–0.66139). Public custody, repeat participants and sparse
+components limit independent generalization. This is a separate fixed-source
+comparison, not a blind empirical validation or a new definition of C. See
+[STAC source, protocol and replay](STAC_CORRECTION.md).
+
+## Switchboard external refusal and integration-related contrasts
+
+A separate fixed public corpus census covered 1,155 dialogues and 223,606
+source segments. Two predeclared native endpoint-delta contrasts compare
+source-native acts with R and I respectively, not EDCM semantic identities.
+
+| Contrast | Eligible positive / negative | Role delta AUC | Adjusted 97.5% interval | Disposition |
+|---|---:|---:|---:|---|
+| R: reject versus agree/accept | 199 / 8,038 | 0.62495 | 0.58070–0.67241 | SURVIVED_LOCALLY |
+| I: signal non-understanding versus response acknowledgement | 220 / 1,163 | 0.31034 | 0.26499–0.35653 | FALSIFIED_DIRECTION |
+
+The R response-only AUC was 0.63964; the paired role-delta advantage was
+−0.01469 (95% interval −0.04499 to +0.01429). I's opposite direction is
+evidence against the frozen sign, not permission to reverse it after
+inspection. No raw dialogue text, individual scores or speaker identifiers are
+published. Neither source act label constitutes canonical refusal or
+integration failure. Details: [source, protocol and replay](SWDA_ROLE.md).
+
+## ANLI direct contradiction contrast
+
+The source-pinned public ANLI R1 development annotation table supplies a
+separate, nonconversational premise/hypothesis contrast: contradiction versus
+entailment. The unchanged C role-delta candidate was tested prospectively
+against the fixed 667 eligible records (333 contradictions, 334 entailments),
+with 618 exact-context clusters. Its AUC was 0.44995 (95% interval
+0.40796–0.49329): **FALSIFIED_DIRECTION**. Hypothesis-only AUC was 0.44791,
+maintained local C marker proxy 0.50000, and the scalar-length control
+0.58880. The result defeats transfer of the tested positive direction to
+this bounded independent source contrast. It neither invalidates all C
+measurement nor establishes that the source annotation is EDCM C. Public
+development labels were not independently blinded; no training, score
+selection or retuning used them. See [source and replay](ANLI_C_ROLE.md).
+
+## Directed role/window controls (synthetic)
+
+The [frozen protocol](ROLE_WINDOW_CONTROLS_PROTOCOL.json) makes the role relation
+itself load-bearing. Each complete 2×2 grid uses exactly the same two antecedents
+and two responses in different pairings. C, R, and I use balanced checkerboard
+labels (contradictory proposition, refusal directed at the requested action, and
+reported integration failure). O uses nested declared scopes and a signed
+expansion/stability/contraction ordering. These synthetic labels are not
+empirical annotations.
+
+For any score of the form `s(x,y) = f(y) - g(x)`, comparing both positive cells
+with both negative cells yields four comparisons in two complementary pairs.
+Ties count one-half. Hence AUC is exactly 0.5 for either balanced checkerboard
+labelling, regardless of which scalar functions are used. This is a structural
+falsifier of universal endpoint-separable relation discrimination, not a
+refutation of the earlier bounded Molweni association.
+
+With unchanged a3 producers, all 48 ordered pair constructions replayed.
+Across the nine binary grids, endpoint subtraction had AUC 0.5 in all nine;
+neither the closed joint-field-to-origin cosine nor the direct endpoint cosine
+strictly separated any complete grid under their frozen directions. For signed
+O, endpoint subtraction recovered the intended ordering in one of three grids;
+joint cosine recovered none. The simple joint comparator is not a remedy simply
+because it is nonseparable. No score was fitted, reversed or adjusted after
+observing the controls.
+
+The [receipt](evidence/role-window-controls-v1.json) binds exact protocol,
+instrument, source identities and native pair receipts. Independent full
+generation reproduced its bytes. Four focused tests include an exhaustive
+625-function-value checkerboard witness, signed order, native full-coordinate
+self-cosine and sealed-output preservation.
+
+Run from the same released-producer environment:
+
+```sh
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+python -m pytest -q research/edcm/tests/test_role_window_controls.py
+python -m research.edcm.role_window_controls --output /tmp/role-window.json
+python -m research.edcm.role_window_controls --verify /tmp/role-window.json
+```
+
+A future candidate must consume an explicitly role-bound relation, not merely
+subtract scalar endpoint distances. It must first survive controlled
+interaction counterexamples, then a separately admitted external holdout. The
+origin and projection remain owned by their respective upstream projects;
+there is no canonical EDCM measurement change.
+
+## UCHC release qualification
+
+Official UCHC a5 (`0.2.0a5`) was independently compared against a3
+(`0.2.0a3`) using the same exact EDCM and UCNS producers and frozen instrument.
+All eleven origin records, eight frozen fixture pairs, controls, recursive
+geometry and numeric projection payloads are byte-identical after excluding
+only the release-dependent identity and self-digest. Four additional Unicode
+probes also match. The complete original a3 receipt replayed exactly. The
+a3-only admission gate correctly rejects a5.
+
+This bounded compatibility qualification SURVIVED. It preserves the original
+a3 pin and its evidence. The candidate a5 identity lives in a distinct
+comparison protocol rather than a silent repin. Any prospective consumer
+switch must update its own exact graph. See [qualification and full captures](UCHC_RELEASE_QUALIFICATION.md).
+
+## Promotion decision
+
+[November 30 research and promotion decision](PROMOTION_DECISION_2026-11-30.md) records the relation-specific falsifiers, separate release qualification and next acceptance gate.
+
 ## hmmm
 
 The next measurement question is how to compare role-aligned and window-local structures against a particular metric origin, rather than simply resolve eleven nearly collinear directions over entire histories. Freeze that relation and its falsifier using development evidence, then test it on separately admitted source-native labels. EDCM's existing corpus queue after MultiWOZ lists Molweni, PRISM, ICSI, AMI, WildChat-1M, and LMSYS-Chat-1M; these each still require admission and adapters. Prioritize adequate representation of contradiction, refusal, integration and scope before claiming broader metric validity. Do not tune the MultiWOZ test partition or transfer its task-success labels to other semantics.

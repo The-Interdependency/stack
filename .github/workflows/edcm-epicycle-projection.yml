@@ -32,9 +32,12 @@ jobs:
         run: |
           python -m research.edcm.epicycle_projection --output "$RUNNER_TEMP/epicycle-receipt.json" --summary "$RUNNER_TEMP/epicycle-summary.json"
           python -m research.edcm.epicycle_projection --verify "$RUNNER_TEMP/epicycle-receipt.json"
+          python -m research.edcm.role_window_controls --output "$RUNNER_TEMP/role-window-receipt.json"
+          python -m research.edcm.role_window_controls --verify "$RUNNER_TEMP/role-window-receipt.json"
       - uses: actions/upload-artifact@v7.0.1
         with:
           name: edcm-epicycle-evidence
           path: |
             ${{ runner.temp }}/epicycle-receipt.json
             ${{ runner.temp }}/epicycle-summary.json
+            ${{ runner.temp }}/role-window-receipt.json
