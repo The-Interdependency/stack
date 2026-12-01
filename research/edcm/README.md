@@ -340,6 +340,27 @@ unmeasured objects. Native local ray geometry and coefficient annotations
 therefore have distinct display and authority boundaries. See the frozen
 protocol for exact admission, lineage, controls, and replay.
 
+## Central dialogue cylinder and contextual constraints
+
+The [central dialogue set](CENTRAL_DIALOGUE_GONOLS.md) affixiates the
+already-closed participant-round disks at each complete aligned round, then
+affixiates complete dialogue disks into contiguous chronological segments.
+The signed directed coefficient ratios (each participant over each other
+participant, both directions) are source-bound readout evidence, not native
+geometry. Preserve the original measured targets, same-axis ratios and full
+cross-axis matrices. Unavailable participant slots, unmeasured operands and
+unsafe denominators remain distinct typed absences; a central geometry gap
+does not justify inventing a disk.
+
+The [constraint ledger](CONSTRAINT_LEDGER.md) is a separate, source-bound
+contextual evidence set. Admit exact stated and source-supported/explicitly
+stipulated constraints with participant/world/round and temporal scope.
+Unknown or merely hypothesized conditions remain unresolved; silence is
+not evidence of absence or of a participant's knowledge. Omitted-state
+collision witnesses test whether a contextual change alters the stipulated
+relation while preserving the same utterances. Retain relevant constraints
+rather than treating all background context or undisclosed intent as known.
+
 ## hmmm
 
 The next measurement question is how to compare role-aligned and window-local structures against a particular metric origin, rather than simply resolve eleven nearly collinear directions over entire histories. Freeze that relation and its falsifier using development evidence, then test it on separately admitted source-native labels. EDCM's existing corpus queue after MultiWOZ lists Molweni, PRISM, ICSI, AMI, WildChat-1M, and LMSYS-Chat-1M; these each still require admission and adapters. Prioritize adequate representation of contradiction, refusal, integration and scope before claiming broader metric validity. Do not tune the MultiWOZ test partition or transfer its task-success labels to other semantics.
