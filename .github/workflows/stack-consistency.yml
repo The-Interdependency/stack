@@ -48,6 +48,8 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12.14'
+      - name: Replay agent spawning research
+        run: python -m unittest discover -s research/agent-spawning -p 'test_*.py' -v
       - name: Replay UCNS package provenance and standing-wave fixtures
         env:
           PYTHONPATH: libs/ucns/src
@@ -147,7 +149,7 @@ jobs:
             --edcm-root ../edcm \
             --attest-output /tmp/native-mobius-v0.attested.json
           PYTHONDONTWRITEBYTECODE=1 python3 research/digital-metrics/verify_receipt_cli.py \
-            research/digital-metrics/receipts/native-mobius-v0-stack-bc665a98.json \
+            research/digital-metrics/receipts/native-mobius-v0-stack-340252e4.json \
             --metapat-root ../metapat \
             --ucns-root ../ucns \
             --edcm-root ../edcm

@@ -1,0 +1,19 @@
+{
+  "schema": "the-interdependency.stack-research-base",
+  "version": "1.0.0",
+  "project": "agent-spawning",
+  "source_repository": "The-Interdependency/stack",
+  "source_commit": "811a5e6644f0a57ba84846ad78c383c7fdb8fc8e",
+  "source_path": ".",
+  "canon_path": null,
+  "authority": "Stack-local research on recursive agent spawning and operator control",
+  "standing": "stack-local-research",
+  "lifecycle": "incubating",
+  "authority_transfer": false,
+  "work_graph": "../../stack-manifest.json#research_participants[workspace=research/agent-spawning/]",
+  "source_receipt": "SOURCE_RECEIPT.json",
+  "usage": "Read README.md for the runnable checks, extracted sources and limits of the demonstration.",
+  "hmmm": [
+    "Production integration and independent release qualification remain open."
+  ]
+}

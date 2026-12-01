@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `bc665a98c81e80743a5e5e7bcf187dfb62fbebfa2b493bdd9f5c08a872db5714`
+Work-graph SHA-256: `340252e478df46e62ec0db03e4f7c74f0b4b0f50e25b048831ef03af0cb747fb`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -101,6 +101,9 @@ release identity.
 | `research/zfae/` | `The-Interdependency/metapat` | `e4165b0cac9eca41daef9c2f941881028ca55d48` | current domain-restraint consultation; root impact none | no |
 | `research/zfae/` | `The-Interdependency/skill-lib` | `abd259b4722901317e4388d774a20d6819d959c2` | current research, source, structural-update and metadata rules; no snapshot refresh | no |
 | `research/zfae/` | `The-Interdependency/ucns` | `4086ab82399c4d142b0eacfbc09e0a69ed151aa5` | exact Public Gonol carrier consumed by the Stack glyph producer for the finite parser profile; no function semantics inferred | no |
+| `research/agent-spawning/` | `The-Interdependency/stack` | `811a5e6644f0a57ba84846ad78c383c7fdb8fc8e` | Starting forge baseline for the incubating research workspace | no |
+| `research/agent-spawning/` | `The-Interdependency/a0` | `39ca3daef999129668bbb1918eda0280e8a6a557` | Archived spawning implementation and current application integration boundary | no |
+| `research/agent-spawning/` | `The-Interdependency/skill-lib` | `b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc` | Source-pinned agent-instantiation methodology and project graduation criteria | no |
 | `research/a0-municipality/` | `The-Interdependency/stack` | `6504ed963d93836f66fc88e354fe52809a1a3b7a` | starting forge baseline containing the merged English Hilbert candidate, PSFR boundaries and orchestration contracts; placement adds no runtime or canon | no |
 | `research/a0-municipality/` | `The-Interdependency/a0` | `ad958a4e5f4cdb17ba815539d2e6a545034db161` | intended municipal phone, permissions, finance and persistence implementation owner; inspected source, not a deployment claim | no |
 | `research/a0-municipality/` | `The-Interdependency/ucns` | `380ce7b7ec6b8b45ffa53ea4210070f0b3129747` | source-qualified relational geometry producer; no municipal semantics or operational authority transfer | no |

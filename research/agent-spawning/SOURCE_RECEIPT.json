@@ -1,0 +1,73 @@
+{
+  "repository": "The-Interdependency/a0",
+  "commit": "39ca3daef999129668bbb1918eda0280e8a6a557",
+  "archive_tree": "573843696f7090e5164488f782e38eaccc5b64bd",
+  "local_root": "upstream/a0",
+  "files": [
+    {
+      "path": "archive/LICENSE",
+      "git_blob": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    {
+      "path": "archive/a0/adapters/claude_agent_adapter.py",
+      "git_blob": "dec188a981c51d3d099ac860f05143d970a0429e",
+      "sha256": "c686946743c4001d220c7a2d2ab21ba0803166fafe6075a83b8714c66ee87cab"
+    },
+    {
+      "path": "archive/a0/adapters/subagents.py",
+      "git_blob": "9403ad557e843df91c20363c1a16f2c395aa2b55",
+      "sha256": "1cc9feb1816cb6e99757f1b686108136bf3204db7c894158ba9dd40fbd290924"
+    },
+    {
+      "path": "archive/python/services/agent_instance.py",
+      "git_blob": "0853feabf063a11725d7169350d685a329f4cafe",
+      "sha256": "4bd5e5d6f68223fe0fbe3800cffe667cfe2c0e87cd19e97479452a9a9f9045b9"
+    },
+    {
+      "path": "archive/python/services/agent_lifecycle.py",
+      "git_blob": "ec7f98b0cfad98721b9d6e6b5b35dd18ecdec6c3",
+      "sha256": "72d1f58693151200b6b80083af4abb4bbd396c76d2971024e3ccbc7a0730744e"
+    },
+    {
+      "path": "archive/python/services/run_context.py",
+      "git_blob": "64ded2217ac21f8f86ed5e92e1d9592f24942a38",
+      "sha256": "e17120155a0922ab07cce6ae224612c853fc72279f380cebab73dd2eb6e5e9ba"
+    },
+    {
+      "path": "archive/python/services/spawn_caps.py",
+      "git_blob": "60400b0f4564ec31234301724fb7f2fe708dfa91",
+      "sha256": "169530e05c91a5a1fb2b0006fe1b0aa72bdf5b914b104b4e08cfd1ac9c883091"
+    },
+    {
+      "path": "archive/python/services/spawn_db.py",
+      "git_blob": "16c84bc8de18ad49413d6977521e21168ef8ff35",
+      "sha256": "767d8c09e12510f538f4e913651f85cfa68ff825d1f418c2b185a14711090676"
+    },
+    {
+      "path": "archive/python/services/spawn_executor.py",
+      "git_blob": "9f7fcfb6cbf3e0e2590e5a645190a07e299aee75",
+      "sha256": "477af4e4583a74577639abecef45b3f7715c08e7e9e18d8915b45fa71ed841fe"
+    },
+    {
+      "path": "archive/python/services/spawn_pcna.py",
+      "git_blob": "455f7a3c2175291a7c0115317631325d0fbffb77",
+      "sha256": "9a096d45dec6f10e63f1b26c376521871dd3da3cc100f3dc28c5c80389a87886"
+    },
+    {
+      "path": "archive/python/services/spawn_sweep.py",
+      "git_blob": "e31b77cca3b3551c193aae194da85b62c30c11c1",
+      "sha256": "39424622e14731400aed1913cc6eb4b9b30afba990d4ce0d73cae237906aabe7"
+    },
+    {
+      "path": "archive/python/services/tools/sub_agent_merge.py",
+      "git_blob": "0617ffc9d67d6b1c2dd5fb74c8d380d2b0252150",
+      "sha256": "88c9b6e8be73d3ca9bc5c586c7c6909d50f2f9860043c8f477d5e40389f63b02"
+    },
+    {
+      "path": "archive/python/services/tools/sub_agent_spawn.py",
+      "git_blob": "c907169a1d24bffb1701341f3583b9b0a43a15b4",
+      "sha256": "c7c823dc24a7b4712ba5deba41ca7f989708c82981141daaced8cc59d3e35dba"
+    }
+  ]
+}
