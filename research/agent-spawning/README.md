@@ -1,6 +1,6 @@
 # Agent spawning
 
-A person can start a worker from a command line, inspect each call it makes, or give a model the same controls and take them back. This Stack research workspace contains a runnable terminal panel and the extracted historical A0 spawning sources. Stack owns the experiment. A0 owns its application and PTCNA owns numerical state operations.
+A person can start a worker from a command line, inspect each call it makes, or give a model the same controls and take them back between commands. This Stack research workspace contains a runnable terminal panel and the extracted historical A0 spawning sources. Stack owns the experiment. A0 owns its application and PTCNA owns numerical state operations.
 
 ## Try it in Termux
 
@@ -13,12 +13,14 @@ python research/agent-spawning/terminal.py
 The buttons sit above the prompt. Tab to a button and press Enter to use it. Press `?` to expand or collapse its explanation. Terminal mouse support also enables taps. On a narrow screen, or with `--plain`, type the same action names.
 
 1. Type `spawn`. You start a child. Its grandchild queries the catalog fixture, the child passes that result to the model fixture, and the answer returns to your originating call.
-2. Type `replies r2` to inspect the grandchild's API reply. Type `replies` to see every run again.
+2. Type `replies r2` to inspect the grandchild's API reply. Type `inspect c3` to read its arguments, lineage and result. Type `replies` to see every run again.
 3. Type `grant`, then `delegate`. The scripted model now starts that same job. Type `revoke`, then `delegate` again to see the refused call. The trial starts with eight action units shared by all runs. Restart the panel for a fresh trial.
 
 The panel opens inside a terminal. Its command line accepts the listed research actions. Catalog and model replies come from deterministic in-process adapters. No API key, SSH session, or paid request is needed.
 
 For a real HTTP result, start the panel with `--live-github` and press **github** or type `github a0`. It queries public GitHub for Stack, A0, or skill-lib and records the response under its own call ID. The operator can compare it with the fixture replies. Starting the panel sends no requests. A model grant covers only the two fixture sources and spawning.
+
+The panel processes one command at a time. The nested-revocation test injects a takeover between dispatches while a worker is running. Pressing **revoke** during a blocking adapter call requires an asynchronous operator input path in the production interface.
 
 ## Where it was developed
 

@@ -29,6 +29,18 @@ class DispatchTrialTests(unittest.TestCase):
         self.assertEqual(by_call["c2"]["result"], "Read back amber: 7")
         self.assertEqual(trial.remaining, 3)
 
+    def test_limits_reject_nonintegers_and_accept_zero(self):
+        for name, refusal in [("budget", "budget exhausted"), ("max_depth", "depth limit"),
+                              ("max_fanout", "fanout limit")]:
+            for invalid in (False, True, -1, 0.5, 1.0, float("nan"), float("inf"), "1", None):
+                with self.subTest(name=name, invalid=invalid), self.assertRaisesRegex(ValueError, name):
+                    Trial({}, lambda task, port: task, **{name: invalid})
+            with self.subTest(name=name, limit=0):
+                trial = Trial({}, lambda task, port: task, **{name: 0})
+                with self.assertRaisesRegex(Denied, refusal):
+                    trial.human(Spawn("one", frozenset()))
+                self.assertEqual(len(trial.runs), 1)
+
     def test_child_cannot_request_a_broader_grant(self):
         def worker(task, port):
             return port(Spawn("look up", frozenset({"other"})))

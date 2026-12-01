@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 
 from github_status import MAX_BYTES, RefuseRedirects
 from spawn_trial import Call, Denied
-from terminal import Panel
+from terminal import Panel, cell_rows
 
 
 class TerminalTests(unittest.TestCase):
@@ -34,6 +34,23 @@ class TerminalTests(unittest.TestCase):
         self.assertIn('r0/c1 -> r1 model spawn replied:', output)
         self.assertIn('r0/c5 model spawn denied: control revoked', output)
         self.assertIn('r0/c6 human catalog-api replied: oak: 7', output)
+
+    def test_inspect_shows_arguments_outcome_and_lineage_for_one_call(self):
+        output = self.run_panel('grant', 'delegate', 'inspect c2', 'inspect c3',
+                                'revoke', 'delegate', 'inspect', 'quit')
+        spawn, lookup = output.split('Inspecting c2.\n')[1].split('Inspecting c3.\n')
+        self.assertIn('Call c2 | run r1 | depth 1', spawn)
+        self.assertIn('Request: {"task": "look up", "allow": ["catalog-api"]}', spawn)
+        self.assertIn('Child: r2\nReplied: amber: 7', spawn)
+        self.assertIn('Lineage: r0 -> r1 -> r2', lookup)
+        self.assertIn('Actor: model | Source: catalog-api\nRequest: {"query": "amber"}', lookup)
+        self.assertIn('Inspecting c5.\n', lookup)
+        self.assertIn('Denied: control revoked\nTrial closed.', lookup)
+
+    def test_wide_input_wraps_without_losing_cells_or_combining_marks(self):
+        text = '漢' * 20 + 'e\u0301'
+        self.assertEqual(list(cell_rows(text, 29)), ['漢' * 14, '漢' * 6 + 'e\u0301'])
+        self.assertEqual(next(cell_rows(reversed('lookup ' + '漢' * 20), 27))[::-1], '漢' * 13)
 
     @patch('github_status.build_opener')
     def test_live_status_uses_human_dispatch_and_grant_excludes_it(self, connect):

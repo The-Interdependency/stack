@@ -45,8 +45,12 @@ class Trial:
 
     def __init__(self, sources: dict[str, Callable[[str], str]], worker: Worker,
                  *, budget: int = 8, max_depth: int = 2, max_fanout: int = 3):
-        if min(budget, max_depth, max_fanout) < 0 or "spawn" in sources:
-            raise ValueError("invalid limits or reserved source name")
+        for name, limit in (("budget", budget), ("max_depth", max_depth),
+                            ("max_fanout", max_fanout)):
+            if type(limit) is not int or limit < 0:
+                raise ValueError(f"{name} must be a nonnegative integer")
+        if "spawn" in sources:
+            raise ValueError("reserved source name: spawn")
         self.sources = dict(sources)
         self.worker = worker
         self.available = frozenset(sources) | {"spawn"}
