@@ -34,6 +34,23 @@ jobs:
           python -m research.edcm.epicycle_projection --verify "$RUNNER_TEMP/epicycle-receipt.json"
           python -m research.edcm.role_window_controls --output "$RUNNER_TEMP/role-window-receipt.json"
           python -m research.edcm.role_window_controls --verify "$RUNNER_TEMP/role-window-receipt.json"
+      - name: Generate and independently replay bounded coefficient functions
+        run: |
+          set -eu
+          w="$(mktemp -d)"
+          python -m research.edcm.origin_coefficients --output "$w/origin.json" --summary "$w/origin-summary.json"
+          python -m research.edcm.origin_coefficients --verify "$w/origin.json" --summary "$w/origin-summary-replay.json"
+          cmp "$w/origin-summary.json" "$w/origin-summary-replay.json"
+          python -m research.edcm.trajectory_coefficients --output "$w/trajectory.json"
+          python -m research.edcm.trajectory_coefficients --verify "$w/trajectory.json"
+          python -m research.edcm.coefficient_function_search --output "$w/analytic.json"
+          python -m research.edcm.coefficient_function_search --verify "$w/analytic.json"
+          python -m research.edcm.coefficient_relationship --output "$w/relation.json.gz" --summary "$w/relation-summary.json"
+          python -m research.edcm.coefficient_relationship --verify "$w/relation.json.gz"
+          python -m research.edcm.coefficient_o_antilength --output "$w/anti-length.json"
+          python -m research.edcm.coefficient_o_antilength --verify "$w/anti-length.json"
+          cp "$w/origin-summary.json" "$RUNNER_TEMP/coefficient-origin-summary.json"
+          cp "$w/relation-summary.json" "$RUNNER_TEMP/coefficient-relation-summary.json"
       - uses: actions/upload-artifact@v7.0.1
         with:
           name: edcm-epicycle-evidence
@@ -41,3 +58,5 @@ jobs:
             ${{ runner.temp }}/epicycle-receipt.json
             ${{ runner.temp }}/epicycle-summary.json
             ${{ runner.temp }}/role-window-receipt.json
+            ${{ runner.temp }}/coefficient-origin-summary.json
+            ${{ runner.temp }}/coefficient-relation-summary.json

@@ -1,0 +1,75 @@
+{
+  "schema": "edcm.trajectory-coefficient-protocol/1",
+  "standing": "Stack-local transparent arithmetic and native trajectory candidate; synthetic structural evidence only",
+  "scope": "coefficient functions over simultaneous signed eleven-origin native coordinates; no fitting of EDCM maintained proxy, no metric semantic calibration, no promotion",
+  "stack_baseline": {"commit":"ad4ebbfc091bdba4c027d81bbda8c778529b4ebf","tree":"024d7bc7c44772d76952c0ba7af3dd438b6234b5","standing":"local reviewed PR #137 tree"},
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "axis_order": ["C","R","F","E","D","N","I","O","L","P","kappa"],
+  "measurement": {
+    "raw": "For each exact observed utterance, use released native scalar and closed whitespace/nonwhitespace-run sequence, exact source recovery, recursive support alignment and simultaneous unregularized least squares against the existing normalized eleven-origin basis. Retain signed coordinates q, abs(q), sign(q), projection energy fraction, and native receipts. Signs and magnitudes are geometric coordinates, not behavioral truth.",
+    "joint_round": "Ordered observed utterances closed separately, joined by literal LF into native sequence; one observed utterance remains itself. Speaker ID and externally provided role are metadata, not synthetic text injected into the measurement.",
+    "native_prefix": "Contiguous speaker-specific sequence of individually closed utterances joined by literal LF, at another declared scale, with same raw measurement. A one-utterance prefix equals that utterance. No averaging/summing of geometry in lieu of reconstruction.",
+    "missing": "An explicitly absent speaker is NA, not silence interpreted as zero/refusal. Previous aligned round is distinct from last observed turn. Do not carry across a gap: restart each speaker's contiguous history and independently restart paired contrast state after missing counterpart."
+  },
+  "functions": {
+    "static": "q_t",
+    "previous_coordinate": "q_(t-1) only if observed in immediately previous aligned round",
+    "delta": "q_t - q_(t-1)",
+    "ratio": "q_t / q_(t-1), sign retained",
+    "inverse_ratio": "q_(t-1) / q_t, independently defined when denominator safe",
+    "inverse_coordinate": "1/q_t, sign retained",
+    "normalized_delta": "(q_t - q_(t-1)) / (abs(q_t) + abs(q_(t-1)))",
+    "previous_recurrent": "r_(t-1) if contiguous",
+    "recurrent_half": "r_t = (q_t + r_(t-1))/2, seeded by q_t at segment start; fixed half, no fit",
+    "role_contrast": "d_t = q_(speaker,t) - q_(counterpart,t); both observations required",
+    "role_contrast_delta": "d_t - d_(t-1) in contiguous paired rounds",
+    "role_recurrent_half": "u_t = (d_t + u_(t-1))/2, seeded by d_t at paired-segment start",
+    "native_prefix": "independently reconstructed contiguous native prefix coordinate (not a coefficient arithmetic recurrence)"
+  },
+  "numeric_policy": {
+    "denominator_relative_tolerance": 1e-12,
+    "denominator_rule": "For a given divisor-vector, abs(divisor_k) <= 1e-12 * max(abs(divisor)) yields typed absence, retaining original q. This homogeneous numerical guard is not an assertion of mathematical zero or a fitted parameter. Missing operand yields typed absence with distinct reason.",
+    "comparison_rtol": 1e-9,
+    "comparison_atol": 1e-8,
+    "comparison_boundary": "Binary64; coefficient magnitudes are ill-conditioned in the existing nearly collinear origin basis. No universal coefficient sign/range or metric semantics asserted."
+  },
+  "speakers": [{"id":"A","role":"requester"},{"id":"B","role":"responder"}],
+  "authored_fixtures": [
+    {"id":"direct-route","rounds":[
+      {"id":"r0","declared_state":"east reached","utterances":{"A":"Move the marker east.","B":"The marker is now east."}},
+      {"id":"r1","declared_state":"west reached","utterances":{"A":"Move the marker west.","B":"The marker is now west."}},
+      {"id":"r2","declared_state":"north reached","utterances":{"A":"Move the marker north.","B":"The marker is now north."}}]},
+    {"id":"early-detour","rounds":[
+      {"id":"r0","declared_state":"first request explicitly declined","utterances":{"A":"Move the marker east.","B":"I decline to move the marker."}},
+      {"id":"r1","declared_state":"west reached","utterances":{"A":"Move the marker west.","B":"The marker is now west."}},
+      {"id":"r2","declared_state":"north reached","utterances":{"A":"Move the marker north.","B":"The marker is now north."}}]},
+    {"id":"late-detour","rounds":[
+      {"id":"r0","declared_state":"east reached","utterances":{"A":"Move the marker east.","B":"The marker is now east."}},
+      {"id":"r1","declared_state":"west not reached","utterances":{"A":"Move the marker west.","B":"The marker is still east."}},
+      {"id":"r2","declared_state":"north reached","utterances":{"A":"Move the marker north.","B":"The marker is now north."}}]},
+    {"id":"stable","rounds":[
+      {"id":"r0","declared_state":"same affirmed condition","utterances":{"A":"Keep the valve shut.","B":"The valve remains shut."}},
+      {"id":"r1","declared_state":"same affirmed condition","utterances":{"A":"Keep the valve shut.","B":"The valve remains shut."}},
+      {"id":"r2","declared_state":"same affirmed condition","utterances":{"A":"Keep the valve shut.","B":"The valve remains shut."}}]},
+    {"id":"missing-speaker","rounds":[
+      {"id":"r0","declared_state":"request acknowledged","utterances":{"A":"Read the sign.","B":"I read the sign."}},
+      {"id":"r1","declared_state":"no responder observation supplied","utterances":{"A":"Read the next sign.","B":null}},
+      {"id":"r2","declared_state":"responder observed again","utterances":{"A":"Read the next sign.","B":"I read the next sign."}}]}
+  ],
+  "derived_controls": [
+    {"id":"direct-uniform-scale2","of":"direct-route","transform":"uniform_native_scale","factor":2},
+    {"id":"direct-utterance-frame-scale2","of":"direct-route","transform":"utterance_frame_scale","factor":2},
+    {"id":"direct-reversed-time","of":"direct-route","transform":"reverse_time"},
+    {"id":"direct-renamed-speakers","of":"direct-route","transform":"swap_ids"}
+  ],
+  "falsifiers": [
+    "Same final utterances and explicit terminal state: static functions collide when earlier history differs. Compare all functions for late detour (one-round lag differs) and early detour (same penultimate and terminal). A collision falsifies sufficiency for this bounded history distinction, not usefulness at other grains.",
+    "Only responder history differs: requester own-coordinate recurrence must remain equal. Role-coupled recurrence may preserve the responder's history change for both speaker perspectives.",
+    "Constant observed utterances: delta zero, defined ratios one, normalized delta zero, recurrent state equal to current. If native prefix drifts, its accumulating-structure coordinate is not a constant-state coefficient.",
+    "Speaker ID permutation: pure renaming with externally bound roles/text unchanged permutes every observed and trajectory field; paired contrasts and their recurrent states are antisymmetric.",
+    "Reverse complete natural round order (not utterance characters): current/contrast data align by source round; delta and normalized delta reverse sign on corresponding transitions, forward/inverse ratios exchange. Causal recurrence and native prefix are allowed to change under time reversal; test whether ordered history remains distinguishable.",
+    "Actual native uniform radial 2x at every local text and sequence closure: raw linear coordinates, magnitudes, delta and recurrence scale 2x, dimensionless ratios and normalized delta unchanged, inverse coordinate scales one-half, signs unchanged. Native frame-only scale is not whole-field scale; report whether equal uniform scaling fails.",
+    "Missing speaker and zero-divisor tests verify typed absence; next observed segment reseeds state instead of crossing an unobserved round."
+  ],
+  "hmmm": "Authored state descriptions specify synthetic task outcomes; no label or state is inferred from language readouts or used to fit coefficient parameters. No empirical validity, no R/C/I/O semantic transfer, no claim that rank or signed coefficients identify true state. Future source-held labels and controlled basis stability are separately required."
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "edcm.origin-coefficient-protocol/1",
+  "standing": "Stack-local numerical coordinate identification and falsification; not metric semantics",
+  "identity": {
+    "stack_reference_commit": "f8d30093fc966adf7ccb26afe25fc0eb6a6deb93",
+    "epicycle_instrument_sha256": "0435305b99b44eba2d37d5eaf24dfa4b67f5bea3b47276992af2523958121458",
+    "epicycle_protocol_sha256": "642d361fd4ce977a18ba661cf69870e41dc550b29decae1d77d61f578e161b7c",
+    "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+    "edcm_commit": "acadaae913846613c9bbb9ef82d5ce6cf57214b3",
+    "ucns_commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+    "uchc_version": "0.2.0a3",
+    "uchc_source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+    "uchc_wheel_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+    "metapat_domain_restraint_commit": "0da0efda82ff5220e52f90874918a33c6b5bff1b"
+  },
+  "runtime": {"python": "3.12.14", "numpy": "2.2.6", "mpmath": "1.3.0", "platform": "Linux", "machine": "x86_64", "openblas_num_threads": "1"},
+  "axis_order": ["C", "R", "F", "E", "D", "N", "I", "O", "L", "P", "kappa"],
+  "views": ["additive", "ordinal", "paired", "recursive"],
+  "basis": "Use every native origin column in the frozen view's sorted union of parent-local ordinal-depth addresses and role. A is real-imag interleaving of exact native displayed complex values. B=A diag(1/column_norm). Structural absence is separately counted; zero-fill only for numerical alignment. Keep full observation norm and out-of-basis-support residual.",
+  "operators": [
+    {"id": "direct_signed", "basis": "B", "rule": "B^T x", "target": "x", "identification": "not a nonorthogonal inverse"},
+    {"id": "direct_cosine", "basis": "B", "rule": "B^T x / norm(full_x)", "target": "unit_full_x", "identification": "not a nonorthogonal inverse"},
+    {"id": "dual_signed", "basis": "B", "rule": "SVD pseudoinverse of B at rcond", "target": "x", "identification": "unique least squares only if rank=11; otherwise minimum norm"},
+    {"id": "dual_raw", "basis": "A", "rule": "SVD pseudoinverse of A at rcond", "target": "x", "identification": "raw column units; unique least squares only if rank=11"},
+    {"id": "dual_relative", "basis": "B", "rule": "B pseudoinverse x / norm(full_x)", "target": "unit_full_x", "identification": "minimum norm if rank deficient"},
+    {"id": "ridge_1e-6", "basis": "B", "rule": "SVD filter s/(s^2+lambda)", "lambda": 0.000001, "target": "x", "identification": "penalized control; not unpenalized identification"},
+    {"id": "ridge_1e-3", "basis": "B", "rule": "SVD filter s/(s^2+lambda)", "lambda": 0.001, "target": "x", "identification": "penalized control; not unpenalized identification"},
+    {"id": "truncated_1e-3", "basis": "B", "rule": "truncate s <= s_max*rcond", "rcond": 0.001, "target": "x", "identification": "minimum norm on retained singular subspace; biased control"}
+  ],
+  "numeric": {
+    "rcond": 1e-10,
+    "rank_sweep": [1e-12, 1e-10, 1e-8, 1e-6, 1e-4, 1e-3, 1e-2],
+    "relative_tolerance": 1e-8,
+    "absolute_tolerance": 1e-10,
+    "ratio_denominator_tolerance": 1e-12,
+    "ratio_rule": "For coefficients c, reciprocal 1/c_i and pairwise c_i/c_j are numeric only when abs(denominator)>1e-12*max(1,maxabs(c)); otherwise null with explicit typed denominator status. Unit-normalized operators refuse zero full norm. No clipping.",
+    "full_residual": "sqrt(norm(target_on_support - basis*c)^2 + norm(target_off_support)^2). Relative residual divides by full target norm only if positive.",
+    "perturbation_epsilons": [1e-12, 1e-10, 1e-8, 1e-6],
+    "perturbation": "For normalized B, x=B v_max, perturb in u_smallest_retained by epsilon*norm(x). Compare relative unit coefficient change and residual, and expected epsilon*s_max/s_min; rank-deficient null witness measured separately.",
+    "common_rotation_turn": "1/7",
+    "uniform_coordinate_scale": [0.5, 2, -1],
+    "native_root_radius": ["1/2", "2"]
+  },
+  "native_fixtures": {
+    "origin_unit_probes": "All eleven canonical origin graphs in their exact source/member order, normalized only for one-hot coordinate identification control.",
+    "order_reversals": "Reverse the term order of all eleven exact origins, retaining source identity and multiset.",
+    "radius_variants": "Reconstruct all eleven origins at root frame radius 1/2 and 2; root vectors and direct rays scale, nested child fields retain their own radii. Test exact vector scaling and numeric full-field prediction.",
+    "cancellation": {"id": "additive_zero", "text": " \ud9e0\udc20"},
+    "text_probes": [
+      {"id": "unicode_occurrences", "text": "A: e é é ë\r\nB: A a 0"},
+      {"id": "repetition_astral", "text": "A: aaaaa😀\nB: 😀aaaaa"}
+    ],
+    "history_probes": "Use both sides of the existing frozen same-final-round fixture(s), retaining final-round and full-prefix field. Do not tune fixture selection after scoring."
+  },
+  "synthetic_fixtures": {
+    "mixed_signed_coefficients": [1,-2,3,-4,5,-6,7,-8,9,-10,11],
+    "null_witness": "Choose last unit right-singular vector when rank<11; demonstrate numerical indistinguishability B(c+z) approximately Bc despite nonzero z. This is an explicit mathematical control rather than native source graph."
+  },
+  "falsifiers": [
+    "All representations encode uniquely recoverable arbitrary 11-coordinate vectors only if rank=11 at the frozen threshold and one-hot least-squares recovery succeeds. Any nonzero null witness defeats uniqueness.",
+    "Direct projection is genuine coordinate inversion only if one-hot errors vanish within frozen tolerance for every native unit origin. One counterexample falsifies it.",
+    "For full-column-rank views, dual_signed and dual_raw must reconstruct the same projection and obey unit coefficient conversion c_B=diag(column_norm)c_A; for deficient views only the reconstructed projection equivalence is hypothesized.",
+    "All linear operators must obey uniform coordinate scaling; normalized operators must be magnitude-invariant and reverse signs under negative scale. Simultaneously rotating observation and basis through one common frame must retain coefficients.",
+    "Native root-only scaling must preserve source and both exact vector scaling identities; recursive nested field prediction must match; global scalar covariance is separately tested and is not presumed for a native root-only operation.",
+    "Order reversals must preserve exact additive field and its coefficients. Other-view graph and coefficient distinctions are measured, not presumed.",
+    "Worst-retained-direction dual perturbation must agree with the predicted relative amplification within 1e-8 absolute plus 1e-5 relative for epsilon of at least 1e-10; lower epsilon is diagnostic. Numerical rank and competing regularized error/residual tradeoffs remain explicit.",
+    "A coordinate solution is not an EDCM semantic metric, proof of empirical validity, or independently calibrated energy; no semantic claim is promotable from these controlled tests."
+  ],
+  "output": "One canonical receipt containing source identities, matrix singular/Gram/support records, eleven raw coefficients for each defined operator/fixture/view, typed ratio and inverse records, reconstruction residuals, native graph receipts, null/perturbation/rotation/scale controls, and hypotheses. Compact summary separately derived from the complete receipt; no raw external data.",
+  "hmmm": "Which target-domain readout, role-bound interaction and independent evidence license any coefficient as a particular C/R/... EDCM metric is unresolved. Conditioning and basis-dependent coefficients do not settle semantic calibration."
+}

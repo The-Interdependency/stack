@@ -1,0 +1,99 @@
+{
+  "schema": "edcm.coefficient-functions-protocol/1",
+  "standing": "Stack-local descriptive exploration; previously inspected public labels; no fit, calibration, tuning, confirmatory selection, or EDCM canon",
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "reference_sha256": {
+    "epicycle_projection.py": "0435305b99b44eba2d37d5eaf24dfa4b67f5bea3b47276992af2523958121458",
+    "multiwoz_projection.py": "0809a84038ddf54339aeed8ac2f36e38287710afdc41e39d172aef93ceaa7e17",
+    "molweni_correction.py": "1a2296c6c81ed28ecdfc644c8171a9577a7186d20c67390ba065e7b6df8d71bd",
+    "molweni_incremental.py": "5808f9f33a3423dec17378309c1ecbac401dbb8f36b419eae38e560c0e52007a",
+    "stac_correction.py": "22e03f55095f8572864d8e04679a94759cb77323911b2b3bbc34d04de20f6993",
+    "anli_c_role.py": "0d71fb2414d90d984676b056a9743116539cda331817690144c1daabfe7bdb40",
+    "MOLWENI_CORRECTION_PROTOCOL.json": "61f61437112c705740f538c88fa077de1d5383dfc8e9c4307acc2d98df71b964",
+    "STAC_CORRECTION_PROTOCOL.json": "ccf3c4e0c8d25251b40adaaf3929a3fa60ecf1f03bf4d4978b7c003c3602be4a",
+    "ANLI_C_ROLE_PROTOCOL.json": "f49240940defec01bf809ef8e7b5a6c5f368d980c8ecfe01be6fd1265eb59820",
+    "evidence/molweni-correction-window-v1.json": "d109a14ed253502bcee79318f1778299448b14bb8aa789480dd979e060f098cb",
+    "evidence/stac-gold-correction-cross-corpus-v1.json": "7fa482546c41d07a8e401852c31695778703ca579218ad08d6b7a9f2bf309ff5",
+    "evidence/anli-c-role-v1.json": "96b17a8f97be5e96b28a1d37f757d1c04d2de82a117a3655caac636df1c07a31"
+  },
+  "scope": {
+    "molweni": {
+      "source_adapter": "MOLWENI_CORRECTION_PROTOCOL.json",
+      "partition": "exact existing eligible test dialogue edges",
+      "positive": "Correction",
+      "negative": "Comment",
+      "positive_count": 51,
+      "negative_count": 1046,
+      "eligible_endpoint_occurrences": 1756
+    },
+    "stac": {
+      "source_adapter": "STAC_CORRECTION_PROTOCOL.json",
+      "partition": "all eligible GOLD relation occurrences",
+      "positive": "Correction",
+      "negative": "Comment",
+      "positive_count": 52,
+      "negative_count": 853,
+      "eligible_endpoint_occurrences": 1525
+    },
+    "anli": {
+      "source_adapter": "ANLI_C_ROLE_PROTOCOL.json",
+      "partition": "all eligible contradiction/entailment R1 dev rows",
+      "positive": "contradiction",
+      "negative": "entailment",
+      "positive_count": 333,
+      "negative_count": 334,
+      "eligible_unique_endpoint_texts": 1285
+    }
+  },
+  "preflight": "Two full independent execution/replay passes on the exact released a3 environment and all 2669 fixed eligible pairs; 3 fork workers with one BLAS thread, known prior endpoint runtimes ANLI 109s, STAC and Molweni ~15-20s each before native joint closure. 9 visible CPUs, 9GB available RAM, 14GB disk observed before freeze. SwDA larger 9620-edge corpus deferred because new joint construction and concurrent research strands multiply cost. No sampled completion claim; if a required source or endpoint fails, block the whole experiment.",
+  "native_geometry": "For x and y, close maximal whitespace/non-whitespace runs with no artificial speaker tokens, then native replay exact raw source. Joint is an ordered sequence of the independently closed x, a literal newline separator and independently closed y, replayed against x+LF+y. Retain all 11 coefficients from DisplayCache.measure (unit-column recursive origin basis and pinned pseudoinverse, nonorthogonal); compute full-field norm from native recursive closure and divide raw coefficient vector by full norm for separate scale-normalized family. Record energy fractions and native graph receipts in an aggregate ordered chain, not record-level output. Reference origin cosines are exact per-axis native dot products / full-field norm.",
+  "families": {
+    "raw": "pseudoinverse coefficients from exact replayed native geometry (binary64 display, oblique ill-conditioned basis, not probabilities or calibrated metric values)",
+    "norm_scaled": "same coefficients divided by full native recursive observation norm, separately at x, y, ordered joint; no empirical calibration",
+    "reference_origin_cosine": "previous fixed per-axis origin cosine, not pseudoinverse coefficient"
+  },
+  "axis_functions": {
+    "antecedent": "x",
+    "response": "y",
+    "signed_delta": "y-x",
+    "absolute_delta": "abs(y-x)",
+    "bounded_relative_delta": "(y-x)/(abs(x)+abs(y)); NA(abs(x)+abs(y)=0), exact zero; no pseudocount",
+    "interaction_product": "x*y",
+    "joint": "j",
+    "joint_minus_mean": "j-(x+y)/2; arithmetic baseline departure, not proved physical/semantic interaction"
+  },
+  "reference_functions": {
+    "antecedent": "cos(x,origin)",
+    "response": "cos(y,origin)",
+    "signed_delta": "cos(y,origin)-cos(x,origin)"
+  },
+  "whole_vector_coordinate_functions": {
+    "l2_delta": "||y-x||_2",
+    "dot": "x dot y",
+    "relative_l2_delta": "||y-x||_2/(||x||_2+||y||_2), NA if denominator zero",
+    "joint_minus_mean_l2": "||j-(x+y)/2||_2"
+  },
+  "analysis": "For every family/function/axis across both source classes, record count, typed-absence count, negative/zero/positive counts, min/q05/q25/median/q75/q95/max, mean and population SD; raw positive-minus-negative mean and median gaps. Direct class pair comparisons: all positive vs negative valid values, exact greater/equal/less counts, strict higher-direction violation count (less), strict separation failures (less+equal), absent-pair count; tie-aware AUC only as supplementary normalized rank statistic. Count zero-threshold sign disagreements explicitly for signed delta only (positive label with nonpositive score, negative label with positive score). Every fixed function uses larger predicts source-positive as diagnostic convention; never flip/re-rank/select on these labels. For each function/axis report AUC difference from same-axis fixed origin delta and response; no fitting, thresholds, pooled labels, or inferential intervals. Separate corpus summaries and source domain boundaries. Report whole-vector functions in coordinate-space only (not native geometric norm, due oblique basis). Historical designated C reference role and response AUC must match the frozen existing aggregate for the identical labels/edges within 1e-14; failure blocks this representation consistency check, not a scientific conclusion.",
+  "privacy": "No licensed source texts, IDs, individual scores, graphs, examples or participant identifiers emitted. Only corpus aggregate inventories, function/class summaries, exact producer/code hashes and aggregate evidence-chain hashes.",
+  "decision": "An all-axis descriptive audit is complete when every eligible exact native source occurrence and joint sequence replays, complete class counts and deterministic sealed output independently replay byte-identically. This does not qualify any metric, coefficient function or source annotation as ground truth, and no winner is selected.",
+  "hmmm": [
+    "Native basis remains poorly conditioned; coefficient magnitude or sign is not calibrated EDCM measurement; normalized coordinates are not orthogonal probabilities.",
+    "ANLI nonconversational contradiction and STAC/Molweni Correction labels are different source annotations. STAC recurring exact emitter strings leave five eligible components; no independence assumption here.",
+    "The same public corpora and original AUCs were already inspected. All summaries are descriptive; future hypotheses require independent annotation/custody and a frozen confirmation design."
+  ],
+  "historical_reference": {
+    "molweni": {
+      "file": "evidence/molweni-correction-window-v1.json",
+      "summary_key": "comparison"
+    },
+    "stac": {
+      "file": "evidence/stac-gold-correction-cross-corpus-v1.json",
+      "summary_key": "game_cluster_conditional_summary"
+    },
+    "anli": {
+      "file": "evidence/anli-c-role-v1.json",
+      "summary_key": "comparison"
+    }
+  },
+  "stack_adapter_base": "76593f4385acdf9d923c777766fc65e2d98245d1"
+}
