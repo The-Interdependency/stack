@@ -1,0 +1,49 @@
+{
+  "schema": "edcm.coefficient-function-program/1",
+  "standing": "Stack-local discovery and falsification; no canonical coefficient selection",
+  "decision_layer": "measurement-function discovery",
+  "decision": "Which families of coefficient-generating operators are mathematically identifiable, invariant where required, relation-sensitive, and suitable for further independent measurement qualification?",
+  "load_bearing_unknown": "Whether native origin-relative coordinates support reproducible relation-sensitive functions without requiring arbitrary fitted constants or discarding signs, magnitudes and history.",
+  "prior_source_tree": "The-Interdependency/stack PR #137, tree 024d7bc7c44772d76952c0ba7af3dd438b6234b5",
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "semantic_authority": "The-Interdependency/metapat@0da0efda82ff5220e52f90874918a33c6b5bff1b",
+  "invariants": [
+    "Preserve exact participating occurrences, ordering, roles, source identity, native placed endpoint and additive resultant, typed absence, and all historical receipts.",
+    "Keep raw coordinate coefficients, relative measures, actual ratios, reciprocal undefined states, and trajectories inspectable. No hidden aggregate success criterion.",
+    "Distinguish numerical reconstruction from semantic measurement. Independent source labels do not define EDCM metrics.",
+    "No post-outcome score selection, calibration on public labelled evaluation corpora, or silent sign changes. Synthetic known-law recovery is separately qualified.",
+    "Coefficients are candidate functions, not imposed weights or canonical constants."
+  ],
+  "maximal_coherent_action": {
+    "closure_target": "Map the current feasible coefficient-function space across geometry, interactions, history, and externally annotated relations; expose evidence and mathematically decisive limitations.",
+    "strands": [
+      {"id":"A","question":"Origin-coordinate inversion, numerical conditioning, scale, orientation and sensitivity","evidence":"raw vectors, ratios, residuals, perturbation witnesses, exact producer replay"},
+      {"id":"B","question":"Directed and undirected relation-function families, nonseparable coupling, same-endpoint alternative pairings","evidence":"all candidate readouts on frozen controlled pairs, invariance and failure counts"},
+      {"id":"C","question":"State-dependent coefficient functions along each speaker's history","evidence":"all raw coordinate and trajectory samples by aligned round, missingness, ratios, signed changes"},
+      {"id":"D","question":"Transfer of fixed operator families across existing independent labelled source contrasts","evidence":"all-axis signed classwise distributions and direct comparisons, no licensed row publication or fitting"},
+      {"id":"E","question":"Analytic search/recovery of coefficient laws and nonidentifiability under controlled true-law perturbations","evidence":"frozen function family, exact known targets, recovery errors and negative controls"}
+    ],
+    "included": "Exact replay, separate protocol and raw/aggregate receipts for each strand, cross-check, publication-ready research code, tests, and a user inspection dashboard.",
+    "excluded": "Canonical EDCM changes, fitting to existing proxy outputs and treating them as ground truth, direct empirical generalization from synthetic labels, automatic promotion based on pooled rank statistics, full producer migration.",
+    "completion_condition": "Each strand executes its frozen finite scope and independently replays or records an exact blocker; claims mapped to witnesses and decisions; all new tests and integration gate run; historical evidence unchanged."
+  },
+  "resource_preflight": {
+    "scope": "Five isolated work units share exact released producer environments and public source checkouts; small analytic/synthetic runs; external corpus scoring bounded by complete fixed source scopes and preflight.",
+    "observed_disk_free_gib": 14,
+    "observed_ram_available_gib": 8.8,
+    "scientific_stop": "Complete frozen candidate × fixture/corpus grid, not a wall-clock cutoff.",
+    "execution_rule": "Once a healthy run starts allow natural completion. If material resource doubt exists before launch, stage or record blocker.",
+    "cost_vector": {"time":"high","attention":"medium","money":"low","compute":"medium","coordination":"high","operational_risk":"low"}
+  },
+  "advancement": {
+    "positive": "A candidate family passes its predeclared structural falsifiers at specified grain: preserve all successes and failures, qualify on independent contexts before any measurement promotion.",
+    "negative": "A structural counterexample defeats that named claim; retain function and evidence, do not tune away the failure.",
+    "unresolved": "A missing producer, ambiguity, inadequate independent evidence or nonidentifiability remains explicitly unresolved; do not fabricate coefficients or infer zero."
+  },
+  "hmmm": [
+    "No finite family search proves that all possible coefficient functions are exhausted.",
+    "Independent semantic ground truth for every EDCM axis is unavailable. Numerical function recovery and measurement qualification remain different layers.",
+    "Signed scope requires independently labelled before/after boundaries; no inferred proxy from unrelated labels.",
+    "The root relation may require a new admitted gonol construction; candidate comparisons over closed existing objects do not transfer construction authority."
+  ]
+}

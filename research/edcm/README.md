@@ -308,6 +308,20 @@ switch must update its own exact graph. See [qualification and full captures](UC
 
 [November 30 research and promotion decision](PROMOTION_DECISION_2026-11-30.md) records the relation-specific falsifiers, separate release qualification and next acceptance gate.
 
+## Coefficient-function discovery program
+
+The [maximal coefficient-function experiment](COEFFICIENT_FUNCTION_PROGRAM.md)
+records five distinct source-bound strands: origin inversion and scale
+sensitivity; finite relation candidate search; per-speaker state trajectories;
+external raw coefficient contrasts; and synthetic exact-law recovery.
+No canonical coefficient is selected. The program retains full signed
+readouts, ratio/reciprocal absence, reconstruction error and experimental
+falsifiers. In particular, all 2,816 searched combinations per C/R/I axis
+fail the frozen discovery contrasts; every remaining O_scope candidate
+fails numerical invariance and the separate anti-length extension.
+Native radius scaling and algebraic coordinate scaling are separate
+experiments. Follow the individual documents for replay and evidence.
+
 ## hmmm
 
 The next measurement question is how to compare role-aligned and window-local structures against a particular metric origin, rather than simply resolve eleven nearly collinear directions over entire histories. Freeze that relation and its falsifier using development evidence, then test it on separately admitted source-native labels. EDCM's existing corpus queue after MultiWOZ lists Molweni, PRISM, ICSI, AMI, WildChat-1M, and LMSYS-Chat-1M; these each still require admission and adapters. Prioritize adequate representation of contradiction, refusal, integration and scope before claiming broader metric validity. Do not tune the MultiWOZ test partition or transfer its task-success labels to other semantics.

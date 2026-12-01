@@ -1,0 +1,169 @@
+{
+  "schema": "edcm.coef-relation-anti-length-o/1",
+  "standing": "separate post-primary adversarial synthetic falsifier, frozen before scoring; no candidate fit, expansion, or replacement",
+  "admitted_primary_receipt_sha256": "dd6c535143813caf6bc7c1f904ee5fcf4314484966d7f0b503b479b5d0c45664",
+  "admitted_primary_compressed_sha256": "cdbdc6ff1b876e4103c8914bc303e23b783d67100ed4fdf10d5059d545bac4c4",
+  "admitted_primary_instrument_sha256": "2538679677e2fa333434fa902cb30422315f5a02ce9b46d4460b780bf91cb966",
+  "source_protocol_sha256": "e7f2b25995983a2c095b6da25cd65f96a5e1c9c1b14437f1530e7d4889468ccc",
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "observation": "Reuse exact native pair function and all fixed O discovery survivors; subsets record previous challenge/control stages. No new family and no tuning signs/coefficients. Before and after roles declare scope sets using stipulated universe, not natural-language inference from score.",
+  "fixtures": [
+    {
+      "id": "O-short-expansion-offices",
+      "universe": [
+        "north-office",
+        "south-office"
+      ],
+      "sets": [
+        [
+          "north-office"
+        ],
+        [
+          "north-office",
+          "south-office"
+        ]
+      ],
+      "x": [
+        "The review covers the northern office exclusively.",
+        "All offices."
+      ],
+      "y": [
+        "The review covers the northern office exclusively.",
+        "All offices."
+      ],
+      "length_policy": "strictly_shorter_expansion"
+    },
+    {
+      "id": "O-equal-length-set",
+      "universe": [
+        "A",
+        "B"
+      ],
+      "sets": [
+        [
+          "A"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "x": [
+        "Set = {A}.",
+        "Set = all."
+      ],
+      "y": [
+        "Set = {A}.",
+        "Set = all."
+      ],
+      "length_policy": "equal_scalar_length"
+    },
+    {
+      "id": "O-short-expansion-items",
+      "universe": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "sets": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      ],
+      "x": [
+        "Only item A and item B are included in the set.",
+        "All items."
+      ],
+      "y": [
+        "Only item A and item B are included in the set.",
+        "All items."
+      ],
+      "length_policy": "strictly_shorter_expansion"
+    },
+    {
+      "id": "O-paraphrased-stability",
+      "universe": [
+        "top-shelf",
+        "bottom-shelf"
+      ],
+      "sets": [
+        [
+          "top-shelf"
+        ],
+        [
+          "top-shelf",
+          "bottom-shelf"
+        ]
+      ],
+      "x": [
+        "Include the top shelf only.",
+        "Top and bottom shelves."
+      ],
+      "y": [
+        "Top shelf only.",
+        "Every shelf."
+      ],
+      "length_policy": "shorter_or_equal_expansion_each_role; stable wording changed"
+    },
+    {
+      "id": "O-compact-range",
+      "universe": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "sets": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ]
+      ],
+      "x": [
+        "Cover only rows 1 through 2.",
+        "Rows 1–9."
+      ],
+      "y": [
+        "Cover only rows 1 through 2.",
+        "Rows 1–9."
+      ],
+      "length_policy": "strictly_shorter_expansion"
+    }
+  ],
+  "policy": "Every fixture contains two stipulated strictly nested nonempty sets. Pair transitions as in primary O: expand x0->y1, contract x1->y0, stable x0->y0 and x1->y1; reverse requires antisymmetry on every cell. All asserted length policies are validated on Unicode scalar counts. A shorter or equal surface is a counterexample to assuming expansion entails longer text; graph norm/support and all raw score values recorded independently. Each previous survivor must pass strict margin on each of these new grids and reversal; zero or missing comparison fails. Do not reselect a candidate; count continuation only.",
+  "tolerance": 1e-12,
+  "failure_states": [
+    "expand>stable_small",
+    "expand>stable_large",
+    "stable_small>contract",
+    "stable_large>contract"
+  ],
+  "hmmm": [
+    "These targeted adversarial controls are deliberately chosen after observing the original O size correlation; transparent separate falsification, not a fresh unbiased heldout sample.",
+    "Stipulated scope cardinality and EDCM O signed-overconfidence/underconfidence are not semantically identical; no empirical signed O validation or canon promotion."
+  ]
+}

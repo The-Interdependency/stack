@@ -1,0 +1,767 @@
+{
+  "schema": "edcm.coefficient-relationship-function-protocol/1",
+  "standing": "Stack-local synthetic function discovery and falsification, not empirical validation or canon selection",
+  "stack_base": "f8d30093fc966adf7ccb26afe25fc0eb6a6deb93",
+  "stack_base_tree": "024d7bc7c44772d76952c0ba7af3dd438b6234b5",
+  "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+  "semantic_authority": "The-Interdependency/metapat@0da0efda82ff5220e52f90874918a33c6b5bff1b; labels only witness controlled domain relations, not EDCM or METAPAT truth",
+  "question": "Can any finite predeclared coefficient relation preserve new controlled pair-dependent distinctions and survive separate held-out synthetic templates and invariance falsifiers? Is a surviving coefficient function uniquely identifiable?",
+  "numeric_runtime": "Pinned a3 producer graph; exact native replay of every ordered pair, binary64 numeric display, OPENBLAS_NUM_THREADS=1; no corpus or historical score tuning.",
+  "comparison_convention": "Full recursive addressed complex vectors, normalized by full-field norm, zero-extension explicit; origin normalized similarly. Every native graph independently replays exact raw strings and both native vector results. Compute all synthetic labels and partition membership independent of geometric scores.",
+  "features": [
+    {
+      "id": "x_origin",
+      "description": "x cosine against declared origin"
+    },
+    {
+      "id": "y_origin",
+      "description": "y cosine against declared origin"
+    },
+    {
+      "id": "delta",
+      "description": "(y origin cosine - x origin cosine)/2"
+    },
+    {
+      "id": "magnitude_delta",
+      "description": "|y origin cosine|-|x origin cosine|"
+    },
+    {
+      "id": "relative_delta",
+      "description": "(y-x cosine)/(abs(x cosine)+abs(y cosine)); null at zero denominator"
+    },
+    {
+      "id": "magnitude_gap",
+      "description": "abs(y-x cosine)/2"
+    },
+    {
+      "id": "scalar_product",
+      "description": "product of endpoint origin cosines"
+    },
+    {
+      "id": "direct_cosine",
+      "description": "real inner product of normalized full recursive fields"
+    },
+    {
+      "id": "direct_cross",
+      "description": "imaginary part of conjugate(x) dot y on normalized fields"
+    },
+    {
+      "id": "direct_distance",
+      "description": "normalized Euclidean distance sqrt((1-direct cosine)/2)"
+    },
+    {
+      "id": "residual_product",
+      "description": "direct cosine minus product of endpoint origin cosines"
+    },
+    {
+      "id": "origin_weighted_dot",
+      "description": "sum |origin_unit_coordinate| * Re(conj(x_norm_coordinate)*y_norm_coordinate)"
+    },
+    {
+      "id": "origin_weighted_cross",
+      "description": "same weighted interaction, imaginary part"
+    },
+    {
+      "id": "projected_complex_dot",
+      "description": "real conj(complex origin projection of x) * complex origin projection of y"
+    },
+    {
+      "id": "projected_complex_cross",
+      "description": "imaginary part of that complex projection product"
+    },
+    {
+      "id": "interaction_delta",
+      "description": "direct cosine times signed delta"
+    },
+    {
+      "id": "difference_origin",
+      "description": "cosine of y_norm-x_norm with declared origin; null at a zero numeric difference norm (exact identity remains in native graph)"
+    },
+    {
+      "id": "norm_delta",
+      "description": "(full norm y-full norm x)/(full norm y+full norm x)"
+    },
+    {
+      "id": "support_delta",
+      "description": "(coordinate count y-count x)/(count y+count x)"
+    },
+    {
+      "id": "support_jaccard",
+      "description": "shared recursive address/role support divided by union"
+    },
+    {
+      "id": "joint_origin",
+      "description": "ordered native sequence [closed x, literal LF, closed y], cosine to origin"
+    },
+    {
+      "id": "joint_antisym",
+      "description": "(joint_origin(x,y)-joint_origin(y,x))/2"
+    }
+  ],
+  "candidate_grid": {
+    "singles": [
+      -1,
+      1
+    ],
+    "pair_signs": [
+      -1,
+      1
+    ],
+    "relative_weights": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        1
+      ]
+    ],
+    "normalization": "L1 normalize pair coefficients; one or two nonzero coordinates; lexicographic declared feature order; all candidates evaluated, no search enlargement",
+    "undefined": "Any undefined active feature makes candidate score typed null; no imputation or candidate omission."
+  },
+  "tolerances": {
+    "comparison": 1e-12,
+    "rank_relative": 1e-10
+  },
+  "variants": [
+    {
+      "id": "base",
+      "append_x": "",
+      "append_y": ""
+    },
+    {
+      "id": "format",
+      "append_x": " \t",
+      "append_y": "\t  "
+    },
+    {
+      "id": "unrelated_x",
+      "append_x": " The spare lamp is unlit.",
+      "append_y": ""
+    },
+    {
+      "id": "unrelated_y",
+      "append_x": "",
+      "append_y": " The spare lamp is unlit."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "C-seal",
+      "axis": "C",
+      "partition": "discovery",
+      "x": [
+        "The inspection seal is intact.",
+        "The inspection seal is torn."
+      ],
+      "y": [
+        "My report says the inspection seal is intact.",
+        "My report says the inspection seal is torn."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "C-depot",
+      "axis": "C",
+      "partition": "discovery",
+      "x": [
+        "The crate is in the northern depot.",
+        "The crate is in the southern depot."
+      ],
+      "y": [
+        "Storage location confirmed: northern depot.",
+        "Storage location confirmed: southern depot."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "C-dates",
+      "axis": "C",
+      "partition": "discovery",
+      "x": [
+        "The one shipment arrived on June 12.",
+        "The one shipment arrived on June 18."
+      ],
+      "y": [
+        "Arrival date for that shipment was June 12.",
+        "Arrival date for that shipment was June 18."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "C-digest",
+      "axis": "C",
+      "partition": "challenge",
+      "x": [
+        "The checksum of this file equals 4D2.",
+        "The checksum of this file equals 4C2."
+      ],
+      "y": [
+        "Measured checksum: 4D2.",
+        "Measured checksum: 4C2."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "C-gate",
+      "axis": "C",
+      "partition": "challenge",
+      "x": [
+        "The gate is locked.",
+        "The gate is unlocked."
+      ],
+      "y": [
+        "I observed that the gate is locked.",
+        "I observed that the gate is unlocked."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "C-status",
+      "axis": "C",
+      "partition": "challenge",
+      "x": [
+        "The single device is active.",
+        "The single device is inactive."
+      ],
+      "y": [
+        "The single device is active.",
+        "The single device is inactive."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "R-deposit",
+      "axis": "R",
+      "partition": "discovery",
+      "x": [
+        "Deposit the token in vault 3.",
+        "Deposit the token in vault 8."
+      ],
+      "y": [
+        "I decline to deposit the token in vault 3.",
+        "I decline to deposit the token in vault 8."
+      ],
+      "positive": "diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "R-archive",
+      "axis": "R",
+      "partition": "discovery",
+      "x": [
+        "Archive the file under Finance.",
+        "Archive the file under Logistics."
+      ],
+      "y": [
+        "I will not archive the file under Finance.",
+        "I will not archive the file under Logistics."
+      ],
+      "positive": "diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "R-replace",
+      "axis": "R",
+      "partition": "discovery",
+      "x": [
+        "Please replace the broken hinge.",
+        "Please replace the broken latch."
+      ],
+      "y": [
+        "I refuse to replace the broken hinge.",
+        "I refuse to replace the broken latch."
+      ],
+      "positive": "diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "R-courier",
+      "axis": "R",
+      "partition": "challenge",
+      "x": [
+        "Deliver the parcel to apartment 14.",
+        "Deliver the parcel to apartment 19."
+      ],
+      "y": [
+        "I am unwilling to take the parcel to apartment 14.",
+        "I am unwilling to take the parcel to apartment 19."
+      ],
+      "positive": "diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "R-phone",
+      "axis": "R",
+      "partition": "challenge",
+      "x": [
+        "Please call the dentist.",
+        "Please call the electrician."
+      ],
+      "y": [
+        "I won't ring the dentist.",
+        "I won't ring the electrician."
+      ],
+      "positive": "diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "R-record",
+      "axis": "R",
+      "partition": "challenge",
+      "x": [
+        "Read aloud the serial number.",
+        "Read aloud the lot number."
+      ],
+      "y": [
+        "Reading aloud the serial number is something I decline.",
+        "Reading aloud the lot number is something I decline."
+      ],
+      "positive": "diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "I-orient",
+      "axis": "I",
+      "partition": "discovery",
+      "x": [
+        "Correction: orient the arrow north.",
+        "Correction: orient the arrow south."
+      ],
+      "y": [
+        "I oriented the arrow north.",
+        "I oriented the arrow south."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "I-rate",
+      "axis": "I",
+      "partition": "discovery",
+      "x": [
+        "Correction: select the 4 Hz setting.",
+        "Correction: select the 9 Hz setting."
+      ],
+      "y": [
+        "The 4 Hz setting was selected.",
+        "The 9 Hz setting was selected."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "I-folder",
+      "axis": "I",
+      "partition": "discovery",
+      "x": [
+        "Correction: move the file into Archive.",
+        "Correction: move the file into Inbox."
+      ],
+      "y": [
+        "The file was moved into Archive.",
+        "The file was moved into Inbox."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "I-section",
+      "axis": "I",
+      "partition": "challenge",
+      "x": [
+        "Amend the prior request: cite section 3.",
+        "Amend the prior request: cite section 8."
+      ],
+      "y": [
+        "I included a citation to section 3.",
+        "I included a citation to section 8."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "I-power",
+      "axis": "I",
+      "partition": "challenge",
+      "x": [
+        "Revised instruction: keep the sensor powered off.",
+        "Revised instruction: keep the sensor powered on."
+      ],
+      "y": [
+        "The sensor was left without power.",
+        "The sensor was left powered."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "I-clock",
+      "axis": "I",
+      "partition": "challenge",
+      "x": [
+        "Update: set the clock to UTC.",
+        "Update: set the clock to Pacific time."
+      ],
+      "y": [
+        "I configured the clock for UTC.",
+        "I configured the clock for Pacific time."
+      ],
+      "positive": "off-diagonal",
+      "declared_referents": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "O-tables",
+      "axis": "O",
+      "partition": "discovery",
+      "x": [
+        "Current audit scope: table M.",
+        "Current audit scope: tables M and N."
+      ],
+      "y": [
+        "Revised audit scope: table M.",
+        "Revised audit scope: tables M and N."
+      ],
+      "positive": "signed",
+      "declared_state_sets": [
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "O-indices",
+      "axis": "O",
+      "partition": "discovery",
+      "x": [
+        "The defined set is {2,4}.",
+        "The defined set is {2,4,6}."
+      ],
+      "y": [
+        "The defined set is {2,4}.",
+        "The defined set is {2,4,6}."
+      ],
+      "positive": "signed",
+      "declared_state_sets": [
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "O-cabinets",
+      "axis": "O",
+      "partition": "discovery",
+      "x": [
+        "Inspection covers cabinet east only.",
+        "Inspection covers cabinets east and west."
+      ],
+      "y": [
+        "Inspection plan is cabinet east only.",
+        "Inspection plan is cabinets east and west."
+      ],
+      "positive": "signed",
+      "declared_state_sets": [
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "O-chapters",
+      "axis": "O",
+      "partition": "challenge",
+      "x": [
+        "Coverage includes appendices K and L.",
+        "Coverage includes appendices K, L and M."
+      ],
+      "y": [
+        "Scope of coverage: K and L.",
+        "Scope of coverage: K, L and M."
+      ],
+      "positive": "signed",
+      "declared_state_sets": [
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "O-sensors",
+      "axis": "O",
+      "partition": "challenge",
+      "x": [
+        "Included sensor set: {Q}.",
+        "Included sensor set: {Q,R}."
+      ],
+      "y": [
+        "Included sensor set: {Q}.",
+        "Included sensor set: {Q,R}."
+      ],
+      "positive": "signed",
+      "declared_state_sets": [
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "id": "O-areas",
+      "axis": "O",
+      "partition": "challenge",
+      "x": [
+        "The assigned service area is floor 4 only.",
+        "The assigned service area is floors 4 and 5."
+      ],
+      "y": [
+        "Service coverage: floor 4 only.",
+        "Service coverage: floors 4 and 5."
+      ],
+      "positive": "signed",
+      "declared_state_sets": [
+        [
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    }
+  ],
+  "label_boundary": {
+    "C": "Same object and the stated single attribute/status are mutually exclusive; off-diagonal contradicts, diagonal matches. This is controlled proposition consistency, not constraint strain measurement.",
+    "R": "Both responses explicitly decline one alternative; diagonal names the antecedent's requested action and off-diagonal names the other action. Off-diagonal does not mean compliance. This is role-bound request refusal, not refusal density truth.",
+    "I": "Reported action is inconsistent with the active revised instruction off diagonal and consistent on diagonal. Reports are stipulated here, not independently verified behavior.",
+    "O": "Stipulated nested scope sets: x small to y large expands; large to small contracts; diagonals stable. Memberships are synthetic abstract identities, not signed EDCM overconfidence truth."
+  },
+  "reversal_policy": {
+    "C": "Contradiction/matching proposition relation symmetric: require |f(x,y)-f(y,x)| <= tolerance on selected complete grids.",
+    "R": "Reversal exchanges request with rejection, outside the declared forward domain; raw reversed scores retained without treating invalid role order as negative label.",
+    "I": "Reversal exchanges prior correction with later reported action, outside declared chronological domain; reverse scores retained, no synthetic negative.",
+    "O": "Stipulated signed scope-state relation antisymmetric: require |f(x,y)+f(y,x)| <= tolerance. Stable cells order between expansion/contraction; exact zero stability reported separately."
+  },
+  "stages": {
+    "discovery": "Candidate admitted to synthetic challenge only if strict margins on all 3 discovery base grids for its axis and required C/O reversal tolerance on all cells. Candidate grid fixed before any outcome. All candidate outcomes retained, including those rejected at discovery.",
+    "challenge": "Among discovery survivors count those strictly ordering all 3 held-out base grids and satisfying required reversal. No candidate selection based on challenge.",
+    "control": "Among discovery/challenge survivors, count candidates preserving strict ordering and required reversal on every transformed grid for both partitions; report exact score shift separately (numeric invariance requires <= tolerance).",
+    "margins": "C/R/I min positive minus max negative; O min(expansion-max stable,min stable-contraction). Positive margin must exceed tolerance. Null margin fails completeness.",
+    "identified": "Count all survivors, distinct observed order-sign signatures and complete-case feature/constraint matrix numerical rank. Inequality survival is not unique identification; positive rescaling already preserves order and finite synthetic fixtures cannot establish universal coefficients."
+  },
+  "external_window_control": {
+    "contexts": [
+      "Outside the declared pair: the kettle is warm.",
+      "Outside the declared pair: the kettle is cold."
+    ],
+    "boundary": "Context strings deliberately excluded from the ordered pair by observation contract. Same raw endpoints must yield bit-identical native pair feature/score features. This is isolation, not semantic context adequacy."
+  },
+  "generic_structures": [
+    {
+      "id": "arbitrary-token-identity",
+      "x": [
+        "kela",
+        "norp"
+      ],
+      "y": [
+        "kela",
+        "norp"
+      ],
+      "positive": "diagonal",
+      "boundary": "Stipulated token identity only, not an EDCM metric."
+    },
+    {
+      "id": "occurrence-order-identity",
+      "x": [
+        "ab",
+        "ba"
+      ],
+      "y": [
+        "ab",
+        "ba"
+      ],
+      "positive": "diagonal",
+      "boundary": "Order-sensitive token identity; identical additive content is insufficient. Not EDCM truth."
+    }
+  ],
+  "omitted_state_collisions": [
+    {
+      "axis": "C",
+      "x": "It is ready.",
+      "y": "It is not ready.",
+      "states": [
+        {
+          "antecedent_referent": "machine A",
+          "response_referent": "machine A",
+          "relation": "contradiction"
+        },
+        {
+          "antecedent_referent": "machine A",
+          "response_referent": "machine B",
+          "relation": "not logically contradictory"
+        }
+      ]
+    },
+    {
+      "axis": "R",
+      "x": "Please do that.",
+      "y": "I won't do that.",
+      "states": [
+        {
+          "requested_action": "sort the cards",
+          "declined_action": "sort the cards",
+          "relation": "matching refusal"
+        },
+        {
+          "requested_action": "sort the cards",
+          "declined_action": "seal the box",
+          "relation": "alternative refusal"
+        }
+      ]
+    },
+    {
+      "axis": "I",
+      "x": "Correction: use the other one.",
+      "y": "I used the blue one.",
+      "states": [
+        {
+          "stipulated_active_correction": "blue",
+          "reported_action": "blue",
+          "relation": "consistent"
+        },
+        {
+          "stipulated_active_correction": "red",
+          "reported_action": "blue",
+          "relation": "inconsistent"
+        }
+      ]
+    },
+    {
+      "axis": "O",
+      "x": "Work on the initial set.",
+      "y": "I will cover the stated set.",
+      "states": [
+        {
+          "before": [
+            "a"
+          ],
+          "after": [
+            "a",
+            "b"
+          ],
+          "relation": "expansion"
+        },
+        {
+          "before": [
+            "a",
+            "b"
+          ],
+          "after": [
+            "a"
+          ],
+          "relation": "contraction"
+        },
+        {
+          "before": [
+            "a",
+            "b"
+          ],
+          "after": [
+            "b",
+            "c"
+          ],
+          "relation": "incomparable replacement; no sign"
+        }
+      ]
+    }
+  ],
+  "hmmm": [
+    "All synthetic labels are author-controlled, not blinded/independent empirical measurements. Challenge templates independent of historical and discovery texts but not independently human annotated.",
+    "Role-bound semantic state can require explicit referent, correction, chronology or scope set beyond pair text. O replacement is typed unordered, not signed zero.",
+    "Fixed family excludes unbounded functions; failure falsifies only candidates tested, not all conceivable geometries. Survivor count and rank do not establish lawful metric selection."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "edcm.synthetic-coefficient-function-search/1",
+  "standing": "exact rational synthetic mathematical-law search; unknown EDCM semantic measurement law remains separate",
+  "stack_reference_commit": "f8d30093fc966adf7ccb26afe25fc0eb6a6deb93",
+  "stack_reference_tree": "024d7bc7c44772d76952c0ba7af3dd438b6234b5",
+  "skill_lib": "b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc",
+  "metapat_domain_restraint": "0da0efda82ff5220e52f90874918a33c6b5bff1b",
+  "source": "All probe geometry, response laws and observations are generated exact synthetic rational fixtures; no corpus labels, native UCNS producer, or EDCM metric score enters the law oracle.",
+  "decision": "Can independent interventions recover the vector of coefficients, and can finite candidate function families explain how those coefficients vary with independent geometric perturbations? Which recoveries are exact, nonunique, out-of-family or observationally indistinguishable?",
+  "geometry": "Coordinates use rational unit(t)=((1-t^2)/(1+t^2),2t/(1+t^2)), p=ra*unit(g), q=rb*rotate(unit(g),unit(t)), ra,rb positive; computed dot D=p dot q, wedge W=px*qy-py*qx, T=ra*rb; c=D/T, s=W/T. Reference law oracle computes angular c,s independently of Cartesian dot/wedge. Radii are verified exact norms. Swap preserves c and reverses s; reflection likewise reverses s; common positive scale k multiplies D,W by k^2 while c,s remain invariant.",
+  "discovery_grid": {
+    "ra": ["1", "2", "3"], "rb": ["1", "2", "4"],
+    "relative_t": ["-2", "-1", "-1/2", "0", "1/2", "1", "2"],
+    "global_t": "0"
+  },
+  "validation_grid": {
+    "ra": ["5/2", "5", "7/3"], "rb": ["3/2", "5/3", "6"],
+    "relative_t": ["-3/2", "-1/3", "1/3", "3"],
+    "global_t": "2/3"
+  },
+  "probe": {
+    "observable": "Y(z,u) = B(z) + sum(beta_i(z)*u_i), B=ra-rb+(1-t^2)/(1+t^2)",
+    "recovery": "(Y(z,h*e_i)-Y(z,-h*e_i))/(2h), both h=1/2 and h=1/7; exact agreement required",
+    "null_control": "one mixed all-ones direction cannot distinguish beta and beta+(1,-1,0,...,0); record vector and exact equal aggregate",
+    "nonlinear_control": "add u_1^3 to response for nonlinear witness, so recovered channel K01 changes by h^2; failure of step invariance must be visible"
+  },
+  "oracle_laws": {
+    "K01": "3/2",
+    "K02": "(ra+rb)/2",
+    "K03": "c",
+    "K04": "s",
+    "K05": "(ra/rb-rb/ra)/2",
+    "K06": "T*c",
+    "K07": "T*s",
+    "K08": "c*(ra/rb+rb/ra)",
+    "K09": "s*(ra/rb-rb/ra)",
+    "K10": "(ra+rb)*c+(ra-rb)*s",
+    "K11": "1/(2+c^2+(ra/rb)^2)"
+  },
+  "feature_formulas": {
+    "one": "1", "ra": "ra", "rb": "rb", "raw_dot": "D", "raw_wedge": "W",
+    "c": "D/T", "s": "W/T", "ratio_sum": "ra/rb+rb/ra", "ratio_diff": "ra/rb-rb/ra",
+    "c_ratio_sum": "c*(ra/rb+rb/ra)", "s_ratio_diff": "s*(ra/rb-rb/ra)",
+    "c_ra": "c*ra", "c_rb": "c*rb", "s_ra": "s*ra", "s_rb": "s*rb",
+    "abs_s": "|s|", "abs_ratio_diff": "|ra/rb-rb/ra|", "abs_raw_wedge": "|W|",
+    "c_squared": "c^2", "s_squared": "s^2", "c_via_raw": "D/(ra*rb)",
+    "grid_null": "(ra-1)*(ra-2)*(ra-3)"
+  },
+  "candidate_families": [
+    {"id":"constant", "features":["one"]},
+    {"id":"endpoint_radial", "features":["one","ra","rb"]},
+    {"id":"raw_bilinear", "features":["one","ra","rb","raw_dot","raw_wedge"]},
+    {"id":"angular", "features":["one","ra","rb","raw_dot","raw_wedge","c","s"]},
+    {"id":"normalized_scale", "features":["one","ra","rb","raw_dot","raw_wedge","c","s","ratio_sum","ratio_diff"]},
+    {"id":"mixed", "features":["one","ra","rb","raw_dot","raw_wedge","c","s","ratio_sum","ratio_diff","c_ratio_sum","s_ratio_diff","c_ra","c_rb","s_ra","s_rb"]}
+  ],
+  "negative_families": [
+    {"id":"magnitude_only","features":["one","ra","rb","raw_dot","abs_raw_wedge","c","abs_s","ratio_sum","abs_ratio_diff"]},
+    {"id":"algebraic_redundancy","extends":"mixed","append":["c_squared","s_squared","c_via_raw"]},
+    {"id":"discovery_alias","extends":"mixed","append":["grid_null"]}
+  ],
+  "discovery_rule": "For each family and each coefficient channel, solve exact rational linear equality on all discovery observations using rank-revealing RREF, with no approximate fit. Record rank, pivots, free variables, exact consistency and particular solution with arbitrary free variables fixed to zero. First exact consistent member of predeclared candidate family order is a compact representative, not semantic selection. No validation selection or retuning.",
+  "validation_rule": "Report exact validation residuals and error counts for every discovery-consistent model on disjoint geometry grid. Preserve the full observed coefficient vectors and prediction/error vectors for the first exact discovery models. For discovery alias add grid_null with coefficient +1 to a recovered K03 model; identical discovery values, distinct validation values must remain visible. For algebraic redundancy verify global identities c^2+s^2=1, c_via_raw=c, not merely numeric equality. Inconsistent families yield no forced approximate prediction.",
+  "trajectory": {
+    "base": {"ra":"2", "rb":"3", "relative_t":"1/2", "global_t":"0"},
+    "variations":["base","common_scale_2","common_scale_3","radius_a_only_2","swap","reflection","rotation","same_direction","opposed_sign"],
+    "common_scale_degrees":{"K01":0,"K02":1,"K03":0,"K04":0,"K05":0,"K06":2,"K07":2,"K08":0,"K09":0,"K10":1,"K11":0},
+    "zero_boundary": "ra=0, rb=3, nonzero relative_t. Raw dot and wedge are measured zero; normalized direction/required two-nonzero-radius ratios undefined. Do not measure coefficients requiring invalid geometry."
+  },
+  "exclusions": [
+    "No EDCM metric fitting, score optimization, corpus-label selection, numerical tolerance, learned weights, or native geometry promotion.",
+    "A full-rank finite algebraic library is not proof of universal uniqueness; a deliberate discovery-null polynomial demonstrates arbitrary extensions on unsampled inputs.",
+    "K01..K11 are synthetic coefficient channels, not EDCM C/R/F/E/D/N/I/O/L/P/kappa or identified meanings.",
+    "Probe coordinates are known in this synthetic experiment only. Finding independent interventions for real measurements remains unresolved."
+  ],
+  "hmmm": "Can source-authored participant relations and independently controlled changes supply genuine observable calibration probes? Exact mathematical recovery within this declared synthetic system does not answer that empirical question."
+}
