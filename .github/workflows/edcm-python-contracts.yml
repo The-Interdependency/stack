@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - 'research/edcm/python_contracts/**'
+      - 'research/edcm/evidence/python-contract-evaluation-v1.json.gz'
       - '.github/workflows/edcm-python-contracts.yml'
   push:
     branches: [main]
     paths:
       - 'research/edcm/python_contracts/**'
+      - 'research/edcm/evidence/python-contract-evaluation-v1.json.gz'
       - '.github/workflows/edcm-python-contracts.yml'
   workflow_dispatch:
 
@@ -67,7 +69,7 @@ jobs:
         id: qualification
         shell: bash
         run: |
-          set -eu
+          set -euo pipefail
           sources=(
             --uchc "$GITHUB_WORKSPACE/producers/uchc"
             --ucns "$GITHUB_WORKSPACE/producers/ucns"
@@ -78,6 +80,7 @@ jobs:
             python -m research.edcm.python_contracts qualify "${sources[@]}" --output "$RUNNER_TEMP/$result.json"
           done
           cmp "$RUNNER_TEMP/contract-results.json" "$RUNNER_TEMP/contract-replay.json"
+          gzip -dc research/edcm/evidence/python-contract-evaluation-v1.json.gz | cmp - "$RUNNER_TEMP/contract-results.json"
       - name: Preserve the verified qualification report
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

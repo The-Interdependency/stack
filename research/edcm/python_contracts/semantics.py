@@ -170,6 +170,8 @@ def _admit(source):
                 any(arg.annotation for arg in a.args) or len(set(params)) != len(params)):
             raise Unsupported("function declaration outside profile")
         locals_ = set(params) | {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
+        if fn.name == "__builtins__":
+            raise Unsupported("module-level __builtins__ rebinding alters later function lookup")
         if fn.name in RESERVED or fn.name in functions or locals_ & RESERVED:
             raise Unsupported("duplicate declaration or shadowed primitive")
         _admit_body(_without_doc(fn.body), locals_)

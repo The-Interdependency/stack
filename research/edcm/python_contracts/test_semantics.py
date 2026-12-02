@@ -114,6 +114,15 @@ class SemanticsTests(unittest.TestCase):
                 self.assertEqual(result[:2], ("raised", error))
                 self.assertEqual(result, outcome(lambda: execute(source, args)))
 
+    def test_module_builtins_rebinding_is_refused_and_local_binding_is_allowed(self):
+        source = "def __builtins__(): return 0\ndef f(x): return len(x)"
+        with self.assertRaises(TypeError):
+            execute(source, ([1],))
+        with self.assertRaises(Unsupported):
+            prepare(source, "f")
+        local = "def f(__builtins__): return len(__builtins__)"
+        self.assertEqual(evaluate(local, "f", ([1],)), execute(local, ([1],)))
+
     def test_whole_module_rejects_unsupported_semantics(self):
         cases = [
             "def f():\n if True: return 1\n return unknown()",
