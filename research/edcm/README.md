@@ -5,6 +5,8 @@
 
 The installed UCHC `0.2.0a3` release closes the eleven EDCM metric origins and retains ordinal placement and the exact additive resultant at every closed epicycle. The instrument below consumes those two load-bearing results, all nested occurrences, and the maintained independent EDCM transcript readouts. Canonical EDCM remains in its owning repository; the imported view in `../../libs/edcm/` is unchanged.
 
+The [Python contract evaluation experiment](python_contracts/README.md) independently checks source-owned obligations against UCHC-recovered programs and records witnessed failures, surviving defects and unresolved cases.
+
 ## Decision and evidence
 
 The frozen [projection protocol](EPICYCLE_PROTOCOL.json) tests the largest shared decision available after UCHC graduation: determine which geometric fields preserve the distinctions required by the existing measurements, and test the proposed origin axes and proximity rules. [BASE](BASE.json) and the [work graph](EPICYCLE_WORK_GRAPH.json) pin the exact EDCM, UCHC, UCNS, METAPAT, and doctrine identities. The pass/failure conditions are the protocol's acceptance rules. A native record must admit exact source recovery and both vector results before any comparison; a counterexample falsifies the specified candidate at its declared grain. All eleven targeted baseline readout changes occurred.

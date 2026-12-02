@@ -1,0 +1,68 @@
+{
+  "status": "Stack-local EDCM research",
+  "source_commit_stack_base": "811a5e6644f0a57ba84846ad78c383c7fdb8fc8e",
+  "scope": "Independently declared observations on reconstructed Python. A match applies only to those inputs, operations and fields.",
+  "qualifications": {
+    "original": "all source-owned examples pass",
+    "refactor": "changed source identity, all examples pass",
+    "fault": "the declared case indices fail on both independent and CPython paths",
+    "oracle_drift": "a candidate that changes its own expectation remains accountable to the separately frozen owner source",
+    "survivor": "owner examples pass, separate counterexample exposes behavior loss",
+    "negative": "unsupported syntax, missing obligations and harness failures cannot yield a behavioral pass"
+  },
+  "fixtures": {
+    "receipt": {
+      "examples": 3,
+      "implementation": "return retained.get('base') != expected",
+      "equivalent": "return not (retained.get('base') == expected)",
+      "fault": "return 'base' not in retained",
+      "failing_cases": [
+        0
+      ]
+    },
+    "byte_order": {
+      "examples": 5,
+      "implementation": "return first * 256 + second",
+      "equivalent": "return second + first * 256",
+      "fault": "return second * 256 + first",
+      "failing_cases": [
+        0,
+        1
+      ]
+    },
+    "boundary": {
+      "examples": 5,
+      "implementation": "return 0 <= used <= limit",
+      "equivalent": "return 0 <= used and used <= limit",
+      "fault": "return 0 <= used < limit",
+      "failing_cases": [
+        0,
+        2
+      ]
+    },
+    "sequence": {
+      "examples": 3,
+      "implementation": "return prior + current",
+      "equivalent": "result = prior + current\n    return result",
+      "fault": "return current + prior",
+      "failing_cases": [
+        0
+      ]
+    }
+  },
+  "external": "Four original CPython difflib examples. Parentheses preserve every result; newly accepting newline fails only example index 2.",
+  "native": "All seven unchanged pinned catalog witnesses. Assert stable case IDs and the named failure sites declared in native.FAULT_SITES. Keep survivor, auxiliary description observation and runtime-error control distinct.",
+  "hmmm": "Corpus breadth, automatic recovery of intent, arbitrary runtime equivalence, I/O behavior outside the named native witnesses and empirical validity of similarity remain open.",
+  "exhaustive_octets": {
+    "domain": "every ordered pair of integers from 0 through 255",
+    "expected": "int.from_bytes(bytes(pair), 'big')",
+    "cases_per_variant": 65536,
+    "required_evaluator_runtime_agreement": "every input",
+    "required_failures": {
+      "original": 0,
+      "refactor": 0,
+      "mutant": 65280
+    },
+    "equal_octet_controls": 256
+  }
+}
