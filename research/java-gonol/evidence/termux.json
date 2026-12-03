@@ -1,0 +1,11 @@
+{
+  "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+  "files": 197,
+  "ordered_file_manifest_sha256": "d2926b6d749b1fea4c73a8bea2828c5029b0a767bef9f9422b93b8bfa2a6624c",
+  "physical_scalars": 2035513,
+  "profile": "java-gonol.java21-utf8/1",
+  "repository": "The-Interdependency/termux-app",
+  "source_bytes": 2035895,
+  "translated_utf16_units": 2035075,
+  "ucns_commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd"
+}
