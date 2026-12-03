@@ -68,6 +68,7 @@ not establish a useful construction, valid measurement or secure cipher.
   Its input parser consumes the exact English GlyphGonol producer and UCNS
   carrier declared in GONOL_PARSER.json. Preserve occurrences and missing
   admission; parser completion is not neural or higher-gonol completion.
+- `research/agent-spawning/` owns the incubating recursive spawning and operator-control experiment. Bind extracted behavior to its source receipt. a0 owns its application integration and skill-lib owns lifecycle doctrine.
 - `research/a0-municipality/` owns the municipal application specification and
   cross-project integration research. Read its README for current placement,
   then preserve the complete v1.1 HANDOFF.md and its source receipt. a0 owns
