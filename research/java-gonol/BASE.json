@@ -1,0 +1,29 @@
+{
+  "schema": "the-interdependency.stack-research-base",
+  "version": "1.0.0",
+  "project": "java-gonol",
+  "source_repository": "The-Interdependency/stack",
+  "source_commit": "67951c10a34c1a96ee7a73223186a6b56c9719bd",
+  "authority": "Stack Java source construction research and qualification",
+  "canon_path": null,
+  "standing": "stack-local-research",
+  "language_specification": "https://docs.oracle.com/javase/specs/jls/se21/html/",
+  "inputs": [
+    {
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "18d055c690fa4552420ab3732b140486441f907c",
+      "relation": "Ordinal-halving constructor and replay for Java token and program frames"
+    },
+    {
+      "repository": "The-Interdependency/termux-app",
+      "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+      "relation": "Termux Java corpus for physical replay and a fixed JVM behavior witness"
+    }
+  ],
+  "authority_transfer": false
+}

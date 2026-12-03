@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "bc665a98c81e80743a5e5e7bcf187dfb62fbebfa2b493bdd9f5c08a872db5714",
+  "work_graph_sha256": "916fa134c20c6aed3ce47f487e342a6c340862570bfc21b5136270be18d74283",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -227,6 +227,42 @@
       "repository": "fmtlib/fmt",
       "commit": "40626af88bd7df9a5fb80be7b25ac85b122d6c21",
       "relation": "fmt 11.2.0 Git corpus for physical source replay",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/java-gonol/",
+      "participant_id": "java-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "67951c10a34c1a96ee7a73223186a6b56c9719bd",
+      "relation": "Stack development baseline for Java source construction and qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/java-gonol/",
+      "participant_id": "java-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/java-gonol/",
+      "participant_id": "java-uchc-halving",
+      "repository": "The-Interdependency/uchc",
+      "commit": "18d055c690fa4552420ab3732b140486441f907c",
+      "relation": "Ordinal-halving constructor and replay for Java token and program frames",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/java-gonol/",
+      "participant_id": "java-termux-corpus",
+      "repository": "The-Interdependency/termux-app",
+      "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+      "relation": "Termux Java corpus for physical replay and a fixed JVM behavior witness",
       "canonical_release": false,
       "authority_transfer": false
     },
