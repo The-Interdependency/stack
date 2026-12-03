@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "b59f40ce26344a85028b23d8b31b78d7c2c1099802d2eee201186e0439c51888",
+  "work_graph_sha256": "79129f314324d8872284793424fc1bc8370d2815e8d502312086061829300553",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -299,6 +299,42 @@
       "repository": "The-Interdependency/termux-app",
       "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
       "relation": "Termux C source corpus and fixed native behavior qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/rust-gonol/",
+      "participant_id": "rust-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "relation": "Stack development baseline for Rust source construction and qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/rust-gonol/",
+      "participant_id": "rust-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/rust-gonol/",
+      "participant_id": "rust-uchc-halving",
+      "repository": "The-Interdependency/uchc",
+      "commit": "1033b382df599539befe8838f391a66645b93630",
+      "relation": "Ordinal-halving constructor and replay for Rust token and function frames",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/rust-gonol/",
+      "participant_id": "rust-corpus",
+      "repository": "unicode-rs/unicode-width",
+      "commit": "79eab0d9fc2060783b43046f9611648dcd35172f",
+      "relation": "Rust source and terminal-width behavior from unicode-width v0.2.0",
       "canonical_release": false,
       "authority_transfer": false
     },

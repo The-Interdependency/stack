@@ -1,0 +1,29 @@
+{
+  "schema": "the-interdependency.stack-research-base",
+  "version": "1.0.0",
+  "project": "rust-gonol",
+  "source_repository": "The-Interdependency/stack",
+  "source_commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+  "authority": "Stack Rust source construction research and qualification",
+  "canon_path": null,
+  "standing": "stack-local-research",
+  "language_specification": "https://doc.rust-lang.org/edition-guide/rust-2021/index.html",
+  "inputs": [
+    {
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "1033b382df599539befe8838f391a66645b93630",
+      "relation": "Ordinal-halving constructor and replay for Rust token and function frames"
+    },
+    {
+      "repository": "unicode-rs/unicode-width",
+      "commit": "79eab0d9fc2060783b43046f9611648dcd35172f",
+      "relation": "Rust source and terminal-width behavior from unicode-width v0.2.0"
+    }
+  ],
+  "authority_transfer": false
+}
