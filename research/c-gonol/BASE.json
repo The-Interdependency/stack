@@ -1,0 +1,29 @@
+{
+  "schema": "the-interdependency.stack-research-base",
+  "version": "1.0.0",
+  "project": "c-gonol",
+  "source_repository": "The-Interdependency/stack",
+  "source_commit": "d38b16cd8f63db8792c6daf78c0358f1bae9b9db",
+  "authority": "Stack C source construction research and qualification",
+  "canon_path": null,
+  "standing": "stack-local-research",
+  "language_specification": "https://www.iso.org/standard/74528.html",
+  "inputs": [
+    {
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "1033b382df599539befe8838f391a66645b93630",
+      "relation": "Ordinal-halving constructor and replay for C token and function frames"
+    },
+    {
+      "repository": "The-Interdependency/termux-app",
+      "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+      "relation": "Termux C source corpus and fixed native behavior qualification"
+    }
+  ],
+  "authority_transfer": false
+}

@@ -41,6 +41,7 @@ stack/
 │   ├── english-gonol/       # English lexical/gonol construction; distinct from EDCM
 │   ├── cpp-gonol/           # C++23 physical source, ordinal blocks and local integer bindings
 │   ├── java-gonol/          # Java source, Unicode escape translation and local integer bindings
+│   ├── c-gonol/             # C17 UTF-8 source, trigraphs, splices and local integer bindings
 │   ├── python-gonol/        # Python 3.12 source affixiation from characters upward
 │   ├── edcm/                # current EDCM measurement research + BASE.json
 │   ├── pcea/                # current PCEA research + BASE.json
@@ -102,6 +103,8 @@ not define the construction.
 [C++23 source construction](research/cpp-gonol/README.md) preserves physical UTF-8 files and replays scalar identities against their native UTF-32BE glyphs. Its integer profile records declared names, reaching writes and ordinal token, statement, block and function interiors. Stack verifies the UCHC C++ wheel against its checksum.
 
 [Java SE 21 source construction](research/java-gonol/README.md) preserves physical UTF-8 bytes and maps translated UTF-16 units back to their source spans. Its optional integer-method profile tracks declarations, reads, writes and ordinal frames. The forge qualifies recovery against the pinned Termux source.
+
+[C17 source construction](research/c-gonol/README.md) preserves UTF-8 bytes across trigraph replacement and line splicing. The scoped integer profile retains local bindings and ordinal frames. Native compiler checks and the pinned Termux C corpus qualify the forge.
 
 Python Gonol Construction in `research/python-gonol/` assigns the native UCNS
 Unicode identity to every decoded Python 3.12 source occurrence. It records the

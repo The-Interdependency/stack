@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "916fa134c20c6aed3ce47f487e342a6c340862570bfc21b5136270be18d74283",
+  "work_graph_sha256": "b59f40ce26344a85028b23d8b31b78d7c2c1099802d2eee201186e0439c51888",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -263,6 +263,42 @@
       "repository": "The-Interdependency/termux-app",
       "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
       "relation": "Termux Java corpus for physical replay and a fixed JVM behavior witness",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/c-gonol/",
+      "participant_id": "c-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "d38b16cd8f63db8792c6daf78c0358f1bae9b9db",
+      "relation": "Stack development baseline for C source construction and qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/c-gonol/",
+      "participant_id": "c-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/c-gonol/",
+      "participant_id": "c-uchc-halving",
+      "repository": "The-Interdependency/uchc",
+      "commit": "1033b382df599539befe8838f391a66645b93630",
+      "relation": "Ordinal-halving constructor and replay for C token and function frames",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/c-gonol/",
+      "participant_id": "c-corpus",
+      "repository": "The-Interdependency/termux-app",
+      "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+      "relation": "Termux C source corpus and fixed native behavior qualification",
       "canonical_release": false,
       "authority_transfer": false
     },

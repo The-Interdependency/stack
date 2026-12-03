@@ -1,0 +1,48 @@
+# C17 source and unsigned integer functions
+
+The C profile constructs one native UCNS glyph for each distinct Unicode scalar and retains every physical occurrence in source order. It recovers the original UTF-8 bytes and traces the first two C translation phases back to physical source spans. An optional function profile closes the translated tokens, statements, blocks and function using UCHC ordinal halving. The [base record](BASE.json) identifies the source of the geometry, ordinal constructor and independent qualification corpus.
+
+## Construct and recover
+
+From the Stack root, with the pinned UCNS and UCHC checkouts beside it:
+
+```sh
+export PYTHONPATH="$PWD/research/c-gonol:$PWD/../ucns/src:$PWD/../uchc/shared"
+python -m c_gonol build example.c example.uchc.json
+python -m c_gonol verify example.uchc.json --original example.c
+python -m c_gonol recover example.uchc.json recovered.c
+```
+
+`--source-id` sets the portable source identity, which otherwise defaults to the input basename. The output path for build and recover must be fresh. Replaying a record reconstructs source bytes from native UTF-32BE glyph diameters and verifies the complete record against a new construction. Supplying an original also detects a self-consistent record made from different source bytes.
+
+## Translation
+
+The selected UTF-8 source convention consumes an initial UTF-8 BOM and recognizes LF, CR and CRLF line endings. C17 replaces all nine trigraphs before removing a backslash immediately followed by a newline. For example, the physical bytes `ret??/` followed by a newline and `urn` spell the single token `return`. A backslash followed by a space and then a newline remains in the logical spelling. Each segment in `phase2.segments` names the operation and its half-open physical scalar span. Splicing also retains the span of the discarded spelling. Universal character names, macros and included files remain at their phase-2 spelling. [C17, §§5.1.1.2 and 5.2.1.1](https://www.iso.org/standard/74528.html).
+
+Physical construction accepts any valid UTF-8 bytes. A nonempty source lacking its terminating newline, or ending in a backslash-newline splice, carries a diagnostic and still replays exactly. The verified `phase2_text(record)` API and function construction require the C final-line constraints to hold.
+
+## Evaluate a function
+
+```c
+unsigned int packet_count(void) {
+    unsigned int count = 4294967295U;
+    { unsigned int step = 1U; count = count + step; }
+    return count;
+}
+```
+
+Build with `--bindings` to get `uint_function.return_value`, zero for this example. The target has `UINT_MAX == 4294967295`. The profile admits a single freestanding function, no parameters, initialized `unsigned int` locals, assignments, lexical shadowing, decimal constants with `U` or `u`, addition and one terminal return. Each local read identifies its declaration and most recent write. A declaration takes effect before its initializer, so a shadowing initializer cannot read an uninitialized local of the same name. Function and local names use a letter-leading ASCII subset. The function profile evaluates in isolation from an external symbol environment.
+
+## Qualification
+
+The tests use a C17 compiler available as `cc`. The Termux corpus qualification also uses a Linux JDK with `java` and JNI headers. Run:
+
+```sh
+python -m unittest discover -s research/c-gonol/tests -v
+python research/c-gonol/qualify.py /path/to/termux-app > /tmp/c-termux.json
+cmp /tmp/c-termux.json research/c-gonol/evidence/termux.json
+```
+
+The compiler witness checks preprocessing order, unsigned wrap, lexical shadowing, full-width return values and a seeded arithmetic change. Both Termux C files replayed byte-for-byte (7,918 bytes). The recovered `getZip` implementation returned seven expected byte prefixes through JNI on the host JVM. Shifting its source pointer by one byte changed all six nonempty results. The [Termux receipt](evidence/termux.json) binds these observations to the source files.
+
+**hmmm** — UCHC semantics for preprocessing directives, pointers, object representation and cross-unit linkage remain open. The host JNI witness has yet to be repeated on Android ART.

@@ -1,0 +1,54 @@
+{
+  "behavior": {
+    "entry": "com.termux.app.TermuxInstaller.getZip",
+    "expected_prefixes_hex": [
+      "",
+      "00",
+      "0001",
+      "00017f",
+      "00017f80",
+      "00017f80fe",
+      "00017f80feff"
+    ],
+    "fixture_blob_hex": "00017f80feff",
+    "mutation_source_sha256": "098df1b4ab895a11cdfc8af1437c7642fffa080990af49cf939cdb391b412927",
+    "observed_prefixes_hex": [
+      "",
+      "00",
+      "0001",
+      "00017f",
+      "00017f80",
+      "00017f80fe",
+      "00017f80feff"
+    ],
+    "shifted_copy_prefixes_hex": [
+      "",
+      "01",
+      "017f",
+      "017f80",
+      "017f80fe",
+      "017f80feff",
+      "017f80feff21"
+    ],
+    "source": "app/src/main/cpp/termux-bootstrap.c"
+  },
+  "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+  "files": [
+    {
+      "blob": "8ba745ffca7956a7faffe49d9da58c8a0d24cc7e",
+      "bytes": 330,
+      "path": "app/src/main/cpp/termux-bootstrap.c",
+      "receipt": "ef4d889a1774440f40a89cd4c4de8e38cf72a75e403e69e7249306da8e4b0a6d",
+      "source_sha256": "cb9ffc558569a025d9e563c1cad1bba096fae3cfae177bbc47fc8293adb23558"
+    },
+    {
+      "blob": "8cd5e7891d2620cb3486541d5b3d447dc633cad3",
+      "bytes": 7588,
+      "path": "terminal-emulator/src/main/jni/termux.c",
+      "receipt": "dd024090abb9b6942a22cb75a31531c1292d696bc2960f663a0b3de08ee4c2f3",
+      "source_sha256": "af9485e2f170eb91b5c5594063190727fd5d4b7932a30e32349c6fdea0b7eee5"
+    }
+  ],
+  "repository": "The-Interdependency/termux-app",
+  "source_bytes": 7918
+}
