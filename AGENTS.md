@@ -43,6 +43,7 @@ not establish a useful construction, valid measurement or secure cipher.
 - `research/cpp-gonol/` owns the C++23 source forge and qualification corpus. UCHC supplies ordinal halving and the packaged constructor. UCNS supplies native glyphs and disc geometry. Compile only the fixed independent behavior fixtures in this workflow.
 - `research/java-gonol/` owns the Java SE 21 source forge and its Termux qualification. UCNS supplies scalar identities and disc geometry. UCHC supplies ordinal halving. The Java compiler and JVM witness the admitted behavior.
 - `research/c-gonol/` owns the C17 source forge and fixed compiler qualification. UCNS owns the native glyph geometry and UCHC supplies ordinal halving.
+- `research/rust-gonol/` owns the Rust 2021 source forge and fixed compiler qualification. UCNS owns the native glyph geometry and UCHC supplies ordinal halving.
 - `research/python-gonol/` is a distinct stack-local Python source/gonol construction
   component. It owns Python source admission and bottom-up affixiation only; METAPAT owns
   affixiation semantics, UCNS owns consumed geometry, and parser objects are witnesses

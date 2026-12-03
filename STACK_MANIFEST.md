@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `b59f40ce26344a85028b23d8b31b78d7c2c1099802d2eee201186e0439c51888`
+Work-graph SHA-256: `79129f314324d8872284793424fc1bc8370d2815e8d502312086061829300553`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -89,6 +89,10 @@ release identity.
 | `research/c-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
 | `research/c-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for C token and function frames | no |
 | `research/c-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux C source corpus and fixed native behavior qualification | no |
+| `research/rust-gonol/` | `The-Interdependency/stack` | `a5967d32acf7ecd3ec8e3151846226a473fec450` | Stack development baseline for Rust source construction and qualification | no |
+| `research/rust-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
+| `research/rust-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for Rust token and function frames | no |
+| `research/rust-gonol/` | `unicode-rs/unicode-width` | `79eab0d9fc2060783b43046f9611648dcd35172f` | Rust source and terminal-width behavior from unicode-width v0.2.0 | no |
 | `research/ucns/` | `The-Interdependency/ucns` | `1975fe70cf4e0826a8020c2da3047569e277af64` | explicit source base for integrated stack-local UCNS research; does not refresh or replace the manifest-pinned `libs/ucns` canonical view | no |
 | `research/from-photons-to-macroverse/` | `The-Interdependency/stack` | `77ef8c7fb0ff75a524181655ee9f9641372768f7` | target composition forge baseline at audit start | no |
 | `research/from-photons-to-macroverse/` | `The-Interdependency/skill-lib` | `61eb3b14db440e6ee9b7bf8de3b646dbfd00fb32` | audit, domain-claim, work-graph, and hmmm doctrine | no |
