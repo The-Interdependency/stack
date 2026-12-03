@@ -43,6 +43,6 @@ python research/c-gonol/qualify.py /path/to/termux-app > /tmp/c-termux.json
 cmp /tmp/c-termux.json research/c-gonol/evidence/termux.json
 ```
 
-The compiler witness checks preprocessing order, unsigned wrap, lexical shadowing, full-width return values and a seeded arithmetic change. The corpus qualification replays each Termux C file and exercises the recovered `getZip` implementation through JNI on the host JVM. The [Termux receipt](evidence/termux.json) fixes the inputs and records the native observations.
+The compiler witness checks preprocessing order, unsigned wrap, lexical shadowing, full-width return values and a seeded arithmetic change. Both Termux C files replayed byte-for-byte (7,918 bytes). The recovered `getZip` implementation returned seven expected byte prefixes through JNI on the host JVM. Shifting its source pointer by one byte changed all six nonempty results. The [Termux receipt](evidence/termux.json) binds these observations to the source files.
 
-**hmmm** — Full preprocessing, multiple translation units, pointers, object representation, ABI linkage and Android/JNI execution remain outside the demonstrated behavior.
+**hmmm** — UCHC semantics for preprocessing directives, pointers, object representation and cross-unit linkage remain open. The host JNI witness has yet to be repeated on Android ART.

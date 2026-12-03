@@ -1,4 +1,4 @@
-# ratios: loc_comments=97:9 imports_exports=9:2 calls_definitions=47:3
+# ratios: loc_comments=99:9 imports_exports=10:2 calls_definitions=47:3
 """Recover the pinned Termux C tree and observe its bootstrap through a host JVM."""
 import argparse
 from hashlib import sha256
@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 
 from c_gonol import construct, replay
@@ -53,10 +54,11 @@ def observe(source, include, java):
         lib = root / "libfixture.so"
         subprocess.run(["cc", "-std=c17", "-Wall", "-Wextra", "-Werror", "-shared", "-fPIC",
                         "-I", str(include), "-I", str(include / "linux"), "bootstrap.c", "fixture.c",
-                        "-o", str(lib)], cwd=root, check=True)
-        subprocess.run([java, "--module", "jdk.compiler/com.sun.tools.javac.Main", "-d", ".",
-                        "TermuxInstaller.java"], cwd=root, check=True)
-        result = subprocess.check_output([java, "-cp", ".", "com.termux.app.TermuxInstaller", str(lib)],
+                        "-o", str(lib)], cwd=root, check=True, stdout=sys.stderr)
+        jvm = [java, "-XX:-UsePerfData", "-Xlog:all=warning:stderr"]
+        subprocess.run([*jvm, "--module", "jdk.compiler/com.sun.tools.javac.Main", "-d", ".",
+                        "TermuxInstaller.java"], cwd=root, check=True, stdout=sys.stderr)
+        result = subprocess.check_output([*jvm, "-cp", ".", "com.termux.app.TermuxInstaller", str(lib)],
                                          cwd=root, text=True)
         return result.splitlines()
 
@@ -115,4 +117,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkout", type=Path)
     print(json.dumps(qualify(parser.parse_args().checkout), indent=2, sort_keys=True))
-# ratios: loc_comments=97:9 imports_exports=9:2 calls_definitions=47:3
+# ratios: loc_comments=99:9 imports_exports=10:2 calls_definitions=47:3
