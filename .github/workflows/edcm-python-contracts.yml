@@ -4,13 +4,13 @@ on:
   pull_request:
     paths:
       - 'research/edcm/python_contracts/**'
-      - 'research/edcm/evidence/python-contract-evaluation-v1.json.gz'
+      - 'research/edcm/evidence/python-contract-evaluation-v*.json.gz'
       - '.github/workflows/edcm-python-contracts.yml'
   push:
     branches: [main]
     paths:
       - 'research/edcm/python_contracts/**'
-      - 'research/edcm/evidence/python-contract-evaluation-v1.json.gz'
+      - 'research/edcm/evidence/python-contract-evaluation-v*.json.gz'
       - '.github/workflows/edcm-python-contracts.yml'
   workflow_dispatch:
 
@@ -59,6 +59,13 @@ jobs:
           ref: 9f96af7e786abea066003518a168f1ea3c1408c3
           path: producers/skill-lib
           persist-credentials: false
+      - name: Check out the independent rule scorer and witnesses
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/skill-lib
+          ref: 32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf
+          path: producers/rule-scorer
+          persist-credentials: false
       - name: Run evaluator and witness tests
         env:
           UCHC_SOURCE_ROOT: ${{ github.workspace }}/producers/uchc
@@ -75,12 +82,13 @@ jobs:
             --ucns "$GITHUB_WORKSPACE/producers/ucns"
             --edcm "$GITHUB_WORKSPACE/producers/edcm"
             --skill-lib "$GITHUB_WORKSPACE/producers/skill-lib"
+            --rule-scorer "$GITHUB_WORKSPACE/producers/rule-scorer"
           )
           for result in contract-results contract-replay; do
             python -m research.edcm.python_contracts qualify "${sources[@]}" --output "$RUNNER_TEMP/$result.json"
           done
           cmp "$RUNNER_TEMP/contract-results.json" "$RUNNER_TEMP/contract-replay.json"
-          gzip -dc research/edcm/evidence/python-contract-evaluation-v1.json.gz | cmp - "$RUNNER_TEMP/contract-results.json"
+          gzip -dc research/edcm/evidence/python-contract-evaluation-v2.json.gz | cmp - "$RUNNER_TEMP/contract-results.json"
       - name: Preserve the verified qualification report
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

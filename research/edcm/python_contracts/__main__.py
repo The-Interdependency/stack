@@ -20,6 +20,7 @@ def main(argv=None):
         command.add_argument("--output", type=Path, help="create a new JSON file; default: stdout")
         if name == "qualify":
             command.add_argument("--skill-lib", type=Path, required=True)
+            command.add_argument("--rule-scorer", type=Path, help="also qualify the exact skill-lib #160 checkout")
         else:
             command.add_argument("--contract", type=Path, required=True)
             command.add_argument("--program", type=Path, required=True)
@@ -29,7 +30,7 @@ def main(argv=None):
     try:
         engine = Substrate(args.uchc, args.ucns, args.edcm)
         if args.action == "qualify":
-            report = qualify(engine, args.skill_lib)
+            report = qualify(engine, args.skill_lib, args.rule_scorer)
             code = 0
         else:
             with tempfile.TemporaryDirectory() as work:
