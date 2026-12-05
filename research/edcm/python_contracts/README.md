@@ -21,9 +21,39 @@
 | Hidden sequence defect | All three original examples passed. An additional input exposed the lost contribution. The saved report distinguishes new counterexample evidence from the owner's declarations. |
 | Seven real catalog witnesses on seven variants | Original and helper rename passed. Named witnesses caught stale receipts, duplicated roots and omitted co-load relationships. The planted empty-description defect survived this suite. The separate discovery observation detected it. The unrelated runtime-error control remained an error. |
 
-The [original protocol](protocol.json) and [v1 report](../evidence/python-contract-evaluation-v1.json.gz) preserve the #142 experiment. The [v2 report](../evidence/python-contract-evaluation-v2.json.gz) includes those observations, the current instrument hashes and the scorer qualification.
+The [original protocol](protocol.json) and [v1 report](../evidence/python-contract-evaluation-v1.json.gz) preserve the #142 experiment. The [v2 report](../evidence/python-contract-evaluation-v2.json.gz) retains the four-function scorer qualification. The [v3 report](../evidence/python-contract-evaluation-v3.json.gz) preserves every v2 observation with the current instrument identity and adds the complete-program boundary below.
 
-## Real-program qualification of skill-lib #160
+## Complete-program qualification
+
+The bounded program profile now interprets the **unchanged, complete** pinned scorer: module initialization, globals, imports, main guard, argument parsing, file or stdin bytes, strict decoding, JSON callbacks, scoring, output and shutdown. Each original or edited source first passes a full UCHC reconstruction. The function-only profile remains available with its existing admission rules.
+
+The [program admission](program_admission.py) checks every helper and branch before effects. The [program interpreter](program_semantics.py) owns target control flow. The [process runtime](program_runtime.py) exposes explicit capabilities for `argparse`, `json`, `Path.read_bytes` and `sys` streams. JSON object-pairs callbacks re-enter the interpreter, including nested duplicate fields. Standard-library parsing and codecs are delegated dependencies whose CPython version and source hashes are retained; they are not independently reimplemented library semantics.
+
+Fifteen independently authored [process obligations](program_cases.py) cover stdin, files, a dash-prefixed filename, all three result statuses, Unicode, invalid UTF-8, malformed JSON, duplicate root and nested fields, invalid study structure, missing files, help and argument errors. Eight complete programs—the original, an equivalent edit and six faults—produce **120 exact matches** against isolated CPython 3.12.16 for stdout bytes, stderr bytes and exit status. Both positive controls meet every obligation. Each defect fails its decisive independent obligation:
+
+| Complete-program defect | Obligation that detects it |
+|---|---|
+| Report a falsified study as successful | Held-out contradiction exits 1 |
+| Omit the JSON duplicate-field hook | Nested duplicate field exits 2 |
+| Replace invalid UTF-8 | Strict decoding error and diagnostic |
+| Write the report to stderr | Exact stdout and stderr bytes |
+| Omit the final newline | Exact output bytes |
+| Exit successfully after invalid input | Malformed input exits 2 |
+
+The report also retains the interpreted read/write/flush/termination ledger. Qualification checks event order and addressed streams or files; independent runtime tests check payloads, partial delivery and injected read/write/flush failures. Native subprocess capture witnesses output bytes and exit status, **not** a native syscall trace. An uncaught admitted program exception has a structured type/message observation; native traceback rendering is outside the profile. A failed final flush exits 120. Unknown instrument failures escape target handlers and produce an instrument error.
+
+The declared process is an in-memory POSIX file snapshot with UTF-8 text streams and byte buffers. It cannot open a target-named host file, import a target-named host module, launch a process or use the network. Arbitrary supplied programs only use the interpreter. Native execution is confined to the exact pinned scorer and registered fixed qualification edits; that trusted lane is not an isolation service for user programs.
+
+| Bound | Limit |
+|---|---:|
+| Source characters / AST nodes | 16,384 / 4,096 |
+| Execution steps / helper depth | 50,000 / 16 |
+| Value occurrences / value depth | 2,048 / 48 |
+| Per-stream bytes / declared files / argv entries | 131,072 / 64 / 64 |
+
+Exhausting a bound or requesting an unsupported operation yields `UNRESOLVED`; source exception handlers cannot convert that refusal into success. The [migration record](PROGRAM_BOUNDARY.md) binds scope, ownership, baseline, acceptance and rollback.
+
+## Preserved four-function qualification of skill-lib #160
 
 Stack #142 refused the original scorer. The extended evaluator runs the exact consecutive definitions of `_names`, `_survivors`, `identify` and `_unique_fields` at lines 20–111 of the recovered script. Each variant starts from a complete UCHC replay. The experiment declares the four-function boundary explicitly. The ordinary `check` command still requires whole-module admission. [Pinned scorer](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/action-calibration/scripts/identify_rules.py#L20-L111)
 
@@ -62,15 +92,15 @@ From the Stack root, point the variables at those local checkouts. Choose a new 
 export UCHC_SOURCE_ROOT=/path/to/uchc UCNS_SOURCE_ROOT=/path/to/ucns
 export EDCM_SOURCE_ROOT=/path/to/edcm
 SKILL_LIB_SOURCE=/path/to/skill-lib-at-142-pin
-RULE_SCORER_SOURCE=/path/to/skill-lib-at-160-pin
+export RULE_SCORER_SOURCE=/path/to/skill-lib-at-160-pin
 python3.12 -m unittest discover -s research/edcm/python_contracts -p 'test_*.py'
 python3.12 -m research.edcm.python_contracts qualify \
   --uchc "$UCHC_SOURCE_ROOT" --ucns "$UCNS_SOURCE_ROOT" --edcm "$EDCM_SOURCE_ROOT" \
   --skill-lib "$SKILL_LIB_SOURCE" --rule-scorer "$RULE_SCORER_SOURCE" --output /tmp/python-contract-report.json
-gzip -dc research/edcm/evidence/python-contract-evaluation-v2.json.gz | cmp - /tmp/python-contract-report.json
+gzip -dc research/edcm/evidence/python-contract-evaluation-v3.json.gz | cmp - /tmp/python-contract-report.json
 ```
 
-## Check another program
+## Check another function contract
 
 ```sh
 python3.12 -m research.edcm.python_contracts check \
@@ -80,4 +110,19 @@ python3.12 -m research.edcm.python_contracts check \
 
 The owner supplies executable-looking literal examples inside the named function's docstring. The reader interprets the declarations statically. This command compares the public functions declared by the owner and reports any unwitnessed public definitions. Exit 0 means all collected cases passed within this scope. Exit 1 carries a contract counterexample. Exit 2 carries unresolved evidence, unavailable inputs, or an instrument error. Ambiguous, skipped or unsupported examples result in visible refusal. Limits on admitted source and values keep the scope of the interpreter explicit.
 
-**hmmm** — Human intent that has no independent observable obligation remains unresolved. The scorer’s CLI, imports and byte transport have native CPython evidence. Extending the bounded evaluator to those operations would require independent contracts for their effects. Stateful I/O, arbitrary package execution, heap identity and empirical calibration of EDCM scores remain outside the general checking path. CPython differential agreement and source replay each support their own claims.
+## Check a complete program
+
+Supply a separate JSON process contract and a candidate source file. The [byte-copy example](fixtures/byte_echo.contract.json) declares empty and binary input cases independently of the [candidate](fixtures/byte_echo.py):
+
+```sh
+python3.12 -m research.edcm.python_contracts check-program \
+  --uchc "$UCHC_SOURCE_ROOT" --ucns "$UCNS_SOURCE_ROOT" --edcm "$EDCM_SOURCE_ROOT" \
+  --contract research/edcm/python_contracts/fixtures/byte_echo.contract.json \
+  --program research/edcm/python_contracts/fixtures/byte_echo.py
+```
+
+Each contract case names its requirement, argv (including the program name), stdin bytes as lowercase hexadecimal, a virtual file snapshot, cwd, and expected stdout/stderr bytes, exit status and ordered effect signatures. JSON schema field order is immaterial. Every case is required: missing evidence, unsupported source and unavailable typed observations remain unresolved. Exit 0 means all declared cases pass; 1 means an observed counterexample; 2 means unresolved evidence or an instrument error. A high EDCM similarity cannot override exact disagreement. The v3 report exercises this public command path with both the byte-copy program and an incorrect output-stream variant.
+
+Use `qualify-program` with the three producer arguments and `--rule-scorer "$RULE_SCORER_SOURCE"` to run only the complete-program qualification. The main `qualify` command includes it whenever `--rule-scorer` is supplied. Reports are deterministic JSON and create new output files rather than overwriting evidence.
+
+**hmmm** — Human intent without an independent observable obligation remains unresolved. The full pinned scorer is now evaluated through its declared process boundary. Arbitrary package execution, unrestricted heap identity, symlinks/devices, concurrent programs, native traceback rendering and empirical calibration of EDCM scores remain outside this profile. CPython differential agreement, interpreted effect obligations and source replay support separate claims.
