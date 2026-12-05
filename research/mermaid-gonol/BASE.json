@@ -13,6 +13,11 @@
       "repository": "The-Interdependency/ucns",
       "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
       "relation": "Native Unicode glyphs and exact scalar bearings"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e",
+      "relation": "English, ordinal and Rust construction and replay for the inverse Mermaid exporter"
     }
   ],
   "authority_transfer": false

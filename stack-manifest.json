@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "b4f28acc34bd12f8ed57f6baf5748ecd4b4909a21f9e18b08e9ee83f9acb7663",
+  "work_graph_sha256": "1021d46edea178ba15a15002cbb90cf16e4f4f5b9f94a38a210629b682533dfd",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -1108,6 +1108,15 @@
       "repository": "The-Interdependency/ucns",
       "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
       "relation": "Native Unicode glyphs and exact scalar bearings",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/mermaid-gonol/",
+      "participant_id": "mermaid-uchc-replay",
+      "repository": "The-Interdependency/uchc",
+      "commit": "74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e",
+      "relation": "English, ordinal and Rust construction and replay for the inverse Mermaid exporter",
       "canonical_release": false,
       "authority_transfer": false
     }

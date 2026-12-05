@@ -23,9 +23,19 @@ jobs:
           repository: The-Interdependency/ucns
           ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
           path: ucns
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/uchc
+          ref: 74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e
+          path: uchc
+          persist-credentials: false
+      - name: Install the verified UCNS producer
+        run: |
+          python3 -m venv qualification
+          qualification/bin/pip install --no-deps ./ucns
       - name: Verify source and relational witnesses
         working-directory: stack
         env:
-          PYTHONPATH: ../ucns/src:research/mermaid-gonol
+          PYTHONPATH: ../uchc/human/english:../uchc/programming/rust:../uchc/shared:research/mermaid-gonol
           PYTHONDONTWRITEBYTECODE: '1'
-        run: python3 -m unittest discover -s research/mermaid-gonol/tests -v
+        run: ../qualification/bin/python -m unittest discover -s research/mermaid-gonol/tests -v
