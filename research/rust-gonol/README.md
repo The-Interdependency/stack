@@ -121,6 +121,96 @@ Python functions recovered from Rust. Two Python edits and two Rust edits
 exercise the comparison. Transposing the counterexample loops preserves the
 counts and every record but changes their order in nine studies.
 
+## Translate the scalar JSON scorer program
+
+The `translate-program` profile extends the earlier two filters and typed
+decision to the whole scorer process on a declared scalar JSON input domain.
+A Rust executable can validate and score a JSON file or standard input without
+Python, Stack or UCHC at runtime. The reverse-generated Python can do the same
+with only its standard library; neither calls the other implementation.
+
+From the Stack root with the pinned dependencies above and Rust 1.85.0 on a
+64-bit target, choose fresh destinations:
+
+```sh
+mkdir /tmp/scorer-rust
+cp research/rust-gonol/rust_gonol/program-cargo/Cargo.{toml,lock} /tmp/scorer-rust/
+python -m rust_gonol translate-program python-to-rust /path/to/identify_rules.py /tmp/scorer-rust/main.rs
+cargo build --locked --manifest-path /tmp/scorer-rust/Cargo.toml
+/tmp/scorer-rust/target/debug/rust-gonol-scorer study.json
+python -m rust_gonol translate-program rust-to-python /tmp/scorer-rust/main.rs /tmp/scorer-reversed.py
+python /tmp/scorer-reversed.py study.json
+```
+
+For example, either executable can score this study (the sole discovery
+survivor passes validation, so the result is IDENTIFIED):
+
+```json
+{"hypotheses":["a","b"],"outcomes":["yes","no"],"cases":[{"id":"d","split":"discovery","observed":"yes","predictions":{"a":"yes","b":"no"}},{"id":"v","split":"validation","observed":"yes","predictions":{"a":"yes","b":"no"}}]}
+```
+
+Use `-` to read a JSON study from standard input. Both outputs carry the full
+11-field scorer report and the original status exit codes (0 identified, 1
+falsified, 2 invalid, 3 unresolved). Admission includes distinct names,
+declared outcomes, matching prediction keys, required discovery, duplicate JSON
+object fields even in ignored fields, and repeat/split consistency. Raw discovery
+observations, first-insertion context order, incremental eliminations, prediction
+signatures in hypothesis order, and ordered held-out failures remain distinct.
+No Unicode normalization occurs.
+
+**Source admission:** this is a closed program profile, not arbitrary
+Python/Rust compilation. The Python input must match the pinned module's AST
+outside four variable semantic slots: the survivor helper, failure comprehension,
+discovery trace predicate, and final decision. The Rust input must match the
+complete fixed skeleton outside the corresponding three delimited regions.
+The filters are parsed with the ordered-filter profile; the trace predicate
+is parsed in both languages; the decision is read from ordered typed guards and
+literal result pairs through the UCHC decision profile on reverse. The
+decision accepts only the original three process statuses. Unrecognized
+source changes are refused before publishing an output, including changes in
+untaken fixed statements. The complete Rust input/output is physically
+constructed and replayed by the CLI before writing. Reversed Python can
+be admitted forward again. Formatting changes in fixed Rust text are outside
+this deliberately strict first profile.
+
+The fixed Python reference is a byte-preserved MPL-2.0 snapshot of
+[skill-lib's identify_rules.py](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/action-calibration/scripts/identify_rules.py),
+SHA-256 `6a160a7a96a0eb4d94b366a7de596468b57d05cda5060d1d1cd449f1af18f4da`.
+It defines the admitted source skeleton, not a new canonical owner. The
+native fixed skeleton separately implements the corresponding admission and
+report assembly; it is not inferred instruction-by-instruction. A locked
+Cargo manifest supplies the JSON parser/serializer dependencies. Existing
+UCNS, UCHC and skill-lib producer pins remain unchanged.
+
+**Input boundary:** standard UTF-8 JSON, strings consisting only of Unicode
+scalar values, finite representable JSON numbers, no repeated object members,
+maximum JSON nesting depth 100, and exactly one path or `-` argument.
+Invalid studies within that domain have no report and return 2. Escaped lone
+surrogates, nonstandard numbers and out-of-domain input are explicitly refused;
+parser diagnostic wording and OS-dependent file/argument errors are not a
+byte-equivalence claim. Argparse help/options, extreme numeric lexical
+boundaries, other targets, resource-exhaustion behavior and arbitrary source
+programs remain `hmmm`.
+
+Replay the independent process qualification on the exact owner:
+
+```sh
+python research/rust-gonol/qualify_program.py /path/to/identify_rules.py > /tmp/scorer-program.json
+cmp /tmp/scorer-program.json research/rust-gonol/evidence/scorer-program.json
+```
+
+The [program receipt](evidence/scorer-program.json) records 137 valid stdin
+studies (nine independently specified full reports and 128 combinations), nine
+file-mode runs, 20 invalid stdin cases and one missing-file case, and six
+out-of-domain inputs accepted by the original owner but refused by both
+translations. Every valid observation compares the whole ordered, ASCII JSON
+report and exit code, not just counts. Six seeded source edits (three semantic
+slots, two source languages) reproduce their altered behavior on native Rust
+and reverse Python and differ from the baseline. Four changes to fixed source
+regions are explicitly refused. Each variant is physically constructed,
+replayed, compiled and independently invoked, and its reverse translation
+regenerates the canonical Rust source on retranslation.
+
 ## Qualification
 
 Run the focused tests in the environment above with a Rust compiler supporting edition 2021:

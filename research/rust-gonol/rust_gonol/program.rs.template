@@ -1,0 +1,346 @@
+// SPDX-License-Identifier: MPL-2.0
+// Source counterpart: The-Interdependency/skill-lib@32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf
+// Independently executable admitted rule-scorer program.
+// The translation profile supplies the ordered filters, decision and trace
+// predicate below; the rest is the admitted JSON/study/report boundary.
+// JSON must be UTF-8, use Unicode scalar strings, have unique object fields,
+// and fit finite numbers and a JSON depth of at most 100 (root depth zero).
+use serde::de::{self, DeserializeSeed, MapAccess, SeqAccess, Visitor};
+use serde::ser::{Serialize, SerializeMap, SerializeSeq, Serializer};
+use serde_json::{json, Map, Number, Value};
+use std::collections::{HashMap, HashSet};
+use std::ffi::OsString;
+use std::fmt;
+use std::fmt::Write as _;
+use std::io::{self, Read, Write as _};
+
+#[cfg(not(target_pointer_width = "64"))]
+compile_error!("outside scorer profile: a 64-bit usize target is required");
+
+#[derive(Clone)]
+struct Case {
+    id: String,
+    split: String,
+    observed: String,
+    predictions: HashMap<String, String>,
+}
+
+// BEGIN FILTERS
+{{FILTERS}}
+// END FILTERS
+
+// BEGIN DECISION
+{{DECISION}}
+// END DECISION
+
+// Unlike serde_json's default Value deserialization, retain a duplicate-field
+// check at every object, including nested objects in ignored study fields.
+struct Unique(usize);
+struct UniqueVisitor(usize);
+
+impl<'de> DeserializeSeed<'de> for Unique {
+    type Value = Value;
+    fn deserialize<D: serde::Deserializer<'de>>(self, de: D) -> Result<Value, D::Error> {
+        if self.0 > 100 {
+            return Err(de::Error::custom("JSON depth exceeds 100"));
+        }
+        de.deserialize_any(UniqueVisitor(self.0))
+    }
+}
+
+impl<'de> Visitor<'de> for UniqueVisitor {
+    type Value = Value;
+
+    fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("a scalar JSON value with unique object fields")
+    }
+
+    fn visit_bool<E: de::Error>(self, value: bool) -> Result<Value, E> {
+        Ok(Value::Bool(value))
+    }
+
+    fn visit_i64<E: de::Error>(self, value: i64) -> Result<Value, E> {
+        Ok(Value::Number(Number::from(value)))
+    }
+
+    fn visit_u64<E: de::Error>(self, value: u64) -> Result<Value, E> {
+        Ok(Value::Number(Number::from(value)))
+    }
+
+    fn visit_f64<E: de::Error>(self, value: f64) -> Result<Value, E> {
+        Number::from_f64(value).map(Value::Number)
+            .ok_or_else(|| E::custom("nonfinite JSON number"))
+    }
+
+    fn visit_str<E: de::Error>(self, value: &str) -> Result<Value, E> {
+        Ok(Value::String(value.to_owned()))
+    }
+
+    fn visit_string<E: de::Error>(self, value: String) -> Result<Value, E> {
+        Ok(Value::String(value))
+    }
+
+    fn visit_unit<E: de::Error>(self) -> Result<Value, E> {
+        Ok(Value::Null)
+    }
+
+    fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Value, A::Error> {
+        let mut values = Vec::new();
+        while let Some(value) = seq.next_element_seed(Unique(self.0 + 1))? {
+            values.push(value);
+        }
+        Ok(Value::Array(values))
+    }
+
+    fn visit_map<A: MapAccess<'de>>(self, mut map: A) -> Result<Value, A::Error> {
+        let mut values = Map::new();
+        let mut duplicate = None;
+        while let Some(key) = map.next_key::<String>()? {
+            let value = map.next_value_seed(Unique(self.0 + 1))?;
+            if values.contains_key(&key) && duplicate.is_none() {
+                duplicate = Some(key.clone());
+            }
+            values.insert(key, value);
+        }
+        if let Some(key) = duplicate {
+            return Err(de::Error::custom(format!("duplicate JSON field: {key}")));
+        }
+        Ok(Value::Object(values))
+    }
+}
+
+fn parser_error(err: serde_json::Error) -> String {
+    let message = err.to_string();
+    if message.starts_with("duplicate JSON field: ") {
+        // serde_json appends a position to errors from visitors. The original
+        // owner's object_pairs_hook reports only the decoded duplicate key.
+        return message.rsplit_once(" at line ")
+            .map_or(message.as_str(), |(prefix, _)| prefix).to_owned();
+    }
+    format!("outside scalar JSON profile: {message}")
+}
+
+fn decode(raw: &[u8]) -> Result<Value, String> {
+    let text = std::str::from_utf8(raw)
+        .map_err(|err| format!("outside scalar JSON profile: {err}"))?;
+    let mut deserializer = serde_json::Deserializer::from_str(text);
+    let value = Unique(0).deserialize(&mut deserializer).map_err(parser_error)?;
+    deserializer.end().map_err(parser_error)?;
+    Ok(value)
+}
+
+// CPython's str.strip() also removes the four ASCII information separators.
+fn blank(name: &str) -> bool {
+    name.chars().all(|c| c.is_whitespace() || ('\u{1c}'..='\u{1f}').contains(&c))
+}
+
+fn names(value: Option<&Value>, label: &str) -> Result<Vec<String>, String> {
+    let err = || format!("{label} must be a nonempty list of distinct names");
+    let array = value.and_then(Value::as_array).filter(|a| !a.is_empty()).ok_or_else(err)?;
+    let mut unique = HashSet::new();
+    let mut result = Vec::new();
+    for item in array {
+        let name = item.as_str().filter(|name| !blank(name)).ok_or_else(err)?;
+        if !unique.insert(name) {
+            return Err(err());
+        }
+        result.push(name.to_owned());
+    }
+    Ok(result)
+}
+
+fn identify(study: Value) -> Result<Value, String> {
+    let object = study.as_object().ok_or("expected a study object")?;
+    let hypotheses = names(object.get("hypotheses"), "hypotheses")?;
+    let outcomes: HashSet<String> = names(object.get("outcomes"), "outcomes")?.into_iter().collect();
+    let rows = object.get("cases").and_then(Value::as_array)
+        .filter(|a| !a.is_empty()).ok_or("cases must be a nonempty list")?;
+    let mut cases = Vec::new();
+    let mut unique = Vec::<Case>::new();
+    let mut ids = HashMap::<String, usize>::new();
+    for value in rows {
+        let row = value.as_object().ok_or("each case must be an object")?;
+        let interface_error = "each case needs an id and discovery or validation split";
+        let key = row.get("id").and_then(Value::as_str).filter(|id| !blank(id))
+            .ok_or(interface_error)?;
+        let split = row.get("split").and_then(Value::as_str)
+            .filter(|s| matches!(*s, "discovery" | "validation")).ok_or(interface_error)?;
+        let shape_error = || format!("{key}: require one prediction per declared hypothesis");
+        let predictions = row.get("predictions").and_then(Value::as_object)
+            .filter(|p| p.len() == hypotheses.len() && hypotheses.iter().all(|name| p.contains_key(name)))
+            .ok_or_else(shape_error)?;
+        let outcome_error = || format!("{key}: observations and predictions must use declared outcome labels");
+        let observed = row.get("observed").and_then(Value::as_str)
+            .filter(|s| outcomes.contains(*s)).ok_or_else(outcome_error)?;
+        let mut parsed_predictions = HashMap::new();
+        for name in &hypotheses {
+            let prediction = predictions[name].as_str().filter(|s| outcomes.contains(*s))
+                .ok_or_else(outcome_error)?;
+            parsed_predictions.insert(name.clone(), prediction.to_owned());
+        }
+        let case = Case { id: key.to_owned(), split: split.to_owned(), observed: observed.to_owned(), predictions: parsed_predictions };
+        if let Some(&index) = ids.get(key) {
+            let earlier = &unique[index];
+            if earlier.split != case.split {
+                return Err(format!("{key}: a context cannot be both discovery and validation"));
+            }
+            if earlier.predictions != case.predictions || earlier.observed != case.observed {
+                return Err(format!("{key}: conflicting repeat"));
+            }
+            // Updating a Python dict value does not change its key's position.
+            unique[index] = case.clone();
+        } else {
+            ids.insert(key.to_owned(), unique.len());
+            unique.push(case.clone());
+        }
+        cases.push(case);
+    }
+
+    let discovery: Vec<Case> = unique.iter().filter(|c| c.split == "discovery").cloned().collect();
+    let validation: Vec<Case> = unique.iter().filter(|c| c.split == "validation").cloned().collect();
+    if discovery.is_empty() {
+        return Err("at least one discovery case is required".to_owned());
+    }
+    let mut candidates = hypotheses.clone();
+    let mut trace = Vec::new();
+    for case in &discovery {
+        let mut kept = Vec::new();
+        let mut eliminated = Vec::new();
+        for name in &candidates {
+            if
+// BEGIN TRACE_PREDICATE
+{{TRACE_PREDICATE}}
+// END TRACE_PREDICATE
+            {
+                kept.push(name.clone());
+            } else {
+                eliminated.push(name.clone());
+            }
+        }
+        candidates = kept;
+        trace.push(json!({"case": case.id, "remaining": candidates.len(), "eliminated": eliminated}));
+    }
+    let all_discovery: Vec<Case> = cases.into_iter().filter(|c| c.split == "discovery").collect();
+    let mut signatures = HashMap::<(Vec<String>, String), Case>::new();
+    for case in &discovery {
+        let predictions = hypotheses.iter().map(|name| case.predictions[name].clone()).collect();
+        signatures.insert((predictions, case.observed.clone()), case.clone());
+    }
+    let signature_cases: Vec<Case> = signatures.values().cloned().collect();
+    let repeat_invariant = candidates == survivors(&hypotheses, &all_discovery)
+        && candidates == survivors(&hypotheses, &signature_cases);
+    let failures = failures(&candidates, &validation).into_iter()
+        .map(|(case, hypothesis, predicted, observed)| json!({
+            "case":case, "hypothesis":hypothesis, "predicted":predicted, "observed":observed
+        })).collect::<Vec<_>>();
+    let remaining = survivors(&candidates, &validation);
+    let (status, reason) = decide(hypotheses.len(), candidates.len(), remaining.len(), validation.len());
+    Ok(json!({
+        "status": status, "reason": reason, "discovery_trace": trace,
+        "discovery_survivors": candidates, "validation_survivors": remaining,
+        "validation_failures": failures, "discovery_observations": all_discovery.len(),
+        "discovery_contexts": discovery.len(), "discovery_signatures": signatures.len(),
+        "validation_contexts": validation.len(), "repeat_invariant": repeat_invariant
+    }))
+}
+
+// Emit the owning program's object-member order (including trace and failure
+// rows). serde_json::Map itself need not preserve insertion order.
+struct Ordered<'a>(&'a Value);
+const REPORT_FIELDS: &[&str] = &[
+    "status", "reason", "discovery_trace", "discovery_survivors", "validation_survivors",
+    "validation_failures", "discovery_observations", "discovery_contexts", "discovery_signatures",
+    "validation_contexts", "repeat_invariant",
+    "case", "remaining", "eliminated", "hypothesis", "predicted", "observed",
+];
+
+impl Serialize for Ordered<'_> {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        match self.0 {
+            Value::Object(entries) => {
+                let mut map = serializer.serialize_map(Some(entries.len()))?;
+                let mut written = 0;
+                for &key in REPORT_FIELDS {
+                    if let Some(value) = entries.get(key) {
+                        map.serialize_entry(key, &Ordered(value))?;
+                        written += 1;
+                    }
+                }
+                if written != entries.len() {
+                    return Err(serde::ser::Error::custom("unknown report field"));
+                }
+                map.end()
+            }
+            Value::Array(items) => {
+                let mut array = serializer.serialize_seq(Some(items.len()))?;
+                for value in items {
+                    array.serialize_element(&Ordered(value))?;
+                }
+                array.end()
+            }
+            value => value.serialize(serializer),
+        }
+    }
+}
+
+fn report_bytes(report: &Value) -> Result<String, String> {
+    let pretty = serde_json::to_string_pretty(&Ordered(report)).map_err(|err| err.to_string())?;
+    let mut ascii = String::new();
+    // All non-ASCII output here is inside JSON string values. Match CPython
+    // json.dumps(ensure_ascii=True), including DEL and astral surrogate pairs.
+    for ch in pretty.chars() {
+        if (ch as u32) >= 0x7f {
+            for unit in ch.encode_utf16(&mut [0u16; 2]).iter() {
+                write!(ascii, "\\u{unit:04x}").expect("String writes cannot fail");
+            }
+        } else {
+            ascii.push(ch);
+        }
+    }
+    ascii.push('\n');
+    Ok(ascii)
+}
+
+fn request(path: OsString) -> Result<Value, String> {
+    let raw = if path == "-" {
+        let mut input = Vec::new();
+        io::stdin().lock().read_to_end(&mut input).map_err(|err| err.to_string())?;
+        input
+    } else {
+        std::fs::read(path).map_err(|err| err.to_string())?
+    };
+    decode(&raw)
+}
+
+fn run() -> Result<i32, String> {
+    let mut args = std::env::args_os().skip(1);
+    let first = args.next().ok_or("outside scalar CLI profile: expected a study path or '-'")?;
+    let path = if first == "--" {
+        args.next().ok_or("outside scalar CLI profile: expected a study path after '--'")?
+    } else {
+        first
+    };
+    if args.next().is_some() {
+        return Err("outside scalar CLI profile: expected exactly one study path or '-'".to_owned());
+    }
+    let report = identify(request(path)?)?;
+    let status = match report.get("status").and_then(Value::as_str) {
+        Some("IDENTIFIED") => 0,
+        Some("FALSIFIED") => 1,
+        Some("UNRESOLVED") => 3,
+        _ => return Err("unsupported report status".to_owned()),
+    };
+    io::stdout().lock().write_all(report_bytes(&report)?.as_bytes()).map_err(|err| err.to_string())?;
+    Ok(status)
+}
+
+fn main() {
+    let status = match run() {
+        Ok(status) => status,
+        Err(err) => {
+            eprintln!("Invalid study: {err}");
+            2
+        }
+    };
+    std::process::exit(status);
+}

@@ -1,4 +1,4 @@
-# ratios: loc_comments=76:2 imports_exports=7:1 calls_definitions=49:3
+# ratios: loc_comments=84:2 imports_exports=8:1 calls_definitions=53:3
 """Construct and verify Rust UCHC records or recover their exact input bytes."""
 import argparse
 import json
@@ -53,16 +53,24 @@ def main(argv=None):
     filters.add_argument("direction", choices=("python-to-rust", "rust-to-python"))
     filters.add_argument("input", type=Path)
     filters.add_argument("output", type=Path)
+    program = commands.add_parser("translate-program", help="translate a complete scalar JSON scorer profile")
+    program.add_argument("direction", choices=("python-to-rust", "rust-to-python"))
+    program.add_argument("input", type=Path)
+    program.add_argument("output", type=Path)
     args = parser.parse_args(argv)
     try:
         data = args.input.read_bytes()
-        if args.action == "translate-filters":
+        if args.action in ("translate-filters", "translate-program"):
+            if args.action == "translate-program":
+                from .program_translation import python_to_rust as forward_translation, rust_to_python as reverse_translation
+            else:
+                forward_translation, reverse_translation = python_to_rust, rust_to_python
             forward = args.direction == "python-to-rust"
-            raw = python_to_rust(data.decode("utf-8")).encode("utf-8") if forward else data
+            raw = forward_translation(data.decode("utf-8")).encode("utf-8") if forward else data
             source = args.output if forward else args.input
             record = construct(raw, source_id=source.name)
             recovered = replay(record, original=raw)
-            result = recovered if forward else rust_to_python(recovered.decode("utf-8")).encode("utf-8")
+            result = recovered if forward else reverse_translation(recovered.decode("utf-8")).encode("utf-8")
             _write_new(args.output, result)
         elif args.action == "build":
             identity = args.input.name if args.source_id is None else args.source_id
@@ -86,4 +94,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=76:2 imports_exports=7:1 calls_definitions=49:3
+# ratios: loc_comments=84:2 imports_exports=8:1 calls_definitions=53:3
