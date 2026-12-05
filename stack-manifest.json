@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "1021d46edea178ba15a15002cbb90cf16e4f4f5b9f94a38a210629b682533dfd",
+  "work_graph_sha256": "802dfd4f2a65a89deaf5c3b2e7f34c6ed665a239fc8e9986328e1840ac3c7a2c",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -299,6 +299,56 @@
       "repository": "The-Interdependency/termux-app",
       "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
       "relation": "Termux C source corpus and fixed native behavior qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-witness-baseline",
+      "authority": "Integration qualification and unchanged source-owned fixed witnesses; no language-construction authority transfer",
+      "commit": "b9c33bad997f0a9cbff762dc07ff044d7faae33b",
+      "relation": "Consumer baseline and Java/C witness helper source",
+      "repository": "The-Interdependency/stack",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-uchc-candidate",
+      "authority": "Packaged language construction and replay implementation",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "relation": "Exact a11 candidate source and original CI archives; dedicated CI uses explicitly rebuilt source candidates before publication",
+      "repository": "The-Interdependency/uchc",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-ucns-native",
+      "authority": "Native scalar identities and disc geometry",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Installed mathematical representation producer",
+      "repository": "The-Interdependency/ucns",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-current-corpus",
+      "authority": "External Java/C/C++ source bytes and application implementation",
+      "commit": "b5d95474d3feca4e0649c4b5ea88b1b58e45c620",
+      "relation": "Complete bounded source corpus and two fixed native witnesses",
+      "repository": "The-Interdependency/termux-app",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-build-doctrine",
+      "authority": "Build, evidence, and cross-repository coordination doctrine",
+      "commit": "4efdbe850a2feed28edb2c1aae6ee5d7720c8083",
+      "relation": "Operational discipline source",
+      "repository": "The-Interdependency/skill-lib",
       "canonical_release": false,
       "authority_transfer": false
     },

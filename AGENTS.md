@@ -43,6 +43,11 @@ not establish a useful construction, valid measurement or secure cipher.
 - `research/cpp-gonol/` owns the C++23 source forge and qualification corpus. UCHC supplies ordinal halving and the packaged constructor. UCNS supplies native glyphs and disc geometry. Compile only the fixed independent behavior fixtures in this workflow.
 - `research/java-gonol/` owns the Java SE 21 source forge and its Termux qualification. UCNS supplies scalar identities and disc geometry. UCHC supplies ordinal halving. The Java compiler and JVM witness the admitted behavior.
 - `research/c-gonol/` owns the C17 source forge and fixed compiler qualification. UCNS owns the native glyph geometry and UCHC supplies ordinal halving.
+- `integration/uchc/termux_corpus/` owns the current aggregate installed-package
+  qualification across all declared Termux Java/C/C++ files. It consumes UCHC's
+  public APIs and UCNS geometry; Java/C research retain their unchanged fixed
+  native witness helpers and historical corpus receipts. Keep frozen archive
+  verification distinct from explicit source-candidate verification.
 - `research/mermaid-gonol/` owns the bounded Mermaid flowchart source and relation candidate. UCNS owns native glyph geometry; higher relation geometry remains unresolved.
 - `research/rust-gonol/` owns the Rust 2021 source forge and fixed compiler qualification. UCNS owns the native glyph geometry and UCHC supplies ordinal halving.
 - `research/python-gonol/` is a distinct stack-local Python source/gonol construction

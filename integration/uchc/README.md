@@ -1,5 +1,13 @@
 # Released UCHC in Stack
 
+## Current Termux aggregate
+
+The [Termux aggregate consumer](termux_corpus/README.md) binds the exact current
+208-file Java/C/C++ tree to separately installed UCHC `0.2.0a11` candidate wheel
+and source archives. It preserves the fixed Java-width and C/JNI negative
+controls. Its full gate and explicit unresolved prerequisites are independent of
+the historical release consumers described below.
+
 ## What this establishes
 
 Stack installs the hash-locked UCHC `0.2.0a3` release for its English input and

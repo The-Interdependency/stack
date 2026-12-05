@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `1021d46edea178ba15a15002cbb90cf16e4f4f5b9f94a38a210629b682533dfd`
+Work-graph SHA-256: `802dfd4f2a65a89deaf5c3b2e7f34c6ed665a239fc8e9986328e1840ac3c7a2c`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -89,6 +89,11 @@ release identity.
 | `research/c-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
 | `research/c-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for C token and function frames | no |
 | `research/c-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux C source corpus and fixed native behavior qualification | no |
+| `integration/uchc/termux_corpus/` | `The-Interdependency/stack` | `b9c33bad997f0a9cbff762dc07ff044d7faae33b` | Consumer baseline and Java/C witness helper source | no |
+| `integration/uchc/termux_corpus/` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | Exact a11 candidate source and original CI archives; dedicated CI uses explicitly rebuilt source candidates before publication | no |
+| `integration/uchc/termux_corpus/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Installed mathematical representation producer | no |
+| `integration/uchc/termux_corpus/` | `The-Interdependency/termux-app` | `b5d95474d3feca4e0649c4b5ea88b1b58e45c620` | Complete bounded source corpus and two fixed native witnesses | no |
+| `integration/uchc/termux_corpus/` | `The-Interdependency/skill-lib` | `4efdbe850a2feed28edb2c1aae6ee5d7720c8083` | Operational discipline source | no |
 | `research/mermaid-gonol/` | `The-Interdependency/stack` | `28d17460c03dd10ad23d61759f37ad4384d55e2b` | Stack development baseline for Mermaid flowchart source and relation research | no |
 | `research/mermaid-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs and exact scalar bearings | no |
 | `research/mermaid-gonol/` | `The-Interdependency/uchc` | `74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e` | English, ordinal and Rust construction and replay for the inverse Mermaid exporter | no |
