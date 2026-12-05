@@ -86,6 +86,41 @@ python research/rust-gonol/qualify_decision.py /path/to/identify_rules.py > /tmp
 cmp /tmp/scorer-decision.json research/rust-gonol/evidence/scorer-decision.json
 ```
 
+## Translate ordered scorer filters
+
+The two collection functions consume validated names and cases. One keeps each
+hypothesis that matches every supplied observation, in input order. The other
+emits every held-out mismatch, ordered by case then candidate, with the case ID,
+hypothesis, prediction and observation. The original scorer counts raw discovery
+observations and supplies each distinct context once to the discovery trace.
+
+With the pinned Python scorer and the forge dependencies above, run from Stack:
+
+```sh
+python -m rust_gonol translate-filters python-to-rust /path/to/identify_rules.py /tmp/filters.rs
+python -m rust_gonol translate-filters rust-to-python /tmp/filters.rs /tmp/filters.py
+python research/rust-gonol/qualify_filters.py /path/to/identify_rules.py > /tmp/scorer-filters.json
+cmp /tmp/scorer-filters.json research/rust-gonol/evidence/scorer-filters.json
+```
+
+The forward command extracts the helper and the validation comprehension. The
+reverse command parses both Rust functions from the supplied file. Both commands
+replay the physical Rust source before writing a fresh output file. The Rust
+functions use a caller-provided `Case` with string `id` and `observed` fields and
+a prediction map keyed by hypothesis. Names, IDs, observations and predictions
+must contain Unicode scalar values. Python can accept a JSON string containing
+an escaped lone surrogate even as a surviving hypothesis. Its transfer into
+Rust's UTF-8 `String` is refused. The [native witness](fixtures/filter_witness.rs)
+supplies this type. The reverse module exports `_survivors` and `failures` for
+Python callers with validated dictionaries. Module setup, study validation,
+context deduplication, and process I/O remain responsibilities of the caller.
+
+The [qualification receipt](evidence/scorer-filters.json) records 132 matching
+studies across the original Python scorer, the compiled replayed Rust, and the
+Python functions recovered from Rust. Two Python edits and two Rust edits
+exercise the comparison. Transposing the counterexample loops preserves the
+counts and every record but changes their order in nine studies.
+
 ## Qualification
 
 Run the focused tests in the environment above with a Rust compiler supporting edition 2021:
