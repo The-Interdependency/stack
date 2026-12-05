@@ -42,6 +42,7 @@ stack/
 │   ├── cpp-gonol/           # C++23 physical source, ordinal blocks and local integer bindings
 │   ├── java-gonol/          # Java source, Unicode escape translation and local integer bindings
 │   ├── c-gonol/             # C17 UTF-8 source, trigraphs, splices and local integer bindings
+│   ├── mermaid-gonol/       # Mermaid flowchart source and explicit relations
 │   ├── rust-gonol/          # Rust 2021 UTF-8 source, local bindings and ordinal frames
 │   ├── python-gonol/        # Python 3.12 source affixiation from characters upward
 │   ├── edcm/                # current EDCM measurement research + BASE.json
@@ -106,6 +107,8 @@ not define the construction.
 [Java SE 21 source construction](research/java-gonol/README.md) preserves physical UTF-8 bytes and maps translated UTF-16 units back to their source spans. Its optional integer-method profile tracks declarations, reads, writes and ordinal frames. The forge qualifies recovery against the pinned Termux source.
 
 [C17 source construction](research/c-gonol/README.md) preserves UTF-8 bytes across trigraph replacement and line splicing. The scoped integer profile retains local bindings and ordinal frames. Native compiler checks and the pinned Termux C corpus qualify the forge.
+
+[Mermaid flowchart candidate](research/mermaid-gonol/README.md) preserves exact source and explicit directed, nested and reciprocal relationships.
 
 [Rust 2021 source construction](research/rust-gonol/README.md) preserves physical UTF-8 source and resolves scoped integer bindings through native ordinal frames. The forge qualifies source recovery and terminal-width behavior against the pinned unicode-width crate.
 

@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `79129f314324d8872284793424fc1bc8370d2815e8d502312086061829300553`
+Work-graph SHA-256: `b4f28acc34bd12f8ed57f6baf5748ecd4b4909a21f9e18b08e9ee83f9acb7663`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -89,6 +89,8 @@ release identity.
 | `research/c-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
 | `research/c-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for C token and function frames | no |
 | `research/c-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux C source corpus and fixed native behavior qualification | no |
+| `research/mermaid-gonol/` | `The-Interdependency/stack` | `28d17460c03dd10ad23d61759f37ad4384d55e2b` | Stack development baseline for Mermaid flowchart source and relation research | no |
+| `research/mermaid-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs and exact scalar bearings | no |
 | `research/rust-gonol/` | `The-Interdependency/stack` | `a5967d32acf7ecd3ec8e3151846226a473fec450` | Stack development baseline for Rust source construction and qualification | no |
 | `research/rust-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
 | `research/rust-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for Rust token and function frames | no |
