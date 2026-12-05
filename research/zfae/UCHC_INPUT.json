@@ -2,19 +2,20 @@
   "schema": "stack.zfae.uchc-input",
   "version": "1.0.0",
   "package": "uchc",
-  "package_version": "0.2.0a3",
+  "package_version": "0.2.0a11",
   "source_repository": "The-Interdependency/uchc",
-  "source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
-  "wheel": "uchc-0.2.0a3-py3-none-any.whl",
-  "wheel_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
-  "source_date_epoch": 1795544564,
+  "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+  "wheel": "uchc-0.2.0a11-py3-none-any.whl",
+  "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
+  "source_date_epoch": 1796462385,
   "database_sha256": "af609bbba504f95e349f3c1a30aa42923acc8e48c1e67bb481521dbf7e49162b",
   "logical_receipt": "12277b4959c0c72b7af12097b8a77bf91866bbf669e7f4ac07b6a5f1426ebb57",
-  "status": "Released UCHC wheel with the verified complete English input corpus.",
+  "status": "Published a11 wheel selected; complete corpus identities retained; installed-consumer CI enforces acceptance.",
   "authority_transfer": false,
   "neural_readiness": "not established",
   "hmmm": [
     "PTCNA remains subject to its UCNS neural-audit gate; no propagation, learning or readout inferred"
   ],
-  "release_url": "https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a3"
+  "release_url": "https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a11",
+  "release_selection": "integration/uchc/current-release.json"
 }

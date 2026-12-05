@@ -113,9 +113,9 @@
   "input_release": {
     "lock": "UCHC_INPUT.json",
     "source_repository": "The-Interdependency/uchc",
-    "source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
-    "wheel_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+    "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+    "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
     "authority_transfer": false,
-    "standing": "Released English input contract, verified against the complete corpus."
+    "standing": "Published a11 English input contract; installed complete-corpus acceptance is enforced by uchc-input.yml."
   }
 }

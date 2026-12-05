@@ -1,0 +1,104 @@
+{
+  "authority_transfer": false,
+  "consumer_acceptance": {
+    "policy": "Require the declared installed-consumer gates at the consumer PR and main commits; this producer/public-download evidence does not substitute for them.",
+    "workflows": [
+      ".github/workflows/uchc-halving.yml",
+      ".github/workflows/uchc-input.yml",
+      ".github/workflows/ahbg-uchc-structural.yml",
+      ".github/workflows/python-gonol.yml",
+      ".github/workflows/cpp-gonol.yml",
+      ".github/workflows/uchc-termux.yml"
+    ]
+  },
+  "frozen_qualification": {
+    "complete_wheel_sdist_payload_equal": true,
+    "files": 208,
+    "mode": "frozen-a11",
+    "native_witnesses": "Java width and C/JNI original and planted-defect witnesses passed",
+    "observations_sha256": "c2059035fb72d80e47fbed85d275d23300e278630ae01c6a901201fcece0ceb7",
+    "prepublication_artifact_id": 15934674919,
+    "prepublication_artifact_sha256": "2e7df548dfed0205030102404c7f6a7ba80f1ca79e102e5a6d97b4843a9be697",
+    "prepublication_run": 47525931006,
+    "published_receipts": {
+      "sdist": {
+        "sha256": "9ac443f66c298f9596c44fc4ef90412eadb6bf5f94646d6682c01fa411ecfb82",
+        "url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-v0.2.0a11-sdist-termux.json"
+      },
+      "wheel": {
+        "sha256": "7daf8226f7d5700bf8613f67065bb16a0ea33db070ace73421884f55e1e3bc81",
+        "url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-v0.2.0a11-wheel-termux.json"
+      }
+    },
+    "published_receipts_equal_prepublication_receipts": true,
+    "qualification_sha256": "f3a0af01c9fcf6b341bee2b36f41389049a36eeaf9a5c81802abf1f99d15541f",
+    "recovered_bytes": 2200287,
+    "scope": "physical-and-fixed-native",
+    "source_bytes": 2200287,
+    "tests": {
+      "pubskill": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 28
+      },
+      "sdist": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 298
+      },
+      "wheel": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 298
+      }
+    }
+  },
+  "hmmm": [
+    "Whole-domain English, Python and Hilbert graduation retains its remaining scoped migration and authority-transition gates.",
+    "The 208-file physical recovery and two fixed native witnesses do not establish whole-application or native C++ behavior."
+  ],
+  "publication_workflow": {
+    "head_sha": "5c55905965baf0c9be181d72a81db06ff359290f",
+    "publication_result": "success",
+    "run_id": 47527524649,
+    "same_head_prerequisites": "all required and observed applicable workflows succeeded",
+    "url": "https://github.com/The-Interdependency/uchc/actions/runs/47527524649",
+    "workflow": ".github/workflows/release-uchc-v0.2.0a11.yml"
+  },
+  "release": {
+    "asset_count": 8,
+    "draft": false,
+    "id": 470375638,
+    "prerelease": true,
+    "published_at": "2026-12-05T14:11:26Z",
+    "repository": "The-Interdependency/uchc",
+    "tag": "uchc-v0.2.0a11",
+    "tag_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+    "url": "https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a11"
+  },
+  "retrieval": {
+    "archives": [
+      {
+        "filename": "uchc-0.2.0a11-py3-none-any.whl",
+        "kind": "wheel",
+        "sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
+        "size_bytes": 259412,
+        "url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-0.2.0a11-py3-none-any.whl"
+      },
+      {
+        "filename": "uchc-0.2.0a11.tar.gz",
+        "kind": "sdist",
+        "sha256": "ddd72f559e9b0a2251330dab2918e57140397677592770b24d7f223f3bff0eb5",
+        "size_bytes": 607713,
+        "url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-0.2.0a11.tar.gz"
+      }
+    ],
+    "identity_check": "Downloaded archive SHA-256 and size independently rechecked; equal to the original selected CI archive identities.",
+    "method": "Anonymous HTTPS downloads from both public release URLs"
+  },
+  "schema": "stack.uchc.public-archive-verification/1",
+  "scope": "Public original archive identity and producer frozen-mode qualification; ongoing Stack installed-consumer acceptance remains enforced by its named workflows."
+}

@@ -78,6 +78,9 @@ Install the [hash-locked UCHC wheel](integration/uchc/README.md#ordinal-radius-h
 to build Unicode-bearing disc stacks with ordinal placement and full additive
 vectors. Stack owns the 16 b rad encoding
 experiment and its corpus in `research/english-gonol/`.
+The [current a11 selection](integration/uchc/current-release.json) tracks exact
+published bytes and the required installed-consumer CI gates; whole-domain
+graduation stays separate.
 
 ### Read canon
 
@@ -110,9 +113,10 @@ not define the construction.
 
 The [current Termux aggregate](integration/uchc/termux_corpus/README.md) checks
 all 208 Java/C/C++ files at the current pinned tree through separately installed
-UCHC wheel and source archives. It retains the fixed Java-width and C/JNI
-negative controls, distinguishes immutable a11 archives from rebuilt source
-candidates, and leaves whole-app and native C++ behavior outside its claim.
+original UCHC a11 wheel and source archives from the public release. Its frozen
+archive checks retain the fixed Java-width and C/JNI negative controls. The
+source-candidate bootstrap receipts retain their original scope; whole-app and
+native C++ behavior remain outside the aggregate's claim.
 
 [Mermaid flowchart candidate](research/mermaid-gonol/README.md) preserves exact source and explicit directed, nested and reciprocal relationships.
 

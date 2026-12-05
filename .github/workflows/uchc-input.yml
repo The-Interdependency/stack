@@ -58,6 +58,7 @@ jobs:
           .clean/bin/python -m pip download --no-deps --require-hashes \
             -r stack/integration/uchc/halving-requirements.txt -d evidence/dist
           .clean/bin/python -m pip install --no-index --no-deps evidence/dist/*.whl
+          .clean/bin/python -I stack/integration/uchc/verify_release.py evidence/dist/*.whl > evidence/release-selection.json
       - name: Build the complete corpus through the installed release
         shell: bash
         run: |

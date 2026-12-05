@@ -1,0 +1,240 @@
+{
+  "authority_transfer": false,
+  "base_commit": "b9c33bad997f0a9cbff762dc07ff044d7faae33b",
+  "environment": {
+    "AHBG_SKILL_CATALOG": "PINNED_SKILL_CATALOG",
+    "AHBG_SKILL_UCNS_SOURCE": "PINNED_HALVING_UCNS",
+    "PYTHONPATH": ".:libs/ucns/src",
+    "UCHC_HALVING_UCNS_ROOT": "PINNED_HALVING_UCNS",
+    "python": "clean venv with the exact local a11 wheel, pytest8.3.5 and UCNS halving producer installed"
+  },
+  "halving_replay": {
+    "closed_word_radii": [
+      "3/4",
+      "3/2"
+    ],
+    "epicycle_vectors": {
+      "additive_resultant": [
+        {
+          "coefficient": [
+            6,
+            1
+          ],
+          "direction": {
+            "turn": [
+              33,
+              557056
+            ],
+            "unit_endpoints": []
+          }
+        },
+        {
+          "coefficient": [
+            12,
+            1
+          ],
+          "direction": {
+            "turn": [
+              19,
+              278528
+            ],
+            "unit_endpoints": []
+          }
+        },
+        {
+          "coefficient": [
+            6,
+            1
+          ],
+          "direction": {
+            "turn": [
+              5,
+              65536
+            ],
+            "unit_endpoints": []
+          }
+        }
+      ],
+      "placement_endpoint": [
+        {
+          "coefficient": [
+            3,
+            4
+          ],
+          "direction": {
+            "turn": [
+              0,
+              1
+            ],
+            "unit_endpoints": [
+              [
+                "a7c2c1559e7e2033db5244d736cc66eb14cef0594d58b6200fb7d9ccaa122404",
+                1
+              ]
+            ]
+          }
+        },
+        {
+          "coefficient": [
+            3,
+            2
+          ],
+          "direction": {
+            "turn": [
+              0,
+              1
+            ],
+            "unit_endpoints": [
+              [
+                "a7c2c1559e7e2033db5244d736cc66eb14cef0594d58b6200fb7d9ccaa122404",
+                2
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "glyph_radii": [
+      "1/16",
+      "1/8",
+      "1/4",
+      "1/2"
+    ],
+    "profile": "uchc.ordinal-halving/1",
+    "sentence_receipt": "243287f8c83a248aa7901ac38003514d7a0c6d6bbf7b0dfe1eae0ce12d69dfc1",
+    "source": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-0.2.0a11-py3-none-any.whl",
+    "stack_A_hex": "00000041",
+    "stack_bit_radius": 16,
+    "version": "0.2.0a11",
+    "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
+    "word_receipt": "a7c2c1559e7e2033db5244d736cc66eb14cef0594d58b6200fb7d9ccaa122404"
+  },
+  "hmmm": [
+    "This local receipt does not establish public artifact availability or complete corpus acceptance.",
+    "Whole-domain English/Python/Hilbert graduation remains unchanged."
+  ],
+  "installed_artifact": {
+    "authority_transfer": false,
+    "complete_corpus_acceptance": "separate required gates",
+    "imports": {
+      "cpp_gonol": "60cc678975983ad10bdad03091e6ffe9b259783a4a983b4c26725abb891aea4e",
+      "english_gonol.inference_input": "455df28ca61d9f69c230ffaac2c96f8843e6c1e31582274b9989fb3c053b4774",
+      "english_gonol.structural_query": "3a97e971825468347ab76a44a3203ed0ce706ca0293836ffd4cc0d223d2987be",
+      "python_gonol": "0d2e84ce0e2c1c13c160a0681d0d8952e17e4cc8785efc91cf9e7d1beacf6ce8",
+      "uchc_halving": "5a94aeed84bb67189a89a8ee12bff97f5e64dbbf4c8f5c89e5125c587b0c5961"
+    },
+    "package_version": "0.2.0a11",
+    "public_retrieval": "not established by local archive verification",
+    "scope": "active selection, installed wheel identity and import origins",
+    "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+    "verified_files": 101,
+    "verified_payloads": 88,
+    "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6"
+  },
+  "installation_path": {
+    "positive": "A separate clean venv installed the exact wheel by its direct local path. The isolated verifier passed with 101 RECORD files and 88 wheel payloads; no UCNS or PyYAML package was installed in this identity-only environment.",
+    "refusal": "A version-only install with --no-index --find-links and the hash-locked Python requirement produced no direct_url.json. The verifier refused it with InputArtifactError; Python and C++ workflows therefore install the previously hash-checked wheel by direct path.",
+    "status": "PASS"
+  },
+  "instrument_sha256": {
+    "integration/uchc/tests/test_release_selection.py": "ee792436e314f97dcfd82b5fdcf055204a6c0c8663a18be31d4d93d0bf8e016b",
+    "integration/uchc/verify_halving.py": "da955d642a30080675e5c0d95d5a5ed48a1450c4283e10063dc5ce014ad19f0f",
+    "integration/uchc/verify_release.py": "f7c571f0b7e5b12fe270d5099b3946129848d27181a2151f24911dee853663b4",
+    "research/cpp-gonol/tests/test_cpp_gonol.py": "adaad0be538679cd665e278a1f8e0d3f4ae79747750bb877b7b36ea30d0f5e29",
+    "research/python-gonol/tests/test_construct.py": "6c9289aea15ae878b9442afae66a120583bd83efda95d6453b4f8234c4252ff7",
+    "research/zfae/uchc_input.py": "5ea6899912d0bbb726512ab26e9c4f4e937b0187e65ccb272dd321e3903fa10b"
+  },
+  "not_run": [
+    {
+      "gate": "public a11 wheel download",
+      "reason": "Publication and public reconsumption are pending; candidate archive was obtained from accepted producer CI."
+    },
+    {
+      "gate": "complete English input and structural installed-corpus CI",
+      "reason": "Exact OEWN/UCNS corpus sources and pinned Python3.12.14/SQLite3.45.1 build environment are not present in this local consumer environment."
+    },
+    {
+      "gate": "complete C++ fmt corpus and Unicode sweep",
+      "reason": "Existing hosted gate retains both exhaustive checks; full fmt checkout is not present locally."
+    }
+  ],
+  "preservation": {
+    "base_commit": "b9c33bad997f0a9cbff762dc07ff044d7faae33b",
+    "edcm": "research/edcm/ and edcm-python-contracts.yml unchanged",
+    "english_migration": "All prior fields unchanged; active_consumer_release appended.",
+    "status": "PASS",
+    "unchanged_files": {
+      "docs/evidence/python-gonol-unicode-v3/comparison.json": "49412740bc118c101e82afa73212fe1eda7aef9c502e342652674d95617ec070",
+      "integration/uchc/epicycle-release.json": "17f31b399e1ddd6c6ed42eaa7b6c119f42d261b739e49fc82adab38ee0f4047c",
+      "integration/uchc/skill_resolver/comparison.json": "3a9522fc751807abd5c256a6e8d4073bca00b4ddc8dd8de916b668725dd66ab0",
+      "research/cpp-gonol/evidence/fmt-11.2.0.json": "84946d315b4db3cbb2c4c929adbd8a9baef62a3d38e4cf7fd97a2aaaec5051bf",
+      "research/cpp-gonol/evidence/unicode.json": "99772b435d47570bc8256b35f253d3705f79c6bb7cc690c5b770907d1f7654eb"
+    }
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "sqlite": "3.53.1"
+  },
+  "schema": "stack.uchc.consumer-compatibility/1",
+  "selected": {
+    "package_version": "0.2.0a11",
+    "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+    "source_repository": "The-Interdependency/uchc",
+    "wheel": "uchc-0.2.0a11-py3-none-any.whl",
+    "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6"
+  },
+  "skill_acceptance": {
+    "byte_identical_to": "integration/uchc/skill_resolver/comparison.json",
+    "command": "python -m integration.uchc.skill_resolver.acceptance PINNED_SKILL_CATALOG PINNED_HALVING_UCNS",
+    "sha256": "3a9522fc751807abd5c256a6e8d4073bca00b4ddc8dd8de916b668725dd66ab0",
+    "status": "PASS"
+  },
+  "sources": {
+    "encoding_ucns": "300877066436a03d046b8951772c1e2aed2c5166",
+    "halving_ucns": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+    "python_ucns": "ee8addc0af36f02b64b42cb355734cb72a126ea5",
+    "skill_catalog": "0375a146a05cd61bb924290c5427752a2c0ded67"
+  },
+  "stack_consistency": {
+    "repositories": 7,
+    "research_participants": 107,
+    "status": "PASS"
+  },
+  "tests": [
+    {
+      "command": "python -I -m unittest discover -s integration/uchc/tests -p test_release_selection.py -v",
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 2
+    },
+    {
+      "command": "UCNS_SOURCE_ROOT=PINNED_PYTHON_UCNS python -I -m pytest -c /dev/null --noconftest -q research/python-gonol/tests/test_construct.py integration/uchc/tests/test_input.py::test_install_identity_and_mismatch",
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 67
+    },
+    {
+      "command": "UCHC_HALVING_UCNS_ROOT=PINNED_HALVING_UCNS python -I -m unittest discover -s research/cpp-gonol/tests -v",
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 9
+    },
+    {
+      "command": "python -m unittest discover -s integration/uchc/skill_resolver -p 'test_*.py' -v",
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 11
+    },
+    {
+      "command": "python -m unittest discover -s ahbg/integration/tests -p '*skill*.py' -v",
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 14
+    }
+  ]
+}

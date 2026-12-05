@@ -43,21 +43,28 @@ installed archive-origin hash must agree.
 | `uchc-0.2.0a11-py3-none-any.whl` | `d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6` |
 | `uchc-0.2.0a11.tar.gz` | `ddd72f559e9b0a2251330dab2918e57140397677592770b24d7f223f3bff0eb5` |
 
-These exact candidate archives were produced by UCHC CI run `47503681502` at
+These exact archives originated in UCHC CI run `47503681502` at
 source commit `0aa9c7023fdf78632e09af6c253e26957572fe32`, artifact
 `15926265311`. The contract preserves that producer identity, its ZIP digest and
 source manifest digest. Local frozen-mode receipts use those original archives.
-This does not itself assert publication of a GitHub release or PyPI distribution.
+The [public verification record](../evidence/a11-public-download.json) separately
+records publication and anonymous retrieval of both original archives from the
+`uchc-v0.2.0a11` GitHub release.
 
-The dedicated Stack workflow bootstraps the prepublication dependency by building
-fresh wheel/source archives from exact source `0aa9c702...`, requiring its complete
-runtime manifest to equal the frozen a11 runtime manifest, and using explicit
-source-candidate mode. Its freshly built archive hashes are recorded separately;
-they are not asserted equal to the original CI archive hashes. After this gate
-merges, UCHC verifies the original locked archives with full native witnesses
-before publication. The durable Stack consumer then switches to the exact public
-release archives in frozen mode. This order avoids cross-repository artifact
-credentials and expiring-artifact dependencies.
+The maintained Stack workflow downloads both original archives from the public
+`uchc-v0.2.0a11` release, checks their SHA-256 values, installs them separately,
+and requires frozen-mode qualification with both native witnesses. The common
+[release selection](../current-release.json) and this contract must agree on
+the source commit, version and both archive identities. Public download failure
+or a different archive digest stops the workflow before installation.
+
+The prepublication bootstrap built fresh wheel/source archives from exact source
+`0aa9c702...`, required its complete runtime manifest to equal the frozen a11
+manifest, and used explicit source-candidate mode. Those archive hashes and
+receipts retain their recorded meaning. Original-archive verification belongs to
+the release gate; the maintained consumer requires the durable public artifacts.
+The consumer uses no cross-repository Actions artifact credentials or expiring
+artifact download.
 
 Stack owns the aggregate consumer. The Java/C research owners retain their
 unchanged native witness helpers; the consumer hashes those exact helpers before
@@ -85,8 +92,8 @@ qualification; no native C++ behavior or Android application build is claimed.
 
 Use CPython 3.12, a Linux JDK 21 with the `jdk.compiler` module and JNI headers,
 and a host C compiler. Check out Termux and UCNS at the full commits above.
-Download the two locked archives into `/artifacts/uchc`; the dedicated workflow
-shows the exact source-artifact verification. Install each archive separately:
+Download the two locked public archives into `/artifacts/uchc`; the dedicated
+workflow records their URLs and checked hashes. Install each archive separately:
 
 ```sh
 python3.12 -m venv /tmp/termux-wheel-env
@@ -167,10 +174,19 @@ payload equality. The accepted observation digest is
 The rebuilt wheel matches the original wheel hash; the rebuilt source archive
 has its own hash. The receipt remains explicitly source-candidate evidence.
 
-Merge this integration gate before changing UCHC's maintained package workflow
-to consume it at an exact Stack commit. Keep the Java/C historical forge
-receipts as historical fixtures. The new maintained workflow must require the
-full aggregate, both fixed native controls, and wheel/source-archive equality.
+The release gate subsequently qualified both original archives in frozen mode,
+with all 208 files and both native witnesses. Its complete wheel/source-archive
+payloads agree at
+`f3a0af01c9fcf6b341bee2b36f41389049a36eeaf9a5c81802abf1f99d15541f`;
+the observation digest agrees with the source-candidate result above. The public
+verification record links the two published frozen receipts and their exact
+hashes. The maintained consumer repeats this scope on the public downloads.
+
+The bootstrap gate precedes UCHC's adoption of an exact merged Stack qualifier.
+Publication verifies the original archives, and the maintained Stack consumer
+requires those public archives. Java/C historical forge receipts remain tied to
+their original fixtures. The public consumer requires the full aggregate, both
+fixed native controls, and complete wheel/source-archive payload equality.
 
 To roll back, revert this directory, its integration README link and dedicated
 workflow together, then restore downstream gate pins coherently. Preserve
@@ -181,7 +197,8 @@ receipts as evidence of the source identities they actually measured.
 The local JDK omits `include/jni.h` and `include/linux/jni_md.h`; its unchanged
 diagnostic receipts retain that limitation. The hosted full-JDK source-candidate
 gate has passed both native witnesses. Original-archive full native verification
-in frozen mode and the durable public release download remain ordered release
-prerequisites; neither is inferred from a rebuilt source candidate.
+and exact public download are enforced by the release and maintained consumer
+gates; neither is inferred from a rebuilt source candidate. Consult the current
+release selection for publication evidence and required consumer workflows.
 Exact recovery is not whole-program execution, a measured
 compression advantage, arbitrary-language semantic interpretation, or encryption.
