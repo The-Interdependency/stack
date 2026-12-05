@@ -1,0 +1,33 @@
+{
+  "cases": 256,
+  "distinct_python_results": 6,
+  "exact_agreements": 256,
+  "failures": [],
+  "grid": {
+    "ordered_counts": [
+      "hypotheses",
+      "candidates",
+      "remaining",
+      "validation"
+    ],
+    "values_per_count": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "observation_sha256": "bdc305a92bb207a3c3d4ca19844aba16e0e640123c944b80643530ce747ceb38",
+  "profile": "rust-gonol.scorer-decision-differential/1",
+  "python_owner": {
+    "commit": "32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf",
+    "path": "action-calibration/scripts/identify_rules.py",
+    "repository": "The-Interdependency/skill-lib",
+    "sha256": "6a160a7a96a0eb4d94b366a7de596468b57d05cda5060d1d1cd449f1af18f4da"
+  },
+  "python_version": "3.12.16",
+  "rust_source_sha256": "64da038e275a76be491c74dcfa26ebdb6af0a73fb5b1b3dadd3192e91e40f9d4",
+  "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
+  "uchc_rust_decision_receipt": "10d34452d042a043aa03edb0417cd9f8bb5cf6208745d7ac1518db7225047009",
+  "usize_bits": 64
+}

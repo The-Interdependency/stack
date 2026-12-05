@@ -1,10 +1,10 @@
-# ratios: loc_comments=80:10 imports_exports=9:3 calls_definitions=34:5
+# ratios: loc_comments=103:11 imports_exports=11:4 calls_definitions=43:6
 # === CONTRACTS ===
 # id: rust_physical_unicode_replay
 #   given: UTF-8 Rust source bytes and a nonempty source identity
 #   then: ordered native UCNS glyph occurrences reproduce the exact bytes and every declared relation
 # === END CONTRACTS ===
-"""Physical Rust source, its Rust input scalars, and optional u32 function bindings."""
+"""Physical Rust source, its Rust input scalars, and bounded function profiles."""
 from __future__ import annotations
 
 from functools import lru_cache
@@ -16,6 +16,7 @@ from pathlib import Path
 from .translation import translate
 
 PROFILE = "rust-gonol.rust2021-utf8/1"
+DECISION_PROFILE = "rust-gonol.rust2021-decision/1"
 UCNS_COMMIT = "1edfa593ae9d8c9ad394b5462638bcc717f99fbd"
 NATIVE_MODULES = {
     "public_gonol": "2da287ce9691b494fc921d14684a3bf7e0633f3a579ea040e3b6ddbaf0d92f27",
@@ -40,12 +41,20 @@ def _wire(record: dict) -> bytes:
                       ensure_ascii=True, allow_nan=False).encode("ascii")
 
 
-def construct(data: bytes, *, source_id: str, bindings: bool = False) -> dict:
-    """Construct physical Rust source, optionally requiring the u32 function profile."""
+def construct(data: bytes, *, source_id: str, bindings: bool = False,
+              decision: bool = False, usize_bits: int | None = None) -> dict:
+    """Construct physical Rust source, optionally closing one function under its declared profile."""
     if not isinstance(data, bytes) or not isinstance(source_id, str) or not source_id:
         raise ValueError("immutable source bytes and a nonempty source_id are required")
     if type(bindings) is not bool:
         raise ValueError("bindings must be a boolean")
+    if type(decision) is not bool or (decision and bindings):
+        raise ValueError("select one Rust semantic profile")
+    if decision:
+        if type(usize_bits) is not int or usize_bits not in (16, 32, 64):
+            raise ValueError("declare the decision target usize width (16, 32 or 64 bits)")
+    elif usize_bits is not None:
+        raise ValueError("usize_bits requires the decision profile")
     source_id.encode("utf-8")
     text = data.decode("utf-8")
     public, native = _geometry()
@@ -74,6 +83,10 @@ def construct(data: bytes, *, source_id: str, bindings: bool = False) -> dict:
     if bindings:
         from .bindings import u32_function
         record["u32_function"] = u32_function(translation["units"], source_id)
+    if decision:
+        from .decision import build_decision
+        record["profile"] = DECISION_PROFILE
+        record["decision_function"] = build_decision(translation["units"], source_id, usize_bits)
     record["receipt"] = sha256(_wire(record)).hexdigest()
     return record
 
@@ -81,7 +94,7 @@ def construct(data: bytes, *, source_id: str, bindings: bool = False) -> dict:
 def replay(record: dict, *, original: bytes | None = None) -> bytes:
     """Recover from physical diameters and verify the complete construct by rederivation."""
     try:
-        if record["profile"] != PROFILE:
+        if record["profile"] not in (PROFILE, DECISION_PROFILE):
             raise ValueError("unsupported Rust construct profile")
         table = {key: bytes.fromhex(row["utf32be"]) for key, row in record["glyphs"].items()}
         if any(len(value) != 4 for value in table.values()):
@@ -90,7 +103,11 @@ def replay(record: dict, *, original: bytes | None = None) -> bytes:
         data = diameters.decode("utf-32-be").encode("utf-8")
         if original is not None and (not isinstance(original, bytes) or data != original):
             raise ValueError("construct differs from original source bytes")
-        expected = construct(data, source_id=record["source_id"], bindings=record["u32_function"] is not None)
+        decision = record["profile"] == DECISION_PROFILE
+        expected = construct(
+            data, source_id=record["source_id"], bindings=record["u32_function"] is not None,
+            decision=decision, usize_bits=record["decision_function"]["usize_bits"] if decision else None,
+        )
         if _wire(expected) != _wire(record):
             raise ValueError("Rust source construct failed exact replay")
     except (AttributeError, KeyError, TypeError, OverflowError) as exc:
@@ -98,8 +115,17 @@ def replay(record: dict, *, original: bytes | None = None) -> bytes:
     return data
 
 
+def evaluate_decision(record: dict, arguments) -> tuple[str, str]:
+    """Replay the entire record before binding a positional call at its target width."""
+    from .decision import run_decision
+    replay(record)
+    if record["profile"] != DECISION_PROFILE:
+        raise ValueError("evaluation requires a Rust decision construct")
+    return run_decision(record["decision_function"], arguments)
+
+
 def translated_text(record: dict) -> str:
     """Return the verified Rust pre-tokenization character stream."""
     replay(record)
     return "".join(chr(unit[0]) for unit in record["translation"]["units"])
-# ratios: loc_comments=80:10 imports_exports=9:3 calls_definitions=34:5
+# ratios: loc_comments=103:11 imports_exports=11:4 calls_definitions=43:6
