@@ -1,0 +1,55 @@
+{
+  "artifact": {
+    "id": 15934006899,
+    "name": "uchc-termux-current-208-candidate",
+    "size_bytes": 66762,
+    "zip_sha256": "864e443c10857015f306a8ef0943e32687766d002481a1fa6904766b14848f2f"
+  },
+  "candidate_artifacts_manifest_sha256": "375cf221064209c5a0509adc5c78bfb9fe43853fb4f0d6cc4336443f9801e964",
+  "complete_qualification_payload_equal": true,
+  "file_count": 208,
+  "head_sha": "fbfa3ae35b61b10bae1cce24093c09a362a3fafd",
+  "head_tree": "da5193f500b7c3dacab47ee71322e727de7a9e63",
+  "hmmm": [
+    "This accepted hosted gate verified rebuilt source candidates. Original locked archive verification in frozen-a11 mode remains an ordered release prerequisite.",
+    "The local JDK header limitation remains recorded in unchanged local diagnostic receipts; it does not negate the hosted full native result.",
+    "No whole-application or native C++ behavior, compression advantage, or cryptographic security is established."
+  ],
+  "job_id": 145686458449,
+  "job_name": "installed-208-and-fixed-native-witnesses",
+  "native_witnesses_status": "passed",
+  "observations_sha256": "c2059035fb72d80e47fbed85d275d23300e278630ae01c6a901201fcece0ceb7",
+  "qualification_sha256": "32e3ebe6e43687111862fc575c47858a432b288a56bf6dcc52b54f415a8a6131",
+  "receipts": {
+    "sdist": {
+      "archive": {
+        "filename": "uchc-0.2.0a11.tar.gz",
+        "kind": "sdist",
+        "sha256": "3f8f14a34b7a67464c021e3cd3cc58fe105514c35aec60f707971f4486426fab"
+      },
+      "artifact_path": "termux-evidence/sdist.json",
+      "file_sha256": "2c0af41de89bac58bbacefbcdcba1dfbf79aeebb47faf8e82a7a285da72b5733"
+    },
+    "wheel": {
+      "archive": {
+        "filename": "uchc-0.2.0a11-py3-none-any.whl",
+        "kind": "wheel",
+        "sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6"
+      },
+      "artifact_path": "termux-evidence/wheel.json",
+      "committed_path": "integration/uchc/termux_corpus/evidence/ci-candidate-wheel.json",
+      "file_sha256": "dc4e6afe6346d8624aaba44132924ba007acb40b5d2c12027f71d8dc309e07ee"
+    }
+  },
+  "repository": "The-Interdependency/stack",
+  "run_attempt": 1,
+  "run_id": 47524050073,
+  "run_url": "https://github.com/The-Interdependency/stack/actions/runs/47524050073/attempts/1",
+  "schema": "uchc.termux-ci-evidence-provenance/1",
+  "scope": "physical-and-fixed-native",
+  "source_and_recovered_bytes": 2200287,
+  "source_manifest_sha256": "63c6056830c648365e543ec4417b913c0ce937b29dc1431b60a45284390072aa",
+  "status": "passed",
+  "verification_mode": "source-candidate",
+  "workflow": ".github/workflows/uchc-termux.yml"
+}

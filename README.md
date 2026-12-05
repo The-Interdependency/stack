@@ -108,6 +108,12 @@ not define the construction.
 
 [C17 source construction](research/c-gonol/README.md) preserves UTF-8 bytes across trigraph replacement and line splicing. The scoped integer profile retains local bindings and ordinal frames. Native compiler checks and the pinned Termux C corpus qualify the forge.
 
+The [current Termux aggregate](integration/uchc/termux_corpus/README.md) checks
+all 208 Java/C/C++ files at the current pinned tree through separately installed
+UCHC wheel and source archives. It retains the fixed Java-width and C/JNI
+negative controls, distinguishes immutable a11 archives from rebuilt source
+candidates, and leaves whole-app and native C++ behavior outside its claim.
+
 [Mermaid flowchart candidate](research/mermaid-gonol/README.md) preserves exact source and explicit directed, nested and reciprocal relationships.
 
 [Rust 2021 source construction](research/rust-gonol/README.md) preserves physical UTF-8 source and resolves scoped integer bindings through native ordinal frames. The forge qualifies source recovery and terminal-width behavior against the pinned unicode-width crate.
