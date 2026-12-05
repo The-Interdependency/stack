@@ -1,10 +1,10 @@
 name: EDCM epicycle projection
 on:
   pull_request:
-    paths: ['research/edcm/**', 'stack-manifest.json', 'integration/uchc/halving-requirements.txt', '.github/workflows/edcm-epicycle-projection.yml']
+    paths: ['research/edcm/**', 'stack-manifest.json', '.github/workflows/edcm-epicycle-projection.yml']
   push:
     branches: [main]
-    paths: ['research/edcm/**', 'stack-manifest.json', 'integration/uchc/halving-requirements.txt', '.github/workflows/edcm-epicycle-projection.yml']
+    paths: ['research/edcm/**', 'stack-manifest.json', '.github/workflows/edcm-epicycle-projection.yml']
 permissions:
   contents: read
 jobs:
@@ -22,7 +22,7 @@ jobs:
           python-version: '3.12.14'
       - name: Install exact public producers
         run: |
-          python -m pip download --require-hashes --no-deps -r integration/uchc/halving-requirements.txt -d "$RUNNER_TEMP/edcm-wheel"
+          python -m pip download --require-hashes --no-deps -r research/edcm/uchc-requirements.txt -d "$RUNNER_TEMP/edcm-wheel"
           python -m pip install --no-deps -r research/edcm/requirements.txt "$RUNNER_TEMP"/edcm-wheel/*.whl
           python -m pip install pytest==8.3.5
           python -m pip check

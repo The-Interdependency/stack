@@ -33,13 +33,16 @@ The [summary](evidence/epicycle-projection-v1-summary.json) and [complete compre
 
 ## Run and reuse
 
+The local UCHC requirement preserves the exact released producer in the frozen
+protocol. Current Stack consumers select their release separately.
+
 From the Stack root, use a fresh Python 3.12.14 environment:
 
 ```sh
 python3.12 -m venv /tmp/edcm-epicycle
 . /tmp/edcm-epicycle/bin/activate
 python -m pip download --no-deps --require-hashes \
-  -r integration/uchc/halving-requirements.txt -d /tmp/edcm-wheel
+  -r research/edcm/uchc-requirements.txt -d /tmp/edcm-wheel
 python -m pip install --no-deps -r research/edcm/requirements.txt /tmp/edcm-wheel/*.whl
 python -m pip install pytest==8.3.5
 python -m pip check

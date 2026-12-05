@@ -65,6 +65,20 @@ a11 manifest, and requires both fixed native witnesses. UCHC then uses the merge
 gate on its original archives before publication; Stack finally consumes durable
 public release assets. No cross-repository CI artifact credential is introduced.
 
+The dedicated hosted source-candidate gate subsequently passed in run
+`47524050073`, attempt 1, at reviewed head
+`fbfa3ae35b61b10bae1cce24093c09a362a3fafd`. Its complete native candidate receipt
+and artifact provenance are retained in `evidence/ci-candidate-wheel.json` and
+`evidence/ci-provenance.json`. Both rebuilt distributions reproduced all 208 files
+and both fixed native witnesses with identical complete qualification payloads.
+Original locked archive verification in frozen mode remains a release gate.
+
+Adding the five participant rows changes the root manifest source identity used
+by the unchanged digital-metrics instrument. Its fresh generated and replayed
+receipt is `native-mobius-v0-stack-802dfd4f.json`; only the manifest input hash and
+derived receipt hash differ from the preceding active receipt. Historical
+receipts remain intact. No metric instrument or language implementation changed.
+
 Replay the README's two isolated commands with `--java-witness-only` for the
 preserved local scope, or `--native-witnesses` for the required full gate. Local
 compressed receipts and their identities are in `evidence/local-summary.json`.
@@ -75,6 +89,8 @@ passes with work-graph digest
 
 ## hmmm
 
-Full C/JNI native evidence is pending a JDK with the declared headers. Physical
-recovery and two small native witnesses cannot establish whole-app behavior,
-arbitrary Java/C/C++ semantics, compression advantage, or cryptographic security.
+Hosted source-candidate C/JNI evidence has passed; original locked archive full
+native verification and public release consumption remain ordered prerequisites.
+Physical recovery and two small native witnesses cannot establish whole-app
+behavior, arbitrary Java/C/C++ semantics, compression advantage, or cryptographic
+security.

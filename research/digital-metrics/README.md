@@ -147,7 +147,7 @@ Replay the repaired implementation's attested receipt byte-for-byte. The [Unicod
 ```bash
 PYTHONDONTWRITEBYTECODE=1 \
 python3 research/digital-metrics/verify_receipt_cli.py \
-  research/digital-metrics/receipts/native-mobius-v0-stack-1021d46e.json \
+  research/digital-metrics/receipts/native-mobius-v0-stack-802dfd4f.json \
   --metapat-root /path/to/exact/metapat \
   --ucns-root /path/to/exact/ucns \
   --edcm-root /path/to/exact/edcm
@@ -158,6 +158,11 @@ incomplete metric record; this validates only the fail-closed prerequisite and
 does not invoke an EDCM measurement. It fails before importing producer code
 when a supplied root is not the repository's resolved Git top level, or when a
 required producer checkout has the wrong commit or any tracked changes.
+
+The active `802dfd4f` receipt follows the current Termux integration's five new
+Stack participant rows. Its generator, verifier, definitions, observations,
+bindings and producer identities are unchanged; only the root manifest input
+hash and derived receipt hash differ from `1021d46e`. Both receipts are retained.
 
 The METAPAT import is isolated from the ambient module cache, its resolved file
 must be inside the verified checkout at the expected path, and the prior cache

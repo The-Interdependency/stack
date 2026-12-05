@@ -157,6 +157,16 @@ Java diagnostic runs include physical recovery of the exact 208-file source tree
 Full C/JNI evidence is separate and requires the dedicated
 `.github/workflows/uchc-termux.yml` run with complete JDK headers.
 
+The hosted source-candidate gate passed at Stack head
+`fbfa3ae35b61b10bae1cce24093c09a362a3fafd`, run `47524050073`, attempt 1.
+`evidence/ci-candidate-wheel.json` retains its complete 208-file and both native
+witness results. `evidence/ci-provenance.json` binds the exact run, job, artifact,
+ZIP and both archive/receipt identities, and records complete wheel/source-archive
+payload equality. The accepted observation digest is
+`c2059035fb72d80e47fbed85d275d23300e278630ae01c6a901201fcece0ceb7`.
+The rebuilt wheel matches the original wheel hash; the rebuilt source archive
+has its own hash. The receipt remains explicitly source-candidate evidence.
+
 Merge this integration gate before changing UCHC's maintained package workflow
 to consume it at an exact Stack commit. Keep the Java/C historical forge
 receipts as historical fixtures. The new maintained workflow must require the
@@ -168,9 +178,10 @@ receipts as evidence of the source identities they actually measured.
 
 ## hmmm
 
-The local JDK omits `include/jni.h` and `include/linux/jni_md.h`; its C/JNI result
-is unresolved until the dedicated full-JDK CI gate passes. Original-archive
-full native verification and the durable public release download remain ordered
-release prerequisites; neither is inferred from a rebuilt source candidate.
+The local JDK omits `include/jni.h` and `include/linux/jni_md.h`; its unchanged
+diagnostic receipts retain that limitation. The hosted full-JDK source-candidate
+gate has passed both native witnesses. Original-archive full native verification
+in frozen mode and the durable public release download remain ordered release
+prerequisites; neither is inferred from a rebuilt source candidate.
 Exact recovery is not whole-program execution, a measured
 compression advantage, arbitrary-language semantic interpretation, or encryption.
