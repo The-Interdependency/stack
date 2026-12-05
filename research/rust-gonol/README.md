@@ -1,4 +1,4 @@
-# Rust 2021 source and unsigned functions
+# Rust 2021 source, unsigned functions and typed decisions
 
 This forge constructs UTF-8 Rust source with native UCNS glyphs and recovers the precise bytes, including every original line ending. Each physical Unicode scalar indexes its UCNS receipt, UTF-32BE bytes and exact SPACE-relative bearing. The record retains occurrence order and multiplicity. The [base record](BASE.json) identifies the native dependencies and qualification corpus.
 
@@ -31,6 +31,60 @@ pub fn value() -> u32 {
 Build with `--bindings`. The result `u32_function.return_value` is **1**. The inner declaration reads the outer value during initialization. The assignment after the block updates the outer binding. Each read records its declaration and reaching write, both addressed by token occurrence. Native ordinal frames close tokens, statements, blocks and the function in order.
 
 The profile accepts one optionally public, parameterless library function returning `u32`. Initialized local declarations require an explicit `: u32` type. `mut` enables reassignment. Names may shadow within the same block or a nested block. Unqualified binding patterns respect the four standard prelude variants. The admitted expression forms are ASCII decimal literals with optional `u32` suffix, local reads and chains of `wrapping_add` on a typed receiver with one atomic argument per call. A final expression supplies the result. Inner blocks have unit value. Names use an ASCII subset. Whitespace and ordinary comments, including nested block comments, can separate tokens. [Rust scopes](https://doc.rust-lang.org/reference/names/scopes.html) and [unsigned wrapping addition](https://doc.rust-lang.org/std/primitive.u32.html#method.wrapping_add).
+
+## Evaluate a typed decision
+
+The [scorer fixture](fixtures/scorer_decision.rs) returns a status and reason given
+four counts in order: hypotheses, discovery survivors, validation survivors and
+validation cases. From the Stack root, with the dependencies installed as in the
+Rust workflow, build a record for a 64-bit target and call it twice:
+
+```sh
+python -m rust_gonol build research/rust-gonol/fixtures/scorer_decision.rs /tmp/scorer.json --decision --usize-bits 64
+python -m rust_gonol evaluate /tmp/scorer.json 2 1 1 1
+python -m rust_gonol evaluate /tmp/scorer.json 2 1 0 1
+```
+
+The first call returns `["IDENTIFIED", "One discovery candidate matched all held-out observations."]`.
+The second returns `["FALSIFIED", "Validation contradicted every discovery survivor."]`.
+Both calls verify the entire saved record before binding their arguments.
+
+The opt-in decision profile admits one Rust 2021 function with named, positional
+`usize` parameters and an `if` / `else if` / terminal `else` expression. Each
+guard reads one declared parameter, compares it with an unsigned decimal literal
+using `==` or `>`, and each arm returns two ordered `&'static str` literals. The
+literal profile accepts plain printable ASCII without escapes. The caller declares
+the target width (16, 32 or 64 bits). Invalid calls, unsupported syntax anywhere
+in the function, undeclared reads and out-of-range literals produce errors.
+
+The physical layer preserves the original bytes. Ordinal frames close tokens,
+parameters, signature, guards, tuples, arms and the function. Read edges refer
+to token-addressed declarations. The original source, signatures and emitted
+result order can therefore be checked independently.
+
+The [native tests](tests/test_decision_witness.py) exercise all six outcomes,
+overlapping guards, maximum host-width input, parameter renaming and compiler
+agreement on four source defects. The separate
+[API tests](tests/test_decision.py) exercise refusal, replay, CLI calls and
+compatibility with historical receipts. The fixture's exact bytes have SHA-256
+`64da038e275a76be491c74dcfa26ebdb6af0a73fb5b1b3dadd3192e91e40f9d4`.
+Its [Python source owner](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/action-calibration/scripts/identify_rules.py)
+defines the six status decisions. This qualification covers the classification
+function. Study loading, collection traversal and process effects remain separate
+operations in the complete scorer.
+
+The [three-way qualification](qualify_decision.py) compares the exact status and
+reason from the original CPython decision, the interpreter, and the recovered
+function compiled by Rust. It evaluates each of the four counts from zero through
+three, including combinations that never arise in a well-formed study. The
+[receipt](evidence/scorer-decision.json) records 256 agreements and six distinct
+results. Replay with CPython 3.12.16, rustc 1.85.0 on 64-bit Linux and the pinned
+scorer from skill-lib:
+
+```sh
+python research/rust-gonol/qualify_decision.py /path/to/identify_rules.py > /tmp/scorer-decision.json
+cmp /tmp/scorer-decision.json research/rust-gonol/evidence/scorer-decision.json
+```
 
 ## Qualification
 

@@ -45,6 +45,14 @@ jobs:
           ref: 79eab0d9fc2060783b43046f9611648dcd35172f
           path: _corpus
           persist-credentials: false
+      - name: Check out the independent Python scorer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/skill-lib
+          ref: 32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf
+          path: _scorer
+          sparse-checkout: action-calibration/scripts
+          persist-credentials: false
       - name: Install pinned UCNS and select the forge implementation
         run: |
           python -m pip install --no-deps ./_ucns
@@ -59,6 +67,10 @@ jobs:
           if not result.testsRun or result.skipped or not result.wasSuccessful():
               raise SystemExit(1)
           PY
+      - name: Compare the complete scorer decision count grid
+        run: |
+          python research/rust-gonol/qualify_decision.py _scorer/action-calibration/scripts/identify_rules.py > "$RUNNER_TEMP/scorer-decision.json"
+          cmp "$RUNNER_TEMP/scorer-decision.json" research/rust-gonol/evidence/scorer-decision.json
       - name: Validate source recovery, native behavior and the negative control
         run: |
           python research/rust-gonol/qualify.py _corpus > "$RUNNER_TEMP/unicode-width.json"
