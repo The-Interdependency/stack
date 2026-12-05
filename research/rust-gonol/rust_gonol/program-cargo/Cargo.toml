@@ -1,0 +1,13 @@
+[package]
+name = "rust-gonol-scorer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "rust-gonol-scorer"
+path = "main.rs"
+
+[dependencies]
+serde = "=1.0.229"
+serde_json = "=1.0.154"

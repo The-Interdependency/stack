@@ -75,6 +75,10 @@ jobs:
         run: |
           python research/rust-gonol/qualify_filters.py _scorer/action-calibration/scripts/identify_rules.py > "$RUNNER_TEMP/scorer-filters.json"
           cmp "$RUNNER_TEMP/scorer-filters.json" research/rust-gonol/evidence/scorer-filters.json
+      - name: Qualify independently executable scorer programs in both directions
+        run: |
+          python research/rust-gonol/qualify_program.py _scorer/action-calibration/scripts/identify_rules.py > "$RUNNER_TEMP/scorer-program.json"
+          cmp "$RUNNER_TEMP/scorer-program.json" research/rust-gonol/evidence/scorer-program.json
       - name: Validate source recovery, native behavior and the negative control
         run: |
           python research/rust-gonol/qualify.py _corpus > "$RUNNER_TEMP/unicode-width.json"
