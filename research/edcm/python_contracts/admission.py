@@ -52,15 +52,19 @@ class Admission:
         self.accumulators = accumulators
         self.calls = set()
 
-    def comprehension(self, node, scope):
+    def comprehension(self, node, outer):
+        targets = set()
         for generator in node.generators:
             if generator.is_async or not isinstance(generator.target, ast.Name):
                 raise Unsupported("comprehension requires a synchronous name binding")
-            self.expression(generator.iter, scope)
-            target = generator.target.id
-            if target in RESERVED:
-                raise Unsupported("shadowed primitive in comprehension")
-            scope = scope | {target}
+            targets.add(generator.target.id)
+        if targets & RESERVED:
+            raise Unsupported("shadowed primitive in comprehension")
+        # Even a later target shadows an outer binding throughout the private scope.
+        # Python evaluates only the first iterable in the enclosing scope.
+        scope = outer | targets
+        for index, generator in enumerate(node.generators):
+            self.expression(generator.iter, scope if index else outer)
             for predicate in generator.ifs:
                 self.expression(predicate, scope)
         for element in ((node.key, node.value) if isinstance(node, ast.DictComp) else (node.elt,)):

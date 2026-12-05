@@ -162,7 +162,7 @@ def _outcome(fn, args):
 def _obligation(probe, outcome):
     if probe.fields is not None:
         expected = ("return", probe.fields)
-        if outcome[0] != "return" or type(outcome[1]) is not dict:
+        if probe.whole_return or outcome[0] != "return" or type(outcome[1]) is not dict:
             return outcome, expected
         projected = {key: outcome[1][key] for key in probe.fields if key in outcome[1]}
         return ("return", projected), expected
@@ -207,7 +207,7 @@ def qualify_scorer(engine, checkout, workspace):
               "core_definitions": CORE, "native_boundary": "full script and unchanged upstream unittest/CLI",
               "interpreted_owner_boundary": "only direct identify calls rebound; embedded subprocesses remain native",
               "probes": {p.name: {"function": p.function, "arguments": p.args, "owner_assertion_line": p.line,
-                         "expected": p.fields if p.fields is not None else {"raises": "ValueError", "contains": p.error_text}}
+                         "whole_return": p.whole_return, "expected": p.fields if p.fields is not None else {"raises": "ValueError", "contains": p.error_text}}
                          for p in probes}, "variants": {}}
     fixed = workspace / "native"
     for path, raw in ((WITNESS, witness.raw), (EXAMPLE, files[EXAMPLE])):

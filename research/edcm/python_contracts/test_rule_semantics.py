@@ -29,6 +29,24 @@ class RuleSemanticsTests(unittest.TestCase):
         self.agrees("def f(xs): return [(x, x) for x in xs for x in x]", (["ab"],), [("a", "a"), ("b", "b")])
         self.agrees("def f(xs):\n for x in xs:\n  if x: return x\n return 'empty'", ([0, 7, 9],), 7)
 
+    def test_comprehension_targets_shadow_helpers_and_types_throughout_the_private_scope(self):
+        examples = (
+            "[x for x in [1] if h() for h in [0]]",
+            "{'key': x for x in [1] for y in h() for h in [0]}",
+            "any(x for x in [1] if isinstance(x, str) for str in [0])",
+        )
+        for expr in examples:
+            source = "def h(): return [1]\ndef f(): return " + expr
+            with self.subTest(expr=expr):
+                namespace = {}
+                exec(source, namespace)
+                with self.assertRaises(UnboundLocalError):
+                    namespace["f"]()
+                with self.assertRaises(Unsupported):
+                    prepare(source, "f")
+        # The first iterable alone can call an outer helper of the same name.
+        self.agrees("def h(): return [2]\ndef f(): return [h for h in h()]", (), [2])
+
     def test_generator_folds_short_circuit_and_keep_vacuous_truth(self):
         self.agrees("def f(xs): return all(1 // x for x in xs)", ([2, 0],), False)
         self.agrees("def f(xs): return any(1 // x for x in xs)", ([1, 0],), True)
@@ -50,6 +68,14 @@ class RuleSemanticsTests(unittest.TestCase):
         self.agrees(source, ([("b", 0), ("a", 3), ("b", 9)],), ([9, 3], ["b", "a", "b"]))
         self.agrees("def f(xs): return len({(tuple(s for s in row), 'x'): row for row in xs})",
                     ([["a", "b"], ["a", "b"], ["b", "a"]],), 2)
+
+    def test_internal_sets_support_scorer_observations_and_refuse_algebra_and_order(self):
+        source = "def f(xs): return len(set(xs)), 'a' in set(xs), set(xs) == set(['a', 'b'])"
+        self.agrees(source, (["b", "a", "a"],), (2, True, True))
+        for expr in ("len(set(['a', 'b']) - set(['a']))", "set(['a']) < set(['a', 'b'])",
+                     "set(['a', 'b']) >= set(['a'])", "[(set(['a']),)] < [(set(['a', 'b']),)]"):
+            with self.subTest(expr=expr), self.assertRaises(Unsupported):
+                evaluate("def f(): return " + expr, "f", ())
 
     def test_forward_helpers_get_fresh_bindings_and_real_exceptions(self):
         source = """def f(xs):

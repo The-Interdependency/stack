@@ -15,6 +15,8 @@ from .profile import (BINARY, COMPARE, DICT_VALUES, ERRORS, INSTANCE_TYPES, MAX_
 
 
 def _binary(op, a, b):
+    if type(a) is set or type(b) is set:
+        raise Unsupported("set arithmetic outside profile")
     if isinstance(op, ast.Mod) and type(a) is str:
         raise Unsupported("percent string formatting outside profile")
     if isinstance(op, ast.Mult):
@@ -24,6 +26,13 @@ def _binary(op, a, b):
             if abs(times) > MAX_TEXT or len(seq) * max(times, 0) > limit:
                 raise Unsupported("sequence repetition exceeds profile")
     return checked(BINARY[type(op)](a, b))
+
+
+def _orders_set(value):
+    # Sequence ordering can invoke the subset comparison on nested set elements.
+    if type(value) in (list, tuple):
+        return any(_orders_set(item) for item in value)
+    return type(value) is set
 
 
 def _iterate(obj):
@@ -190,6 +199,8 @@ class Execution:
                 lhs = read(first)
                 for op, other in zip(ops, rest):
                     rhs = read(other)
+                    if isinstance(op, (ast.Lt, ast.LtE, ast.Gt, ast.GtE)) and (_orders_set(lhs) or _orders_set(rhs)):
+                        raise Unsupported("set ordering outside profile")
                     if not COMPARE[type(op)](lhs, rhs):
                         return False
                     lhs = rhs

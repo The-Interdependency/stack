@@ -12,6 +12,7 @@ class Probe:
     fields: dict | None = None
     error_text: str | None = None
     function: str = "identify"
+    whole_return: bool = False
 
 
 def studies(example):
@@ -76,6 +77,9 @@ def studies(example):
                 error_text="conflicting repeat")
     yield Probe("duplicate-field", 133, ([("hypotheses", ["x"]), ("hypotheses", ["y"])],),
                 error_text="duplicate JSON field", function="_unique_fields")
+
+    yield Probe("ordered-distinct-fields", None, ([("z", 1), ("a", 2)],),
+                fields={"z": 1, "a": 2}, function="_unique_fields", whole_return=True)
 
     # The upstream repeat test uses one ID. ASCII A and B are different contexts
     # with the same measured strict/replacement decoder predictions.

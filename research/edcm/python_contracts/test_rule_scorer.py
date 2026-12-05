@@ -26,6 +26,16 @@ class ScorerQualificationTests(unittest.TestCase):
         self.assertTrue(result["cpython_exact"])
         self.assertEqual(result["standing"], "FAIL")
 
+    def test_whole_hook_obligation_catches_reordering_and_extra_fields(self):
+        case = Probe("ordered-fields", None, ([("z", 1), ("a", 2)],), {"z": 1, "a": 2},
+                     function="_unique_fields", whole_return=True)
+        for incorrect in ({"a": 2, "z": 1}, {"z": 1, "a": 2, "extra": 3}):
+            with self.subTest(incorrect=incorrect):
+                source = f"def identify(x): return {{}}\ndef _unique_fields(p): return {incorrect!r}"
+                row = _run_probes(Exact(), source, None, lambda p: incorrect, [case])[case.name]
+                self.assertTrue(row["cpython_exact"])
+                self.assertEqual(row["standing"], "FAIL")
+
     def test_differential_compares_unasserted_return_fields_and_exception_messages(self):
         source = "def identify(x): return {'id': 1, 'extra': True}\ndef _unique_fields(p): return {}"
         case = Probe("extra", None, (0,), fields={"id": 1})
