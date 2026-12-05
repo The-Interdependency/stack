@@ -1,0 +1,9 @@
+flowchart TD
+    s4_8["gate"]
+    s31_35["open"]
+    s17_27["the fields"]
+    unresolved["Unresolved"]
+    s4_8 -->|state| s31_35
+    s4_8 -->|between| s17_27
+    s4_8 -->|own boundary| unresolved
+    s4_8 -->|separates| unresolved

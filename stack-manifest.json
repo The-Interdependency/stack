@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "79129f314324d8872284793424fc1bc8370d2815e8d502312086061829300553",
+  "work_graph_sha256": "1021d46edea178ba15a15002cbb90cf16e4f4f5b9f94a38a210629b682533dfd",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -1091,6 +1091,33 @@
       "authority": "released UCHC native epicycle construction",
       "relation": "hash-locked wheel used to construct and replay every origin and observation",
       "canonical_release": true,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/mermaid-gonol/",
+      "participant_id": "mermaid-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "28d17460c03dd10ad23d61759f37ad4384d55e2b",
+      "relation": "Stack development baseline for Mermaid flowchart source and relation research",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/mermaid-gonol/",
+      "participant_id": "mermaid-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs and exact scalar bearings",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/mermaid-gonol/",
+      "participant_id": "mermaid-uchc-replay",
+      "repository": "The-Interdependency/uchc",
+      "commit": "74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e",
+      "relation": "English, ordinal and Rust construction and replay for the inverse Mermaid exporter",
+      "canonical_release": false,
       "authority_transfer": false
     }
   ]
