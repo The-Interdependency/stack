@@ -46,6 +46,10 @@ dashes, colons, semicolons, terminal marks and word-internal punctuation have
 distinct rules. A null participant means its identity is unspecified. An
 unresolved event preserves the mark and any recorded alternatives.
 
+In `Jo or Mira said, “Go.”`, `reporting_subject` spans *Jo or Mira* and
+`reporting` spans *said*. The individual speaker remains unknown. A semicolon
+inside a recognized dash aside connects the two parts of that aside.
+
 Pairing is paragraph-local. One wrapped line is permitted inside a quotation.
 Unmarked dialogue, ambiguous speaker changes, other uses of the same marks,
 and recovery of omitted content can require evidence beyond this profile.
