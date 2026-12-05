@@ -71,6 +71,10 @@ jobs:
         run: |
           python research/rust-gonol/qualify_decision.py _scorer/action-calibration/scripts/identify_rules.py > "$RUNNER_TEMP/scorer-decision.json"
           cmp "$RUNNER_TEMP/scorer-decision.json" research/rust-gonol/evidence/scorer-decision.json
+      - name: Replay ordered scorer filters across Python and Rust
+        run: |
+          python research/rust-gonol/qualify_filters.py _scorer/action-calibration/scripts/identify_rules.py > "$RUNNER_TEMP/scorer-filters.json"
+          cmp "$RUNNER_TEMP/scorer-filters.json" research/rust-gonol/evidence/scorer-filters.json
       - name: Validate source recovery, native behavior and the negative control
         run: |
           python research/rust-gonol/qualify.py _corpus > "$RUNNER_TEMP/unicode-width.json"

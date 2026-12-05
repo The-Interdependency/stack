@@ -1,0 +1,74 @@
+{
+  "defect_controls": {
+    "python-origin-name-major-failures": {
+      "first_witness": "repeats-and-order",
+      "physical_receipt": "38359b3afc731a9788ee9f8294fb4c79e7ef181f3eb34635cbe56122ae6addca",
+      "python_source_sha256": "b635eb1c9aa31774ffc0a8995548ddb2aaafc616da22f96c5c6c5f4dc0e5723f",
+      "reverse_python_sha256": "ff66f07246968cd777861b5cb0d9af356e8c9d26be8082c2f42b61ccb09c31dd",
+      "rust_source_sha256": "4f9dedeec8af1587120a23ce7767464af66228dafddaf01e3ae0655f331ed9bd",
+      "studies_detecting": 9
+    },
+    "python-origin-survivor-inequality": {
+      "first_witness": "repeats-and-order",
+      "physical_receipt": "c6858d2f1a59e36dbb9980d9e594732019419fb535e1ec36e06bb0e00b66a2d3",
+      "python_source_sha256": "d987ffaa62f17a8a9c0a72ce53f084f7a6390273f0e0f58bb325b554bec16c49",
+      "reverse_python_sha256": "8fa8132b593a916a56e1d419bd3986c5d7433a555917491f298cbcf3da9cfd3a",
+      "rust_source_sha256": "153b40089ba2ca373a1d1ddc3d1cd10ebbb2d4bdd942f0f451b3d4836206b7a2",
+      "studies_detecting": 132
+    },
+    "rust-origin-failure-equality": {
+      "first_witness": "repeats-and-order",
+      "physical_receipt": "6705add2546537b07d7dd5ab867e55c9271b5158c76e60a7fc3840fa7d9a96c4",
+      "reverse_python_sha256": "dff6ed6c34c71d18bf08750c96d7aec0625531d551c6e4c85bd3c6294e1870a8",
+      "rust_source_sha256": "32e210c807381e54ffb5d948b795898af7fb4541a144f171cc053f3870a3cceb",
+      "studies_detecting": 98
+    },
+    "rust-origin-swapped-counterexample-values": {
+      "first_witness": "repeats-and-order",
+      "physical_receipt": "69eb0b21b8c81d8dc6d831141dc202495444f6d6a040fa699182d1b16d3fa97d",
+      "reverse_python_sha256": "b2ea694a3734bf4771799946ca71df9219704ad4a9d30c5c09303d3fef8ad9e8",
+      "rust_source_sha256": "1aa96cb50dca515c51ee046ac3ef033bbf62fb18381e4e7cb3e3c909ac009f1c",
+      "studies_detecting": 80
+    }
+  },
+  "differences": [],
+  "domain_control": {
+    "escaped_study": "{\"hypotheses\": [\"\\ud800\"], \"outcomes\": [\"Y\", \"N\"], \"cases\": [{\"id\": \"d\", \"split\": \"discovery\", \"observed\": \"Y\", \"predictions\": {\"\\ud800\": \"Y\"}}]}",
+    "native_transfer": "refused-before-compilation",
+    "python_discovery_survivors": [
+      "\ud800"
+    ],
+    "reason": "hypothesis name contains U+D800 at index 0; Rust String requires Unicode scalar values"
+  },
+  "exact_agreements": 132,
+  "hand_derived_studies": [
+    "repeats-and-order",
+    "successive-discovery-eliminations",
+    "empty-holdout",
+    "empty-discovery-survivors"
+  ],
+  "matrix": "both name orders; all 4 two-name match masks on each of 3 cases",
+  "observables": [
+    "discovery_survivors",
+    "validation_survivors",
+    "validation_failures"
+  ],
+  "observations_sha256": "ba317b6de5d6752ec3e6ded039489a06cb0c304802a8404bbeaaef0447358b17",
+  "profile": "rust-gonol.scorer-filter-differential/1",
+  "python_owner": {
+    "commit": "32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf",
+    "path": "action-calibration/scripts/identify_rules.py",
+    "repository": "The-Interdependency/skill-lib",
+    "sha256": "6a160a7a96a0eb4d94b366a7de596468b57d05cda5060d1d1cd449f1af18f4da"
+  },
+  "python_version": "3.12.16",
+  "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
+  "studies": 132,
+  "studies_sha256": "6a3ce22b5c56ba5b0d1ca6483a4a515455b71be295445022aef0d53da9275222",
+  "translated_sources": {
+    "physical_receipt": "b0dcf712ef48c068f4ff68e7230b653ba32d96b3944565217119ac62941e01be",
+    "reverse_python_sha256": "4c53da00e375b438dc81bc1d493bae56d3a3a62a4a5c9071dc503c0f02410b4b",
+    "rust_source_sha256": "0a40e13e678c7bceb10d65827acfa189ecc4bad11b01891f2592d20754030159"
+  },
+  "witness_sha256": "4cf9adc2419343a6c471ec4679b31a73a606e9d6634afad2e8297804b94cbbb8"
+}

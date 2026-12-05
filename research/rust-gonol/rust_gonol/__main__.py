@@ -1,4 +1,4 @@
-# ratios: loc_comments=63:2 imports_exports=6:1 calls_definitions=40:3
+# ratios: loc_comments=76:2 imports_exports=7:1 calls_definitions=49:3
 """Construct and verify Rust UCHC records or recover their exact input bytes."""
 import argparse
 import json
@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from . import construct, evaluate_decision, replay
+from .filter_translation import python_to_rust, rust_to_python
 
 
 def _unique_members(pairs):
@@ -48,10 +49,22 @@ def main(argv=None):
     recover = commands.add_parser("recover", help="write verified source bytes")
     recover.add_argument("input", type=Path)
     recover.add_argument("output", type=Path)
+    filters = commands.add_parser("translate-filters", help="translate the scorer's two ordered collection functions")
+    filters.add_argument("direction", choices=("python-to-rust", "rust-to-python"))
+    filters.add_argument("input", type=Path)
+    filters.add_argument("output", type=Path)
     args = parser.parse_args(argv)
     try:
         data = args.input.read_bytes()
-        if args.action == "build":
+        if args.action == "translate-filters":
+            forward = args.direction == "python-to-rust"
+            raw = python_to_rust(data.decode("utf-8")).encode("utf-8") if forward else data
+            source = args.output if forward else args.input
+            record = construct(raw, source_id=source.name)
+            recovered = replay(record, original=raw)
+            result = recovered if forward else rust_to_python(recovered.decode("utf-8")).encode("utf-8")
+            _write_new(args.output, result)
+        elif args.action == "build":
             identity = args.input.name if args.source_id is None else args.source_id
             record = construct(data, source_id=identity, bindings=args.bindings,
                                decision=args.decision, usize_bits=args.usize_bits)
@@ -73,4 +86,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=63:2 imports_exports=6:1 calls_definitions=40:3
+# ratios: loc_comments=76:2 imports_exports=7:1 calls_definitions=49:3
