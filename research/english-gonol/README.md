@@ -3,7 +3,7 @@
 ## English punctuation
 
 The [English punctuation parser](docs/punctuation.md) attaches definition-backed
-roles to source spans. Run `python -m english_gonol punctuation "Let’s eat, Grandma!"`
+roles to source spans. Run `python -m english_gonol.punctuation "Let’s eat, Grandma!"`
 to inspect the addressee and its relation to the request.
 
 ## Ordinal radius-halving in UCHC

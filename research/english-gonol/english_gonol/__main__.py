@@ -1,10 +1,9 @@
-# ratios: loc_comments=55:14 imports_exports=8:1 calls_definitions=24:1
+# ratios: loc_comments=49:14 imports_exports=6:1 calls_definitions=22:1
 """Stack English Unicode construction. Run python -m english_gonol --help."""
 import argparse
 from fractions import Fraction
 import json
 from pathlib import Path
-import sys
 
 # === MODULE_BUILD ===
 # id: english_active_unicode_entry
@@ -22,14 +21,9 @@ import sys
 
 
 def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    if argv[:1] == ['punctuation']:
-        from .punctuation import main as parse
-        return parse(argv[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='action', required=True)
     commands.add_parser('profile')
-    commands.add_parser('punctuation', help='parse written English using versioned punctuation definitions')
     for name in ('text', 'build', 'verify', 'query', 'record', 'definition'):
         command = commands.add_parser(name)
         command.add_argument('--ucns-source-root', required=True, type=Path)
@@ -73,4 +67,4 @@ def main(argv=None):
 
 if __name__ == '__main__':
     main()
-# ratios: loc_comments=55:14 imports_exports=8:1 calls_definitions=24:1
+# ratios: loc_comments=49:14 imports_exports=6:1 calls_definitions=22:1

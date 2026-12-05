@@ -18,10 +18,10 @@ boundaries supply additional evidence for attachment.
 From the Stack `research/english-gonol` directory, run
 
 ```sh
-python -m english_gonol punctuation "Let’s eat, Grandma!"
-python -m english_gonol punctuation --definitions
-python -m english_gonol punctuation --file passage.txt > reading.json
-python -m english_gonol punctuation --replay reading.json
+python -m english_gonol.punctuation "Let’s eat, Grandma!"
+python -m english_gonol.punctuation --definitions
+python -m english_gonol.punctuation --file passage.txt > reading.json
+python -m english_gonol.punctuation --replay reading.json
 ```
 
 The UCHC package exposes `uchc-punctuation` with the same arguments.
