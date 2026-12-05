@@ -77,9 +77,9 @@ def native_variants(source: bytes) -> dict[str, bytes]:
     return result
 
 
-def _exception(err):
+def _exception(err, witness_filename):
     frames = traceback.extract_tb(err[2])
-    frame = next((frame for frame in reversed(frames) if Path(frame.filename).name == "test_mcp_catalog.py"), None)
+    frame = next((frame for frame in reversed(frames) if Path(frame.filename).name == witness_filename), None)
     return {
         "type": err[0].__name__, "message": str(err[1]),
         "line": frame.lineno if frame else None,
@@ -90,8 +90,9 @@ def _exception(err):
 class _Result(unittest.TestResult):
     """Keep subtest details under their collected parent witness."""
 
-    def __init__(self):
+    def __init__(self, witness_filename="test_mcp_catalog.py"):
         super().__init__()
+        self.witness_filename = witness_filename
         self.cases = {}
         self.harness_errors = []
 
@@ -116,21 +117,21 @@ class _Result(unittest.TestResult):
         self.record(test, "PASS")
 
     def addError(self, test, err):
-        self.record(test, "ERROR", _exception(err))
+        self.record(test, "ERROR", _exception(err, self.witness_filename))
 
     def addFailure(self, test, err):
-        self.record(test, "FAIL", _exception(err))
+        self.record(test, "FAIL", _exception(err, self.witness_filename))
 
     def addSubTest(self, test, subtest, err):
         if err:
             kind = "FAIL" if issubclass(err[0], test.failureException) else "ERROR"
-            self.record(test, kind, {**_exception(err), "subtest": subtest.id()})
+            self.record(test, kind, {**_exception(err, self.witness_filename), "subtest": subtest.id()})
 
     def addSkip(self, test, reason):
         self.record(getattr(test, "test_case", test), "SKIP", {"reason": reason})
 
     def addExpectedFailure(self, test, err):
-        self.record(test, "SKIP", {**_exception(err), "reason": "expected failure"})
+        self.record(test, "SKIP", {**_exception(err, self.witness_filename), "reason": "expected failure"})
 
     def addUnexpectedSuccess(self, test):
         self.record(test, "FAIL", {"reason": "unexpected success"})
@@ -174,7 +175,7 @@ def _child(catalog):
         try:
             payload["description_probe"] = _description_probe(root)
         except Exception:
-            payload["description_probe"] = {"status": "ERROR", **_exception(sys.exc_info())}
+            payload["description_probe"] = {"status": "ERROR", **_exception(sys.exc_info(), Path(WITNESS_PATH).name)}
     return payload
 
 

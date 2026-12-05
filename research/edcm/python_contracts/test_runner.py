@@ -52,6 +52,14 @@ class CheckCommandTests(unittest.TestCase):
                 self.assertEqual(status, 1)
                 self.assertEqual(data["cases"][0]["observed"]["kind"], kind)
 
+    def test_check_runs_extended_semantics_and_refuses_an_unsupported_helper(self):
+        owner = 'def labels(xs):\n    """\n    >>> labels([" β ", "a", "a"])\n    ["β", "a", "a"]\n    """\n'
+        candidate = "def trim(s): return s.strip()\ndef labels(xs): return [trim(s) for s in xs]"
+        status, report = self.check(owner, candidate)
+        self.assertEqual((status, report["cases"][0]["standing"]), (0, "PASS"))
+        status, report = self.check(owner, candidate + "\ndef unused(): return open('file')")
+        self.assertEqual((status, report["cases"][0]["standing"]), (2, "UNRESOLVED"))
+
     def test_partial_owner_coverage_is_visible(self):
         source = 'def f():\n    """\n    >>> f()\n    True\n    """\n    return True\n\ndef g():\n    return 2'
         status, data = self.check(source, source)

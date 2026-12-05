@@ -14,6 +14,7 @@ from . import native
 from .external_case import external_fixture
 from .exhaustive import exhaust_octets
 from .oracles import Case, OracleError, collect
+from .rule_scorer import qualify_scorer
 from .semantics import MAX_SOURCE, MissingEntry, Unsupported, evaluate
 from .substrate import PINS, UnsupportedObservation, verify_checkout
 
@@ -192,7 +193,7 @@ def _additional_controls(engine, source, spec, workspace, family):
             "survivor_counterexample": finding}
 
 
-def qualify(engine, skill_lib):
+def qualify(engine, skill_lib, rule_scorer=None):
     _required(platform.python_implementation() == "CPython" and platform.python_version() == "3.12.16",
               "qualification requires the CPython 3.12.16 reference runtime")
     verify_checkout("skill-lib", skill_lib)
@@ -249,4 +250,6 @@ def qualify(engine, skill_lib):
         _required(unsupported["cases"] and all(r["standing"] == "UNRESOLVED" for r in unsupported["cases"]),
                   "unsupported syntax was admitted")
         report["controls"].update(empty=empty, unsupported=unsupported)
+        if rule_scorer is not None:
+            report["rule_scorer"] = qualify_scorer(engine, rule_scorer, root / "rule-scorer")
     return report

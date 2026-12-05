@@ -6,7 +6,7 @@
 
 - The UCHC producer rebuilds and independently verifies a construct for every program variant and each source of obligations. The instrument recovers text in occurrence order from the native UTF-32BE character records and checks the retained original bytes against the supplied Python source and its declared encoding.
 - A separate source reader collects literal function examples, expected returns, and expected exception classes and messages from the original function docstrings. Candidate edits cannot change that reference. The public checking command never imports or executes its supplied programs.
-- A restricted evaluator reads the recovered Python text through the host AST, checks the whole module before entry, and evaluates the named function. Its admitted profile includes local binding, branches, scalar defaults, comparisons, short-circuit logic, bounded integer arithmetic, ordered collections, lookup and selected built-ins. Its operational limits and exact grammar live in [semantics.py](semantics.py). It uses the host's primitive operators. CPython executes the fixed trusted qualification programs separately as a differential reference.
+- A restricted evaluator reads the recovered Python text through the host AST, checks the whole module before entry, and evaluates the named function. Its admitted profile includes local binding, branches, scalar defaults, comparisons, short-circuit logic, bounded integer arithmetic, ordered collections, lookup and selected built-ins. The [admission rules](admission.py), [value and work limits](profile.py) and [interpreter](semantics.py) define the profile. It uses the host's primitive operators. CPython executes the fixed trusted qualification programs separately as a differential reference.
 - EDCM's maintained Jaccard function measures overlap on typed, address-bearing observations. The exact observations decide pass or fail. Addresses preserve sequence position, mapping insertion order, multiplicity, empty containers and scalar types. Missing evidence and unobservable aliasing remain visible. Read [substrate.py](substrate.py) for the observation contract.
 - The native lane runs all seven original catalog witnesses from the pinned skill-lib revision, unchanged, in a fresh CPython process against each reconstructed catalog variant. A failure counts against a specific control only at the named witness and assertion. A separate discovery check compares the registered description to the delivered value, based on the catalog's documented promise in [skill-lib](https://github.com/The-Interdependency/skill-lib/blob/9f96af7e786abea066003518a168f1ea3c1408c3/README.md#L53).
 
@@ -21,7 +21,27 @@
 | Hidden sequence defect | All three original examples passed. An additional input exposed the lost contribution. The saved report distinguishes new counterexample evidence from the owner's declarations. |
 | Seven real catalog witnesses on seven variants | Original and helper rename passed. Named witnesses caught stale receipts, duplicated roots and omitted co-load relationships. The planted empty-description defect survived this suite. The separate discovery observation detected it. The unrelated runtime-error control remained an error. |
 
-The fixtures and control expectations live in [protocol.json](protocol.json). The [sealed report](../evidence/python-contract-evaluation-v1.json.gz) contains source and instrument identities, full per-case outcomes, the surviving examples and exhaustive-domain counts. The repository's independent historical EDCM epicycle experiments retain their original BASE and evidence.
+The [original protocol](protocol.json) and [v1 report](../evidence/python-contract-evaluation-v1.json.gz) preserve the #142 experiment. The [v2 report](../evidence/python-contract-evaluation-v2.json.gz) includes those observations, the current instrument hashes and the scorer qualification.
+
+## Real-program qualification of skill-lib #160
+
+Stack #142 refused the original scorer. The extended evaluator runs the exact consecutive definitions of `_names`, `_survivors`, `identify` and `_unique_fields` at lines 20–111 of the recovered script. Each variant starts from a complete UCHC replay. The experiment declares the four-function boundary explicitly. The ordinary `check` command still requires whole-module admission. [Pinned scorer](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/action-calibration/scripts/identify_rules.py#L20-L111)
+
+The nine unmodified upstream tests exercise each complete script under CPython, including file and stdin CLI behavior and Unicode transport. Six of those methods also run with their direct `identify` binding set to the bounded evaluator, making 15 interpreted calls per variant. Their embedded CLI subprocesses still use CPython. [Upstream witnesses](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/tests/test_identify_rules.py)
+
+Across the original, a behavior-preserving edit and five faults, all **189 of 189** complete returned values or exception types and messages matched CPython 3.12.16. Each variant received 27 probes. Twenty-one translate upstream assertions to callable inputs. Six add independent cases, including a complete, order-sensitive return for distinct JSON fields. EDCM compares the specified fields or exception observations to the frozen expectations. The report retains the full outcome, exact agreement with CPython, and Jaccard similarity to each obligation. [Cases](rule_cases.py) · [Edits and acceptance criteria](rule_scorer.py)
+
+| Seeded scoring error | Upstream assertion | Decisive observation |
+|---|---|---|
+| Let validation select the discovery winner | Line 88 | 100 repeated observations left two discovery survivors. The fault returned `IDENTIFIED` instead of `UNRESOLVED`. |
+| Count repeated observations as one | Line 84 | The fault recorded 1 observation for 100 rows. |
+| Discard validation failures | Line 99 | A contradicted held-out prediction yielded an empty failure list. A separate two-by-two comparison checked all four rows in order. |
+| Accept a conflicting repeat | Line 129 | Two observations for the same discovery ID produced a report where the owner required `ValueError`. |
+| Count context IDs as prediction signatures | Survived all nine tests | IDs `41` and `42` both decode under strict and replacement UTF-8. With `80` added, three contexts yield two signatures. The fault reported three. |
+
+Ordered loops, filtered comprehensions and nonrecursive helper calls implement discovery and holdout ordering. Short-circuit generator folds, string membership sets and tuple signatures implement validation and deduplication. Locally constructed lists and dictionaries support trace accumulation and ordered updates. Updates through caller-owned containers, arbitrary calls, imports, recursion, escaping iterators and unordered set iteration remain outside the profile. Admission inspects every function and untaken branch. Comprehension targets shadow outer names across the private scope. The first iterable uses the enclosing scope. Set difference and subset ordering remain refused. The 100-repeat witness requires 8,684 aggregate text characters, so the aggregate limit is 16,384. Individual strings remain capped at 8,192, trees at 2,048 occurrences and each invocation at 50,000 execution steps.
+
+Two fresh processes with Python hash seeds 71 and 391 produced the same 322,847-byte JSON report. Its uncompressed SHA-256 is `4d9605788be1e277f359612268a29d404e8ce0c5ccc7917338a061c162915ed8`. The historical comparison checks every #142 observation byte for byte after accounting for the new instrument identity.
 
 ## Run the qualification
 
@@ -32,7 +52,8 @@ Use CPython 3.12.16, Git and clean checkouts at the following revisions. Executi
 | UCHC | `18d055c690fa4552420ab3732b140486441f907c` |
 | UCNS | `ee8addc0af36f02b64b42cb355734cb72a126ea5` |
 | EDCM | `39a8bbe49560291c516dc79ae84984eb80b029c6` |
-| skill-lib | `9f96af7e786abea066003518a168f1ea3c1408c3` |
+| skill-lib for the #142 catalog | `9f96af7e786abea066003518a168f1ea3c1408c3` |
+| skill-lib for the #160 scorer | `32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf` |
 | CPython upstream holdout | [v3.12.16 difflib.py](https://github.com/python/cpython/blob/2c2462afc5d978d31f3d073001fc202d269917ff/Lib/difflib.py#L1061-L1077) |
 
 From the Stack root, point the variables at those local checkouts. Choose a new output path for each run.
@@ -40,12 +61,13 @@ From the Stack root, point the variables at those local checkouts. Choose a new 
 ```sh
 export UCHC_SOURCE_ROOT=/path/to/uchc UCNS_SOURCE_ROOT=/path/to/ucns
 export EDCM_SOURCE_ROOT=/path/to/edcm
-SKILL_LIB_SOURCE=/path/to/skill-lib
+SKILL_LIB_SOURCE=/path/to/skill-lib-at-142-pin
+RULE_SCORER_SOURCE=/path/to/skill-lib-at-160-pin
 python3.12 -m unittest discover -s research/edcm/python_contracts -p 'test_*.py'
 python3.12 -m research.edcm.python_contracts qualify \
   --uchc "$UCHC_SOURCE_ROOT" --ucns "$UCNS_SOURCE_ROOT" --edcm "$EDCM_SOURCE_ROOT" \
-  --skill-lib "$SKILL_LIB_SOURCE" --output /tmp/python-contract-report.json
-gzip -dc research/edcm/evidence/python-contract-evaluation-v1.json.gz | cmp - /tmp/python-contract-report.json
+  --skill-lib "$SKILL_LIB_SOURCE" --rule-scorer "$RULE_SCORER_SOURCE" --output /tmp/python-contract-report.json
+gzip -dc research/edcm/evidence/python-contract-evaluation-v2.json.gz | cmp - /tmp/python-contract-report.json
 ```
 
 ## Check another program
@@ -58,4 +80,4 @@ python3.12 -m research.edcm.python_contracts check \
 
 The owner supplies executable-looking literal examples inside the named function's docstring. The reader interprets the declarations statically. This command compares the public functions declared by the owner and reports any unwitnessed public definitions. Exit 0 means all collected cases passed within this scope. Exit 1 carries a contract counterexample. Exit 2 carries unresolved evidence, unavailable inputs, or an instrument error. Ambiguous, skipped or unsupported examples result in visible refusal. Limits on admitted source and values keep the scope of the interpreter explicit.
 
-**hmmm** — Human intent that has no independent observable obligation remains unresolved. This program admits a subset of Python functions, plus a separately identified native catalog suite. Stateful I/O, arbitrary package execution, heap identity and empirical calibration of EDCM scores remain outside the general checking path. CPython differential agreement and source replay each support their own claims.
+**hmmm** — Human intent that has no independent observable obligation remains unresolved. The scorer’s CLI, imports and byte transport have native CPython evidence. Extending the bounded evaluator to those operations would require independent contracts for their effects. Stateful I/O, arbitrary package execution, heap identity and empirical calibration of EDCM scores remain outside the general checking path. CPython differential agreement and source replay each support their own claims.

@@ -23,7 +23,7 @@ PINS = {
 }
 
 
-def verify_checkout(name: str, path: Path) -> None:
+def verify_checkout(name: str, path: Path, *, revision: str | None = None) -> None:
     """Check the supplied source root and immutable revision before taking evidence."""
     root = Path(path).resolve(strict=True)
 
@@ -32,8 +32,9 @@ def verify_checkout(name: str, path: Path) -> None:
 
     if Path(git("rev-parse", "--show-toplevel")).resolve() != root:
         raise ValueError(f"expected {name} repository root, got {root}")
-    if git("rev-parse", "HEAD") != PINS[name]:
-        raise ValueError(f"{name} requires {PINS[name]}")
+    expected = PINS[name] if revision is None else revision
+    if git("rev-parse", "HEAD") != expected:
+        raise ValueError(f"{name} requires {expected}")
     if git("status", "--porcelain", "--untracked-files=normal"):
         raise ValueError(f"{name} requires a clean checkout")
 
