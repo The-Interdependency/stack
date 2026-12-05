@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "802dfd4f2a65a89deaf5c3b2e7f34c6ed665a239fc8e9986328e1840ac3c7a2c",
+  "work_graph_sha256": "4d51f014a8cff39876a5105b153e3b6a8cee47a358f24fd81582e3a351aefc14",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -168,6 +168,15 @@
       "authority_transfer": false
     },
     {
+      "workspace": "research/python-gonol/",
+      "participant_id": "python-uchc-package",
+      "repository": "The-Interdependency/uchc",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "relation": "0.2.0a11 package source for the hash-locked Python consumer",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
       "workspace": "research/cpp-gonol/",
       "participant_id": "cpp-gonol",
       "repository": "The-Interdependency/stack",
@@ -189,8 +198,8 @@
       "workspace": "research/cpp-gonol/",
       "participant_id": "cpp-uchc-halving",
       "repository": "The-Interdependency/uchc",
-      "commit": "4776e293d88ef3e70c516e6b9d9b18a0874eb1ae",
-      "relation": "Existing UCHC ordinal-halving API used by the C++ source forge",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "relation": "0.2.0a11 ordinal-halving API used by the C++ source forge",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -198,8 +207,8 @@
       "workspace": "research/cpp-gonol/",
       "participant_id": "cpp-uchc-package",
       "repository": "The-Interdependency/uchc",
-      "commit": "455c74cfab50f346380a7327feb01fe871b4c346",
-      "relation": "0.2.0a5 package source for the hash-locked C++ consumer",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "relation": "0.2.0a11 package source for the hash-locked C++ consumer",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -317,7 +326,7 @@
       "participant_id": "termux-uchc-candidate",
       "authority": "Packaged language construction and replay implementation",
       "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
-      "relation": "Exact a11 candidate source and original CI archives; dedicated CI uses explicitly rebuilt source candidates before publication",
+      "relation": "Exact a11 source and original archive locks; maintained installed consumer requires public frozen-mode downloads and complete native qualification",
       "repository": "The-Interdependency/uchc",
       "canonical_release": false,
       "authority_transfer": false
@@ -557,9 +566,9 @@
       "workspace": "research/zfae/",
       "participant_id": "uchc-input-release",
       "repository": "The-Interdependency/uchc",
-      "commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
       "authority": "published UCHC English corpus readers and their public contracts",
-      "relation": "ZFAE and AHBG read the exact released wheel and verify each complete corpus through its lock",
+      "relation": "a11 source for English input and structural readers; acceptance is enforced by the installed complete-corpus workflows",
       "canonical_release": true,
       "authority_transfer": false
     },
@@ -1037,9 +1046,9 @@
       "workspace": "integration/uchc/",
       "participant_id": "ordinal-halving-language",
       "repository": "The-Interdependency/uchc",
-      "commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
       "authority": "ordinal disc affixiation and additive epicycle results in UCHC",
-      "relation": "source of the released ordinal and additive epicycle wheel",
+      "relation": "source of the selected a11 ordinal and additive epicycle wheel",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -1057,9 +1066,9 @@
       "workspace": "integration/uchc/",
       "participant_id": "ordinal-halving-wheel",
       "repository": "The-Interdependency/uchc",
-      "artifact_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+      "artifact_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
       "authority": "released UCHC ordinal-halving/1 implementation",
-      "relation": "Stack installs the hash-locked release and replays both epicycle results",
+      "relation": "Exact a11 artifact for Stack ordinal and additive epicycle replay; public retrieval is enforced by the installed-consumer workflow",
       "canonical_release": true,
       "authority_transfer": false
     },

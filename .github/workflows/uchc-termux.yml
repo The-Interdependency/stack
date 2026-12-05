@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - integration/uchc/termux_corpus/**
+      - integration/uchc/current-release.json
+      - integration/uchc/verify_release.py
       - .github/workflows/uchc-termux.yml
       - research/java-gonol/qualify_termux_behavior.py
       - research/c-gonol/qualify.py
@@ -11,6 +13,8 @@ on:
     branches: [main]
     paths:
       - integration/uchc/termux_corpus/**
+      - integration/uchc/current-release.json
+      - integration/uchc/verify_release.py
       - .github/workflows/uchc-termux.yml
       - research/java-gonol/qualify_termux_behavior.py
       - research/c-gonol/qualify.py
@@ -22,6 +26,7 @@ permissions:
 jobs:
   installed-208-and-fixed-native-witnesses:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,30 +52,33 @@ jobs:
           ref: b5d95474d3feca4e0649c4b5ea88b1b58e45c620
           path: _termux
           persist-credentials: false
-      - name: Check out exact UCHC candidate producer
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: The-Interdependency/uchc
-          ref: 0aa9c7023fdf78632e09af6c253e26957572fe32
-          path: _uchc
-          persist-credentials: false
-      - name: Build source-bound candidate archives for the prepublication gate
+      - name: Download and verify both original public release archives
         run: |
           set -euo pipefail
-          test "$(git -C _uchc rev-parse HEAD)" = 0aa9c7023fdf78632e09af6c253e26957572fe32
-          mkdir -p "$RUNNER_TEMP/termux-input"
-          python -m pip install build==1.6.1 setuptools==82.0.1 wheel==0.46.3 packaging==26.0
-          python _uchc/tools/verify_installed_package.py "$RUNNER_TEMP/termux-input/source-manifest.json" --source _uchc
-          python - <<'PY_MANIFEST'
-          import json, os
+          python -I integration/uchc/verify_release.py
+          python - <<'PY_DOWNLOAD'
+          from hashlib import sha256
+          import json, os, subprocess
           from pathlib import Path
-          contract = json.loads(Path('integration/uchc/termux_corpus/contract.json').read_text())
-          actual = json.loads((Path(os.environ['RUNNER_TEMP']) / 'termux-input/source-manifest.json').read_text())
-          spec = contract['packages']['uchc']
-          assert actual == {'version': spec['version'], 'files': spec['runtime_files']}
-          PY_MANIFEST
-          SOURCE_DATE_EPOCH="$(git -C _uchc log -1 --format=%ct)" python -m build --no-isolation --outdir "$RUNNER_TEMP/termux-input" _uchc
-          sha256sum "$RUNNER_TEMP/termux-input/uchc-0.2.0a11-py3-none-any.whl" "$RUNNER_TEMP/termux-input/uchc-0.2.0a11.tar.gz" > "$RUNNER_TEMP/termux-input/candidate-artifacts.sha256"
+          selected = json.loads(Path('integration/uchc/current-release.json').read_text())
+          destination = Path(os.environ['RUNNER_TEMP']) / 'termux-input'
+          destination.mkdir(parents=True)
+          records = []
+          for kind in ('wheel', 'sdist'):
+              target = destination / selected[kind]
+              url = selected[kind + '_url']
+              subprocess.run(['curl', '--fail', '--location', '--retry', '3', '--proto', '=https',
+                              '--proto-redir', '=https', '--output', str(target), url], check=True)
+              actual = sha256(target.read_bytes()).hexdigest()
+              if actual != selected[kind + '_sha256']:
+                  raise SystemExit('Public archive digest differs: ' + target.name)
+              records.append({'kind': kind, 'filename': target.name, 'url': url, 'sha256': actual})
+          (destination / 'public-download.json').write_text(json.dumps({
+              'schema': 'stack.uchc.public-archives/1', 'source_commit': selected['source_commit'],
+              'package_version': selected['package_version'], 'archives': records,
+              'scope': 'Exact public download identity; installed and native gates follow.'
+          }, indent=2, sort_keys=True) + '\n')
+          PY_DOWNLOAD
       - name: Check native prerequisites and separate installed distributions
         run: |
           set -euo pipefail
@@ -101,14 +109,13 @@ jobs:
           set -euo pipefail
           export UCHC_JNI_INCLUDE="$JAVA_HOME/include"
           mkdir -p "$RUNNER_TEMP/termux-evidence"
-          "$RUNNER_TEMP/termux-wheel-env/bin/python" -I integration/uchc/termux_corpus/qualify.py _termux --artifact "$RUNNER_TEMP/termux-input/uchc-0.2.0a11-py3-none-any.whl" --candidate-manifest "$RUNNER_TEMP/termux-input/source-manifest.json" --candidate-source _uchc --candidate-commit 0aa9c7023fdf78632e09af6c253e26957572fe32 --native-witnesses --out "$RUNNER_TEMP/termux-evidence/wheel.json"
-          "$RUNNER_TEMP/termux-sdist-env/bin/python" -I integration/uchc/termux_corpus/qualify.py _termux --artifact "$RUNNER_TEMP/termux-input/uchc-0.2.0a11.tar.gz" --candidate-manifest "$RUNNER_TEMP/termux-input/source-manifest.json" --candidate-source _uchc --candidate-commit 0aa9c7023fdf78632e09af6c253e26957572fe32 --native-witnesses --out "$RUNNER_TEMP/termux-evidence/sdist.json" --compare "$RUNNER_TEMP/termux-evidence/wheel.json"
+          "$RUNNER_TEMP/termux-wheel-env/bin/python" -I integration/uchc/termux_corpus/qualify.py _termux --artifact "$RUNNER_TEMP/termux-input/uchc-0.2.0a11-py3-none-any.whl" --native-witnesses --out "$RUNNER_TEMP/termux-evidence/wheel.json"
+          "$RUNNER_TEMP/termux-sdist-env/bin/python" -I integration/uchc/termux_corpus/qualify.py _termux --artifact "$RUNNER_TEMP/termux-input/uchc-0.2.0a11.tar.gz" --native-witnesses --out "$RUNNER_TEMP/termux-evidence/sdist.json" --compare "$RUNNER_TEMP/termux-evidence/wheel.json"
       - name: Retain exact complete qualification evidence
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: uchc-termux-current-208-candidate
+          name: uchc-termux-current-208-release
           path: |
             ${{ runner.temp }}/termux-evidence
-            ${{ runner.temp }}/termux-input/source-manifest.json
-            ${{ runner.temp }}/termux-input/candidate-artifacts.sha256
+            ${{ runner.temp }}/termux-input/public-download.json
           if-no-files-found: error

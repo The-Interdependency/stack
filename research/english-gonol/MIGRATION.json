@@ -180,5 +180,13 @@
     "hmmm": [
       "Whole-domain graduation includes additional source and compatibility work."
     ]
+  },
+  "active_consumer_release": {
+    "selection": "integration/uchc/current-release.json",
+    "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+    "package_version": "0.2.0a11",
+    "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
+    "standing": "Published exact a11 artifact selected; earlier receipt objects remain historical. Whole-domain state stays extracted.",
+    "authority_transfer": false
   }
 }

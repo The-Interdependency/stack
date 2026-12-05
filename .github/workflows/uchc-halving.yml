@@ -1,10 +1,10 @@
 name: Consume released UCHC halving
 on:
   pull_request:
-    paths: ['stack-manifest.json', 'research/english-gonol/BASE.json', 'integration/uchc/halving-requirements.txt', 'integration/uchc/verify_halving.py', 'integration/uchc/skill_resolver/**', 'ahbg/integration/skill_harness.py', 'ahbg/integration/skill_context.py', 'ahbg/integration/tests/*skill*.py', 'ahbg/runtime/__main__.py', 'ahbg/runtime/harness.py', '.github/workflows/uchc-halving.yml']
+    paths: ['stack-manifest.json', 'research/english-gonol/BASE.json', 'integration/uchc/halving-requirements.txt', 'integration/uchc/verify_halving.py', 'integration/uchc/verify_release.py', 'integration/uchc/current-release.json', 'integration/uchc/tests/test_release_selection.py', 'integration/uchc/skill_resolver/**', 'ahbg/integration/skill_harness.py', 'ahbg/integration/skill_context.py', 'ahbg/integration/tests/*skill*.py', 'ahbg/runtime/__main__.py', 'ahbg/runtime/harness.py', '.github/workflows/uchc-halving.yml']
   push:
     branches: [main]
-    paths: ['stack-manifest.json', 'research/english-gonol/BASE.json', 'integration/uchc/halving-requirements.txt', 'integration/uchc/verify_halving.py', 'integration/uchc/skill_resolver/**', 'ahbg/integration/skill_harness.py', 'ahbg/integration/skill_context.py', 'ahbg/integration/tests/*skill*.py', 'ahbg/runtime/__main__.py', 'ahbg/runtime/harness.py', '.github/workflows/uchc-halving.yml']
+    paths: ['stack-manifest.json', 'research/english-gonol/BASE.json', 'integration/uchc/halving-requirements.txt', 'integration/uchc/verify_halving.py', 'integration/uchc/verify_release.py', 'integration/uchc/current-release.json', 'integration/uchc/tests/test_release_selection.py', 'integration/uchc/skill_resolver/**', 'ahbg/integration/skill_harness.py', 'ahbg/integration/skill_context.py', 'ahbg/integration/tests/*skill*.py', 'ahbg/runtime/__main__.py', 'ahbg/runtime/harness.py', '.github/workflows/uchc-halving.yml']
 permissions:
   contents: read
 jobs:
@@ -42,6 +42,8 @@ jobs:
         run: |
           python -m pip download --no-deps --require-hashes -r integration/uchc/halving-requirements.txt -d _dist
           python -m pip install --no-deps ./_deps/halving-native _dist/*.whl
+          python -I integration/uchc/verify_release.py _dist/*.whl > release-selection.json
+          python -I -m unittest discover -s integration/uchc/tests -p test_release_selection.py -v
           python -I integration/uchc/verify_halving.py _dist/*.whl _deps/encoding-native > halving-replay.json
           cat halving-replay.json
       - name: Compare UCHC and graph skill resolution and AHBG disclosure
@@ -60,4 +62,5 @@ jobs:
           name: released-halving-replay
           path: |
             halving-replay.json
+            release-selection.json
             skill-resolution.json

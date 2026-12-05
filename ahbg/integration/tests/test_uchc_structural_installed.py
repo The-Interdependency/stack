@@ -1,4 +1,4 @@
-"""Native AHBG ↔ UCHC 0.1.0a2 structural corpus acceptance.
+"""Native AHBG ↔ UCHC structural corpus acceptance.
 
 UCHC_STRUCTURAL_FIELD must point to the complete exact, clean-wheel-built
 field; no partial fixture can satisfy this test.

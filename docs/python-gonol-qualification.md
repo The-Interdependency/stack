@@ -56,6 +56,16 @@ sources and implementation after execution. Temporary constructs are removed
 after each file. Corpus code is never executed. Preflight free storage against
 the largest input and allow the declared scope to finish without arbitrary cuts.
 
+## Current artifact selection
+
+The active consumer selects the published a11 wheel and exact source in
+[`current-release.json`](../integration/uchc/current-release.json), which records
+verified public retrieval and the required installed compatibility gates. Its Python
+constructor files are byte-identical to the qualified Stack forge. The a4
+full-corpus result below remains historical evidence; it is not relabeled as
+a new a11 corpus run. Current artifact/import verification and the installed
+regression suite run in `python-gonol.yml`.
+
 ## Full schema 3 qualification
 
 The [comparison](evidence/python-gonol-unicode-v3/comparison.json) binds the Stack

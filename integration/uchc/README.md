@@ -1,19 +1,76 @@
-# Released UCHC in Stack
+# Selected UCHC artifact in Stack
 
 ## Current Termux aggregate
 
 The [Termux aggregate consumer](termux_corpus/README.md) binds the exact current
-208-file Java/C/C++ tree to separately installed UCHC `0.2.0a11` candidate wheel
-and source archives. It preserves the fixed Java-width and C/JNI negative
-controls. Its full gate and explicit unresolved prerequisites are independent of
-the historical release consumers described below.
+208-file Java/C/C++ tree to separately installed original UCHC `0.2.0a11` wheel
+and source archives. Its maintained workflow verifies public download hashes and
+runs the frozen-archive qualifier with both fixed native witnesses. The earlier
+source-candidate bootstrap receipts remain historical evidence for their exact
+archives and verification mode.
 
 ## What this establishes
 
-Stack installs the hash-locked UCHC `0.2.0a3` release for its English input and
-structural readers. The [ZFAE input lock](../../research/zfae/UCHC_INPUT.json)
+Stack selects the hash-locked UCHC `0.2.0a11` artifact for its English input and
+structural readers, ordinal halving, Python and C++ consumers. The [ZFAE input lock](../../research/zfae/UCHC_INPUT.json)
 and [AHBG structural lock](../../ahbg/integration/UCHC_STRUCTURAL.json) pin
 the same wheel and each corpus's own database and logical receipt.
+
+## Current qualification boundary
+
+The selection binds UCHC source `0aa9c7023fdf78632e09af6c253e26957572fe32`
+and wheel SHA-256
+`d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6`.
+The wheel was retrieved from the successful producer package-completeness
+[run](https://github.com/The-Interdependency/uchc/actions/runs/47503681502),
+artifact `15926265311`. Public release retrieval and installed-consumer CI remain
+separate evidence boundaries. The original wheel and source archive were
+published as [uchc-v0.2.0a11](https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a11)
+and downloaded anonymously with their exact original hashes. The
+[public verification record](evidence/a11-public-download.json) binds the release,
+publication workflow, both downloads and full frozen-archive qualification.
+The named installed-consumer workflows enforce ongoing acceptance on pull
+requests and `main`.
+
+Run the same identity check on a supplied candidate or a downloaded release:
+
+```sh
+python -I integration/uchc/verify_release.py dist/uchc-0.2.0a11-py3-none-any.whl
+python -I -m unittest discover -s integration/uchc/tests -p test_release_selection.py -v
+python tools/check_stack_consistency.py
+```
+
+The verifier checks the active locks and machine projections, the exact wheel,
+installed files and actual import origins. Its report leaves complete-corpus
+acceptance separate. It reuses the existing ZFAE installed-file verifier.
+The Termux contract must select the same source, wheel and original source archive.
+The Python and C++ workflows download the same public artifact on both pull
+requests and `main`; they no longer rebuild older candidate source pins.
+Each installs the verified wheel by its direct local path so pip retains the
+archive-origin digest required by the installed verifier. A version-only
+`--find-links` install omits that origin and is refused.
+The [local compatibility receipt](evidence/a11-local-compatibility.json) records
+103 passing tests with no skips, exact installed identity, paired epicycle
+replay and an unchanged skill-resolution comparison. It lists the hosted
+corpus and publication gates that were not run locally.
+The [combined integration receipt](evidence/a11-consumer-integration.json) records
+the later prerequisite merge, Termux source-archive drift refusal, installed
+identity checks and the new manifest-bound digital-metrics replay. It preserves
+the earlier compatibility receipt. Both local records retain their prepublication
+scope; the separate public verification record establishes distribution identity.
+
+English input and structural corpus identities stay unchanged and must pass
+`uchc-input.yml` and `ahbg-uchc-structural.yml` with their declared Python 3.12.14,
+SQLite 3.45.1 and exact corpus sources. The skill pilot retains its catalog,
+UCNS geometry and comparison receipt. Python's archived a4 qualification,
+C++ corpus receipts, the a3 authority transition and every EDCM experiment keep
+their original identities.
+
+**hmmm:** Complete English/Hilbert graduation still needs exact artifact
+compatibility, published reconsumption, removal or mechanical disabling of
+ordinary forge implementation paths, and a scoped authority-transition receipt.
+The finite ZFAE glyph probe and Stack language research remain explicitly owned
+research. This release selection neither retires them nor graduates their domains.
 
 ## Usage guidance
 
@@ -22,7 +79,7 @@ Download the exact wheel into a clean Python 3.12 environment:
 ```bash
 python3 -m venv .uchc-env
 .uchc-env/bin/python -m pip download --no-deps --require-hashes -r integration/uchc/halving-requirements.txt -d dist
-.uchc-env/bin/python -m pip install --no-index --no-deps dist/uchc-0.2.0a3-py3-none-any.whl
+.uchc-env/bin/python -m pip install --no-index --no-deps dist/uchc-0.2.0a11-py3-none-any.whl
 .uchc-env/bin/python -I research/zfae/uchc_input.py \
   --database /artifacts/construct.db --source-id request:1 \
   --text 'alpha letter alpha'
@@ -74,16 +131,17 @@ SQLite 3.45.1.
 ## Ordinal radius-halving
 
 UCHC supplies the ordinal disc construction and its full additive resultant.
-The [release receipt](epicycle-release.json) identifies the verified wheel.
-Its URL and SHA-256 are locked in `halving-requirements.txt`. With its pinned UCNS geometry
+The [current selection](current-release.json) identifies the verified public wheel.
+The [a3 transition receipt](epicycle-release.json) remains immutable historical evidence.
+The current artifact's URL and SHA-256 are locked in `halving-requirements.txt`. With its pinned UCNS geometry
 installed, run `uchc-halving bull` or `uchc-halving --sequence bull bull`.
 Stack keeps its 16 b rad experiment in `research/english-gonol`; its earlier
 ordinal evidence stays at its recorded source revisions.
 
 ```sh
 python -m pip download --no-deps --require-hashes -r integration/uchc/halving-requirements.txt -d dist
-python -m pip install --no-deps 'ucns @ git+https://github.com/The-Interdependency/ucns.git@1edfa593ae9d8c9ad394b5462638bcc717f99fbd' dist/uchc-0.2.0a3-py3-none-any.whl
-python -I integration/uchc/verify_halving.py dist/uchc-0.2.0a3-py3-none-any.whl /path/to/encoding-ucns
+python -m pip install --no-deps 'ucns @ git+https://github.com/The-Interdependency/ucns.git@1edfa593ae9d8c9ad394b5462638bcc717f99fbd' dist/uchc-0.2.0a11-py3-none-any.whl
+python -I integration/uchc/verify_halving.py dist/uchc-0.2.0a11-py3-none-any.whl /path/to/encoding-ucns
 ```
 
 The encoding checkout is UCNS `300877066436a03d046b8951772c1e2aed2c5166`.
@@ -101,7 +159,7 @@ views in the AHBG harness. The host retains authority over tool execution.
 
 ## Python source construction
 
-The Python consumer pins the UCHC 0.2.0a4 wheel by SHA-256 in
+The Python consumer pins the UCHC 0.2.0a11 wheel by SHA-256 in
 `python-requirements.txt`. Download that wheel from the UCHC GitHub release
 into `dist`, then install it in a clean environment:
 

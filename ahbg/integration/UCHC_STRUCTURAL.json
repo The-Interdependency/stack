@@ -2,21 +2,22 @@
   "schema": "interdependency.ahbg.uchc-structural-lock/1",
   "version": "1.0.0",
   "source_repository": "The-Interdependency/uchc",
-  "source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+  "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
   "package": "uchc",
-  "package_version": "0.2.0a3",
-  "wheel": "uchc-0.2.0a3-py3-none-any.whl",
-  "wheel_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+  "package_version": "0.2.0a11",
+  "wheel": "uchc-0.2.0a11-py3-none-any.whl",
+  "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
   "database_sha256": "13ba24116f0ff02cfdfeb4a6b060f2672fa409b46a3b7cf26e4421c65321b063",
   "logical_receipt": "26ab095f73306ff4fbd9f67d1c282c1df79f926bb75cc081c879db8a6989b58a",
   "implementation_sha256": "771eb34cb98aeda541c8e9a63ba191c65baf623d1f8549bc7df3cc4891dfc504",
   "profile": "english.structural/1",
   "complete_corpus": true,
   "authority_transfer": false,
-  "standing": "Released UCHC wheel with the verified complete English structural corpus.",
+  "standing": "Published a11 wheel selected; complete corpus identities retained; installed-consumer CI enforces acceptance.",
   "hmmm": [
     "57,155 compound/punctuated lexical definition-origin attachments remain unresolved",
     "Unimplemented UCNS geometric displacements and semantic inference must refuse"
   ],
-  "release_url": "https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a3"
+  "release_url": "https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a11",
+  "release_selection": "integration/uchc/current-release.json"
 }

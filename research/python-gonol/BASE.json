@@ -22,5 +22,14 @@
     "relation": "UCNS supplies the native Unicode glyph, SPACE-relative bearing and optional Public Gonol position",
     "repository": "The-Interdependency/ucns"
   },
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "package_consumer": {
+    "source_repository": "The-Interdependency/uchc",
+    "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+    "package_version": "0.2.0a11",
+    "wheel": "uchc-0.2.0a11-py3-none-any.whl",
+    "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
+    "lock": "integration/uchc/python-requirements.txt",
+    "authority_transfer": false
+  }
 }
