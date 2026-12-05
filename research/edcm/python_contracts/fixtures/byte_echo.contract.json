@@ -1,0 +1,55 @@
+{
+  "schema": "the-interdependency.python-program-contract",
+  "version": "1.0.0",
+  "obligation_source": "fixtures/byte_echo.py documented byte-copy promise; separately authored process requirements",
+  "cases": [
+    {
+      "id": "empty",
+      "requirement": "An empty input stays empty and terminates successfully.",
+      "environment": {
+        "argv": [
+          "byte_echo.py"
+        ],
+        "stdin_hex": "",
+        "files": {},
+        "cwd": "/work"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout_hex": "",
+        "stderr_hex": "",
+        "effects": [
+          "read:stdin",
+          "write:stdout",
+          "flush:stdout",
+          "flush:stderr",
+          "exit"
+        ]
+      }
+    },
+    {
+      "id": "octets",
+      "requirement": "NUL, high-bit bytes, UTF-8 bytes and a final newline preserve exact order and multiplicity without decoding.",
+      "environment": {
+        "argv": [
+          "byte_echo.py"
+        ],
+        "stdin_hex": "0080ffc3a9c3a90a",
+        "files": {},
+        "cwd": "/work"
+      },
+      "expected": {
+        "exit_code": 0,
+        "stdout_hex": "0080ffc3a9c3a90a",
+        "stderr_hex": "",
+        "effects": [
+          "read:stdin",
+          "write:stdout",
+          "flush:stdout",
+          "flush:stderr",
+          "exit"
+        ]
+      }
+    }
+  ]
+}

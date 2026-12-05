@@ -252,4 +252,6 @@ def qualify(engine, skill_lib, rule_scorer=None):
         report["controls"].update(empty=empty, unsupported=unsupported)
         if rule_scorer is not None:
             report["rule_scorer"] = qualify_scorer(engine, rule_scorer, root / "rule-scorer")
+            from .program_runner import qualify_programs
+            report["program_boundary"] = qualify_programs(engine, rule_scorer, root / "program-boundary")
     return report

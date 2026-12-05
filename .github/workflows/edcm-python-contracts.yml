@@ -71,6 +71,7 @@ jobs:
           UCHC_SOURCE_ROOT: ${{ github.workspace }}/producers/uchc
           UCNS_SOURCE_ROOT: ${{ github.workspace }}/producers/ucns
           EDCM_SOURCE_ROOT: ${{ github.workspace }}/producers/edcm
+          RULE_SCORER_SOURCE: ${{ github.workspace }}/producers/rule-scorer
         run: python -m unittest discover -s research/edcm/python_contracts -p 'test_*.py' -v
       - name: Qualify pinned programs and repeat in a fresh process
         id: qualification
@@ -88,7 +89,7 @@ jobs:
             python -m research.edcm.python_contracts qualify "${sources[@]}" --output "$RUNNER_TEMP/$result.json"
           done
           cmp "$RUNNER_TEMP/contract-results.json" "$RUNNER_TEMP/contract-replay.json"
-          gzip -dc research/edcm/evidence/python-contract-evaluation-v2.json.gz | cmp - "$RUNNER_TEMP/contract-results.json"
+          gzip -dc research/edcm/evidence/python-contract-evaluation-v3.json.gz | cmp - "$RUNNER_TEMP/contract-results.json"
       - name: Preserve the verified qualification report
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
