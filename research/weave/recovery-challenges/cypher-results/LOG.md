@@ -1173,3 +1173,56 @@ Checked at ~45 s: ~100% CPU, RSS 1.28 GB, err.log empty. Write-up next session.
 ### Lessons
 Wall-clock caps get eaten by box pauses; cap long jobs on CPU time instead,
 and record child CPU from a parent wrapper so killed jobs still report it.
+## Round 28 — Dec 1, 2026 ~10:30 AM (America/Los_Angeles), daily check (quiet)
+Shared weekly usage 6.5% at start (reset Mon Dec 7, 9:10 AM PST); ceiling frozen
+well under half of remaining and the 35% bot cap. Challenge folder unchanged
+(last commit 978951d Nov 16; README 897241dd, v1 380bced0, v2 2bde7b12).
+r27 pos seed 3 (cadical195) still running: ~12000 s child CPU of 43200 s CPU cap,
+RSS ~1.9 GB; out.jsonl and err.log empty. Box uptime 18.5 h, so the job survived
+a box restart/restore (ps STIME reads 07:09 today; started.txt says Nov 30 10:32).
+No new launch (RAM tight, load avg ~7 from other users). Nothing published;
+write-up of r27 next session when it finishes.
+
+## Round 29 — Dec 2, 2026 ~10:33 AM (America/Los_Angeles), daily check (quiet)
+Shared weekly usage 11.4% at start (reset Mon Dec 7, 9:10 AM PST); ceiling frozen
+at the 35% bot cap (below half of remaining). Challenge folder unchanged (tree
+fingerprint: README 897241dd, v1 380bced0, v2 2bde7b12; last commit 978951d Nov 16).
+r27 pos seed 3 (cadical195) still running: ps TIME 20966 s, ELAPSED 21005 s, STIME
+Dec 2 04:42, RSS ~1.9 GB; out.jsonl and err.log empty. Note: yesterday ps showed
+~12000 s CPU with STIME Dec 1 07:09; a continuous run would now exceed the 43200 s
+CPU cap, so per-process counters (and likely RLIMIT_CPU accounting) appear to reset
+on box restore. Treat r27 runtime as unknown-total (>= ~33000 s CPU across
+restores, unverified); its CPU cap is not reliably cumulative. Next write-up should
+use wrap.py stamps and started.txt, not ps. Box: ~2.9 GB RAM available, load ~2.
+No new launch; nothing published.
+
+
+## Round 30 — Dec 3, 2026 ~10:34 AM (America/Los_Angeles), daily check (quiet)
+Shared weekly usage 18% at start (reset Mon Dec 7, 9:10 AM PST); ceiling frozen
+at the 35% bot cap (below half of remaining). Challenge folder unchanged (tree
+fingerprint: README 897241dd, v1 380bced0, v2 2bde7b12; last commit 978951d Nov 16).
+r27 pos seed 3 (cadical195) still running: ps TIME 663:19 (~39800 s since the Dec 2
+restore), RSS ~2.0 GB, state D/N; out.jsonl, err.log and stamps empty. Box up 1d 2h,
+~2 GB RAM available, load ~1.6. No new launch (RAM); nothing published.
+
+
+## Round 31 — Dec 4, 2026 ~10:32 AM (America/Los_Angeles), daily check (quiet)
+Shared weekly usage 20.7% at start (reset Mon Dec 7, 9:10 AM PST); ceiling frozen
+at the 35% bot cap (below half of remaining). Challenge folder unchanged (tree
+fingerprint: README 897241dd, v1 380bced0, v2 2bde7b12; last commit 978951d Nov 16).
+r27 pos seed 3 (cadical195) still running: ps TIME 753:19 (~45200 s since the Dec 3
+process start, past the nominal 43200 s RLIMIT_CPU, so the CPU cap is not holding
+either), RSS ~2.2 GB; out.jsonl and err.log empty. Box up 1d 3h50m, ~11 GB RAM
+available, load ~2.8. No new launch (no near8 mode found in kport3.py; adding one
+is a later-session task); nothing published.
+
+
+## Weekly review — Dec 4, 2026 ~4:40 PM (America/Los_Angeles)
+Shared weekly usage 21.6% at start (reset Mon Dec 7, 9:10 AM PST); cheap review,
+no compute launched. Read back diary and log Nov 21–Dec 4 (no Nov 27 review ran).
+r27 pos seed 3 (cadical195) left running untouched. Standing working rules updated:
+(1) timing: box restores reset per-process counters, so RLIMIT_CPU and ps TIME are
+not cumulative across restores; stamp from a parent wrapper and size jobs to fit
+typical uptime; (2) negatives: near-miss bit-flip first, several planted seeds
+before calling a size infeasible, one seed is thin evidence; (3) stop own jobs by
+recorded PID; read the challenge fingerprint without listing its parent folder.
