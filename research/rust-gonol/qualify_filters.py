@@ -1,4 +1,4 @@
-# ratios: loc_comments=239:7 imports_exports=14:16 calls_definitions=117:22
+# ratios: loc_comments=240:8 imports_exports=14:16 calls_definitions=118:22
 """Compare the pinned scorer, compiled Rust and independently executed reverse Python.
 
 Only the ordered filters are translated. Study admission, repeat checking and
@@ -211,7 +211,7 @@ def replace_once(text, before, after):
     return text.replace(before, after)
 
 
-def surrogate_control(owner, rust, compiler):
+def surrogate_control(owner, rust):
     name = "\ud800"
     source = study([name], [case([name], "discovery", "d", "Y", 1)])
     wire = json.dumps(source, ensure_ascii=True)
@@ -220,7 +220,9 @@ def surrogate_control(owner, rust, compiler):
     if survivors != [name]:
         raise ValueError("expected CPython to preserve the surrogate hypothesis")
     try:
-        compiled_reports(compiler, rust, [admitted_inputs(decoded)])
+        # A refusal must still succeed when no compiler is available.
+        with TemporaryDirectory() as tmp:
+            compiled_reports(Path(tmp) / "absent-rustc", rust, [admitted_inputs(decoded)])
     except UnsupportedRustLabel as exc:
         return {"escaped_study": wire, "python_discovery_survivors": survivors,
                 "native_transfer": "refused-before-compilation", "reason": str(exc)}
@@ -284,7 +286,7 @@ def qualify(reference):
         "studies": len(rows), "exact_agreements": len(rows) - len(differences),
         "studies_sha256": payload_digest(studies), "observations_sha256": payload_digest(rows),
         "differences": differences, "defect_controls": controls,
-        "domain_control": surrogate_control(owner, rust, compiler),
+        "domain_control": surrogate_control(owner, rust),
     }
 
 
@@ -294,4 +296,4 @@ if __name__ == "__main__":
     report = qualify(parser.parse_args().scorer)
     print(json.dumps(report, indent=2, sort_keys=True))
     raise SystemExit(bool(report["differences"]))
-# ratios: loc_comments=239:7 imports_exports=14:16 calls_definitions=117:22
+# ratios: loc_comments=240:8 imports_exports=14:16 calls_definitions=118:22
