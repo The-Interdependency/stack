@@ -33,12 +33,40 @@ unsigned int packet_count(void) {
 
 Build with `--bindings` to get `uint_function.return_value`, zero for this example. The target has `UINT_MAX == 4294967295`. The profile admits a single freestanding function, no parameters, initialized `unsigned int` locals, assignments, lexical shadowing, decimal constants with `U` or `u`, addition and one terminal return. Each local read identifies its declaration and most recent write. A declaration takes effect before its initializer, so a shadowing initializer cannot read an uninitialized local of the same name. Function and local names use a letter-leading ASCII subset. The function profile evaluates in isolation from an external symbol environment.
 
+## Shared by-value record translation
+
+The C17 reader admits one flat struct of `uint64_t` and `bool` fields and a
+scalar-returning `solve` function. It reads ordered declarations, by-value
+parameters, field access, decimal `UINT64_C` literals, boolean logic and
+comparisons from the entire translation unit. It requires both standard
+headers. Extra directives, pointers, implicit truth conversions, arithmetic
+and unsupported statements fail admission. The independently authored
+[range predicate](fixtures/native_record/within.c) includes its lower bound and
+excludes its upper bound.
+
+From Stack's root, add `research/rust-gonol` to the Python path shown above.
+To emit a standalone C module from the recovered semantic graph:
+
+```python
+from pathlib import Path
+from c_gonol.native_record import emit_c, parse_c
+from rust_gonol.native_record import recover_semantic, semantic_receipt
+
+source = Path("research/c-gonol/fixtures/native_record/within.c").read_bytes()
+graph = semantic_receipt(parse_c(source))
+Path("recovered.c").write_bytes(emit_c(recover_semantic(graph)))
+```
+
+The shared record construction binds field order and types and the result
+expression. The C emitter uses no foreign runtime. The compiler witness runs
+both the input and emitted module at inclusive and exclusive uint64 boundaries.
+
 ## Qualification
 
 The tests use a C17 compiler available as `cc`. The Termux corpus qualification also uses a Linux JDK with `java` and JNI headers. Run:
 
 ```sh
-python -m unittest discover -s research/c-gonol/tests -v
+PYTHONPATH="$PWD/research/rust-gonol:$PYTHONPATH" python -m unittest discover -s research/c-gonol/tests -v
 python research/c-gonol/qualify.py /path/to/termux-app > /tmp/c-termux.json
 cmp /tmp/c-termux.json research/c-gonol/evidence/termux.json
 ```
