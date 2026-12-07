@@ -12,7 +12,7 @@ from .filter_translation import python_to_rust, rust_to_python
 
 _EXTENSIONS = {".py": "python", ".rs": "rust", ".c": "c",
                ".cpp": "cpp", ".cc": "cpp", ".cxx": "cpp", ".C": "cpp", ".c++": "cpp",
-               ".java": "java", ".ts": "typescript"}
+               ".java": "java", ".ts": "typescript", ".rb": "ruby", ".f90": "fortran"}
 
 
 def _check_source_filename(language, path):
@@ -86,7 +86,7 @@ def main(argv=None):
     ordered.add_argument("input", type=Path)
     ordered.add_argument("output", type=Path)
     close_native = commands.add_parser("close-native", help="close a typed source module to a UCHC graph")
-    close_native.add_argument("profile", choices=("record", "ordered", "scorer", "stream"))
+    close_native.add_argument("profile", choices=("record", "ordered", "scorer", "stream", "effect-order"))
     close_native.add_argument("language", choices=native_program.LANGUAGES)
     close_native.add_argument("input", type=Path)
     close_native.add_argument("output", type=Path)

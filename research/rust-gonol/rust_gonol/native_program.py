@@ -1,19 +1,22 @@
-# ratios: loc_comments=98:11 imports_exports=10:5 calls_definitions=35:7
+# ratios: loc_comments=113:12 imports_exports=11:5 calls_definitions=39:7
 """Close source in one language, then generate modules from a verified UCHC graph.
 
 Use close-native to save a graph, then emit-native once for each desired target.
 Translation never executes source. Qualification compiles the fixed fixture corpus.
 """
+from importlib import import_module
 from io import BytesIO
 import tokenize
 
-from . import byte_stream, native_record, ordered_ir, program_translation, record_readers
+from . import byte_stream, effect_order, native_record, ordered_ir, program_translation, record_readers
 from .ordered_python import emit_python, parse_python
 from .ordered_rust import emit_rust, parse_rust
 
 _PROFILES = {"record": native_record, "ordered": ordered_ir,
-             "scorer": program_translation, "stream": byte_stream}
-LANGUAGES = ("c", "cpp", "java", "python", "rust", "typescript")
+             "scorer": program_translation, "stream": byte_stream, "effect-order": effect_order}
+LANGUAGES = ("c", "cpp", "fortran", "java", "python", "ruby", "rust", "typescript")
+_EFFECT_CODECS = {"java": "java_gonol.effect_order", "typescript": "typescript_gonol.effect_order",
+                  "ruby": "rust_gonol.ruby_effect_order", "fortran": "rust_gonol.fortran_effect_order"}
 # The established ordered Rust profile represents an integer as usize.
 _WIDTH_GUARD = ('#[cfg(not(target_pointer_width = "64"))]\n'
                 'compile_error!("ordered modules require 64-bit usize");\n')
@@ -24,6 +27,19 @@ class UnsupportedCodec(ValueError):
 
 
 def _codec(profile, language):
+    if profile == "effect-order" and language in LANGUAGES:
+        if language in ("c", "cpp", "python", "rust"):
+            return (lambda source: effect_order.read(source, source_language=language),
+                    lambda program: effect_order.write(program, target_language=language))
+        module = _EFFECT_CODECS[language]
+        try:
+            codec = import_module(module)
+        except ModuleNotFoundError as exc:
+            # Historical stream replays select older Java/TypeScript packages.
+            if language in ("java", "typescript") and exc.name == module:
+                raise UnsupportedCodec(f"{language} checkout lacks {profile} support") from exc
+            raise
+        return codec.read, codec.write
     if profile in ("scorer", "stream") and language in ("python", "rust"):
         model = _PROFILES[profile]
         return (lambda source: model.read(source, source_language=language),
@@ -127,4 +143,4 @@ def translate(source, *, source_language, target_language, profile=None):
     """Translate using exactly the same detached-graph path as the two CLI steps."""
     return emit(close(source, source_language=source_language, profile=profile),
                 target_language=target_language)
-# ratios: loc_comments=98:11 imports_exports=10:5 calls_definitions=35:7
+# ratios: loc_comments=113:12 imports_exports=11:5 calls_definitions=39:7

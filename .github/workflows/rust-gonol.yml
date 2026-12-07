@@ -129,6 +129,17 @@ jobs:
         run: |
           python -m pip install --no-deps ./_ucns
           echo "PYTHONPATH=$PWD:$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
+      - name: Compare native evaluation order and exercise all eight byte translators
+        run: |
+          if ! command -v gfortran || ! command -v ruby; then
+            sudo apt-get update
+            sudo apt-get install -y gfortran ruby
+          fi
+          python research/rust-gonol/qualify_evaluation_order.py --output "$RUNNER_TEMP/evaluation-order.json"
+          python research/rust-gonol/qualify_effect_order.py > "$RUNNER_TEMP/translated-effect-order.json"
+          cmp "$RUNNER_TEMP/translated-effect-order.json" research/rust-gonol/evidence/translated-effect-order.json
+          python research/rust-gonol/qualify_effect_handshake.py > "$RUNNER_TEMP/effect-handshake.json"
+          cmp "$RUNNER_TEMP/effect-handshake.json" research/rust-gonol/evidence/effect-handshake.json
       - name: Check Rust 2021 source replay and scoped integer bindings
         run: |
           rustc -Vv | grep -Fx 'commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688'
@@ -154,7 +165,7 @@ jobs:
       - name: Qualify reusable typed ordered programs through recovered UCHC constructions
         run: |
           python research/rust-gonol/qualify_ordered.py > "$RUNNER_TEMP/ordered-program.json"
-          cmp "$RUNNER_TEMP/ordered-program.json" research/rust-gonol/evidence/ordered-program.json
+          cmp "$RUNNER_TEMP/ordered-program.json" research/rust-gonol/evidence/ordered-program-calls.json
       - name: Compare native modules emitted from the shared semantic construction
         run: |
           build="$RUNNER_TEMP/native-programs"
@@ -194,6 +205,9 @@ jobs:
           name: uchc-source-file-translation
           path: |
             ${{ runner.temp }}/uchc-source-translator.zip
+            ${{ runner.temp }}/evaluation-order.json
+            ${{ runner.temp }}/translated-effect-order.json
+            ${{ runner.temp }}/effect-handshake.json
             ${{ runner.temp }}/source-file-examples-linux-x86_64.tar.gz
             ${{ runner.temp }}/source-files.json
             ${{ runner.temp }}/stream-matrix-linux-x86_64.tar.gz

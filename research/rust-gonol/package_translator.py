@@ -1,4 +1,4 @@
-# ratios: loc_comments=33:185 imports_exports=15:2 calls_definitions=83:7
+# ratios: loc_comments=36:202 imports_exports=15:2 calls_definitions=87:7
 # === CONTRACTS ===
 # id: offline_source_file_distribution
 #   given: committed Stack sources and the declared UCHC and UCNS Git objects
@@ -24,7 +24,10 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 STACK = Path(__file__).resolve().parents[2]
 FORGE = Path("research/rust-gonol")
+EFFECT_EXAMPLES = tuple(FORGE / "fixtures/effect_order" / ("packet" + suffix)
+                        for suffix in (".c", ".cpp", ".f90", ".java", ".py", ".rb", ".rs", ".ts"))
 EXAMPLES = (
+    *EFFECT_EXAMPLES,
     FORGE / "fixtures/source_files/normalize.py",
     Path("research/java-gonol/fixtures/stream/Normalize.java"),
     Path("research/typescript-gonol/fixtures/stream/normalize.ts"),
@@ -77,6 +80,17 @@ Java 21, or with TypeScript 5.9 and Node.js in a fresh directory.
 
 Both print hello-uchc. The Java and TypeScript surfaces cover complete byte
 filters with ordered ASCII case conversions and single-byte substitutions.
+
+The packet examples read three raw bytes (using zero at EOF), write the first
+two, their difference modulo 256, and the third byte. Try Python to C:
+
+    python translate.py examples/packet.py packet.c
+    cc -std=c17 packet.c -o packet
+    printf 'ABC' | ./packet | od -An -tu1
+
+The expected decimal bytes are 65 66 255 67. The same effect-order profile
+supports .c, .cpp, .f90, .java, .py, .rb, .rs and .ts using the binary adapters
+in examples/. The Fortran adapter uses POSIX standard descriptors.
 
 The other source profiles are documented at the Stack source revision.
 https://github.com/The-Interdependency/stack/tree/{STACK_REVISION}/research/rust-gonol
@@ -173,6 +187,15 @@ def _check_delivery(archive, temp):
         result = subprocess.run([*python, str(final)], cwd=outside, check=True, input=inputs, capture_output=True)
         if result.stdout != expected or result.stderr:
             raise ValueError(f"portable example {name} failed its byte-stream comparison")
+    for example in EFFECT_EXAMPLES:
+        suffix = ".rb" if example.suffix == ".py" else ".py"
+        output = outside / ("packet_from_" + example.suffix[1:] + suffix)
+        subprocess.run([*python, str(launcher), str(examples / example.name), str(output)],
+                       cwd=outside, check=True)
+        if output.suffix == ".py":
+            result = subprocess.run([*python, str(output)], input=b"ABC", capture_output=True, check=True)
+            if result.stdout != b"AB\xffC" or result.stderr:
+                raise ValueError(f"packaged {example.name} changed byte evaluation order")
     invalid = outside / "invalid.py"
     invalid.write_text("raise RuntimeError('input executed')\n", encoding="utf-8")
     refused = outside / "refused.rs"
@@ -251,4 +274,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=33:185 imports_exports=15:2 calls_definitions=83:7
+# ratios: loc_comments=36:202 imports_exports=15:2 calls_definitions=87:7

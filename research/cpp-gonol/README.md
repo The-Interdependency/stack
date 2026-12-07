@@ -64,15 +64,25 @@ require their own construction and replay evidence.
 
 The Stack source forge also reads C++ into the common typed construction in
 `research/rust-gonol`. The C++ ordered profile admits `std::uint64_t`, `bool`,
-and homogeneous vectors of either type. Functions take values, call earlier
-helpers, branch, iterate, append to fresh local vectors, and return a value.
-The module uses two fixed headers and defines its functions in `ordered_functions`.
+and homogeneous vectors of either type. Functions take values, call functions
+in scope, branch, iterate, append to fresh local vectors, and return a value.
+Definitions live in `ordered_functions`. A forward declaration brings a later
+definition into scope.
 Call the entry as `ordered_functions::solve(...)`. The reader also accepts a
 trailing `using ordered_functions::solve;`. Both spellings close to the same
 typed graph. Emitted `solve` modules include that declaration for existing callers.
 The separate fixed-record profile admits a flat record passed by value and a
 scalar result. Each emitter consumes the typed program recovered from the UCHC
 graph. Unsupported types, operations and source forms raise `ValueError`.
+
+When two or more operands contain calls, their order is observable even if
+the result is unchanged. The C++ writer places call arguments and comparison
+operands in a braced `std::tuple` and invokes the operation with `std::apply`.
+The initializer clauses run left to right. The generated module adds the
+`<functional>` and `<tuple>` headers for this form. Native `&&` and `||`
+retain their conditional right operand. On C++ input, ordinary arguments or
+comparison operands containing competing calls have unspecified call order
+and cannot establish the left-to-right graph. [List initialization](https://timsong-cpp.github.io/cppwp/n4950/dcl.init.list) · [Function calls](https://timsong-cpp.github.io/cppwp/n4950/expr.call)
 
 To replay both profiles from Stack's root, select UCHC
 `1033b382df599539befe8838f391a66645b93630` in a sibling `uchc` checkout,

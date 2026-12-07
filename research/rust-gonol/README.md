@@ -22,8 +22,9 @@ and existing destinations produce a diagnostic.
 | Admitted source | Languages in either direction | Generated file |
 | --- | --- | --- |
 | Binary stdin/stdout with ordered ASCII case conversion and single-byte replacements | Python, Rust, Java, TypeScript | Executable source |
+| Ordered binary reads, writes and byte subtraction with reusable intermediate results | C, C++, Fortran, Java, Python, Ruby, Rust, TypeScript | Executable source |
 | Pinned skill-lib rule scorer on its scalar JSON domain | Python, Rust | Executable source, with a locked Cargo manifest for Rust |
-| Typed functions, earlier helpers, collection iteration and conditionals | Python, Rust, C++ | Callable module with the source function names; C++ supports the unsigned integer and Boolean collection subset |
+| Typed functions, recursive and forward calls, collection iteration and conditionals | Python, Rust, C++ | Callable module with the source function names; C++ supports the unsigned integer and Boolean collection subset |
 | One named flat record with fixed-width fields and a scalar predicate or result | Python, Rust, C, C++ | Callable module |
 
 The ZIP includes independently written Java and TypeScript versions of the
@@ -41,8 +42,7 @@ printf 'Hello World\n' | java FromTypeScript.java
 
 Both pipes print `hello-world`. The [.java reader](../java-gonol) and
 [.ts reader](../typescript-gonol) bind the complete supported program to the
-same ordered stream operations used by Python and Rust. Non-stream programs,
-TypeScript declarations (including `.d.ts` and `.d.css.ts`) and TSX receive explicit refusals. The
+same ordered stream operations used by Python and Rust. TypeScript declarations (including `.d.ts` and `.d.css.ts`) and TSX receive explicit refusals. The
 [language inventory](../../integration/uchc/grammar_inventory) records
 the language-specific glyph slots and grammar roles.
 
@@ -68,6 +68,31 @@ from a checkout, set up the pinned dependencies below and use
 python research/rust-gonol/package_translator.py --ucns ../ucns --uchc ../uchc --output translator.zip
 ```
 
+## Compare evaluation order
+
+The [native comparison](fixtures/evaluation_order/README.md) runs the same operations in eight languages. It records both a returned value and a trace so an extra, skipped or reordered call is visible. The [observations](evidence/evaluation-order.json) include cases where changing compiler optimization changes the trace within the language's permitted behavior.
+
+For an executable translation, the `effect-order` profile admits the binary adapters in [these source examples](fixtures/effect_order). Write the program body using `take()` for one input byte (zero at EOF), `put(byte)` for output and `diff(a,b)` for unsigned byte subtraction modulo 256. Each occurrence has its own position. Reusing a previous result preserves the original number of reads and writes. C, C++ and Fortran targets use separate statements where a nested expression would leave effects unordered. A successful read consumes one byte from the inherited descriptor. Every successful write becomes visible before any subsequent read. The [interactive replay](evidence/effect-handshake.json) checks peer replies and the unread suffix of a pipe and a prepositioned file. The Fortran binary adapter targets POSIX descriptors. The typed C++ module writer also sequences sibling function calls and preserves short-circuit branches.
+
+```sh
+python translate.py examples/packet.py packet.c
+cc -std=c17 packet.c -o packet
+printf 'ABC' | ./packet | od -An -tu1
+# 65 66 255 67
+```
+
+From a configured Stack checkout, run the native language comparison, the [all-pairs translator replay](evidence/translated-effect-order.json), and the interactive pipe test:
+
+```sh
+python research/rust-gonol/qualify_evaluation_order.py
+python research/rust-gonol/qualify_effect_order.py
+python research/rust-gonol/qualify_effect_handshake.py
+```
+
+The original packet body is independently written in each language against its fixed binary adapter. The second experiment swaps two Python statements and translates the resulting program through every language pair. For input `0a 03 09`, the original emits `0a 03 07 09` and the reordered version emits `0a 03 09 fa`.
+
+**hmmm** — Operator overloads, exceptions, asynchronous effects and general translation of arbitrary source files remain open. The order comparison also covers indexed writes and short-circuit effects in native programs. The byte profile currently represents straight-line operations and bindings.
+
 ## Physical source recovery
 
 This forge constructs UTF-8 Rust source with native UCNS glyphs and recovers the precise bytes, including every original line ending. Each physical Unicode scalar indexes its UCNS receipt, UTF-32BE bytes and exact SPACE-relative bearing. The record retains occurrence order and multiplicity. The [base record](BASE.json) identifies the native dependencies and qualification corpus.
@@ -77,7 +102,7 @@ This forge constructs UTF-8 Rust source with native UCNS glyphs and recovers the
 The `record` profile reads C17, C++23, Python, or Rust 2021. It admits one flat,
 named record passed by value, ordered fields and parameters, unsigned 64-bit
 integers, booleans, field access, comparisons, and a scalar result.
-The `ordered` profile also admits typed collections, earlier helpers, locals,
+The `ordered` profile also admits typed collections, mutually recursive helpers, locals,
 range loops, and conditionals in C++, Rust, and Python. The C++ surface supports
 vectors of uint64 or bool. Ordered Rust modules require a 64-bit `usize`.
 
@@ -374,7 +399,9 @@ empty stdout and status 2.
 - A module holds one or more distinctly named functions. Its final function is
   the entry for the optional process driver. Parameters, return types, and
   local declarations are explicit.
-  Helper calls bind earlier functions; recursion and forward calls refuse.
+  All declared signatures are available while checking each function body. Direct
+  and mutual calls retain their parameter and result types. Each runtime supplies
+  its own stack and resource limits.
 - Types are Unicode scalar strings, booleans, 64-bit unsigned integers, and
   ordered homogeneous lists of those scalars. Python `int` is admitted only
   at this target domain. Boolean and integer literals and values are distinct.
@@ -424,12 +451,12 @@ ingressed Rust physical source before publishing a fresh output file.
 
 ```sh
 python research/rust-gonol/qualify_ordered.py > /tmp/ordered-program.json
-cmp /tmp/ordered-program.json research/rust-gonol/evidence/ordered-program.json
+cmp /tmp/ordered-program.json research/rust-gonol/evidence/ordered-program-calls.json
 ```
 
 The fixture corpus is separate from the translator. The original CPython
 functions and compiled native programs are independent process witnesses.
-The [receipt](evidence/ordered-program.json) covers three independent typed
+The [current receipt](evidence/ordered-program-calls.json) covers three independent typed
 Python programs (label routing, integer-band counting, Boolean transforms)
 and a separately authored Rust flag-counting module. It records 108 valid
 stdin observations (104 Python-origin and four Rust-origin), 15 valid

@@ -1,4 +1,4 @@
-# ratios: loc_comments=321:103 imports_exports=14:18 calls_definitions=152:18
+# ratios: loc_comments=322:103 imports_exports=14:18 calls_definitions=152:18
 """Qualify reusable ordered typed functions as independent executable processes.
 
 The reference is CPython executing the original fixture functions under an
@@ -245,8 +245,9 @@ def refusal_sources():
         "iterated-list-mutation": "def solve(x: int) -> list[int]:\n    result: list[int] = [x]\n    for item in result:\n        result.append(item)\n    return result\n",
         "block-leak": "def solve(x: bool) -> int:\n    if x:\n        y: int = 1\n    return y\n",
         "loop-leak": "def solve(x: list[int]) -> int:\n    for y in x:\n        local: int = y\n    return y\n",
-        "recursion": "def solve(x: bool) -> bool:\n    return solve(x)\n",
-        "forward-call": "def head(x: int) -> int:\n    return tail(x)\ndef tail(x: int) -> int:\n    return x\ndef solve(x: int) -> int:\n    return head(x)\n",
+        "recursive-arity": "def solve(x: bool) -> bool:\n    return solve()\n",
+        "undefined-call": "def solve(x: int) -> int:\n    return absent(x)\n",
+        "forward-type": "def first(x: bool) -> int:\n    return later(x)\ndef later(x: int) -> int:\n    return x\n",
         "unsupported-arithmetic": "def solve(x: int) -> int:\n    return x + 1\n",
     }
 
@@ -465,4 +466,4 @@ if __name__ == "__main__":
     parser.add_argument("--python-only", action="store_true", help="Mark native execution unresolved; run Python reverse and replay only")
     args = parser.parse_args()
     print(json.dumps(qualify(native=not args.python_only), ensure_ascii=True, indent=2, sort_keys=True))
-# ratios: loc_comments=321:103 imports_exports=14:18 calls_definitions=152:18
+# ratios: loc_comments=322:103 imports_exports=14:18 calls_definitions=152:18
