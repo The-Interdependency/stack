@@ -1,0 +1,106 @@
+{
+  "source": "packet.ts",
+  "input_phases_hex": [
+    "2a",
+    "f0",
+    "00"
+  ],
+  "languages": {
+    "c": {
+      "replies_hex": [
+        "2a",
+        "f03a",
+        "00"
+      ],
+      "pipe_suffix_hex": "756e636f6e73756d656400ff",
+      "file_initial_offset": 16,
+      "file_final_offset": 19,
+      "file_suffix_hex": "756e636f6e73756d656400ff"
+    },
+    "cpp": {
+      "replies_hex": [
+        "2a",
+        "f03a",
+        "00"
+      ],
+      "pipe_suffix_hex": "756e636f6e73756d656400ff",
+      "file_initial_offset": 16,
+      "file_final_offset": 19,
+      "file_suffix_hex": "756e636f6e73756d656400ff"
+    },
+    "fortran": {
+      "replies_hex": [
+        "2a",
+        "f03a",
+        "00"
+      ],
+      "pipe_suffix_hex": "756e636f6e73756d656400ff",
+      "file_initial_offset": 16,
+      "file_final_offset": 19,
+      "file_suffix_hex": "756e636f6e73756d656400ff"
+    },
+    "java": {
+      "replies_hex": [
+        "2a",
+        "f03a",
+        "00"
+      ],
+      "pipe_suffix_hex": "756e636f6e73756d656400ff",
+      "file_initial_offset": 16,
+      "file_final_offset": 19,
+      "file_suffix_hex": "756e636f6e73756d656400ff"
+    },
+    "python": {
+      "replies_hex": [
+        "2a",
+        "f03a",
+        "00"
+      ],
+      "pipe_suffix_hex": "756e636f6e73756d656400ff",
+      "file_initial_offset": 16,
+      "file_final_offset": 19,
+      "file_suffix_hex": "756e636f6e73756d656400ff"
+    },
+    "ruby": {
+      "replies_hex": [
+        "2a",
+        "f03a",
+        "00"
+      ],
+      "pipe_suffix_hex": "756e636f6e73756d656400ff",
+      "file_initial_offset": 16,
+      "file_final_offset": 19,
+      "file_suffix_hex": "756e636f6e73756d656400ff"
+    },
+    "rust": {
+      "replies_hex": [
+        "2a",
+        "f03a",
+        "00"
+      ],
+      "pipe_suffix_hex": "756e636f6e73756d656400ff",
+      "file_initial_offset": 16,
+      "file_final_offset": 19,
+      "file_suffix_hex": "756e636f6e73756d656400ff"
+    },
+    "typescript": {
+      "replies_hex": [
+        "2a",
+        "f03a",
+        "00"
+      ],
+      "pipe_suffix_hex": "756e636f6e73756d656400ff",
+      "file_initial_offset": 16,
+      "file_final_offset": 19,
+      "file_suffix_hex": "756e636f6e73756d656400ff"
+    }
+  },
+  "no_flush_control": {
+    "stdout_before_second_input_hex": "",
+    "batch_stdout_hex": "2af03a00"
+  },
+  "read_ahead_control": {
+    "pipe_suffix_hex": "",
+    "batch_stdout_hex": "2af03a00"
+  }
+}

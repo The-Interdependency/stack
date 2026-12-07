@@ -1,4 +1,4 @@
-# ratios: loc_comments=33:185 imports_exports=15:2 calls_definitions=83:7
+# ratios: loc_comments=44:223 imports_exports=15:2 calls_definitions=96:7
 # === CONTRACTS ===
 # id: offline_source_file_distribution
 #   given: committed Stack sources and the declared UCHC and UCNS Git objects
@@ -24,7 +24,18 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 STACK = Path(__file__).resolve().parents[2]
 FORGE = Path("research/rust-gonol")
+EFFECT_EXAMPLES = (
+    Path("research/c-gonol/fixtures/effect_order/packet.c"),
+    Path("research/cpp-gonol/fixtures/effect_order/packet.cpp"),
+    FORGE / "fixtures/effect_order/packet.f90",
+    Path("research/java-gonol/fixtures/effect_order/Packet.java"),
+    FORGE / "fixtures/effect_order/packet.py",
+    FORGE / "fixtures/effect_order/packet.rb",
+    FORGE / "fixtures/effect_order/packet.rs",
+    Path("research/typescript-gonol/fixtures/effect_order/packet.ts"),
+)
 EXAMPLES = (
+    *EFFECT_EXAMPLES,
     FORGE / "fixtures/source_files/normalize.py",
     Path("research/java-gonol/fixtures/stream/Normalize.java"),
     Path("research/typescript-gonol/fixtures/stream/normalize.ts"),
@@ -77,6 +88,19 @@ Java 21, or with TypeScript 5.9 and Node.js in a fresh directory.
 
 Both print hello-uchc. The Java and TypeScript surfaces cover complete byte
 filters with ordered ASCII case conversions and single-byte substitutions.
+
+The packet examples each read three bytes (returning zero at EOF), write the
+first two bytes, their difference modulo 256, then the third byte. A read
+consumes exactly one byte from the inherited input position; each byte written
+is flushed before the next operation. Try the packet example from Python to C.
+
+    python translate.py examples/packet.py packet.c
+    cc -std=c17 packet.c -o packet
+    printf 'ABC' | ./packet | od -An -tu1
+
+The expected decimal bytes are 65 66 255 67. The effect-order profile accepts
+.c, .cpp, .f90, .java, .py, .rb, .rs and .ts with the byte adapters shown in
+examples/. The Fortran adapter uses POSIX standard descriptors.
 
 The other source profiles are documented at the Stack source revision.
 https://github.com/The-Interdependency/stack/tree/{STACK_REVISION}/research/rust-gonol
@@ -173,6 +197,24 @@ def _check_delivery(archive, temp):
         result = subprocess.run([*python, str(final)], cwd=outside, check=True, input=inputs, capture_output=True)
         if result.stdout != expected or result.stderr:
             raise ValueError(f"portable example {name} failed its byte-stream comparison")
+    # Read the independently authored sources in the archive and exercise every
+    # target writer offline. The native-language matrix runs in its own gate.
+    packet = examples / "packet.py"
+    for example in EFFECT_EXAMPLES:
+        if example.suffix == ".py":
+            continue
+        incoming = outside / ("from_" + example.suffix[1:] + ".py")
+        generated = outside / ("to_packet" + example.suffix)
+        returned = outside / ("via_" + example.suffix[1:] + ".py")
+        for source_path, target in ((examples / example.name, incoming),
+                                    (packet, generated), (generated, returned)):
+            subprocess.run([*python, str(launcher), str(source_path), str(target)],
+                           cwd=outside, capture_output=True, check=True)
+        for target in (incoming, returned):
+            result = subprocess.run([*python, str(target)], cwd=outside, input=b"ABC",
+                                    capture_output=True, check=True)
+            if result.stdout != b"AB\xffC" or result.stderr:
+                raise ValueError(f"packaged {example.name} changed byte evaluation order")
     invalid = outside / "invalid.py"
     invalid.write_text("raise RuntimeError('input executed')\n", encoding="utf-8")
     refused = outside / "refused.rs"
@@ -190,7 +232,13 @@ def build(ucns, uchc, output):
         temp = Path(scratch).resolve()
         stack, geom, halving = (temp / name for name in ("stack", "ucns", "uchc"))
         owner_evidence = FORGE / "evidence/scorer-program.json"
-        _snapshot(STACK, head, [*PACKAGES, *EXAMPLES, FORGE / "BASE.json", owner_evidence, "LICENSE"], stack)
+        evaluation_pins = FORGE / "evidence/evaluation-order-producers.json"
+        _snapshot(STACK, head, [*PACKAGES, *EXAMPLES, FORGE / "BASE.json", owner_evidence, evaluation_pins, "LICENSE"], stack)
+        manifest = (stack / evaluation_pins).read_bytes()
+        for producer in json.loads(manifest)["producers"]:
+            for path, digest in producer["sha256"].items():
+                if sha256(_git(STACK, "show", f"{head}:{path}")).hexdigest() != digest:
+                    raise ValueError(f"{path} differs from the producer qualified at {producer['commit']}")
         pins = {p["repository"]: p["commit"] for p in json.loads((stack / FORGE / "BASE.json").read_bytes())["inputs"]}
         ucns_commit = pins["The-Interdependency/ucns"]
         uchc_commit = pins["The-Interdependency/uchc"]
@@ -227,6 +275,10 @@ def build(ucns, uchc, output):
                 "bundled_as": template, "license": "MPL-2.0 (licenses/Stack.txt)",
             },
         }
+        qualification_name = "evaluation-order-producers.json"
+        (bundle / qualification_name).write_bytes(manifest)
+        provenance["The-Interdependency/stack"]["evaluation_order_qualification"] = {
+            "file": qualification_name, "sha256": sha256(manifest).hexdigest()}
         (bundle / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
         archive = temp / "translator.zip"
         _zip(bundle, archive)
@@ -251,4 +303,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=33:185 imports_exports=15:2 calls_definitions=83:7
+# ratios: loc_comments=44:223 imports_exports=15:2 calls_definitions=96:7

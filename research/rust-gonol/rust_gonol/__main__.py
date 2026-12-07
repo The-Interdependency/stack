@@ -12,7 +12,7 @@ from .filter_translation import python_to_rust, rust_to_python
 
 _EXTENSIONS = {".py": "python", ".rs": "rust", ".c": "c",
                ".cpp": "cpp", ".cc": "cpp", ".cxx": "cpp", ".C": "cpp", ".c++": "cpp",
-               ".java": "java", ".ts": "typescript"}
+               ".java": "java", ".ts": "typescript", ".rb": "ruby", ".f90": "fortran"}
 
 
 def _check_source_filename(language, path):
