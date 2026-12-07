@@ -1,0 +1,516 @@
+{
+  "schema": "native-evaluation-order/1",
+  "qualifier_sha256": "6c33f4913c9fb278a648cab04d2335e58837b057c3fa44a7b42ba4c4beb07219",
+  "inputs": [
+    [
+      2,
+      7,
+      4
+    ],
+    [
+      5,
+      3,
+      -2
+    ]
+  ],
+  "languages": {
+    "c": {
+      "toolchain": [
+        "gcc (Debian 14.2.0-19) 14.2.0"
+      ],
+      "source_sha256": "2a1b324c022ed797066350a6aeb8edbed7861b10d3d6b827665ba74cbe553abe",
+      "observations": {
+        "O0": [
+          {
+            "arguments": "RL:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "IV:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "RL:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "IV:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ],
+        "O2": [
+          {
+            "arguments": "RL:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "IV:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "RL:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "IV:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ]
+      }
+    },
+    "cpp": {
+      "toolchain": [
+        "g++ (Debian 14.2.0-19) 14.2.0"
+      ],
+      "source_sha256": "2a1b324c022ed797066350a6aeb8edbed7861b10d3d6b827665ba74cbe553abe",
+      "observations": {
+        "O0": [
+          {
+            "arguments": "RL:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "VI:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "RL:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "VI:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ],
+        "O2": [
+          {
+            "arguments": "RL:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "VI:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "RL:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "VI:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ]
+      }
+    },
+    "fortran": {
+      "toolchain": [
+        "GNU Fortran (Debian 14.2.0-19) 14.2.0"
+      ],
+      "source_sha256": "ef1cb3c87e16ee1b3bf100db09e35bcd53fd53fe25658184376d8bb616875fc5",
+      "observations": {
+        "O0": [
+          {
+            "arguments": "LR:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": "X:0",
+            "and_take": "X:1",
+            "or_skip": "X:1",
+            "or_take": "X:1",
+            "assignment": "IV:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "LR:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": "X:0",
+            "and_take": "X:0",
+            "or_skip": "X:1",
+            "or_take": "X:0",
+            "assignment": "IV:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ],
+        "O2": [
+          {
+            "arguments": "LR:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "IV:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "LR:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "IV:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ]
+      }
+    },
+    "java": {
+      "toolchain": [
+        "javac 21.0.13.1",
+        "openjdk 21.0.13.1 2026-11-17"
+      ],
+      "source_sha256": "a282aab1a6d98fc11355d670bc991d1bcdae708e142761d591e24323377a86e5",
+      "observations": {
+        "jvm": [
+          {
+            "arguments": "LR:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "IV:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "LR:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "IV:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ]
+      }
+    },
+    "python": {
+      "toolchain": [
+        "Python 3.12.16"
+      ],
+      "source_sha256": "e2d7421b4e77228bb741ae7f89a7bf2c3b4f959020a0c29db260a361a75604be",
+      "observations": {
+        "interpreter": [
+          {
+            "arguments": "LR:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "VI:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "LR:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "VI:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ]
+      }
+    },
+    "ruby": {
+      "toolchain": [
+        "ruby 3.3.8 (2025-04-09 revision b200bad6cd) [x86_64-linux-gnu]"
+      ],
+      "source_sha256": "e466ad4c37c897f30caa2dadba69b6b5ed6ab2ff5c9729c6af82a489fc76d7a9",
+      "observations": {
+        "interpreter": [
+          {
+            "arguments": "LR:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "IV:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "LR:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "IV:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ]
+      }
+    },
+    "rust": {
+      "toolchain": [
+        "rustc 1.85.0 (4d91de4e4 2025-02-17)"
+      ],
+      "source_sha256": "b4ee792fdfcfe6f6fe183712438978422fa276ceefce2d7762703924b4ee6d04",
+      "observations": {
+        "O0": [
+          {
+            "arguments": "LR:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "VI:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "LR:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "VI:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ],
+        "O2": [
+          {
+            "arguments": "LR:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "VI:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "LR:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "VI:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ]
+      }
+    },
+    "typescript": {
+      "toolchain": [
+        "Version 5.9.3",
+        "v24.22.3"
+      ],
+      "source_sha256": "98843f0aecc3cba7de7359d041d900d7523e5b59ee593f6f8311e8b9f0bbde2e",
+      "observations": {
+        "node": [
+          {
+            "arguments": "LR:27",
+            "precedence": "ABC:30",
+            "grouped": "ABC:36",
+            "subtract": "ABC:-9",
+            "subtract_right": "ABC:-1",
+            "and_skip": ":0",
+            "and_take": "X:1",
+            "or_skip": ":1",
+            "or_take": "X:1",
+            "assignment": "IV:7",
+            "value_first": "VI:7",
+            "sequenced": "LR:27",
+            "guarded": "X:1",
+            "swapped": "RL:27",
+            "eager": "X:0"
+          },
+          {
+            "arguments": "LR:53",
+            "precedence": "ABC:-1",
+            "grouped": "ABC:-16",
+            "subtract": "ABC:4",
+            "subtract_right": "ABC:0",
+            "and_skip": ":0",
+            "and_take": "X:0",
+            "or_skip": ":1",
+            "or_take": "X:0",
+            "assignment": "IV:3",
+            "value_first": "VI:3",
+            "sequenced": "LR:53",
+            "guarded": ":0",
+            "swapped": "RL:53",
+            "eager": "X:0"
+          }
+        ]
+      }
+    }
+  }
+}

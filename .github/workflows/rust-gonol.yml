@@ -6,10 +6,13 @@ on:
       - 'research/c-gonol/**'
       - 'research/cpp-gonol/cpp_gonol/**'
       - 'research/cpp-gonol/fixtures/ordered/**'
+      - 'research/cpp-gonol/fixtures/effect_order/**'
       - 'research/java-gonol/java_gonol/**'
       - 'research/typescript-gonol/typescript_gonol/**'
       - 'research/java-gonol/fixtures/stream/**'
+      - 'research/java-gonol/fixtures/effect_order/**'
       - 'research/typescript-gonol/fixtures/stream/**'
+      - 'research/typescript-gonol/fixtures/effect_order/**'
       - 'integration/uchc/grammar_inventory/**'
       - 'research/rust-gonol/**'
       - '.github/workflows/rust-gonol.yml'
@@ -19,10 +22,13 @@ on:
       - 'research/c-gonol/**'
       - 'research/cpp-gonol/cpp_gonol/**'
       - 'research/cpp-gonol/fixtures/ordered/**'
+      - 'research/cpp-gonol/fixtures/effect_order/**'
       - 'research/java-gonol/java_gonol/**'
       - 'research/typescript-gonol/typescript_gonol/**'
       - 'research/java-gonol/fixtures/stream/**'
+      - 'research/java-gonol/fixtures/effect_order/**'
       - 'research/typescript-gonol/fixtures/stream/**'
+      - 'research/typescript-gonol/fixtures/effect_order/**'
       - 'integration/uchc/grammar_inventory/**'
       - 'research/rust-gonol/**'
       - '.github/workflows/rust-gonol.yml'
@@ -129,6 +135,17 @@ jobs:
         run: |
           python -m pip install --no-deps ./_ucns
           echo "PYTHONPATH=$PWD:$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
+      - name: Compare native evaluation order and exercise all eight byte translators
+        run: |
+          if ! command -v gfortran || ! command -v ruby; then
+            sudo apt-get update
+            sudo apt-get install -y gfortran ruby
+          fi
+          python research/rust-gonol/qualify_evaluation_order.py --output "$RUNNER_TEMP/evaluation-order.json"
+          python research/rust-gonol/qualify_effect_order.py > "$RUNNER_TEMP/translated-effect-order.json"
+          cmp "$RUNNER_TEMP/translated-effect-order.json" research/rust-gonol/evidence/translated-effect-order.json
+          python research/rust-gonol/qualify_effect_handshake.py > "$RUNNER_TEMP/effect-handshake.json"
+          cmp "$RUNNER_TEMP/effect-handshake.json" research/rust-gonol/evidence/effect-handshake.json
       - name: Check Rust 2021 source replay and scoped integer bindings
         run: |
           rustc -Vv | grep -Fx 'commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688'
@@ -194,6 +211,9 @@ jobs:
           name: uchc-source-file-translation
           path: |
             ${{ runner.temp }}/uchc-source-translator.zip
+            ${{ runner.temp }}/evaluation-order.json
+            ${{ runner.temp }}/translated-effect-order.json
+            ${{ runner.temp }}/effect-handshake.json
             ${{ runner.temp }}/source-file-examples-linux-x86_64.tar.gz
             ${{ runner.temp }}/source-files.json
             ${{ runner.temp }}/stream-matrix-linux-x86_64.tar.gz

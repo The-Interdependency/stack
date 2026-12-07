@@ -1,4 +1,4 @@
-# ratios: loc_comments=19:37 imports_exports=9:1 calls_definitions=26:4
+# ratios: loc_comments=27:44 imports_exports=9:1 calls_definitions=29:4
 """Compile the public translator's self and mutual calls and perturb their base case."""
 from itertools import product
 from pathlib import Path
@@ -23,6 +23,17 @@ fn main() {
     }
 }
 """
+CPP_DRIVER = """#include "values.cpp"
+#include <iostream>
+int main() {
+    for (bool step : {false, true}) {
+        for (bool value : {false, true}) {
+            const auto result = solve(step, value);
+            std::cout << result.at(0) << result.at(1) << '\\n';
+        }
+    }
+}
+"""
 
 
 class RecursiveProgramTests(unittest.TestCase):
@@ -36,21 +47,25 @@ class RecursiveProgramTests(unittest.TestCase):
         module = directory / "values.py"
         module.write_text(source, encoding="utf-8")
         roots = []
-        for src, dst in (("values.py", "values.rs"), ("values.rs", "recovered.py")):
+        for src, dst in (("values.py", "values.rs"), ("values.rs", "from_rust.py"),
+                         ("values.rs", "values.cpp"),
+                         ("values.cpp", "recovered.py")):
             out = subprocess.check_output([sys.executable, "-m", "rust_gonol", "translate",
                                            module.with_name(src), module.with_name(dst)], text=True)
             roots.append(out.strip())
         self.assertEqual(len(set(roots)), 1)
-        for name in ("values.py", "recovered.py"):
+        for name in ("values.py", "from_rust.py", "recovered.py"):
             solve = runpy.run_path(str(module.with_name(name)))["solve"]
             result = [solve(*args) for args in product((False, True), repeat=2)]
             self.assertEqual(result, [[c == "1" for c in row] for row in expected])
-        main = directory / "driver.rs"
-        main.write_text(RUST_DRIVER, encoding="utf-8")
-        exe = directory / "native"
-        subprocess.run(["rustc", "--edition=2021", main, "-o", exe], capture_output=True, check=True)
-        actual = subprocess.check_output([exe], text=True, timeout=10).splitlines()
-        self.assertEqual(actual, expected)
+        for ext, driver, cc, standard in (("rs", RUST_DRIVER, "rustc", "--edition=2021"),
+                                           ("cpp", CPP_DRIVER, "g++", "-std=c++23")):
+            main = directory / f"driver.{ext}"
+            main.write_text(driver, encoding="utf-8")
+            exe = directory / f"native_{ext}"
+            subprocess.run([cc, standard, main, "-o", exe], capture_output=True, check=True)
+            actual = subprocess.check_output([exe], text=True, timeout=10).splitlines()
+            self.assertEqual(actual, expected)
         return roots[0]
 
     def test_all_boolean_inputs_and_mutation(self):
@@ -62,4 +77,4 @@ class RecursiveProgramTests(unittest.TestCase):
             root = self.check_program(Path(plain), original, ["00", "11", "11", "00"])
             new = self.check_program(Path(mutated), changed, ["00", "11", "01", "10"])
             self.assertNotEqual(root, new)
-# ratios: loc_comments=19:37 imports_exports=9:1 calls_definitions=26:4
+# ratios: loc_comments=27:44 imports_exports=9:1 calls_definitions=29:4

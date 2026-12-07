@@ -1,0 +1,76 @@
+{
+  "repository": "The-Interdependency/stack",
+  "producers": [
+    {
+      "pull_request": 173,
+      "commit": "c8fda4ddbc45b02d0dca12b906bbb5fbbfc46c12",
+      "sha256": {
+        "research/java-gonol/java_gonol/byte_stream.py": "a63d71d6b5529d9762e43d6f41ab1da09a339a9e6a03e86975b07a1e78a9f282"
+      }
+    },
+    {
+      "pull_request": 174,
+      "commit": "8350b00b6ffe110d681507ccc688211dbc73c020",
+      "sha256": {
+        "research/cpp-gonol/tests_native/test_evaluation_order.py": "7f86da13249221bce9269a4be99867e0fbaff03a2769b537c78057626bffd6a8"
+      }
+    },
+    {
+      "pull_request": 175,
+      "commit": "f305862ba73a0ffc72dda69a3674150c2618fe66",
+      "sha256": {
+        "research/rust-gonol/rust_gonol/ordered_ir.py": "c1d151f18e3dd72e7c3ceeb74466317d9cc2faf72f57cdac7f51c8425c6bb6e3",
+        "research/rust-gonol/rust_gonol/ordered_python.py": "a06237ece64fd2c1e96751ce5f51ae0c41dc3a89d6158ee25449bd157e8ec80d",
+        "research/rust-gonol/rust_gonol/ordered_rust.py": "612421d215bc4976a89b5ca858ed4bc1d4dd3d14c47c309634ecf85cea882d57"
+      }
+    },
+    {
+      "pull_request": 176,
+      "commit": "14439ecee4ff82127e42b357e4a6267d01632799",
+      "sha256": {
+        "research/rust-gonol/rust_gonol/effect_order.py": "90248bfb4b02c489d2a53de23c68305140e1bb81e9f6b0c6ce68963b6c81660f",
+        "research/rust-gonol/rust_gonol/effect_order_codecs.py": "a157c9a5d427dd5f0c91689e8e8a0d9f76313a902010a97236b9859bb690095f",
+        "research/rust-gonol/rust_gonol/effect_source.py": "9bf74a8d332cdc7d4b874284dde10f7cda758581ccbc43d3fef83eceae55c4a9"
+      }
+    },
+    {
+      "pull_request": 177,
+      "commit": "ca35cee550d0257b87b7680cae8c0b99bd797ddb",
+      "sha256": {
+        "research/c-gonol/c_gonol/effect_order.py": "d93442c682417f4c5e517258d3c4d4ebe252185bd68196a16ec609d6d0447b8a",
+        "research/c-gonol/fixtures/effect_order/packet.c": "9d6b3ed31438c69fde59a34394e62217c6afdde15951a71fd930cd7fd79b5a22"
+      }
+    },
+    {
+      "pull_request": 178,
+      "commit": "4d1bf10ab2133ee9dc46c8df94777bb9a2525aa0",
+      "sha256": {
+        "research/java-gonol/java_gonol/effect_order.py": "2e12491b3c69e4699e17d019d7eff06558882578391a9a5beb087312499d939b",
+        "research/java-gonol/fixtures/effect_order/Packet.java": "2e8f9d1c68efaf123e27dc258930e245b77064489081a31b899150d2d807d998"
+      }
+    },
+    {
+      "pull_request": 179,
+      "commit": "c8833a39e77a15e6c8524d6cbdc9d24f6495e74b",
+      "sha256": {
+        "research/typescript-gonol/typescript_gonol/effect_order.py": "cfefefe6ad3ae9e693c8f4c53f646e36b9b88355ba3384081b98b4c203ff3bd9",
+        "research/typescript-gonol/fixtures/effect_order/packet.ts": "98454c7be0104df9ab252edcd81ba11806f2818c9e8cdbf3d5942aac58a8acb1"
+      }
+    },
+    {
+      "pull_request": 180,
+      "commit": "2a870ff339ff6607b3fd7506875a8ea7f08396ea",
+      "sha256": {
+        "research/cpp-gonol/cpp_gonol/effect_order.py": "95c28a4c3521d670195ef3b00d09eb88a53aaa992ed074a7100824d7180d6639",
+        "research/cpp-gonol/fixtures/effect_order/packet.cpp": "71c5f244278ac92ffd5e0f391d24fa02117091065242745f2884f3a47f9fda62"
+      }
+    },
+    {
+      "pull_request": 181,
+      "commit": "cafbc3dbc4200b3fc137c8a6b2b009add69812ae",
+      "sha256": {
+        "research/cpp-gonol/cpp_gonol/ordered.py": "0abe3d3f292ffe08d50f93625f2bf7eeb17058b6a0fd984b3b90fb6be299e7d7"
+      }
+    }
+  ]
+}

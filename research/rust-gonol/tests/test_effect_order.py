@@ -1,4 +1,4 @@
-# ratios: loc_comments=113:1 imports_exports=7:2 calls_definitions=76:9
+# ratios: loc_comments=113:1 imports_exports=8:2 calls_definitions=78:9
 """Cross-check event order, operand identity and the input reader's refusal boundary."""
 from pathlib import Path
 import selectors
@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 
+from qualify_effect_order import EXTENSIONS, OWNER_FIXTURES
 from rust_gonol import effect_order as model, native_program
 
 
@@ -14,7 +15,6 @@ PACKET = Path(__file__).resolve().parents[1] / "fixtures/effect_order/packet.py"
 BODY = "put(diff(put(take()), put(take())))\nput(take())\n"
 PACKET_OPS = (("take",), ("put", 0), ("take",), ("put", 2),
               ("diff", 1, 3), ("put", 4), ("take",), ("put", 6))
-LANGUAGES = ("python", "rust")
 
 
 def source_with(body):
@@ -28,11 +28,11 @@ class ByteEffectOrderTests(unittest.TestCase):
         receipt = native_program.close(PACKET.read_text(encoding="utf-8"), source_language="python")
         self.assertEqual(receipt["profile"], model.PROFILE)
         self.assertEqual(model.recover_semantic(receipt), PACKET_OPS)
-        rust = PACKET.with_suffix(".rs").read_text(encoding="utf-8")
-        self.assertEqual(native_program.close(rust, source_language="rust")["closed_receipt"],
-                         receipt["closed_receipt"])
-        for language in LANGUAGES:
+        for language, suffix in EXTENSIONS.items():
             with self.subTest(language=language):
+                source = OWNER_FIXTURES.get(language, PACKET.with_suffix(suffix)).read_text(encoding="utf-8")
+                authored = native_program.close(source, source_language=language)
+                self.assertEqual(authored["closed_receipt"], receipt["closed_receipt"])
                 output = native_program.emit(receipt, target_language=language)
                 reopened = native_program.close(output, source_language=language)
                 self.assertEqual(reopened["closed_receipt"], receipt["closed_receipt"])
@@ -126,4 +126,4 @@ class ByteEffectOrderTests(unittest.TestCase):
         for program in ((("put", 0),), (("take",), ("put", True)), (("literal", -1), ("put", 0))):
             with self.subTest(program=program), self.assertRaises(ValueError):
                 model.semantic_receipt(program)
-# ratios: loc_comments=113:1 imports_exports=7:2 calls_definitions=76:9
+# ratios: loc_comments=113:1 imports_exports=8:2 calls_definitions=78:9
