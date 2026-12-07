@@ -51,6 +51,7 @@ stack/
 │   ├── weave/               # full gonol/private-key/thread/corpus/interleave research
 │   ├── ptcna/               # current PTCNA research + BASE.json
 │   ├── zfae/                # inference construction research and gonol input parser
+│   ├── agent-spawning/      # recursive agent spawning and operator control
 │   ├── a0-municipality/     # municipal application handoff and composition research
 │   ├── epac/                # historical forge evidence; active implementation is independent
 │   ├── epac-derived-carrier/ # active Stack audit consuming exact EPAC source

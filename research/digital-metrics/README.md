@@ -147,7 +147,7 @@ Replay the repaired implementation's attested receipt byte-for-byte. The [Unicod
 ```bash
 PYTHONDONTWRITEBYTECODE=1 \
 python3 research/digital-metrics/verify_receipt_cli.py \
-  research/digital-metrics/receipts/native-mobius-v0-stack-4d51f014.json \
+  research/digital-metrics/receipts/native-mobius-v0-stack-c0bf6561.json \
   --metapat-root /path/to/exact/metapat \
   --ucns-root /path/to/exact/ucns \
   --edcm-root /path/to/exact/edcm
@@ -164,10 +164,11 @@ Stack participant rows. Its generator, verifier, definitions, observations,
 bindings and producer identities are unchanged; only the root manifest input
 hash and derived receipt hash differ from `1021d46e`. Both receipts are retained.
 
-The active `4d51f014` receipt follows the live UCHC a11 consumer selections and
+The retained `4d51f014` receipt follows the live UCHC a11 consumer selections and
 the Termux public frozen-archive workflow. Its generator and all observations
 remain unchanged. Only the root manifest input hash and resulting receipt hash
 differ from `802dfd4f`; every earlier receipt remains available at its original path.
+The active `c0bf6561` receipt adds the agent-spawning workspace to that graph.
 
 The METAPAT import is isolated from the ambient module cache, its resolved file
 must be inside the verified checkout at the expected path, and the prior cache

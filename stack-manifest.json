@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "4d51f014a8cff39876a5105b153e3b6a8cee47a358f24fd81582e3a351aefc14",
+  "work_graph_sha256": "c0bf6561f485f2873054acdf2fb1cccf12d186fc6c4f2d6bf742e638b7a04d76",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -579,6 +579,36 @@
       "commit": "0873c105799681ea1f7ccb3e619d1f7aebbd85e0",
       "authority": "EDCM canonical semantic metric-origin definitions and measurement-rule alignment",
       "relation": "exact repaired semantic-origin producer consumed by Stack English; canonical O/L identities preserved without refreshing libs/edcm or transferring measurement authority",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/agent-spawning/",
+      "participant_id": "agent-spawning",
+      "repository": "The-Interdependency/stack",
+      "commit": "811a5e6644f0a57ba84846ad78c383c7fdb8fc8e",
+      "authority": "Stack-local research on recursive agent spawning and operator control",
+      "relation": "Starting forge baseline for the incubating research workspace",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/agent-spawning/",
+      "participant_id": "a0",
+      "repository": "The-Interdependency/a0",
+      "commit": "39ca3daef999129668bbb1918eda0280e8a6a557",
+      "authority": "a0 application and source history",
+      "relation": "Archived spawning implementation and current application integration boundary",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/agent-spawning/",
+      "participant_id": "skill-lib",
+      "repository": "The-Interdependency/skill-lib",
+      "commit": "b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc",
+      "authority": "Agent lifecycle and incubation doctrine",
+      "relation": "Source-pinned agent-instantiation methodology and project graduation criteria",
       "canonical_release": false,
       "authority_transfer": false
     },
