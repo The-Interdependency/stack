@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `118a2d69a9b0592d1ab532efe81c1361eea8510be5c4b248cb6acf70c3dd0ed4`
+Work-graph SHA-256: `3025ee25c102cccad865a8dad5a7d40b7a8a7d43205e7050b4ba2107b61903e1`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -91,7 +91,7 @@ release identity.
 | `research/typescript-gonol/` | `microsoft/TypeScript` | `c63de15a992d37f0d6cec03ac7631872838602cb` | TypeScript 5.9.3 strict compiler witness | no |
 | `research/c-gonol/` | `The-Interdependency/stack` | `d38b16cd8f63db8792c6daf78c0358f1bae9b9db` | Stack development baseline for C source construction and qualification | no |
 | `research/c-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
-| `research/c-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for C token and function frames | no |
+| `research/c-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | UCHC ordinal construction of C frames and ordered trees | no |
 | `research/c-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux C source corpus and fixed native behavior qualification | no |
 | `integration/uchc/termux_corpus/` | `The-Interdependency/stack` | `b9c33bad997f0a9cbff762dc07ff044d7faae33b` | Consumer baseline and Java/C witness helper source | no |
 | `integration/uchc/termux_corpus/` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | Exact a11 source and original archive locks; maintained installed consumer requires public frozen-mode downloads and complete native qualification | no |
