@@ -2,7 +2,7 @@
 
 The [Ubuntu 24.04 workflow](../../.github/workflows/rust-gonol.yml) builds the translator, exercises each owner reader and runs the native probes. It selects CPython 3.12.16, Rust 1.85.0, Java 21, TypeScript 5.9.3 and Node 24, plus a C17 compiler, a C++23 compiler, Ruby and GNU Fortran. The native comparison exercises C, C++, Fortran and Rust at optimization levels zero and two. The pipe handshake and inherited file-position test run on POSIX. The Fortran adapter uses POSIX descriptors.
 
-The [producer identities](evidence/evaluation-order-producers.json) bind the nine owning PR heads and the SHA-256 of each source used for the integrated comparison. The all-pairs replay checks the hashes before running. The ZIP carries the same manifest beside its build provenance.
+The [producer identities](evidence/evaluation-order-producers.json) identify the nine owning PR heads and the selected owner files by SHA-256. The all-pairs replay checks these files and loads the codecs from this checkout. The ZIP build checks the same hashes against the Git revision it packages and includes the manifest alongside its provenance. The native probe and translated-route receipts record their respective fixture hashes.
 
 ## Set up the checkout
 

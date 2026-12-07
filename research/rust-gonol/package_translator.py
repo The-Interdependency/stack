@@ -1,4 +1,4 @@
-# ratios: loc_comments=44:218 imports_exports=15:2 calls_definitions=91:7
+# ratios: loc_comments=44:223 imports_exports=15:2 calls_definitions=96:7
 # === CONTRACTS ===
 # id: offline_source_file_distribution
 #   given: committed Stack sources and the declared UCHC and UCNS Git objects
@@ -234,6 +234,11 @@ def build(ucns, uchc, output):
         owner_evidence = FORGE / "evidence/scorer-program.json"
         evaluation_pins = FORGE / "evidence/evaluation-order-producers.json"
         _snapshot(STACK, head, [*PACKAGES, *EXAMPLES, FORGE / "BASE.json", owner_evidence, evaluation_pins, "LICENSE"], stack)
+        manifest = (stack / evaluation_pins).read_bytes()
+        for producer in json.loads(manifest)["producers"]:
+            for path, digest in producer["sha256"].items():
+                if sha256(_git(STACK, "show", f"{head}:{path}")).hexdigest() != digest:
+                    raise ValueError(f"{path} differs from the producer qualified at {producer['commit']}")
         pins = {p["repository"]: p["commit"] for p in json.loads((stack / FORGE / "BASE.json").read_bytes())["inputs"]}
         ucns_commit = pins["The-Interdependency/ucns"]
         uchc_commit = pins["The-Interdependency/uchc"]
@@ -271,9 +276,9 @@ def build(ucns, uchc, output):
             },
         }
         qualification_name = "evaluation-order-producers.json"
-        shutil.copyfile(stack / evaluation_pins, bundle / qualification_name)
+        (bundle / qualification_name).write_bytes(manifest)
         provenance["The-Interdependency/stack"]["evaluation_order_qualification"] = {
-            "file": qualification_name, "sha256": sha256((bundle / qualification_name).read_bytes()).hexdigest()}
+            "file": qualification_name, "sha256": sha256(manifest).hexdigest()}
         (bundle / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
         archive = temp / "translator.zip"
         _zip(bundle, archive)
@@ -298,4 +303,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=44:218 imports_exports=15:2 calls_definitions=91:7
+# ratios: loc_comments=44:223 imports_exports=15:2 calls_definitions=96:7

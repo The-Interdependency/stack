@@ -1,4 +1,4 @@
-# ratios: loc_comments=129:8 imports_exports=8:6 calls_definitions=58:6
+# ratios: loc_comments=133:8 imports_exports=9:6 calls_definitions=61:6
 """Translate, compile and execute each directed language pair using a binary process oracle.
 
 Run with the pinned UCNS and UCHC packages, native toolchains on PATH, and an
@@ -7,6 +7,7 @@ optional --build-dir NEW_PATH to keep the generated sources and detached graph.
 import argparse
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -30,7 +31,10 @@ SAMPLES = (b"", b"\x80", b"\x00\xff", bytes([10, 3, 9]), b"\xff\x00\x01extra",
 
 
 def forge(*args):
-    return invoke([sys.executable, "-m", "rust_gonol", *args]).stdout.decode().strip()
+    owners = [str(RESEARCH / (name + "-gonol")) for name in ("rust", "c", "cpp", "java", "typescript")]
+    paths = [*owners, str(RESEARCH.parent), os.environ.get("PYTHONPATH", "")]
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, paths))}
+    return invoke([sys.executable, "-P", "-m", "rust_gonol", *args], env=env).stdout.decode().strip()
 
 
 def build(source, language):
@@ -155,4 +159,4 @@ if __name__ == "__main__":
         with TemporaryDirectory() as tmp:
             result = qualify(Path(tmp))
     print(json.dumps(result, indent=2))
-# ratios: loc_comments=129:8 imports_exports=8:6 calls_definitions=58:6
+# ratios: loc_comments=133:8 imports_exports=9:6 calls_definitions=61:6
