@@ -28,7 +28,7 @@ class NativeTranslationTests(unittest.TestCase):
             source.write_bytes(C_FIXTURE.read_bytes())
             root = self.run_cli("close-native", "record", "c", source, graph)
             source.unlink()
-            for language in native_program.LANGUAGES:
+            for language in ("c", "cpp", "python", "rust"):
                 with self.subTest(language=language):
                     module = directory / language
                     self.assertEqual(self.run_cli("emit-native", language, graph, module), root)

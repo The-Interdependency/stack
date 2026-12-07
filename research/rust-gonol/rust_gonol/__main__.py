@@ -1,4 +1,4 @@
-# ratios: loc_comments=128:2 imports_exports=10:1 calls_definitions=82:4
+# ratios: loc_comments=136:3 imports_exports=9:1 calls_definitions=87:5
 """Translate source files through UCHC, or construct and replay Rust source records."""
 import argparse
 import json
@@ -6,19 +6,29 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from . import construct, evaluate_decision, replay
+from . import construct, evaluate_decision, native_program, replay
 from .filter_translation import python_to_rust, rust_to_python
 
 
 _EXTENSIONS = {".py": "python", ".rs": "rust", ".c": "c",
-               ".cpp": "cpp", ".cc": "cpp", ".cxx": "cpp", ".C": "cpp", ".c++": "cpp"}
+               ".cpp": "cpp", ".cc": "cpp", ".cxx": "cpp", ".C": "cpp", ".c++": "cpp",
+               ".java": "java", ".ts": "typescript"}
+
+
+def _check_source_filename(language, path):
+    # TypeScript also treats e.g. styles.d.css.ts as a declaration file.
+    declaration = (path.suffix == ".ts" and ".d." in path.name) or path.name.endswith((".d.mts", ".d.cts"))
+    if language == "typescript" and declaration:
+        raise ValueError("TypeScript declaration files cannot contain an executable byte-stream program")
 
 
 def _language(path):
     if path.suffix not in _EXTENSIONS:
         raise ValueError(f"unsupported source-file extension for {path.name!r}: "
                          f"expected one of {', '.join(_EXTENSIONS)}")
-    return _EXTENSIONS[path.suffix]
+    language = _EXTENSIONS[path.suffix]
+    _check_source_filename(language, path)
+    return language
 
 
 def _unique_members(pairs):
@@ -77,18 +87,17 @@ def main(argv=None):
     ordered.add_argument("output", type=Path)
     close_native = commands.add_parser("close-native", help="close a typed source module to a UCHC graph")
     close_native.add_argument("profile", choices=("record", "ordered", "scorer", "stream"))
-    close_native.add_argument("language", choices=("c", "cpp", "python", "rust"))
+    close_native.add_argument("language", choices=native_program.LANGUAGES)
     close_native.add_argument("input", type=Path)
     close_native.add_argument("output", type=Path)
     emit_native = commands.add_parser("emit-native", help="generate a target module from a saved UCHC graph")
-    emit_native.add_argument("language", choices=("c", "cpp", "python", "rust"))
+    emit_native.add_argument("language", choices=native_program.LANGUAGES)
     emit_native.add_argument("input", type=Path)
     emit_native.add_argument("output", type=Path)
     args = parser.parse_args(argv)
     try:
         data = args.input.read_bytes()
         if args.action in ("translate", "close-native", "emit-native"):
-            from . import native_program
             if args.action == "translate":
                 source_language = _language(args.input)
                 target_language = _language(args.output)
@@ -97,10 +106,12 @@ def main(argv=None):
                 receipt = native_program.close(data.decode("utf-8"), source_language=source_language)
                 output = native_program.emit(receipt, target_language=target_language)
             elif args.action == "close-native":
+                _check_source_filename(args.language, args.input)
                 receipt = native_program.close(data.decode("utf-8"), source_language=args.language,
                                                profile=args.profile)
                 output = json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n"
             else:
+                _check_source_filename(args.language, args.output)
                 receipt = json.loads(data, object_pairs_hook=_unique_members)
                 output = native_program.emit(receipt, target_language=args.language)
             _write_new(args.output, output.encode("utf-8"))
@@ -142,4 +153,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=128:2 imports_exports=10:1 calls_definitions=82:4
+# ratios: loc_comments=136:3 imports_exports=9:1 calls_definitions=87:5

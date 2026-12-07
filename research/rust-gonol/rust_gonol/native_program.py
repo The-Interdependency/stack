@@ -1,4 +1,4 @@
-# ratios: loc_comments=91:11 imports_exports=8:5 calls_definitions=35:7
+# ratios: loc_comments=98:11 imports_exports=10:5 calls_definitions=35:7
 """Close source in one language, then generate modules from a verified UCHC graph.
 
 Use close-native to save a graph, then emit-native once for each desired target.
@@ -13,7 +13,7 @@ from .ordered_rust import emit_rust, parse_rust
 
 _PROFILES = {"record": native_record, "ordered": ordered_ir,
              "scorer": program_translation, "stream": byte_stream}
-LANGUAGES = ("c", "cpp", "python", "rust")
+LANGUAGES = ("c", "cpp", "java", "python", "rust", "typescript")
 # The established ordered Rust profile represents an integer as usize.
 _WIDTH_GUARD = ('#[cfg(not(target_pointer_width = "64"))]\n'
                 'compile_error!("ordered modules require 64-bit usize");\n')
@@ -28,6 +28,14 @@ def _codec(profile, language):
         model = _PROFILES[profile]
         return (lambda source: model.read(source, source_language=language),
                 lambda program: model.write(program, target_language=language))
+
+    if profile == "stream":
+        if language == "java":
+            from java_gonol.byte_stream import read, write
+            return read, write
+        if language == "typescript":
+            from typescript_gonol.byte_stream import read, write
+            return read, write
 
     if profile == "ordered":
         if language == "cpp":
@@ -119,4 +127,4 @@ def translate(source, *, source_language, target_language, profile=None):
     """Translate using exactly the same detached-graph path as the two CLI steps."""
     return emit(close(source, source_language=source_language, profile=profile),
                 target_language=target_language)
-# ratios: loc_comments=91:11 imports_exports=8:5 calls_definitions=35:7
+# ratios: loc_comments=98:11 imports_exports=10:5 calls_definitions=35:7
