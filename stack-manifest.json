@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "4a62eea0d3a9ea93d0360ae6ff4682d7f5b313616f7b47e09df8f4c0d8492fb0",
+  "work_graph_sha256": "de1bc6431078e262971692b19cadf01f7f50cd54db0fe7098b6e36797d102946",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -261,8 +261,8 @@
       "workspace": "research/java-gonol/",
       "participant_id": "java-uchc-halving",
       "repository": "The-Interdependency/uchc",
-      "commit": "18d055c690fa4552420ab3732b140486441f907c",
-      "relation": "Ordinal-halving constructor and replay for Java token and program frames",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "UCHC ordinal construction of Java frames and ordered trees",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -297,8 +297,8 @@
       "workspace": "research/c-gonol/",
       "participant_id": "c-uchc-halving",
       "repository": "The-Interdependency/uchc",
-      "commit": "1033b382df599539befe8838f391a66645b93630",
-      "relation": "Ordinal-halving constructor and replay for C token and function frames",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "UCHC ordinal construction of C frames and ordered trees",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -383,8 +383,8 @@
       "workspace": "research/rust-gonol/",
       "participant_id": "rust-uchc-halving",
       "repository": "The-Interdependency/uchc",
-      "commit": "1033b382df599539befe8838f391a66645b93630",
-      "relation": "Ordinal-halving constructor and replay for Rust token and function frames",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "UCHC ordinal construction of Rust frames and physical language slots, spellings and ordered trees",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -1223,7 +1223,7 @@
       "participant_id": "typescript-language-inventory",
       "repository": "The-Interdependency/stack",
       "commit": "932e05e548c20ebd85bd0d7d1f8e1212c801c4cd",
-      "relation": "Qualified TypeScript language-specific void, glyphs and grammar occurrences",
+      "relation": "Historical TypeScript grammar and source-binding qualification",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -1235,6 +1235,42 @@
       "relation": "TypeScript 5.9.3 strict compiler witness",
       "canonical_release": false,
       "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp-public-construction",
+      "repository": "The-Interdependency/uchc",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "Ordered tree construction for the native C++ value and byte-operation profiles",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/typescript-gonol/",
+      "participant_id": "typescript-public-construction",
+      "repository": "The-Interdependency/uchc",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "Physical language slots, spellings and ordered trees for TypeScript byte operations and source bindings",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/",
+      "participant_id": "language-construction-source",
+      "repository": "The-Interdependency/uchc",
+      "relation": "Physical language voids, spellings, pages, ordered trees and typed record construction",
+      "canonical_release": false,
+      "authority_transfer": false,
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200"
+    },
+    {
+      "workspace": "integration/uchc/",
+      "participant_id": "language-construction-wheel",
+      "repository": "The-Interdependency/uchc",
+      "relation": "Installed construction wheel for Stack grammar, translation and skill resolver consumers",
+      "canonical_release": false,
+      "authority_transfer": false,
+      "artifact_sha256": "84d821531a5c4767b3d5a09b9feb0d76a0498d2ab34a1fda3e4b8d4300027b84"
     }
   ]
 }

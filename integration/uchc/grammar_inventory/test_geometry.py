@@ -10,7 +10,7 @@ from .geometry import (
     recover_binding, recover_occurrence, recover_production,
 )
 from .inventory import operator_entry
-from .void import LanguageVoid, spelling_slots
+from uchc_construction import LanguageVoid, spelling_slots
 
 
 class GeometryTests(unittest.TestCase):

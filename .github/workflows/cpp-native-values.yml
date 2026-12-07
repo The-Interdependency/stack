@@ -3,6 +3,7 @@ name: C++23 shared value programs
 on:
   pull_request:
     paths:
+      - 'integration/uchc/construction-requirements.txt'
       - 'research/cpp-gonol/cpp_gonol/**'
       - 'research/cpp-gonol/fixtures/**'
       - 'research/cpp-gonol/tests_native/**'
@@ -15,6 +16,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'integration/uchc/construction-requirements.txt'
       - 'research/cpp-gonol/cpp_gonol/**'
       - 'research/cpp-gonol/fixtures/**'
       - 'research/cpp-gonol/tests_native/**'
@@ -44,16 +46,11 @@ jobs:
           ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
           path: _ucns
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: The-Interdependency/uchc
-          ref: 1033b382df599539befe8838f391a66645b93630
-          path: _uchc
-          persist-credentials: false
       - name: Exercise independent and geometrically recovered C++ programs
         run: |
           python -m pip install --no-deps ./_ucns
-          export PYTHONPATH="$PWD/research/cpp-gonol:$PWD/research/rust-gonol:$PWD/_uchc/shared"
+          python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+          export PYTHONPATH="$PWD/research/cpp-gonol:$PWD/research/rust-gonol"
           python - <<'PY'
           import unittest
           suite = unittest.defaultTestLoader.discover("research/cpp-gonol/tests_native")

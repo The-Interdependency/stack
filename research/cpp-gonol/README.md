@@ -84,12 +84,12 @@ retain their conditional right operand. On C++ input, ordinary arguments or
 comparison operands containing competing calls have unspecified call order
 and cannot establish the left-to-right graph. [List initialization](https://timsong-cpp.github.io/cppwp/n4950/dcl.init.list) · [Function calls](https://timsong-cpp.github.io/cppwp/n4950/expr.call)
 
-To replay both profiles from Stack's root, select UCHC
-`1033b382df599539befe8838f391a66645b93630` in a sibling `uchc` checkout,
-install UCNS at the commit above and provide a C++23 compiler.
+To replay both profiles from Stack's root, install UCNS at the commit above
+and provide a C++23 compiler.
 
 ```sh
-export PYTHONPATH="$PWD/research/cpp-gonol:$PWD/research/rust-gonol:$PWD/../uchc/shared"
+python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+export PYTHONPATH="$PWD/research/cpp-gonol:$PWD/research/rust-gonol"
 python -m unittest discover -s research/cpp-gonol/tests_native -v
 ```
 

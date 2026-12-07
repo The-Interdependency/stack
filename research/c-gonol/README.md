@@ -4,10 +4,12 @@ The C profile constructs one native UCNS glyph for each distinct Unicode scalar 
 
 ## Construct and recover
 
-From the Stack root, with the pinned UCNS and UCHC checkouts beside it:
+From the Stack root, with the pinned UCNS checkout beside it:
 
 ```sh
-export PYTHONPATH="$PWD/research/c-gonol:$PWD/../ucns/src:$PWD/../uchc/shared"
+python -m pip install --no-deps ../ucns
+python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+export PYTHONPATH="$PWD/research/c-gonol:$PWD/research/rust-gonol"
 python -m c_gonol build example.c example.uchc.json
 python -m c_gonol verify example.uchc.json --original example.c
 python -m c_gonol recover example.uchc.json recovered.c

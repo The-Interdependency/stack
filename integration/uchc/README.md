@@ -1,6 +1,6 @@
 # Selected UCHC artifact in Stack
 
-The [language grammar inventory](grammar_inventory/README.md) builds and replays language-specific gonols for seven pinned grammars. It includes the native grammar archive, source-role witnesses, and a command for examining a program at a UTF-8 byte offset.
+The [language grammar inventory](grammar_inventory/README.md) consumes UCHC’s physical construction package and builds and replays grammar occurrences for eight pinned grammars. Install the [pinned UCHC wheel](construction-requirements.txt) for language voids, glyphs, spellings, pages, ordered trees and typed records. The inventory supplies the native grammar archive, source-role witnesses, and a command for examining a program at a UTF-8 byte offset.
 
 ## Current Termux aggregate
 

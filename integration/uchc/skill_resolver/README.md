@@ -4,7 +4,7 @@ AHBG can use UCHC as the working representation of a skill catalog. A session na
 
 ## What owns each decision
 
-The skill-lib revision in [source.json](source.json) owns names, descriptions, instructions and directed relations. The loader verifies the index and each instruction file against that Git tree. Source bytes remain available by path and digest. The control resolves typed records directly. The UCHC arm constructs named fields, typed relations and ordered occurrences as nested operands using the released ordinal-halving producer. It reads each skill back from its verified native construction for traversal. A completed activation contains the closed skill interiors, the pinned source identity, the task roots, the order and the reasons. On replay, the resolver checks these against the caller’s requested roots and the trusted catalog.
+The skill-lib revision in [source.json](source.json) owns names, descriptions, instructions and directed relations. The loader verifies the index and each instruction file against that Git tree. Source bytes remain available by path and digest. The control resolves typed records directly. The UCHC arm constructs named fields, typed relations and ordered occurrences with the UCHC object-record constructor. Its key/value pairs, arrays and typed scalars use ordinal halving. Stack owns the activation envelope and selection rules. It reads each skill back from its verified native construction for traversal. A completed activation contains the closed skill interiors, the pinned source identity, the task roots, the order and the reasons. On replay, the resolver checks these against the caller’s requested roots and the trusted catalog.
 
 A prerequisite has to be available before its dependent. A directed `load_with` brings the target into the same activation. Either participant can be requested independently according to its own declarations. All admitted co-loads reach the planner together in one view. Only hard-prerequisite cycles invalidate a plan. Missing, retired or conflicting skill identities cause refusal. Relations that appear solely as free text still require a source-owner declaration to participate in resolution. Task selection in this pilot is explicit.
 
@@ -12,7 +12,7 @@ The operator defines the discovery scope and grants disclosure of exact source-d
 
 ## Run a session
 
-Use Python 3.12 from Stack with the [hash-pinned UCHC wheel](../halving-requirements.txt) installed. Supply the UCNS checkout named in [source.json](source.json) and the exact skill-lib checkout named there. The existing [release workflow](../../../.github/workflows/uchc-halving.yml) installs these and runs the complete acceptance.
+Use Python 3.12 from Stack with the [hash-pinned UCHC wheel](../construction-requirements.txt) installed. Supply the UCNS checkout named in [source.json](source.json) and the exact skill-lib checkout named there. The existing [release workflow](../../../.github/workflows/uchc-halving.yml) installs these and runs the complete acceptance.
 
 ```bash
 export AHBG_SKILL_CATALOG=/path/to/pinned/skill-lib

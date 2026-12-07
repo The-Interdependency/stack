@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `4a62eea0d3a9ea93d0360ae6ff4682d7f5b313616f7b47e09df8f4c0d8492fb0`
+Work-graph SHA-256: `de1bc6431078e262971692b19cadf01f7f50cd54db0fe7098b6e36797d102946`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -75,6 +75,7 @@ release identity.
 | `research/python-gonol/` | `The-Interdependency/stack` | `3dd568e4b40561c11146df789db972a4e789582e` | Python 3.12 source construction with native Unicode scalar identities and original-byte replay | no |
 | `research/python-gonol/` | `The-Interdependency/ucns` | `ee8addc0af36f02b64b42cb355734cb72a126ea5` | UCNS supplies the native Unicode glyph, SPACE-relative bearing and optional Public Gonol position | no |
 | `research/python-gonol/` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | 0.2.0a11 package source for the hash-locked Python consumer | no |
+| `research/cpp-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | Ordered tree construction for the native C++ value and byte-operation profiles | no |
 | `research/cpp-gonol/` | `The-Interdependency/stack` | `7160e8d7cfcb9d237f22427f58121e4772661241` | C++23 physical source and portable local integer binding construction | no |
 | `research/cpp-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native UTF-32BE glyphs, optional Public Gonol positions and ordinal disc geometry | no |
 | `research/cpp-gonol/` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | 0.2.0a11 ordinal-halving API used by the C++ source forge | no |
@@ -84,14 +85,15 @@ release identity.
 | `research/cpp-gonol/` | `fmtlib/fmt` | `40626af88bd7df9a5fb80be7b25ac85b122d6c21` | fmt 11.2.0 Git corpus for physical source replay | no |
 | `research/java-gonol/` | `The-Interdependency/stack` | `67951c10a34c1a96ee7a73223186a6b56c9719bd` | Stack development baseline for Java source construction and qualification | no |
 | `research/java-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
-| `research/java-gonol/` | `The-Interdependency/uchc` | `18d055c690fa4552420ab3732b140486441f907c` | Ordinal-halving constructor and replay for Java token and program frames | no |
+| `research/java-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | UCHC ordinal construction of Java frames and ordered trees | no |
 | `research/java-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux Java corpus for physical replay and a fixed JVM behavior witness | no |
+| `research/typescript-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | Physical language slots, spellings and ordered trees for TypeScript byte operations and source bindings | no |
 | `research/typescript-gonol/` | `The-Interdependency/stack` | `658a7a956a197f9b162a85081e830f4600253fa0` | Shared byte-stream operation model and file translation baseline | no |
-| `research/typescript-gonol/` | `The-Interdependency/stack` | `932e05e548c20ebd85bd0d7d1f8e1212c801c4cd` | Qualified TypeScript language-specific void, glyphs and grammar occurrences | no |
+| `research/typescript-gonol/` | `The-Interdependency/stack` | `932e05e548c20ebd85bd0d7d1f8e1212c801c4cd` | Historical TypeScript grammar and source-binding qualification | no |
 | `research/typescript-gonol/` | `microsoft/TypeScript` | `c63de15a992d37f0d6cec03ac7631872838602cb` | TypeScript 5.9.3 strict compiler witness | no |
 | `research/c-gonol/` | `The-Interdependency/stack` | `d38b16cd8f63db8792c6daf78c0358f1bae9b9db` | Stack development baseline for C source construction and qualification | no |
 | `research/c-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
-| `research/c-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for C token and function frames | no |
+| `research/c-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | UCHC ordinal construction of C frames and ordered trees | no |
 | `research/c-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux C source corpus and fixed native behavior qualification | no |
 | `integration/uchc/termux_corpus/` | `The-Interdependency/stack` | `b9c33bad997f0a9cbff762dc07ff044d7faae33b` | Consumer baseline and Java/C witness helper source | no |
 | `integration/uchc/termux_corpus/` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | Exact a11 source and original archive locks; maintained installed consumer requires public frozen-mode downloads and complete native qualification | no |
@@ -103,7 +105,7 @@ release identity.
 | `research/mermaid-gonol/` | `The-Interdependency/uchc` | `74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e` | English, ordinal and Rust construction and replay for the inverse Mermaid exporter | no |
 | `research/rust-gonol/` | `The-Interdependency/stack` | `a5967d32acf7ecd3ec8e3151846226a473fec450` | Stack development baseline for Rust source construction and qualification | no |
 | `research/rust-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
-| `research/rust-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for Rust token and function frames | no |
+| `research/rust-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | UCHC ordinal construction of Rust frames and physical language slots, spellings and ordered trees | no |
 | `research/rust-gonol/` | `unicode-rs/unicode-width` | `79eab0d9fc2060783b43046f9611648dcd35172f` | Rust source and terminal-width behavior from unicode-width v0.2.0 | no |
 | `research/ucns/` | `The-Interdependency/ucns` | `1975fe70cf4e0826a8020c2da3047569e277af64` | explicit source base for integrated stack-local UCNS research; does not refresh or replace the manifest-pinned `libs/ucns` canonical view | no |
 | `research/from-photons-to-macroverse/` | `The-Interdependency/stack` | `77ef8c7fb0ff75a524181655ee9f9641372768f7` | target composition forge baseline at audit start | no |
@@ -389,10 +391,12 @@ CI continues to enforce acceptance.
 | `ordinal-halving-language` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | selected a11 package source for ordinal affixiation and paired epicycle results |
 | `ordinal-halving-geometry` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | native scalar-bearing geometry and recursive vector addition at the installed producer pin |
 | `ordinal-halving-wheel` | `The-Interdependency/uchc` | `d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6` | exact a11 artifact for ordinal and additive epicycle replay; installed-consumer CI enforces public retrieval and replay |
+| `language-construction-source` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | Physical language voids, spellings, pages, ordered trees and typed record construction |
+| `language-construction-wheel` | `The-Interdependency/uchc` | `84d821531a5c4767b3d5a09b9feb0d76a0498d2ab34a1fda3e4b8d4300027b84` | Installed construction wheel for Stack grammar, translation and skill resolver consumers |
 | `skill-resolver-catalog` | `The-Interdependency/skill-lib` | `0375a146a05cd61bb924290c5427752a2c0ded67` | skill definitions and declared loading relations; catalog source for the UCHC resolver and typed-graph control |
 
 The [skill resolver pilot](integration/uchc/skill_resolver/README.md) uses this
-scoped catalog alongside the ordinal-halving release. The AHBG host selects
+scoped catalog alongside the hash-locked UCHC construction wheel. The AHBG host selects
 which skills and runner declarations it can disclose.
 
 ## English recursive attachment integration

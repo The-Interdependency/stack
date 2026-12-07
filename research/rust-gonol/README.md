@@ -44,7 +44,7 @@ Both pipes print `hello-world`. The [.java reader](../java-gonol) and
 [.ts reader](../typescript-gonol) bind the complete supported program to the
 same ordered stream operations used by Python and Rust. TypeScript declarations (including `.d.ts` and `.d.css.ts`) and TSX receive explicit refusals. The
 [language inventory](../../integration/uchc/grammar_inventory) records
-the language-specific glyph slots and grammar roles.
+grammar roles for the language-specific slots constructed by UCHC.
 
 The [source bindings](evidence/stream-bindings.json) connect the second Java
 `for` and the second TypeScript arrow `=>` to the same single-byte substitution.
@@ -113,15 +113,16 @@ The `ordered` profile also admits typed collections, mutually recursive helpers,
 range loops, and conditionals in C++, Rust, and Python. The C++ surface supports
 vectors of uint64 or bool. Ordered Rust modules require a 64-bit `usize`.
 
-From the Stack root, use sibling UCNS and UCHC checkouts at the exact commits
-in [BASE.json](BASE.json). In an active Python environment, install UCNS and
+From the Stack root, use a sibling UCNS checkout at the commit in
+[BASE.json](BASE.json). In an active Python environment, install UCNS and UCHC and
 close a source module once. Emit each target from the saved file. Output paths
 must be new. The record fixture exposes `solve`. Ordered modules preserve their
 declared function names.
 
 ```sh
 python -m pip install --no-deps ../ucns
-export PYTHONPATH="$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol:$PWD/../uchc/shared"
+python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+export PYTHONPATH="$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol"
 out=$(mktemp -d)
 python -m rust_gonol close-native record c research/c-gonol/fixtures/native_record/within.c "$out/record.json"
 python -m rust_gonol emit-native rust "$out/record.json" "$out/within.rs"
@@ -160,10 +161,12 @@ cover only the two qualified entry signatures.
 
 ## Build and recover
 
-From Stack with the pinned UCNS and UCHC checkouts as siblings:
+From Stack with the pinned UCNS checkout as a sibling:
 
 ```sh
-export PYTHONPATH="$PWD/research/rust-gonol:$PWD/../ucns/src:$PWD/../uchc/shared"
+python -m pip install --no-deps ../ucns
+python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+export PYTHONPATH="$PWD/research/rust-gonol"
 python -m rust_gonol build sample.rs sample.uchc.json
 python -m rust_gonol verify sample.uchc.json --original sample.rs
 python -m rust_gonol recover sample.uchc.json recovered.rs

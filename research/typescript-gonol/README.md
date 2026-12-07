@@ -50,6 +50,7 @@ executes each instruction once and reuses its result at later references.
 Run the qualification with a strict compiler and the Node runtime on `PATH`:
 
 ```sh
+python -m pip install --no-deps --require-hashes -r ../../integration/uchc/construction-requirements.txt
 PATH="$PWD/node_modules/.bin:$PATH" PYTHONPATH="$PWD:$PWD/../rust-gonol" python -m unittest discover -s tests -v
 ```
 

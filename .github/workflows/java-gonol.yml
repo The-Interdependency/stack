@@ -2,10 +2,10 @@ name: Java SE 21 UCHC construction
 
 on:
   pull_request:
-    paths: ['research/java-gonol/**', '.github/workflows/java-gonol.yml']
+    paths: ['research/rust-gonol/rust_gonol/ordered_ir.py', 'integration/uchc/construction-requirements.txt', 'research/java-gonol/**', '.github/workflows/java-gonol.yml']
   push:
     branches: [main]
-    paths: ['research/java-gonol/**', '.github/workflows/java-gonol.yml']
+    paths: ['research/rust-gonol/rust_gonol/ordered_ir.py', 'integration/uchc/construction-requirements.txt', 'research/java-gonol/**', '.github/workflows/java-gonol.yml']
 
 permissions:
   contents: read
@@ -31,13 +31,6 @@ jobs:
           ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
           path: _ucns
           persist-credentials: false
-      - name: Check out UCHC ordinal halving
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: The-Interdependency/uchc
-          ref: 18d055c690fa4552420ab3732b140486441f907c
-          path: _uchc
-          persist-credentials: false
       - name: Check out Termux corpus
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -48,7 +41,8 @@ jobs:
       - name: Install pinned UCNS and select the forge implementation
         run: |
           python -m pip install --no-deps ./_ucns
-          echo "PYTHONPATH=$PWD/research/java-gonol:$PWD/research/rust-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
+          python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+          echo "PYTHONPATH=$PWD/research/java-gonol:$PWD/research/rust-gonol" >> "$GITHUB_ENV"
       - name: Check source replay, Java translation and integer bindings
         run: |
           python - <<'PY'
