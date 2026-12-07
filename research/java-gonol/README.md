@@ -48,11 +48,26 @@ The example prints `hello-world`. In Python, call
 `java_gonol.byte_stream.write(operations)` to emit Java. The output declares
 a package-private `ByteFilter`; `java Output.java` launches it directly.
 The reader applies Java Unicode-escape translation before parsing the whole
-file. The single compilation unit uses `System.in.readAllBytes()`, indexed
-unsigned-byte loops, `System.out.write(buffer)`, and `System.out.flush()`.
-Unsupported constructs fail admission. Successful finite binary I/O is the
-execution domain. The qualification includes empty input, every byte value,
-repeated input, and a space-to-0xFF mutation.
+file. The entry point reads once with `System.in.readAllBytes()`, applies
+indexed unsigned-byte loops and static helper calls in statement order, then
+calls `System.out.write(buffer)` and `System.out.flush()`. An admitted helper
+is a `static void` method with a single `byte[]` parameter, optionally
+`public` or `private`. Helpers may precede or follow their callers, mutate the
+same array, and call each other repeatedly along an acyclic call graph.
+Changing the order in [OrderedHelpers.java](fixtures/stream/OrderedHelpers.java)
+changes the output on `ab` from `cc` to `bc`.
+
+The reader validates every helper body and expands each reachable call in
+execution order. The default limit is 65,536 expanded operations for files
+with helpers. Pass `max_expanded_operations=N` to `read` to change this
+allocation bound. The original helper-free path reads flat loops directly.
+Equivalence covers successful finite binary I/O with sufficient runtime
+resources. The graph carries byte effects only. Input-dependent recursion
+and JVM call-stack failures need a frame model. With a 256 KiB Java stack,
+[RecursiveFold.java](fixtures/stream/RecursiveFold.java) maps `bab` to `!a!`. One
+MiB of `b` triggers `StackOverflowError` before any output.
+The native checks include empty input, every byte, repeated input and
+order-changing source mutations.
 
 ## Qualification
 
