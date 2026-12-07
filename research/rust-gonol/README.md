@@ -1,4 +1,45 @@
-# Rust 2021 source, unsigned functions and typed decisions
+# Translate source files through UCHC
+
+The command takes an existing source file and writes a new source file. The
+extensions select the languages. From the extracted `uchc-source-translator`
+directory with Python 3.12 installed, try the included stdin/stdout utility:
+
+```sh
+python translate.py examples/normalize.py normalize.rs
+rustc --edition=2021 normalize.rs -o normalize
+printf 'Hello World\n' | ./normalize
+python translate.py normalize.rs returned.py
+printf 'Hello World\n' | python returned.py
+```
+
+Both commands print `hello-world`. The Rust executable runs on its own. The
+translator reads the whole source without running it, closes a shared UCHC
+semantic construction, recovers it and emits the target. It reads the target
+back to check the construction before creating the output file. The printed
+digest identifies the construction. Unsupported inputs, ambiguous matches
+and existing destinations produce a diagnostic.
+
+| Admitted source | Languages in either direction | Generated file |
+| --- | --- | --- |
+| Binary stdin/stdout with ordered ASCII case conversion and single-byte replacements | Python, Rust | Executable source |
+| Pinned skill-lib rule scorer on its scalar JSON domain | Python, Rust | Executable source, with a locked Cargo manifest for Rust |
+| Typed functions, earlier helpers, collection iteration and conditionals | Python, Rust, C++ | Callable module with the source function names; C++ supports the unsigned integer and Boolean collection subset |
+| One named flat record with fixed-width fields and a scalar predicate or result | Python, Rust, C, C++ | Callable module |
+
+The [qualification workflow](../../.github/workflows/rust-gonol.yml) publishes
+the translator ZIP. The [source-file qualification](evidence/source-files.json)
+replays separately authored inputs, compiled outputs and seeded edits. The C++
+reader and writer are bound to [their producer revision](https://github.com/The-Interdependency/stack/tree/21a07cafac50483d04be9d301d20277a3b94d521/research/cpp-gonol).
+Use `--cpp-checkout PATH` to replay that evidence from a separate Stack checkout
+when the local C++ source has advanced. To run
+from a checkout, set up the pinned dependencies below and use
+`python -m rust_gonol translate INPUT OUTPUT`. To build the offline distribution:
+
+```sh
+python research/rust-gonol/package_translator.py --ucns ../ucns --uchc ../uchc --output translator.zip
+```
+
+## Physical source recovery
 
 This forge constructs UTF-8 Rust source with native UCNS glyphs and recovers the precise bytes, including every original line ending. Each physical Unicode scalar indexes its UCNS receipt, UTF-32BE bytes and exact SPACE-relative bearing. The record retains occurrence order and multiplicity. The [base record](BASE.json) identifies the native dependencies and qualification corpus.
 
@@ -14,7 +55,8 @@ vectors of uint64 or bool. Ordered Rust modules require a 64-bit `usize`.
 From the Stack root, use sibling UCNS and UCHC checkouts at the exact commits
 in [BASE.json](BASE.json). In an active Python environment, install UCNS and
 close a source module once. Emit each target from the saved file. Output paths
-must be new. Each generated module exposes `solve`.
+must be new. The record fixture exposes `solve`. Ordered modules preserve their
+declared function names.
 
 ```sh
 python -m pip install --no-deps ../ucns
@@ -211,29 +253,22 @@ observations, first-insertion context order, incremental eliminations, predictio
 signatures in hypothesis order, and ordered held-out failures remain distinct.
 No Unicode normalization occurs.
 
-**Source admission:** this is a closed program profile, not arbitrary
-Python/Rust compilation. The Python input must match the pinned module's AST
-outside four variable semantic slots: the survivor helper, failure comprehension,
-discovery trace predicate, and final decision. The Rust input must match the
-complete fixed skeleton outside the corresponding three delimited regions.
-The filters are parsed with the ordered-filter profile; the trace predicate
-is parsed in both languages; the decision is read from ordered typed guards and
-literal result pairs through the UCHC decision profile on reverse. The
-decision accepts only the original three process statuses. Unrecognized
-source changes are refused before publishing an output, including changes in
-untaken fixed statements. The complete Rust input/output is physically
-constructed and replayed by the CLI before writing. Reversed Python can
-be admitted forward again. Formatting changes in fixed Rust text are outside
-this deliberately strict first profile.
+The scorer readers admit the survivor and failure filters, discovery trace
+predicate, final decision, and all 11 ordered report fields into a common
+typed construction. Emission reads the recovered graph, including the
+operands of each reported count. On a repeated discovery case,
+`len(all_discovery)` counts both observations while `len(discovery)` counts
+one distinct context. The [file qualification](evidence/source-files.json)
+exercises operand edits originating in both languages.
 
-The fixed Python reference is a byte-preserved MPL-2.0 snapshot of
-[skill-lib's identify_rules.py](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/action-calibration/scripts/identify_rules.py),
+The process adapters and the remaining algorithm skeleton are fixed. The
+Python reader checks the surrounding AST against skill-lib's
+[pinned MPL-2.0 source](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/action-calibration/scripts/identify_rules.py),
 SHA-256 `6a160a7a96a0eb4d94b366a7de596468b57d05cda5060d1d1cd449f1af18f4da`.
-It defines the admitted source skeleton, not a new canonical owner. The
-native fixed skeleton separately implements the corresponding admission and
-report assembly; it is not inferred instruction-by-instruction. A locked
-Cargo manifest supplies the JSON parser/serializer dependencies. Existing
-UCNS, UCHC and skill-lib producer pins remain unchanged.
+The Rust reader checks its surrounding source against the corresponding
+native adapter. Changes outside the admitted regions refuse, including edits
+to untaken statements. Stack owns the translation. Skill-lib owns the scorer.
+The Rust process uses the supplied locked Cargo manifest for JSON I/O.
 
 **Input boundary:** standard UTF-8 JSON, strings consisting only of Unicode
 scalar values, finite representable JSON numbers, no repeated object members,
@@ -307,8 +342,9 @@ empty stdout and status 2.
 
 ### Explicit semantic profile
 
-- A module holds one or more distinct functions, with `solve` as its last
-  entry. Parameters, return types, and local declarations are explicit.
+- A module holds one or more distinctly named functions. Its final function is
+  the entry for the optional process driver. Parameters, return types, and
+  local declarations are explicit.
   Helper calls bind earlier functions; recursion and forward calls refuse.
 - Types are Unicode scalar strings, booleans, 64-bit unsigned integers, and
   ordered homogeneous lists of those scalars. Python `int` is admitted only
@@ -377,7 +413,7 @@ are recovered exactly, while its canonical reforward has the same semantic
 construction. The optional `--python-only` run reports native execution as
 unresolved; it does not satisfy the native qualification gate.
 
-**hmmm** — The previous scorer profile remains unchanged. Reusable typed
+**hmmm** — Reusable typed
 records/maps, dictionary iteration, signatures, exceptions, arbitrary integers,
 general Rust borrow/lifetime semantics, and broader Python/Rust syntax still
 need independent construction and behavioral qualification before replacing

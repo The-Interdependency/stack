@@ -236,11 +236,7 @@ fn identify(study: Value) -> Result<Value, String> {
     let remaining = survivors(&candidates, &validation);
     let (status, reason) = decide(hypotheses.len(), candidates.len(), remaining.len(), validation.len());
     Ok(json!({
-        "status": status, "reason": reason, "discovery_trace": trace,
-        "discovery_survivors": candidates, "validation_survivors": remaining,
-        "validation_failures": failures, "discovery_observations": all_discovery.len(),
-        "discovery_contexts": discovery.len(), "discovery_signatures": signatures.len(),
-        "validation_contexts": validation.len(), "repeat_invariant": repeat_invariant
+        {{REPORT}}
     }))
 }
 
@@ -248,9 +244,7 @@ fn identify(study: Value) -> Result<Value, String> {
 // rows). serde_json::Map itself need not preserve insertion order.
 struct Ordered<'a>(&'a Value);
 const REPORT_FIELDS: &[&str] = &[
-    "status", "reason", "discovery_trace", "discovery_survivors", "validation_survivors",
-    "validation_failures", "discovery_observations", "discovery_contexts", "discovery_signatures",
-    "validation_contexts", "repeat_invariant",
+    {{REPORT_ORDER}},
     "case", "remaining", "eliminated", "hypothesis", "predicted", "observed",
 ];
 

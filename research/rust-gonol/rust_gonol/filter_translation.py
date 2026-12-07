@@ -1,4 +1,4 @@
-# ratios: loc_comments=174:116 imports_exports=4:3 calls_definitions=160:27
+# ratios: loc_comments=176:115 imports_exports=5:3 calls_definitions=162:30
 """Translate the rule scorer's two ordered comprehensions on validated study rows.
 
 The Python owner is a module. Only the named helper and the direct failures
@@ -10,6 +10,8 @@ import ast
 from dataclasses import dataclass
 import re
 import symtable
+
+from .bindings import _KEYWORDS, _PRELUDE_VARIANTS
 
 
 _KEYS = ("case", "hypothesis", "predicted", "observed")
@@ -178,7 +180,10 @@ def _read_python(source):
 def python_to_rust(source: str) -> str:
     """Extract scorer operations and emit native Rust on ordered string and Case slices."""
     _require(isinstance(source, str), "Python source must be text")
-    filters = _read_python(source)
+    return _emit_rust(_read_python(source))
+
+
+def _emit_rust(filters):
     first, second = filters.order
     sequence = {"name": "candidates", "case": "validation"}
     columns = ", ".join(f"{_RUST[field]}.clone()" for field in filters.columns)
@@ -205,16 +210,11 @@ fn failures(candidates: &[String], validation: &[Case]) -> Vec<(String, String, 
 # Multi-character operators are single tokens, so spaced punctuation cannot
 # silently become an executable Rust operator after reverse translation.
 _LEX = re.compile(r"[ \t\r\n]+|[a-zA-Z_][a-zA-Z_0-9]*|->|::|==|!=|[&,<>{}();.:\[\]|=]")
-_RUST_RESERVED = set("""
-    _ as async await break const continue crate dyn else enum extern false fn for if impl in let
-    loop match mod move mut pub ref return self Self static struct super trait true type unsafe use
-    where while abstract become box do final macro override priv typeof unsized virtual yield try
-    None Some Ok Err
-""".split())
 
 
 class _Rust:
-    def __init__(self, source):
+    def __init__(self, source, *, pattern_items=()):
+        self.forbidden_bindings = _KEYWORDS.union(_PRELUDE_VARIANTS, pattern_items)
         self.tokens = []
         pos = 0
         while pos < len(source):
@@ -237,8 +237,8 @@ class _Rust:
 
     def binding(self):
         token = self.take()
-        _require(re.fullmatch("[a-zA-Z_][a-zA-Z_0-9]*", token) and token not in _RUST_RESERVED,
-                 "expected a Rust binding")
+        _require(re.fullmatch("[a-zA-Z_][a-zA-Z_0-9]*", token) and token not in self.forbidden_bindings,
+                 f"invalid or conflicting Rust binding: {token!r}")
         return token
 
     def header(self, fn, output):
@@ -323,20 +323,28 @@ class _Rust:
 def rust_to_python(source: str) -> str:
     """Parse both complete Rust bodies and emit import-free Python on validated row dictionaries."""
     _require(isinstance(source, str), "Rust source must be text")
-    rust = _Rust(source)
+    return _emit_python(_read_rust(source))
+
+
+def _read_rust(source, *, pattern_items=()):
+    rust = _Rust(source, pattern_items=pattern_items)
     quantifier, survivor = rust.survivor()
     order, failure, columns = rust.failures()
     _require(rust.pos == len(rust.tokens), "trailing Rust source")
+    return _Filters(quantifier, survivor, order, failure, columns)
+
+
+def _emit_python(filters):
     sequence = {"name": "candidates", "case": "validation"}
-    loops = " ".join(f"for {role} in {sequence[role]}" for role in order)
-    row = ", ".join(f"{key!r}: {_PYTHON[field]}" for key, field in zip(_KEYS, columns))
+    loops = " ".join(f"for {role} in {sequence[role]}" for role in filters.order)
+    row = ", ".join(f"{key!r}: {_PYTHON[field]}" for key, field in zip(_KEYS, filters.columns))
     return f"""def _survivors(hypotheses, cases):
     return [name for name in hypotheses
-            if {quantifier}({survivor.render(_PYTHON)} for case in cases)]
+            if {filters.quantifier}({filters.survivor.render(_PYTHON)} for case in cases)]
 
 
 def failures(candidates, validation):
     return [{{{row}}}
-            {loops} if {failure.render(_PYTHON)}]
+            {loops} if {filters.failure.render(_PYTHON)}]
 """
-# ratios: loc_comments=174:116 imports_exports=4:3 calls_definitions=160:27
+# ratios: loc_comments=176:115 imports_exports=5:3 calls_definitions=162:30

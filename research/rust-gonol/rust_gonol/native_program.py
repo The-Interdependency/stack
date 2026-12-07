@@ -1,4 +1,4 @@
-# ratios: loc_comments=60:10 imports_exports=8:3 calls_definitions=23:4
+# ratios: loc_comments=91:11 imports_exports=8:5 calls_definitions=35:7
 """Close source in one language, then generate modules from a verified UCHC graph.
 
 Use close-native to save a graph, then emit-native once for each desired target.
@@ -7,18 +7,28 @@ Translation never executes source. Qualification compiles the fixed fixture corp
 from io import BytesIO
 import tokenize
 
-from . import native_record, ordered_ir, record_readers
+from . import byte_stream, native_record, ordered_ir, program_translation, record_readers
 from .ordered_python import emit_python, parse_python
 from .ordered_rust import emit_rust, parse_rust
 
-_PROFILES = {"record": native_record, "ordered": ordered_ir}
+_PROFILES = {"record": native_record, "ordered": ordered_ir,
+             "scorer": program_translation, "stream": byte_stream}
 LANGUAGES = ("c", "cpp", "python", "rust")
 # The established ordered Rust profile represents an integer as usize.
 _WIDTH_GUARD = ('#[cfg(not(target_pointer_width = "64"))]\n'
                 'compile_error!("ordered modules require 64-bit usize");\n')
 
 
+class UnsupportedCodec(ValueError):
+    """The requested profile has no reader or writer for this language."""
+
+
 def _codec(profile, language):
+    if profile in ("scorer", "stream") and language in ("python", "rust"):
+        model = _PROFILES[profile]
+        return (lambda source: model.read(source, source_language=language),
+                lambda program: model.write(program, target_language=language))
+
     if profile == "ordered":
         if language == "cpp":
             from cpp_gonol.ordered import parse_cpp, emit_cpp
@@ -40,25 +50,54 @@ def _codec(profile, language):
             return record_readers.parse_python, native_record.emit_python
         if language == "rust":
             return record_readers.parse_rust, native_record.emit_rust
-    raise ValueError(f"unsupported semantic profile/language: {profile!r}/{language!r}")
+    raise UnsupportedCodec(f"unsupported semantic profile/language: {profile!r}/{language!r}")
 
 
-def close(source, *, source_language, profile):
-    """Admit a complete source module and retain its ordered typed construction."""
-    reader, _ = _codec(profile, source_language)
+def _select_profile(source, language):
+    """Select by full source admission, before constructing or choosing a target."""
+    matches = []
+    refusals = []
+    for profile in _PROFILES:
+        try:
+            reader, _ = _codec(profile, language)
+        except UnsupportedCodec:
+            continue
+        try:
+            program = reader(source)
+        except ValueError as exc:
+            refusals.append(f"{profile}: {exc}")
+        else:
+            matches.append((profile, program))
+    if not matches:
+        raise ValueError(f"no admitted {language} source profile; " + "; ".join(refusals))
+    if len(matches) != 1:
+        raise ValueError("ambiguous source profiles: " + ", ".join(name for name, _ in matches))
+    return matches[0]
+
+
+def require_python_utf8(source):
+    """Require CPython's encoding declaration to agree with the UTF-8 source inlet."""
+    try:
+        encoding, _ = tokenize.detect_encoding(BytesIO(source.encode("utf-8")).readline)
+    except SyntaxError as exc:
+        raise ValueError("invalid Python source encoding") from exc
+    if encoding != "utf-8":
+        raise ValueError("native translation requires UTF-8 Python source")
+
+
+def close(source, *, source_language, profile=None):
+    """Admit a complete source file and construct its uniquely selected or explicit profile."""
     if not isinstance(source, str):
         raise ValueError("native source must be text")
     if source_language == "python":
-        # The CLI consumes UTF-8. Do not silently reinterpret a file whose
-        # declared encoding would give CPython a different program.
-        try:
-            encoding, _ = tokenize.detect_encoding(BytesIO(source.encode("utf-8")).readline)
-        except SyntaxError as exc:
-            raise ValueError("invalid Python source encoding") from exc
-        if encoding != "utf-8":
-            raise ValueError("native translation requires UTF-8 Python source")
+        require_python_utf8(source)
     try:
-        return _PROFILES[profile].semantic_receipt(reader(source))
+        if profile is None:
+            profile, program = _select_profile(source, source_language)
+        else:
+            reader, _ = _codec(profile, source_language)
+            program = reader(source)
+        return _PROFILES[profile].semantic_receipt(program)
     except RecursionError as exc:
         raise ValueError("native source exceeds supported nesting") from exc
 
@@ -76,8 +115,8 @@ def emit(receipt, *, target_language):
     raise ValueError("unrecognized semantic receipt profile")
 
 
-def translate(source, *, source_language, target_language, profile):
+def translate(source, *, source_language, target_language, profile=None):
     """Translate using exactly the same detached-graph path as the two CLI steps."""
     return emit(close(source, source_language=source_language, profile=profile),
                 target_language=target_language)
-# ratios: loc_comments=60:10 imports_exports=8:3 calls_definitions=23:4
+# ratios: loc_comments=91:11 imports_exports=8:5 calls_definitions=35:7
