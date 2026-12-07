@@ -1,4 +1,4 @@
-# ratios: loc_comments=153:4 imports_exports=3:5 calls_definitions=84:17
+# ratios: loc_comments=161:4 imports_exports=3:5 calls_definitions=91:17
 """Read and emit standalone binary stdin/stdout filters through one UCHC model.
 
 The process reads its input once, performs the ordered byte operations, and
@@ -51,7 +51,10 @@ def _python(source):
     name = start.targets[0].id
     _require(name != "sys", "input shadows the sys module")
     end = body[-1]
-    _require(isinstance(end, ast.Expr) and _is_ast(end.value, f"sys.stdout.buffer.write({name})"),
+    write = end.value if isinstance(end, ast.Expr) else None
+    _require(isinstance(write, ast.Call) and _is_ast(write.func, "sys.stdout.buffer.write")
+             and not write.keywords and len(write.args) == 1
+             and isinstance(write.args[0], ast.Name) and write.args[0].id == name,
              "expected a write of the transformed buffer")
     ops = []
     for stmt in body[2:-1]:
@@ -74,6 +77,7 @@ def _python(source):
 
 
 _TOKEN = re.compile(r"[ \t\r\n]+|//[^\n]*|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|::|==|[.{}(),;=&*]")
+_TEXT_FLOW = re.compile(r"[\u202a-\u202e\u2066-\u2069]")
 
 
 class _Rust:
@@ -84,8 +88,12 @@ class _Rust:
             _require(match.start() == offset, "unrecognized Rust syntax")
             offset = match.end()
             token = match[0]
-            _require(not token.startswith(("///", "//!")), "Rust documentation attributes")
-            if not token.isspace() and not token.startswith("//"):
+            if token.startswith("//"):
+                _require(not token.startswith("//!") and
+                         (not token.startswith("///") or token.startswith("////")),
+                         "Rust documentation attributes")
+                _require(not _TEXT_FLOW.search(token), "text direction control in Rust comment")
+            elif not token.isspace():
                 self.tokens.append(token)
         _require(offset == len(source), "unrecognized trailing Rust syntax")
         self.pos = 0
@@ -189,4 +197,4 @@ def recover_semantic(receipt):
     _require(isinstance(tree, tuple) and len(tree) == 4 and tree == _tree(tree[2]),
              "inconsistent byte stream construction")
     return tree[2]
-# ratios: loc_comments=153:4 imports_exports=3:5 calls_definitions=84:17
+# ratios: loc_comments=161:4 imports_exports=3:5 calls_definitions=91:17

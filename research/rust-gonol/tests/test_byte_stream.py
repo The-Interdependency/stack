@@ -1,4 +1,4 @@
-# ratios: loc_comments=21:52 imports_exports=10:1 calls_definitions=39:4
+# ratios: loc_comments=22:58 imports_exports=10:1 calls_definitions=42:4
 """Execute two independently authored streaming files and their translated sources."""
 import contextlib
 from io import StringIO
@@ -14,7 +14,8 @@ from rust_gonol.__main__ import main
 
 
 NORMALIZE = Path(__file__).resolve().parents[1] / "fixtures/source_files/normalize.py"
-RUST = """use std::io::{self, Read, Write};
+RUST = """//// Convert incoming bytes — retain their order.
+use std::io::{self, Read, Write};
 fn main() {
     let mut message = Vec::new();
     io::stdin().read_to_end(&mut message).unwrap();
@@ -30,7 +31,14 @@ fn main() {
 class StreamPrograms(unittest.TestCase):
     def test_run_independent_sources_through_the_file_command(self):
         payloads = [b"", bytes(range(256)), b"Extra Space\n\x00xxx\xff"]
-        examples = ((NORMALIZE.read_text(), "py", lambda b: b.lower().replace(b" ", b"-")),
+        normalize = NORMALIZE.read_text(encoding="utf-8")
+
+        def lower_hyphen(data):
+            return data.lower().replace(b" ", b"-")
+
+        # CPython normalizes this legal identifier to "if" after recognizing keywords.
+        examples = ((normalize, "py", lower_hyphen),
+                    (normalize.replace("payload", "ｉｆ"), "py", lower_hyphen),
                     (RUST, "rs", lambda b: b.replace(b"x", b"A").lower()))
         for source, suffix, expected in examples:
             with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as tmp:
@@ -75,8 +83,9 @@ class StreamPrograms(unittest.TestCase):
                        (source.replace('b" "', 'b"  "'), "python"),
                        (RUST.replace("120", "256"), "rust"),
                        (RUST.replace("write_all", "write"), "rust"),
+                       ("// \u202e\n" + RUST, "rust"),
                        (RUST + "fn extra() {}", "rust"))
         for altered, language in alterations:
             with self.subTest(language=language), self.assertRaises(ValueError):
                 byte_stream.read(altered, source_language=language)
-# ratios: loc_comments=21:52 imports_exports=10:1 calls_definitions=39:4
+# ratios: loc_comments=22:58 imports_exports=10:1 calls_definitions=42:4

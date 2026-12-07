@@ -1,4 +1,4 @@
-# ratios: loc_comments=47:239 imports_exports=13:16 calls_definitions=145:30
+# ratios: loc_comments=48:243 imports_exports=13:16 calls_definitions=147:30
 # === CONTRACTS ===
 # id: scorer_program_profile_admission
 #   given: a complete supported Python or Rust scorer source
@@ -30,6 +30,9 @@ ROOT = Path(__file__).resolve().parent
 OWNER_SHA256 = "6a160a7a96a0eb4d94b366a7de596468b57d05cda5060d1d1cd449f1af18f4da"
 OWNER_COMMIT = "32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf"
 MARKERS = ("FILTERS", "DECISION", "TRACE_PREDICATE", "REPORT", "REPORT_ORDER")
+# The fixed module introduces these items in the value namespace. Rust resolves
+# them as constants or tuple constructors in an otherwise plain binding pattern.
+_RUST_PATTERN_ITEMS = frozenset(("REPORT_FIELDS", "Unique", "UniqueVisitor", "Ordered"))
 _MARKER = re.compile(r"\{\{(" + "|".join(MARKERS) + r")\}\}")
 
 # The reverse program has the same input domain as Rust String. Do not execute
@@ -214,6 +217,8 @@ def _read_rust_decision(source):
     profile = record["decision_function"]
     require(profile["name"] == "decide" and len(profile["parameters"]) == len(COUNTS),
             "decision signature")
+    require(all(param["name"] not in _RUST_PATTERN_ITEMS for param in profile["parameters"]),
+            "Rust decision parameter conflicts with a module pattern item")
     rows = []
     for branch in profile["branches"]:
         guard = branch["guard"]
@@ -278,8 +283,8 @@ def read(source, *, source_language):
         rust = _Rust(values["TRACE_PREDICATE"])
         predicate = rust.predicate("name", "case")
         require(rust.pos == len(rust.tokens), "trailing trace expression")
-        program = ScorerProgram(filters._read_rust(values["FILTERS"]), predicate,
-                                _read_rust_decision(values["DECISION"]),
+        parsed_filters = filters._read_rust(values["FILTERS"], pattern_items=_RUST_PATTERN_ITEMS)
+        program = ScorerProgram(parsed_filters, predicate, _read_rust_decision(values["DECISION"]),
                                 scorer_report.read_rust(values["REPORT"], values["REPORT_ORDER"]))
     else:
         raise ValueError(f"unsupported scorer source language: {source_language!r}")
@@ -346,4 +351,4 @@ def python_to_rust(source: str) -> str:
 
 def rust_to_python(source: str) -> str:
     return emit(close(source, source_language="rust"), target_language="python")
-# ratios: loc_comments=47:239 imports_exports=13:16 calls_definitions=145:30
+# ratios: loc_comments=48:243 imports_exports=13:16 calls_definitions=147:30

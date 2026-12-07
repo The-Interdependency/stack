@@ -1,4 +1,4 @@
-# ratios: loc_comments=221:27 imports_exports=12:12 calls_definitions=117:12
+# ratios: loc_comments=221:28 imports_exports=12:12 calls_definitions=118:12
 """Qualify source files through the public translator and ordinary language tools.
 
 python qualify_source_files.py /path/to/pinned/identify_rules.py [--build-dir NEW_DIRECTORY]
@@ -278,10 +278,11 @@ def main():
         if args.build_dir:
             (examples / "README.md").write_text(README, encoding="utf-8")
             (examples / "source-files.json").write_text(evidence, encoding="utf-8")
+            shutil.copyfile(ROOT.parents[1] / "LICENSE", examples / "LICENSE")
             shutil.copytree(examples, args.build_dir)
         sys.stdout.write(evidence)
 
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=221:27 imports_exports=12:12 calls_definitions=117:12
+# ratios: loc_comments=221:28 imports_exports=12:12 calls_definitions=118:12

@@ -1,7 +1,8 @@
-# ratios: loc_comments=52:1 imports_exports=5:1 calls_definitions=27:6
+# ratios: loc_comments=73:4 imports_exports=6:1 calls_definitions=37:7
 """Boundary tests for the detachable UCHC construction of the scalar JSON scorer."""
 from hashlib import sha256
 import json
+import re
 import unittest
 
 from rust_gonol import program_translation as scorer
@@ -41,6 +42,32 @@ class ScorerGraphTests(unittest.TestCase):
         self.assertIn(reason, python)
         self.assertIn("'discovery_observations': len(discovery)", python)
 
+    def test_rust_patterns_resolve_in_the_complete_scorer_module(self):
+        source = scorer.emit(self.receipt, target_language="rust")
+        def rename(slot, old, new):
+            start = source.index("// BEGIN " + slot)
+            end = source.index("// END " + slot, start)
+            body = re.sub(r"\b" + old + r"\b", new, source[start:end])
+            return source[:start] + body + source[end:]
+
+        # The same conflict affects parameters, both closures, the accumulator,
+        # both loop variables, and the positional decision parameters.
+        for slot, variable, new in (
+            ("FILTERS", "output", "REPORT_FIELDS"), ("FILTERS", "candidates", "Unique"),
+            ("FILTERS", "name", "UniqueVisitor"), ("FILTERS", "case", "Ordered"),
+            ("DECISION", "candidates", "REPORT_FIELDS"), ("DECISION", "validation", "Unique"),
+            ("FILTERS", "output", "_"), ("FILTERS", "output", "await"),
+            ("DECISION", "remaining", "Err"),
+        ):
+            with self.subTest(slot=slot, variable=variable, new=new), self.assertRaises(ValueError):
+                scorer.rust_to_python(rename(slot, variable, new))
+
+        # Named-field structs and type-only names remain valid pattern bindings.
+        for name in ("Case", "String"):
+            with self.subTest(name=name):
+                model = scorer.read(rename("FILTERS", "output", name), source_language="rust")
+                self.assertEqual(model, scorer.recover_semantic(self.receipt))
+
     def test_legacy_ingress_checks_python_encoding(self):
         with self.assertRaisesRegex(ValueError, "UTF-8"):
             scorer.python_to_rust("# coding: unicode_escape\n" + self.owner)
@@ -59,4 +86,4 @@ class ScorerGraphTests(unittest.TestCase):
             forged = close_tree(tree[:index] + (part,) + tree[index + 1:], scorer.PROFILE)
             with self.subTest(part=part[0]), self.assertRaises(ValueError):
                 scorer.emit(forged, target_language="rust")
-# ratios: loc_comments=52:1 imports_exports=5:1 calls_definitions=27:6
+# ratios: loc_comments=73:4 imports_exports=6:1 calls_definitions=37:7
