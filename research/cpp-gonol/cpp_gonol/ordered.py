@@ -1,4 +1,4 @@
-# ratios: loc_comments=83:215 imports_exports=2:2 calls_definitions=164:24
+# ratios: loc_comments=272:54 imports_exports=2:2 calls_definitions=180:25
 """Read and emit C++23 value functions in the shared ordered program construction.
 
 The module surface uses uint64_t, bool and vectors of either scalar.
@@ -82,6 +82,15 @@ def _tokens(source):
         if not token.isspace() and not token.startswith(("//", "/*")):
             yield token
         pos = match.end()
+
+
+def _called_names(node):
+    """Visit call sites without expanding the called body, including back edges."""
+    if isinstance(node, tuple):
+        if node and node[0] == "call":
+            yield node[1]
+        for child in node:
+            yield from _called_names(child)
 
 
 class _Reader:
@@ -245,14 +254,25 @@ class _Reader:
 
     def program(self):
         functions = []
+        declarations = {}
         self.expect("namespace", _NAMESPACE, "{")
         while not self.accept("}"):
             result = self.kind()
             name = _name(self.take())
             self.expect("(")
             args = self.series(")", self.argument)
-            functions.append(Function(name, args, result, self.block()))
-        program = validate(Program(tuple(functions)))
+            _require(len({arg for arg, _ in args}) == len(args), "duplicate parameter name")
+            signature = (result, tuple(kind for _, kind in args))
+            _require(declarations.setdefault(name, signature) == signature,
+                     f"conflicting declaration for {name!r}")
+            if self.accept(";"):
+                continue
+            body = self.block()
+            for callee in _called_names(body):
+                _require(callee in declarations, f"call before declaration of {callee!r}")
+            functions.append(Function(name, args, result, body))
+        _require(set(declarations) == {fn.name for fn in functions}, "declaration without definition")
+        program = validate(Program(tuple(functions)), forward_calls=True)
         if self.accept("using"):
             _require(program.entry.name == "solve", "only the solve entry can have a global using declaration")
             self.expect(_NAMESPACE, "::", "solve", ";")
@@ -325,14 +345,24 @@ def _body(statements, indent):
 
 def emit_cpp(program: Program) -> str:
     """Write an independent C++23 source module for a validated, admitted program."""
-    validate(program)
+    validate(program, forward_calls=True)
     functions = []
+    declarations = []
+    forward = set()
+    visible = set()
+    for fn in program.functions:
+        visible.add(fn.name)
+        forward.update(name for name in _called_names(fn.body) if name not in visible)
     for fn in program.functions:
         args = ", ".join(f"{_type(kind)} {_name(name)}" for name, kind in fn.args)
-        header = f"{_type(fn.returns)} {_name(fn.name)}({args}) {{"
-        functions.append("\n".join((header, *_body(fn.body, 1), "}")))
+        signature = f"{_type(fn.returns)} {_name(fn.name)}({args})"
+        if fn.name in forward:
+            declarations.append(signature + ";")
+        functions.append("\n".join((signature + " {", *_body(fn.body, 1), "}")))
     definition = "\n\n".join(functions)
+    if declarations:
+        definition = "\n".join(declarations) + "\n\n" + definition
     alias = f"using {_NAMESPACE}::solve;\n" if program.entry.name == "solve" else ""
     headers = _HEADERS + (_ORDER_HEADERS if "std::apply(" in definition else "")
     return f"{headers}\nnamespace {_NAMESPACE} {{\n{definition}\n}}\n{alias}"
-# ratios: loc_comments=83:215 imports_exports=2:2 calls_definitions=164:24
+# ratios: loc_comments=272:54 imports_exports=2:2 calls_definitions=180:25
