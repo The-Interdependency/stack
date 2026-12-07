@@ -1,0 +1,124 @@
+{
+  "schema": "uchc.stream-source-bindings/1",
+  "java": {
+    "source_sha256": "9ff0358d49c3f5aea46f1b430095d8688c1bff9291d0b284fb63b07d1642b108",
+    "grammar_commit": "94703d5a6bed02b98e438d7cad1136c01a60ba2c",
+    "traversal": {
+      "span": [
+        449,
+        452
+      ],
+      "spelling": "for",
+      "language_scalar_slots": [
+        "de1ba5f0c68975f6e44c2e7d0b7ac686830830225265fd16d590a47b37ed0642",
+        "d823847737055f469078e3c62a2918bfec5b9169aab4acd2544c185f07837630",
+        "31ec3c8bae6672ec0fda3e373e8ba8b0bd7c06cfaf24df5ea2a5e26817fc47c6"
+      ],
+      "grammar_root": "91c5ec509d79036328a19b8f5b94b93de324d728ee3db4a8e9615826168c6be3",
+      "parent": "for_statement",
+      "field": null,
+      "node": "for",
+      "parent_local_status": "single-candidate",
+      "parent_local_candidates": [
+        "java/rules/for_statement/members/0"
+      ]
+    },
+    "replacement_operand": {
+      "span": [
+        610,
+        612
+      ],
+      "spelling": "45",
+      "language_scalar_slots": [
+        "c8fece4d04509a8417888f9086a71bc793ac827ed413d8f5a584216c772a7691",
+        "ebab1072da7294db988fa996cf1360d4a277760d7717b21fc19a972e4cefbff9"
+      ],
+      "grammar_root": "5aabc644c7d7eaae055bd7e170e3d40a00caf88242590970c005651923be0271",
+      "parent": "cast_expression",
+      "field": "value",
+      "node": "decimal_integer_literal",
+      "parent_local_status": "unresolved",
+      "parent_local_candidates": []
+    },
+    "operations": [
+      [
+        "lower"
+      ],
+      [
+        "replace",
+        32,
+        45
+      ]
+    ],
+    "semantic_root": "e2a58c2ea13cf7519e91587b669971cd75c519251c60eccb24324b3f8b072e69",
+    "joined_root": "a5aac9d9db3fe4f9f987d1c81dcee66149db48413802a2af54724d58e8c06eda",
+    "mutant": {
+      "source_sha256": "41e06291bcfdc5d673e9627d2d729c5a9c186ee7522f053acaf88ad0f537c903",
+      "semantic_root": "9b2e3e7c3981fb2f8b8d2d6413ca65165a8cc0055374244dba57e5fc5d9f03de",
+      "original_operand": 45,
+      "mutated_operand": 46,
+      "original_binding_refused_mutated_source": true,
+      "original_source_refused_mutated_graph": true
+    }
+  },
+  "typescript": {
+    "source_sha256": "6da5802d0b9497801c7ebf0e00f0cb4e40d2e963cbb29b6897916e722c6428bb",
+    "grammar_commit": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+    "traversal": {
+      "span": [
+        442,
+        444
+      ],
+      "spelling": "=>",
+      "language_scalar_slots": [
+        "5f0ca17ba2d7ead380c6c374a96b903f734d24b48eabdd05f0b5a7c89e620354",
+        "ad7d286f1dfe1fe0c9fb5ff5a9a18197e2d844b70a389e74bc925cf09787ba7f"
+      ],
+      "grammar_root": "7a935e4fcc765b286d4160822e55dcfb20664d958f9b32cf9209b6878254e72b",
+      "parent": "arrow_function",
+      "field": null,
+      "node": "=>",
+      "parent_local_status": "single-candidate",
+      "parent_local_candidates": [
+        "typescript/rules/arrow_function/members/2"
+      ]
+    },
+    "replacement_operand": {
+      "span": [
+        457,
+        459
+      ],
+      "spelling": "45",
+      "language_scalar_slots": [
+        "4c548ab78cbf46e4ea6c8b4093c00089057f7509839031bc2f88e12505433a20",
+        "eb42e3abdda9dcfe952fd2fd1d83b61c856d76b9b4cb08cf5d576ae0499c6971"
+      ],
+      "grammar_root": "f9e22d5ba1625211977b90ae9bbdc77283df3e0d80e179e27827dcefce5c84fe",
+      "parent": "ternary_expression",
+      "field": "consequence",
+      "node": "number",
+      "parent_local_status": "unresolved",
+      "parent_local_candidates": []
+    },
+    "operations": [
+      [
+        "lower"
+      ],
+      [
+        "replace",
+        32,
+        45
+      ]
+    ],
+    "semantic_root": "e2a58c2ea13cf7519e91587b669971cd75c519251c60eccb24324b3f8b072e69",
+    "joined_root": "b839d2514bf2e32ded44522ac0c6ad4519d4ff4af1219221aa04189c1253d4ca",
+    "mutant": {
+      "source_sha256": "2e01f6f5861e6284acf043104b0185d7f1aeb5420091a0e6f996ee78477c04d4",
+      "semantic_root": "9b2e3e7c3981fb2f8b8d2d6413ca65165a8cc0055374244dba57e5fc5d9f03de",
+      "original_operand": 45,
+      "mutated_operand": 46,
+      "original_binding_refused_mutated_source": true,
+      "original_source_refused_mutated_graph": true
+    }
+  }
+}

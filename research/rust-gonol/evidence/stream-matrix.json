@@ -1,0 +1,173 @@
+{
+  "schema": "uchc.byte-stream-file-matrix/1",
+  "profile": "uchc.byte-stream/1",
+  "codecs": {
+    "java": {
+      "repository": "The-Interdependency/stack",
+      "commit": "7c769ec6eaaf328b047dd37578018934d229ca82",
+      "path": "research/java-gonol/java_gonol/byte_stream.py",
+      "sha256": "33f38ed3d42d948f24bceb79f0c605a293df01bbfff9cf54f7ced86ee765e9cc",
+      "package_files": {
+        "__init__.py": "6498b7e3cc67613c42c4064c670b57fe9d6b1a32014cf2e118f7bcb3e544b960",
+        "__main__.py": "d85ac050ce2a59f6b2e3da499208e63c475989a12ca5f653048332e3d3ce33ac",
+        "bindings.py": "b877a5bb7c838ef577fb1213bd1912cbb76d77c797e80163f99d004c3351aeec",
+        "byte_stream.py": "33f38ed3d42d948f24bceb79f0c605a293df01bbfff9cf54f7ced86ee765e9cc",
+        "source.py": "140798e6ac432b5d96b156c420bb0673c6547c4b6c9995a3dfc1b894fb25e2ed",
+        "translation.py": "b1eee483870b013f92ad289c7cb1f83fd1a740dc56166bffcb86f339376b8d36"
+      }
+    },
+    "typescript": {
+      "repository": "The-Interdependency/stack",
+      "commit": "1814de12067ae517381c2aeeaeff4cf6b9721db5",
+      "path": "research/typescript-gonol/typescript_gonol/byte_stream.py",
+      "sha256": "a1b0fd86d87dec23a083a69d720d492231ddafe10ef3df73c94a28d7ec4a41bd",
+      "package_files": {
+        "__init__.py": "4654091b7c25e7977985a78245e46f24f6940ca7703c68f5d6247b5dea98e9d2",
+        "byte_stream.py": "a1b0fd86d87dec23a083a69d720d492231ddafe10ef3df73c94a28d7ec4a41bd"
+      }
+    }
+  },
+  "inputs": {
+    "empty": {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected_sha256": {
+        "baseline": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "java-order": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "typescript-operand": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "python-upper-octet": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "mixed": {
+      "size": 10,
+      "sha256": "88bd4a18c03e77b6c4dcfd5b85980d1a241847429a7e98a3181e831269ce679b",
+      "expected_sha256": {
+        "baseline": "680f30cc9c7d8ad0d454b5c0e530538fefd044af1cd8912a723cf61ac77616fe",
+        "java-order": "fddc885493a0f413552f4bdb0a8b7e288ac88982e1abcbeeade413b47fd9d896",
+        "typescript-operand": "ca7c39efc69d859be9bc22f74556c6217a77709393da24a3eb8541785b15161e",
+        "python-upper-octet": "9e4879ffac4cc599d889ecea6e883898a624a3b0b421e77f5e4c71e83939a323"
+      }
+    },
+    "all-bytes": {
+      "size": 256,
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "expected_sha256": {
+        "baseline": "b8d4521a9e50a9d29c56d7099518cd51b9c46de25436894d729909fc079827c1",
+        "java-order": "b939dbf00ac6d20fc9e46aaee9981330db7f842b826ded68fa4594cd7def3f2d",
+        "typescript-operand": "f27b4c51a38c26dfc219ef54b861c27ada132ca8c51acc91f72f768b0401a4d5",
+        "python-upper-octet": "a2d1193edd78e095c424057e2eb78a598003405cd0d1eccea2f905ef1c27a5c8"
+      }
+    },
+    "repeated": {
+      "size": 163840,
+      "sha256": "5824528142479275236ec8025f0487633c2abb92fa2d03a9e044a35f19796ca7",
+      "expected_sha256": {
+        "baseline": "f97068f94f8bf0af1c16e7a733a9cfb3a5d909953db37c728b9cb0755da8e95a",
+        "java-order": "640c4d70edd5627676733588f8d2b4f101ad589e0adc4785df255306d1ef6540",
+        "typescript-operand": "ff3b7a1a9054199bcd3926a5e6da188ecd2344069b19f8a3e58bb64029cdb2a7",
+        "python-upper-octet": "aeca95ef67e146bbd8d0566d1bd932473258a5e901ae36c1bd5888bff6813514"
+      }
+    }
+  },
+  "baseline": {
+    "java": {
+      "source_sha256": "b8d140bf2061d62936c9775fb9a15fe1675d8814f36451760dcb4931f674b23f",
+      "root": "ffa48876c3718cdf31cee13dc0fd3b5edf02e3e7e910743df32b04a9c11daefa",
+      "emitted_sha256": {
+        "typescript": "0d7328c120179e6bcf2c7e6501ef7dcab1a3349cca4e1242a8eabf6f6bbe1649",
+        "python": "7cfe8d4372a4d062dcccdfa12e6d7c074de8494f86c19620ab1d9eb59aeb5800",
+        "rust": "c5d02914cdf7b18d68c0d77aa274bac20e19eba5b44a81e507700b2fc3cb6ae4"
+      },
+      "detached_graph_sha256": "3ec0fc1366c3a5f6f788baf911a43e9f22bf2be6f912371f40fe30ebb344dde9"
+    },
+    "typescript": {
+      "source_sha256": "b939a541b3d20bd5345fc54c6d7b44e6030af66c51e91626290cb0e3093f68d3",
+      "root": "ffa48876c3718cdf31cee13dc0fd3b5edf02e3e7e910743df32b04a9c11daefa",
+      "emitted_sha256": {
+        "java": "b1426475abb51010b240ed86b0cf67ae9ec87ac94f4767749c96405e6d90ede8",
+        "python": "7cfe8d4372a4d062dcccdfa12e6d7c074de8494f86c19620ab1d9eb59aeb5800",
+        "rust": "c5d02914cdf7b18d68c0d77aa274bac20e19eba5b44a81e507700b2fc3cb6ae4"
+      },
+      "detached_graph_sha256": "3ec0fc1366c3a5f6f788baf911a43e9f22bf2be6f912371f40fe30ebb344dde9"
+    },
+    "python": {
+      "source_sha256": "6ca020057f0f62ea67edadf1452aed33e4f2fd4069f4d168ed1fe56be245c009",
+      "root": "ffa48876c3718cdf31cee13dc0fd3b5edf02e3e7e910743df32b04a9c11daefa",
+      "emitted_sha256": {
+        "java": "b1426475abb51010b240ed86b0cf67ae9ec87ac94f4767749c96405e6d90ede8",
+        "typescript": "0d7328c120179e6bcf2c7e6501ef7dcab1a3349cca4e1242a8eabf6f6bbe1649",
+        "rust": "c5d02914cdf7b18d68c0d77aa274bac20e19eba5b44a81e507700b2fc3cb6ae4"
+      },
+      "detached_graph_sha256": "3ec0fc1366c3a5f6f788baf911a43e9f22bf2be6f912371f40fe30ebb344dde9"
+    },
+    "rust": {
+      "source_sha256": "fabd587695b218fdee9d76033f871cec93167aaf7306379aa6e5c1271bbae954",
+      "root": "ffa48876c3718cdf31cee13dc0fd3b5edf02e3e7e910743df32b04a9c11daefa",
+      "emitted_sha256": {
+        "java": "b1426475abb51010b240ed86b0cf67ae9ec87ac94f4767749c96405e6d90ede8",
+        "typescript": "0d7328c120179e6bcf2c7e6501ef7dcab1a3349cca4e1242a8eabf6f6bbe1649",
+        "python": "7cfe8d4372a4d062dcccdfa12e6d7c074de8494f86c19620ab1d9eb59aeb5800"
+      },
+      "detached_graph_sha256": "3ec0fc1366c3a5f6f788baf911a43e9f22bf2be6f912371f40fe30ebb344dde9"
+    }
+  },
+  "seeds": {
+    "java-order": {
+      "source_sha256": "33ff6cd398e08060d6a4cca2b964c2e87258a93b2ca5d8beee07db686a803570",
+      "root": "694873bda9ecb2f8d6583c97e01693f7170d8d26e99b4ed74a16e434123982dc",
+      "emitted_sha256": {
+        "typescript": "967497463fba5fe14aa7d87ce5ebb2b25ab95cfe525108396da999c14a2732cb",
+        "python": "9808f84d7a8aeb5bad41cf33a0c4d4797fc5d8e3e192c11c52f97a2fffffeea3",
+        "rust": "b105522e0de089b651db628f3d32c93d43b3de31195b5de9214da10833137570"
+      },
+      "detached_graph_sha256": "c2ffff633dcb153e84f9fa865ed498eeec37a8501722494d68ba69bad5758670",
+      "witness_hex": {
+        "input": "4161ff",
+        "baseline": "5151ff",
+        "mutated": "6171ff"
+      }
+    },
+    "typescript-operand": {
+      "source_sha256": "6155c57da7560df76d9c15c440a214cc302edb92216ffb74e774fc75f85ac552",
+      "root": "6aac1041af615e5f794d79fb08a7ad4c43a154139e445d9d86a5a68a15522784",
+      "emitted_sha256": {
+        "java": "ee06d655ed20a51730d8d3a70b2e1ce4a8ca30b8b57333f48fecb0dec84e5d66",
+        "python": "3422924fc3bfdf508c6c029f6e45565fb88b43e0e1a48de7ddcd548880b1ae0b",
+        "rust": "70ac57d36456eb80baa6189360162e9641466eec0f149fdc84fbf9a92a6c8a32"
+      },
+      "detached_graph_sha256": "a28627567e1cefe312bb853f0d0d35f2615381593419bda34d995d372914b5af",
+      "witness_hex": {
+        "input": "4161ff",
+        "baseline": "5151ff",
+        "mutated": "ffffff"
+      }
+    },
+    "python-upper-octet": {
+      "source_sha256": "5aa8e71721729dc6ae4978528f9ac5ec37fbfeb8f257b712f5eb9630d71615c1",
+      "root": "69318699ca5f73bb0696f969bcc4e803440a832384190a67a3b6f425c84b07ac",
+      "emitted_sha256": {
+        "java": "9da940ec85bd035cfc44c0e6df68e285d64a568666fa0b19dbe6cea012df9755",
+        "typescript": "568876b70da97a6e9e771b501362001a3e110cdbd6b17ea585b83bb106b51fd7",
+        "rust": "ee9fc4c71fb4a6e8efb9bb49a20a85d5ce1cff201b262de9d7e620893b1a01ed"
+      },
+      "detached_graph_sha256": "1787792b3aef9246dbff2cd32dfcbb3262ef21b58a53519ebfbe9857baa9c2ee",
+      "witness_hex": {
+        "input": "4161ff",
+        "baseline": "5151ff",
+        "mutated": "414180"
+      }
+    }
+  },
+  "refusals": {
+    "java": {
+      "source_sha256": "b22afede78907a9620c88801f364762a55e94309a6637eb76c162e4353bd6ba7",
+      "observed_hex": "5101",
+      "refusal": "no admitted java source profile"
+    },
+    "typescript": {
+      "source_sha256": "b3308922785dd92011885da9b3af9110154466879cacd28c0984e286e9536073",
+      "observed_hex": "5151",
+      "refusal": "no admitted typescript source profile"
+    }
+  }
+}

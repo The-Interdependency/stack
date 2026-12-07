@@ -21,10 +21,39 @@ and existing destinations produce a diagnostic.
 
 | Admitted source | Languages in either direction | Generated file |
 | --- | --- | --- |
-| Binary stdin/stdout with ordered ASCII case conversion and single-byte replacements | Python, Rust | Executable source |
+| Binary stdin/stdout with ordered ASCII case conversion and single-byte replacements | Python, Rust, Java, TypeScript | Executable source |
 | Pinned skill-lib rule scorer on its scalar JSON domain | Python, Rust | Executable source, with a locked Cargo manifest for Rust |
 | Typed functions, earlier helpers, collection iteration and conditionals | Python, Rust, C++ | Callable module with the source function names; C++ supports the unsigned integer and Boolean collection subset |
 | One named flat record with fixed-width fields and a scalar predicate or result | Python, Rust, C, C++ | Callable module |
+
+The ZIP includes independently written Java and TypeScript versions of the
+normalizer. Each operates on bytes, preserving NUL and non-ASCII bytes through
+ASCII case conversion. On Java 21 or with TypeScript 5.9 and Node.js, run:
+
+```sh
+python translate.py examples/Normalize.java from-java.ts
+tsc --strict --target ES2022 --module commonjs --outDir build from-java.ts
+mv build/from-java.js build/from-java.cjs
+printf 'Hello World\n' | node build/from-java.cjs
+python translate.py examples/normalize.ts FromTypeScript.java
+printf 'Hello World\n' | java FromTypeScript.java
+```
+
+Both pipes print `hello-world`. The [.java reader](../java-gonol) and
+[.ts reader](../typescript-gonol) bind the complete supported program to the
+same ordered stream operations used by Python and Rust. Non-stream programs,
+TypeScript declarations (including `.d.ts` and `.d.css.ts`) and TSX receive explicit refusals. The
+[language inventory](../../integration/uchc/grammar_inventory) records
+the language-specific glyph slots and grammar roles.
+
+The [source bindings](evidence/stream-bindings.json) connect the second Java
+`for` and the second TypeScript arrow `=>` to the same single-byte substitution.
+The [behavioral comparison](evidence/stream-matrix.json) compiles and runs all
+12 directed translations among Python, Rust, Java and TypeScript. Every process
+receives identical binary inputs, including a sample containing every octet.
+The comparison also changes the order of Java operations and the replacement
+value in TypeScript. Each change must reach the emitted programs and differ
+from the unmodified output.
 
 The [qualification workflow](../../.github/workflows/rust-gonol.yml) publishes
 the translator ZIP. The [source-file qualification](evidence/source-files.json)
@@ -60,7 +89,7 @@ declared function names.
 
 ```sh
 python -m pip install --no-deps ../ucns
-export PYTHONPATH="$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/../uchc/shared"
+export PYTHONPATH="$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol:$PWD/../uchc/shared"
 out=$(mktemp -d)
 python -m rust_gonol close-native record c research/c-gonol/fixtures/native_record/within.c "$out/record.json"
 python -m rust_gonol emit-native rust "$out/record.json" "$out/within.rs"

@@ -1,4 +1,4 @@
-# ratios: loc_comments=76:3 imports_exports=9:1 calls_definitions=39:11
+# ratios: loc_comments=115:3 imports_exports=9:1 calls_definitions=56:13
 """Exercise source selection, cross-language file output and publication refusals."""
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
@@ -51,6 +51,43 @@ class FileTranslationTests(unittest.TestCase):
             src = dest
         self.assertIn("struct Reading", src.read_text())
 
+    def test_detached_stream_graph_reopens_through_java_and_typescript(self):
+        stream = RESEARCH / "rust-gonol/fixtures/source_files/normalize.py"
+        expected = native_program.close(stream.read_text(), source_language="python")
+        graph = self.directory / "stream.json"
+        with redirect_stdout(StringIO()):
+            main(["close-native", "stream", "python", str(stream), str(graph)])
+        for language, suffix in (("java", ".java"), ("typescript", ".ts")):
+            with self.subTest(language=language):
+                target = self.directory / ("Normalize" + suffix)
+                with redirect_stdout(StringIO()):
+                    main(["emit-native", language, str(graph), str(target)])
+                self.assertEqual(native_program.close(target.read_text(), source_language=language), expected)
+                self.assertEqual(self.translate(target, self.directory / (language + ".py")),
+                                 expected["closed_receipt"])
+
+    def test_declaration_filenames_refuse_at_file_and_detached_entry_points(self):
+        stream = RESEARCH / "rust-gonol/fixtures/source_files/normalize.py"
+        source = self.directory / "input.ts"
+        self.translate(stream, source)
+        declaration = self.directory / "input.d.css.ts"
+        source.rename(declaration)
+        graph = self.directory / "valid.json"
+        with redirect_stdout(StringIO()):
+            main(["close-native", "stream", "python", str(stream), str(graph)])
+        for action, output in (
+            (["translate", declaration], self.directory / "result.java"),
+            (["close-native", "stream", "typescript", declaration], self.directory / "result.json"),
+            (["emit-native", "typescript", graph], self.directory / "output.d.ts"),
+            (["emit-native", "typescript", graph], self.directory / "output.d.mts"),
+            (["emit-native", "typescript", graph], self.directory / "output.d.cts"),
+        ):
+            with self.subTest(action=action):
+                with self.assertRaises(SystemExit), redirect_stderr(StringIO()) as diagnostic:
+                    main(list(map(str, [*action, output])))
+                self.assertIn("TypeScript declaration files", diagnostic.getvalue())
+                self.assertFalse(output.exists())
+
     def test_no_overwrite_and_same_language_preserve_existing_bytes(self):
         dest = self.directory / "already.rs"
         dest.write_bytes(b"existing source\n")
@@ -61,7 +98,11 @@ class FileTranslationTests(unittest.TestCase):
 
     def test_explicit_missing_codec_and_unsupported_extension(self):
         for source, suffix, message in ((ORDERED, ".c", "unsupported semantic profile/language"),
-                                        (ORDERED, ".java", "unsupported source-file extension"),
+                                        (ORDERED, ".java", "unsupported semantic profile/language"),
+                                        (ORDERED, ".ts", "unsupported semantic profile/language"),
+                                        (ORDERED, ".tsx", "unsupported source-file extension"),
+                                        (ORDERED, ".d.ts", "TypeScript declaration files"),
+                                        (ORDERED, ".d.css.ts", "TypeScript declaration files"),
                                         (self.directory / "module.h", ".rs", "unsupported source-file extension")):
             with self.subTest(suffix=suffix):
                 if source != ORDERED:
@@ -92,4 +133,4 @@ class FileTranslationTests(unittest.TestCase):
                 source.write_bytes(raw)
                 self.refusal(source, dest, error)
                 self.assertFalse(dest.exists())
-# ratios: loc_comments=76:3 imports_exports=9:1 calls_definitions=39:11
+# ratios: loc_comments=115:3 imports_exports=9:1 calls_definitions=56:13

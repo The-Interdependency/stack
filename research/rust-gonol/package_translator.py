@@ -1,4 +1,4 @@
-# ratios: loc_comments=27:170 imports_exports=15:2 calls_definitions=76:7
+# ratios: loc_comments=33:185 imports_exports=15:2 calls_definitions=83:7
 # === CONTRACTS ===
 # id: offline_source_file_distribution
 #   given: committed Stack sources and the declared UCHC and UCNS Git objects
@@ -24,11 +24,17 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 STACK = Path(__file__).resolve().parents[2]
 FORGE = Path("research/rust-gonol")
-EXAMPLE = FORGE / "fixtures/source_files/normalize.py"
+EXAMPLES = (
+    FORGE / "fixtures/source_files/normalize.py",
+    Path("research/java-gonol/fixtures/stream/Normalize.java"),
+    Path("research/typescript-gonol/fixtures/stream/normalize.ts"),
+)
 PACKAGES = (
     FORGE / "rust_gonol",
     Path("research/c-gonol/c_gonol"),
     Path("research/cpp-gonol/cpp_gonol"),
+    Path("research/java-gonol/java_gonol"),
+    Path("research/typescript-gonol/typescript_gonol"),
 )
 LAUNCHER = '''"""Translate a supported source file using the bundled language readers and geometry."""
 from pathlib import Path
@@ -59,7 +65,20 @@ For your own source, run python translate.py INPUT OUTPUT. The extensions select
 the languages and the output path must be new. Translation runs offline without
 executing the input file. An unsupported operation yields a refusal.
 
-The Python, Rust, C, and C++ profiles are documented at the Stack source revision.
+Try Java and TypeScript on the same binary stream. These examples run on
+Java 21, or with TypeScript 5.9 and Node.js in a fresh directory.
+
+    python translate.py examples/Normalize.java from-java.ts
+    tsc --strict --target ES2022 --module commonjs --outDir build from-java.ts
+    mv build/from-java.js build/from-java.cjs
+    echo 'Hello UCHC' | node build/from-java.cjs
+    python translate.py examples/normalize.ts FromTypeScript.java
+    echo 'Hello UCHC' | java FromTypeScript.java
+
+Both print hello-uchc. The Java and TypeScript surfaces cover complete byte
+filters with ordered ASCII case conversions and single-byte substitutions.
+
+The other source profiles are documented at the Stack source revision.
 https://github.com/The-Interdependency/stack/tree/{STACK_REVISION}/research/rust-gonol
 
 To build the translated scalar JSON scorer in Rust, copy
@@ -141,15 +160,19 @@ def _check_delivery(archive, temp):
     subprocess.run([*python, str(launcher), str(scorer), str(scorer_rs)], cwd=outside, check=True)
     subprocess.run([*python, str(launcher), str(scorer_rs), str(outside / "scorer-roundtrip.py")],
                    cwd=outside, check=True)
-    example = launcher.parent / "examples/normalize.py"
-    executable_rs = outside / "normalize.rs"
-    executable_py = outside / "normalize.py"
-    subprocess.run([*python, str(launcher), str(example), str(executable_rs)], cwd=outside, check=True)
-    subprocess.run([*python, str(launcher), str(executable_rs), str(executable_py)], cwd=outside, check=True)
-    result = subprocess.run([*python, str(executable_py)], cwd=outside, check=True,
-                            input=b"Hello UCHC\n\x00\xff", capture_output=True)
-    if result.stdout != b"hello-uchc\n\x00\xff" or result.stderr:
-        raise ValueError("portable example failed its byte-stream comparison")
+    # Exercise all packaged stream readers from the installed examples. Check a
+    # separately translated program's output, including zero and non-ASCII bytes.
+    inputs = bytes(range(256)) + b"Hello UCHC\n"
+    expected = inputs.lower().replace(b" ", b"-")
+    examples = launcher.parent / "examples"
+    for name, suffix in (("normalize.py", ".rs"), ("Normalize.java", ".ts"), ("normalize.ts", ".java")):
+        intermediate = outside / (Path(name).stem + suffix)
+        final = outside / (name + "-returned.py")
+        subprocess.run([*python, str(launcher), str(examples / name), str(intermediate)], cwd=outside, check=True)
+        subprocess.run([*python, str(launcher), str(intermediate), str(final)], cwd=outside, check=True)
+        result = subprocess.run([*python, str(final)], cwd=outside, check=True, input=inputs, capture_output=True)
+        if result.stdout != expected or result.stderr:
+            raise ValueError(f"portable example {name} failed its byte-stream comparison")
     invalid = outside / "invalid.py"
     invalid.write_text("raise RuntimeError('input executed')\n", encoding="utf-8")
     refused = outside / "refused.rs"
@@ -167,7 +190,7 @@ def build(ucns, uchc, output):
         temp = Path(scratch).resolve()
         stack, geom, halving = (temp / name for name in ("stack", "ucns", "uchc"))
         owner_evidence = FORGE / "evidence/scorer-program.json"
-        _snapshot(STACK, head, [*PACKAGES, EXAMPLE, FORGE / "BASE.json", owner_evidence, "LICENSE"], stack)
+        _snapshot(STACK, head, [*PACKAGES, *EXAMPLES, FORGE / "BASE.json", owner_evidence, "LICENSE"], stack)
         pins = {p["repository"]: p["commit"] for p in json.loads((stack / FORGE / "BASE.json").read_bytes())["inputs"]}
         ucns_commit = pins["The-Interdependency/ucns"]
         uchc_commit = pins["The-Interdependency/uchc"]
@@ -182,7 +205,8 @@ def build(ucns, uchc, output):
             shutil.copytree(stack / source, lib / source.name)
         shutil.copytree(halving / "shared/uchc_halving", lib / "uchc_halving")
         (bundle / "examples").mkdir()
-        shutil.copyfile(stack / EXAMPLE, bundle / "examples/normalize.py")
+        for example in EXAMPLES:
+            shutil.copyfile(stack / example, bundle / "examples" / example.name)
         _ucns_wheel(geom, temp, lib)
         for directory, name in ((stack, "Stack"), (geom, "UCNS"), (halving, "UCHC")):
             shutil.copyfile(directory / "LICENSE", licenses / (name + ".txt"))
@@ -195,7 +219,7 @@ def build(ucns, uchc, output):
         if sha256((bundle / template).read_bytes()).hexdigest() != scorer["sha256"]:
             raise ValueError("bundled scorer differs from the pinned skill-lib owner")
         provenance = {
-            "The-Interdependency/stack": {"commit": head, "paths": [p.as_posix() for p in (*PACKAGES, EXAMPLE)]},
+            "The-Interdependency/stack": {"commit": head, "paths": [p.as_posix() for p in (*PACKAGES, *EXAMPLES)]},
             "The-Interdependency/uchc": {"commit": uchc_commit, "path": "shared/uchc_halving"},
             "The-Interdependency/ucns": {"commit": ucns_commit, "path": "src/ucns"},
             scorer["repository"]: {
@@ -227,4 +251,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=27:170 imports_exports=15:2 calls_definitions=76:7
+# ratios: loc_comments=33:185 imports_exports=15:2 calls_definitions=83:7
