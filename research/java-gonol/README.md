@@ -7,7 +7,7 @@ This forge constructs UTF-8 Java files from native UCNS glyphs, retains Java's U
 With this repository, the pinned UCNS and UCHC checkouts as siblings, run from Stack's root:
 
 ```sh
-export PYTHONPATH="$PWD/research/java-gonol:$PWD/../ucns/src:$PWD/../uchc/shared"
+export PYTHONPATH="$PWD/research/java-gonol:$PWD/research/rust-gonol:$PWD/../ucns/src:$PWD/../uchc/shared"
 python -m java_gonol build Example.java Example.uchc.json
 python -m java_gonol verify Example.uchc.json --original Example.java
 python -m java_gonol recover Example.uchc.json recovered.java
@@ -16,6 +16,33 @@ python -m java_gonol recover Example.uchc.json recovered.java
 Use `--source-id` for a portable identity (the input basename is the default). Both output commands require fresh destination paths. The physical constructor accepts any well-formed UTF-8 source. Recovering from its ordered glyph occurrences rechecks the source digest and all derived fields. `replay(record, original=...)` additionally ties the record to independent source bytes.
 
 Each physical scalar indexes its native UCNS glyph, UTF-32BE bytes and exact bearing. Java processes Unicode escapes before recognizing comments and tokens. The translation records each resulting UTF-16 code unit with its half-open physical scalar span and maps CR, LF and CRLF to a single newline. A literal supplementary character has two logical units sharing one scalar span. Two escaped surrogate halves retain two separate source spans. An eligible malformed escape carries a diagnostic while the physical view still replays. The verified `java_gonol.translated_text(record)` API requires a successful translation. [Java SE 21 lexical structure](https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html).
+
+## Evaluate ordered byte I/O
+
+The Java byte-effect codec lowers nested calls in Java's evaluation order.
+`take()` reads one byte from the current position of inherited stdin and
+returns zero at EOF. `put(value)` writes one byte to stdout, flushes it and
+returns its value. `diff(left, right)` subtracts modulo 256.
+The reader checks the entire binary I/O adapter and resolves the program
+body's local bindings to earlier instruction results.
+
+```sh
+printf 'ABC' | java research/java-gonol/fixtures/effect_order/Packet.java | od -An -tx1
+```
+
+The output is `41 42 ff 43`. With both `research/java-gonol` and
+`research/rust-gonol` on `PYTHONPATH`, use `java_gonol.effect_order.read`
+and `write` with the shared `uchc.effect-order/1` instruction sequence.
+
+A JVM method can contain at most 65,535 bytes of instructions. If a conservative
+OpenJDK 21 bytecode estimate exceeds that budget, the writer emits multiple
+package-private classes in one Java file. An iterative dispatcher runs the blocks
+in order. A block can consume a result stored in any earlier block. The reader
+recovers the operations from executable assignments and verifies the slots,
+array sizes and successor classes against the complete source. Over-budget
+single-method inputs receive an explicit error. Compile with `javac File.java`
+and run `java ByteProgram`, or launch the file directly with `java File.java`.
+[JVM method size](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.3)
 
 ## Close a method
 

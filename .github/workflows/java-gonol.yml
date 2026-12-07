@@ -48,7 +48,7 @@ jobs:
       - name: Install pinned UCNS and select the forge implementation
         run: |
           python -m pip install --no-deps ./_ucns
-          echo "PYTHONPATH=$PWD/research/java-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$PWD/research/java-gonol:$PWD/research/rust-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
       - name: Check source replay, Java translation and integer bindings
         run: |
           python - <<'PY'
