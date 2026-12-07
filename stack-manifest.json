@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "3025ee25c102cccad865a8dad5a7d40b7a8a7d43205e7050b4ba2107b61903e1",
+  "work_graph_sha256": "b3464010cbd202f5435cf8aaf2f940d73fc3598e7eab54a67e8565a806bf5db6",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -1233,6 +1233,15 @@
       "repository": "microsoft/TypeScript",
       "commit": "c63de15a992d37f0d6cec03ac7631872838602cb",
       "relation": "TypeScript 5.9.3 strict compiler witness",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/cpp-gonol/",
+      "participant_id": "cpp-public-construction",
+      "repository": "The-Interdependency/uchc",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "Ordered tree construction for the native C++ value and byte-operation profiles",
       "canonical_release": false,
       "authority_transfer": false
     },

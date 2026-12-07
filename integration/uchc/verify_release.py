@@ -102,7 +102,7 @@ def projections(root: Path = ROOT) -> dict:
          ("source_commit", "package_version", "wheel", "wheel_sha256"), "Python BASE")
     cpp = read("research/cpp-gonol/BASE.json")
     require(cpp["artifact"] == {"name": wheel, "sha256": digest}, "C++ artifact drift")
-    # The skill resolver consumes the construction package.
+    # The C++ value forge and skill resolver also consume the construction package.
     # Its independent archive has its own source and digest in the work graph.
     rows = read("stack-manifest.json")["research_participants"]
 
@@ -115,7 +115,7 @@ def projections(root: Path = ROOT) -> dict:
                 "invalid construction " + part + " identity")
         return matches[0][field]
 
-    construction_identity("source", "commit", r"[0-9a-f]{40}")
+    construction_source = construction_identity("source", "commit", r"[0-9a-f]{40}")
     construction_hash = construction_identity("wheel", "artifact_sha256", r"[0-9a-f]{64}")
     construction_version = read("integration/uchc/skill_resolver/source.json")["uchc"]["version"]
     require(re.fullmatch(r"0\.2\.0a[0-9]+", construction_version), "invalid skill resolver version")
@@ -125,7 +125,8 @@ def projections(root: Path = ROOT) -> dict:
     require(requirement == f"uchc @ {construction_url} --hash=sha256:{construction_hash}",
             "skill resolver construction release drift")
     cpp_inputs = [r for r in cpp["inputs"] if r["repository"] == selected["source_repository"]]
-    require(len(cpp_inputs) == 2 and all(r["commit"] == source for r in cpp_inputs),
+    require(len(cpp_inputs) == 3 and
+            sorted(r["commit"] for r in cpp_inputs) == sorted((source, source, construction_source)),
             "C++ source selection drift")
     termux = read("integration/uchc/termux_corpus/contract.json")["packages"]["uchc"]
     archives = {row["kind"]: (row["filename"], row["sha256"]) for row in termux["artifacts"]}
