@@ -24,6 +24,7 @@ PROJECTIONS = (
     "integration/uchc/halving-requirements.txt",
     "integration/uchc/python-requirements.txt",
     "integration/uchc/cpp-requirements.txt",
+    "integration/uchc/construction-requirements.txt",
     "integration/uchc/skill_resolver/source.json",
     "integration/uchc/termux_corpus/contract.json",
     "research/zfae/UCHC_INPUT.json",
@@ -101,11 +102,31 @@ def projections(root: Path = ROOT) -> dict:
          ("source_commit", "package_version", "wheel", "wheel_sha256"), "Python BASE")
     cpp = read("research/cpp-gonol/BASE.json")
     require(cpp["artifact"] == {"name": wheel, "sha256": digest}, "C++ artifact drift")
-    cpp_inputs = [r for r in cpp["inputs"] if r["repository"] == "The-Interdependency/uchc"]
+    # The skill resolver consumes the construction package.
+    # Its independent archive has its own source and digest in the work graph.
+    rows = read("stack-manifest.json")["research_participants"]
+
+    def construction_identity(part, field, pattern):
+        matches = [r for r in rows if r["workspace"] == "integration/uchc/"
+                   and r["participant_id"] == "language-construction-" + part]
+        require(len(matches) == 1 and matches[0]["repository"] == selected["source_repository"]
+                and matches[0]["authority_transfer"] is False
+                and re.fullmatch(pattern, matches[0].get(field, "")),
+                "invalid construction " + part + " identity")
+        return matches[0][field]
+
+    construction_identity("source", "commit", r"[0-9a-f]{40}")
+    construction_hash = construction_identity("wheel", "artifact_sha256", r"[0-9a-f]{64}")
+    construction_version = read("integration/uchc/skill_resolver/source.json")["uchc"]["version"]
+    require(re.fullmatch(r"0\.2\.0a[0-9]+", construction_version), "invalid skill resolver version")
+    construction_url = (f"https://github.com/{selected['source_repository']}/releases/download/"
+                        f"uchc-v{construction_version}/uchc-{construction_version}-py3-none-any.whl")
+    requirement = (root / "integration/uchc/construction-requirements.txt").read_text().strip()
+    require(requirement == f"uchc @ {construction_url} --hash=sha256:{construction_hash}",
+            "skill resolver construction release drift")
+    cpp_inputs = [r for r in cpp["inputs"] if r["repository"] == selected["source_repository"]]
     require(len(cpp_inputs) == 2 and all(r["commit"] == source for r in cpp_inputs),
             "C++ source selection drift")
-    require(read("integration/uchc/skill_resolver/source.json")["uchc"]["version"] == version,
-            "skill resolver version drift")
     termux = read("integration/uchc/termux_corpus/contract.json")["packages"]["uchc"]
     archives = {row["kind"]: (row["filename"], row["sha256"]) for row in termux["artifacts"]}
     require(termux["repository"] == selected["source_repository"]
@@ -117,7 +138,6 @@ def projections(root: Path = ROOT) -> dict:
             if r["repository"] == "The-Interdependency/uchc"]
     require(len(ahbg) == 1 and ahbg[0]["artifact_source_commit"] == source
             and ahbg[0]["structural_artifact_source_commit"] == source, "AHBG source projection drift")
-    rows = read("stack-manifest.json")["research_participants"]
     expected = {
         ("research/python-gonol/", "python-uchc-package"): ("commit", source),
         ("research/cpp-gonol/", "cpp-uchc-package"): ("commit", source),

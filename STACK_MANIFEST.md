@@ -394,7 +394,7 @@ CI continues to enforce acceptance.
 | `skill-resolver-catalog` | `The-Interdependency/skill-lib` | `0375a146a05cd61bb924290c5427752a2c0ded67` | skill definitions and declared loading relations; catalog source for the UCHC resolver and typed-graph control |
 
 The [skill resolver pilot](integration/uchc/skill_resolver/README.md) uses this
-scoped catalog alongside the ordinal-halving release. The AHBG host selects
+scoped catalog alongside the hash-locked UCHC construction wheel. The AHBG host selects
 which skills and runner declarations it can disclose.
 
 ## English recursive attachment integration

@@ -154,9 +154,15 @@ Stack's four-byte ASCII result. To roll back, restore the
 
 ## Skill-library resolver pilot
 
-The [skill resolver](skill_resolver/README.md) uses the ordinal-halving release
-for skill records and reads dependency and co-load declarations from a pinned
-skill-lib catalog. The pilot guide shows how to compare its UCHC and typed-graph
+The [skill resolver](skill_resolver/README.md) uses UCHC 0.2.0a12 to construct
+skill records and reads dependency and co-load declarations from a pinned
+skill-lib catalog. From the Stack root, install the hash-locked construction wheel:
+
+```sh
+python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+```
+
+The pilot guide shows how to compare its UCHC and typed-graph
 views in the AHBG harness. The host retains authority over tool execution.
 
 ## Python source construction

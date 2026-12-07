@@ -49,7 +49,7 @@ class ReleaseSelectionTests(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         release.projections(root)
                     target.write_bytes(before)
-            for name in ("halving", "python", "cpp"):
+            for name in ("halving", "python", "cpp", "construction"):
                 target = root / f"integration/uchc/{name}-requirements.txt"
                 before = target.read_bytes()
                 target.write_text("uchc==0.2.0a3\n")
