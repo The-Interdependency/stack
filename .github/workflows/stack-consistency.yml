@@ -14,6 +14,7 @@ on:
       - 'requirements-language-tests.txt'
       - 'integration/epac/**'
       - 'docs/work-graphs/repository-plan-report.json'
+      - 'docs/work-graphs/digital-metrics-manifest.json'
       - '.agents/skills/stack-update/**'
       - '.github/workflows/stack-consistency.yml'
   push:
@@ -30,6 +31,7 @@ on:
       - 'requirements-language-tests.txt'
       - 'integration/epac/**'
       - 'docs/work-graphs/repository-plan-report.json'
+      - 'docs/work-graphs/digital-metrics-manifest.json'
       - '.agents/skills/stack-update/**'
       - '.github/workflows/stack-consistency.yml'
 
@@ -133,6 +135,15 @@ jobs:
         env:
           STACK_DIGITAL_METRICS_SKILL_LIB_ROOT: ../skill-lib
         run: PYTHONDONTWRITEBYTECODE=1 python3 research/digital-metrics/run_tests.py
+      - name: Replay the frozen observation set in its historical Stack checkout
+        working-directory: stack
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/digital-metrics-original" 1814de12067ae517381c2aeeaeff4cf6b9721db5
+          original="$RUNNER_TEMP/digital-metrics-original/research/digital-metrics"
+          frozen=receipts/native-mobius-v0-stack-99820c0e.json
+          cmp "research/digital-metrics/$frozen" "$original/$frozen"
+          PYTHONDONTWRITEBYTECODE=1 python3 "$original/verify_receipt_cli.py" "$original/$frozen" \
+            --metapat-root ../metapat --ucns-root ../ucns --edcm-root ../edcm
       - name: Generate pending and attest after replay
         working-directory: stack
         run: |
@@ -149,7 +160,14 @@ jobs:
             --edcm-root ../edcm \
             --attest-output /tmp/native-mobius-v0.attested.json
           PYTHONDONTWRITEBYTECODE=1 python3 research/digital-metrics/verify_receipt_cli.py \
-            research/digital-metrics/receipts/native-mobius-v0-stack-99820c0e.json \
+            /tmp/native-mobius-v0.attested.json \
             --metapat-root ../metapat \
             --ucns-root ../ucns \
             --edcm-root ../edcm
+          python3 research/digital-metrics/check_manifest_receipt.py /tmp/native-mobius-v0.attested.json
+      - name: Retain the replayed manifest-bound attestation
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: digital-metrics-attested-receipt
+          path: /tmp/native-mobius-v0.attested.json
+          if-no-files-found: error

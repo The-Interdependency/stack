@@ -141,17 +141,27 @@ python3 research/digital-metrics/verify_receipt_cli.py \
   --attest-output /tmp/native-mobius-v0.attested.json
 ```
 
-Replay the repaired implementation's attested receipt byte-for-byte. The [Unicode and BASE review repair](docs/unicode-base-review-20261116.md) records the current generator identity and rejecting regressions. The [current-main integration record](docs/integration-20261116.md) explains the manifest-bound receipt; prior receipts remain historical. The original
-`receipts/native-mobius-v0.json` remains byte-identical historical evidence:
+Replay the attested result on the current checkout, then check it against
+[Stack's reviewed manifest and attestation digests](../../docs/work-graphs/digital-metrics-manifest.json).
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 \
 python3 research/digital-metrics/verify_receipt_cli.py \
-  research/digital-metrics/receipts/native-mobius-v0-stack-99820c0e.json \
+  /tmp/native-mobius-v0.attested.json \
   --metapat-root /path/to/exact/metapat \
   --ucns-root /path/to/exact/ucns \
   --edcm-root /path/to/exact/edcm
+python3 research/digital-metrics/check_manifest_receipt.py /tmp/native-mobius-v0.attested.json
 ```
+
+A manifest-only transaction must retain every canonical byte of the frozen
+measurement after substituting the manifest input digest and recomputing the
+receipt digest. To prepare the Stack lock for review, run the same checker with
+`--print-lock` against the new native attestation, review the two digests and
+update the root projection with the manifest. CI rejects unregistered inputs
+and stores the complete verified receipt. A change to a measured field,
+producer or verifier requires a separately reviewed metric reference.
+The baseline [`99820c0e` receipt](receipts/native-mobius-v0-stack-99820c0e.json)
+is replayed at Stack commit `1814de12067ae517381c2aeeaeff4cf6b9721db5`.
 
 The generator first executes the pinned EDCM decoder's rejecting witness for an
 incomplete metric record; this validates only the fail-closed prerequisite and
@@ -169,7 +179,7 @@ the Termux public frozen-archive workflow. Its generator and all observations
 remain unchanged. Only the root manifest input hash and resulting receipt hash
 differ from `802dfd4f`; every earlier receipt remains available at its original path.
 The retained `c0bf6561` receipt adds the agent-spawning workspace.
-The active `99820c0e` receipt includes the TypeScript source forge in the
+The frozen `99820c0e` receipt includes the TypeScript source forge in the
 Stack manifest. Only the manifest input digest and derived receipt digest changed.
 
 The METAPAT import is isolated from the ambient module cache, its resolved file
