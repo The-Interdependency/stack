@@ -59,3 +59,40 @@ rejects inputs outside its grammar.
 
 **hmmm** — Macro expansion, templates, overloads and general C++ execution
 require their own construction and replay evidence.
+
+## Shared value programs
+
+The Stack source forge also reads C++ into the common typed construction in
+`research/rust-gonol`. The C++ ordered profile admits `std::uint64_t`, `bool`,
+and homogeneous vectors of either type. Functions take values, call earlier
+helpers, branch, iterate, append to fresh local vectors, and return a value.
+The module uses two fixed headers and a named namespace exporting `solve`.
+The separate fixed-record profile admits a flat record passed by value and a
+scalar result. Each emitter consumes the typed program recovered from the UCHC
+graph. Unsupported types, operations and source forms raise `ValueError`.
+
+To replay both profiles from Stack's root, select UCHC
+`1033b382df599539befe8838f391a66645b93630` in a sibling `uchc` checkout,
+install UCNS at the commit above and provide a C++23 compiler.
+
+```sh
+export PYTHONPATH="$PWD/research/cpp-gonol:$PWD/research/rust-gonol:$PWD/../uchc/shared"
+python -m unittest discover -s research/cpp-gonol/tests_native -v
+```
+
+The independent collection module is [select_values.cpp](fixtures/ordered/select_values.cpp).
+The following writes a callable C++ translation unit recovered from its geometry.
+
+```sh
+python - <<'PY' > /tmp/select_values.cpp
+from pathlib import Path
+from cpp_gonol.ordered import emit_cpp, parse_cpp
+from rust_gonol.ordered_ir import recover_semantic, semantic_receipt
+source = Path("research/cpp-gonol/fixtures/ordered/select_values.cpp").read_text()
+print(emit_cpp(recover_semantic(semantic_receipt(parse_cpp(source)))), end="")
+PY
+c++ -std=c++23 -c /tmp/select_values.cpp -o /tmp/select_values.o
+```
+
+**hmmm** — References, pointer operations, custom allocators, arbitrary standard
+library calls and general C++ templates are outside these two value profiles.
