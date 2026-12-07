@@ -1,0 +1,514 @@
+{
+  "dependencies": [
+    {
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry",
+      "repository": "The-Interdependency/ucns"
+    },
+    {
+      "commit": "1033b382df599539befe8838f391a66645b93630",
+      "relation": "Ordinal-halving constructor and replay for Rust token and function frames",
+      "repository": "The-Interdependency/uchc"
+    }
+  ],
+  "disagreements": [],
+  "input": "identical canonical unsigned decimal argv, bool 0 or 1",
+  "profile": "stack.native-semantic-qualification/1",
+  "programs": {
+    "ordered": {
+      "builds": {
+        "cpp": {
+          "build": [
+            "c++",
+            "-std=c++23",
+            "-pedantic-errors",
+            "solve.cpp",
+            "-o",
+            "solve"
+          ],
+          "executable_source_sha256": "8ae55b073a3a7ebc3718a9c45ea6ee9a9c43163a63c226b212822d26e53d9b63",
+          "module_sha256": "80ca289c86e4c0f9c1f46c0a7c78557ea34f628ef47c045d9f05f3ae77e09dc8",
+          "run": [
+            "./solve"
+          ]
+        },
+        "original-cpp": {
+          "build": [
+            "c++",
+            "-std=c++23",
+            "-pedantic-errors",
+            "solve.cpp",
+            "-o",
+            "solve"
+          ],
+          "executable_source_sha256": "134fba4e2fc8d0d042f4547ef9bdd14f938622a843cd2253b314095dc53d1e94",
+          "module_sha256": "640a4f62ace139ac0e385daf4002cd5ef82f35f741d64b11b68f7b0df04b1dcd",
+          "run": [
+            "./solve"
+          ]
+        },
+        "python": {
+          "executable_source_sha256": "ab65f5173c5a86ec77b101a43389e9aabeabbccd1d0f13d657515bb70763297d",
+          "module_sha256": "5b09d1f91d0416b483f4779b17a0393dfb95d5857404c3eee1eb0fc758f1847b",
+          "run": [
+            "python3",
+            "-I",
+            "solve.py"
+          ]
+        },
+        "rust": {
+          "build": [
+            "rustc",
+            "--edition=2021",
+            "solve.rs",
+            "-o",
+            "solve"
+          ],
+          "executable_source_sha256": "a109b5fc30b30744bebd0f7447dde2130e0df6f6881c5ebdaea8e202ba8406c3",
+          "module_sha256": "365cfd020674d3fe779c2b140bee9a6212c2e0c7ef0aa765018f441a3f7ec141",
+          "run": [
+            "./solve"
+          ]
+        }
+      },
+      "fixture": "research/cpp-gonol/fixtures/ordered/select_values.cpp",
+      "identical_reclosed_graph_from": [
+        "cpp",
+        "python",
+        "rust"
+      ],
+      "invalid_observations_sha256": "1dd3d4bd3c714f69b037a413037483ea646314765222b49b054472d9ac95a69e",
+      "refused_argv_cases": 9,
+      "seeded_defect": {
+        "argv": [
+          "3",
+          "1",
+          "6",
+          "1",
+          "3",
+          "6",
+          "2",
+          "4"
+        ],
+        "builds": {
+          "cpp": {
+            "build": [
+              "c++",
+              "-std=c++23",
+              "-pedantic-errors",
+              "solve.cpp",
+              "-o",
+              "solve"
+            ],
+            "executable_source_sha256": "9d881082506dd545145b626cb4943138f3d1c8547dc48f14bb78e288fb3dd506",
+            "module_sha256": "ba1c32b015c56af177c9f257ee37603f13b30e0c0dc9db5d86627e8976536b4e",
+            "run": [
+              "./solve"
+            ]
+          },
+          "original-cpp": {
+            "build": [
+              "c++",
+              "-std=c++23",
+              "-pedantic-errors",
+              "solve.cpp",
+              "-o",
+              "solve"
+            ],
+            "executable_source_sha256": "a1bc433de0ea25af5419c230cd7f07c5c5dd3824daa92e51960a7bf4de300452",
+            "module_sha256": "31098289e7ad855a06d7d9788c0e1818c82b4678e6cde0e53ec9075b03d20519",
+            "run": [
+              "./solve"
+            ]
+          },
+          "python": {
+            "executable_source_sha256": "f2a311f360fef68e2936539e34e8491f23eddeae9fd02b2ac155e7d10c3aa372",
+            "module_sha256": "2f069db7ecbca97dee1153be8575c33675130b8a94bcc535a809f1e41facbd15",
+            "run": [
+              "python3",
+              "-I",
+              "solve.py"
+            ]
+          },
+          "rust": {
+            "build": [
+              "rustc",
+              "--edition=2021",
+              "solve.rs",
+              "-o",
+              "solve"
+            ],
+            "executable_source_sha256": "d94b85a955d42ee4416978f46e4b4eb3aa510e7bf33d0bb372d273d27c101836",
+            "module_sha256": "04c289708c52f592d537095345843d63de75f3169631f6d34f4da060cce68c5e",
+            "run": [
+              "./solve"
+            ]
+          }
+        },
+        "case": "order-and-multiplicity",
+        "expected": [
+          6,
+          3,
+          6,
+          4
+        ],
+        "from": "value >= minimum",
+        "observed_mutants": {
+          "cpp": [
+            0,
+            "[6,6,4]\n"
+          ],
+          "original-cpp": [
+            0,
+            "[6,6,4]\n"
+          ],
+          "python": [
+            0,
+            "[6,6,4]\n"
+          ],
+          "rust": [
+            0,
+            "[6,6,4]\n"
+          ]
+        },
+        "semantic": {
+          "closed_receipt": "1f1cc1cdeef3419989613a89a82d22273a7e0d00e15cab9347c321a9b8a1db44",
+          "graph_sha256": "d64774a556fabc26f8d1619b7865c5a8e3fcb02a7842cd3c7a9aa58fc76b3de7",
+          "tree_sha256": "f776e014725b2a038706a5625c86cb97c49ef5d273dbafda6925581ee1785d7f"
+        },
+        "source_sha256": "31098289e7ad855a06d7d9788c0e1818c82b4678e6cde0e53ec9075b03d20519",
+        "to": "value > minimum"
+      },
+      "semantic": {
+        "closed_receipt": "c1f9dce53c7b5122b49c7237331e53af876d6bc28a2fafa1d0eaeb55a49d9ec9",
+        "graph_sha256": "fb8b8404605c1be656d30737bf3147f6abadd23df6bc68275837dae38fe0a54b",
+        "tree_sha256": "61318e3698576d600fa6c079c87a4cc6bd3bc88145c7e362ff661b4d84268763"
+      },
+      "semantic_refusals": {
+        "arithmetic": "outside ordered C++ profile: unsupported token at offset 224",
+        "foreign-call": "outside ordered C++ profile: expected ';', got '('",
+        "reordered-root-participants": "CONSTRUCTION_RECEIPT_MISMATCH"
+      },
+      "source_sha256": "640a4f62ace139ac0e385daf4002cd5ef82f35f741d64b11b68f7b0df04b1dcd",
+      "target_only_defect": {
+        "argv": [
+          "3",
+          "1",
+          "6",
+          "1",
+          "3",
+          "6",
+          "2",
+          "4"
+        ],
+        "baseline_module_sha256": "5b09d1f91d0416b483f4779b17a0393dfb95d5857404c3eee1eb0fc758f1847b",
+        "baseline_observations": {
+          "cpp": [
+            0,
+            "[6,3,6,4]\n"
+          ],
+          "original-cpp": [
+            0,
+            "[6,3,6,4]\n"
+          ],
+          "python": [
+            0,
+            "[6,3,6,4]\n"
+          ],
+          "rust": [
+            0,
+            "[6,3,6,4]\n"
+          ]
+        },
+        "case": "order-and-multiplicity",
+        "expected": [
+          6,
+          3,
+          6,
+          4
+        ],
+        "from": "selected.append(value)",
+        "mutant_build": {
+          "executable_source_sha256": "09994b9fd40651ee17aaecc9fa2a91429ef7250d3d15ec01c24835a3885335ff",
+          "module_sha256": "48593ec62e6b5d8d24f6635653b179852ad37a682f86e1a2f159bb84903fa1b3",
+          "run": [
+            "python3",
+            "-I",
+            "solve.py"
+          ]
+        },
+        "observed_mutant": {
+          "python": [
+            0,
+            "[3,3,3,3]\n"
+          ]
+        },
+        "target": "python",
+        "to": "selected.append(minimum)"
+      },
+      "valid_cases": 29,
+      "valid_observations_sha256": "ddfbf33c99c4b6ddd45491e00dc85488cd2dd0730eb1003a81b1a3b404ab370a"
+    },
+    "record": {
+      "builds": {
+        "c": {
+          "build": [
+            "cc",
+            "-std=c17",
+            "-pedantic-errors",
+            "solve.c",
+            "-o",
+            "solve"
+          ],
+          "executable_source_sha256": "8cdde05294be267dcdd18fda52a15f472c4d9a95e3233125de12762f23c45c10",
+          "module_sha256": "326f19312f19f8a0cf997512a1485a851c9fafdd249b28887d9c970e0544011c",
+          "run": [
+            "./solve"
+          ]
+        },
+        "cpp": {
+          "build": [
+            "c++",
+            "-std=c++23",
+            "-pedantic-errors",
+            "solve.cpp",
+            "-o",
+            "solve"
+          ],
+          "executable_source_sha256": "42884d0a6a41e40f545745162f30338dbe47548c2b97c6212d81a3f943a0f2d9",
+          "module_sha256": "ce08f71b542abe532c052f02dc81083f55b428178c1adfdc1248493f24efdca1",
+          "run": [
+            "./solve"
+          ]
+        },
+        "original-c": {
+          "build": [
+            "cc",
+            "-std=c17",
+            "-pedantic-errors",
+            "solve.c",
+            "-o",
+            "solve"
+          ],
+          "executable_source_sha256": "4c5adbbf2cb21029f2efc30be43425b58117cb2380ae7ccfa4d2092190c597e3",
+          "module_sha256": "7e8476baf38a05a8001bcddae56edf48907c2c718de12b514dcdf069fb5733f2",
+          "run": [
+            "./solve"
+          ]
+        },
+        "python": {
+          "executable_source_sha256": "8353d0a2250b3b0f8a956b29e1fa85168eb03527f02882e628f49e3112f75118",
+          "module_sha256": "d3e32c6a4d79da7269a961b71829743e794872e1f9215b44369c1dacad8fe6d3",
+          "run": [
+            "python3",
+            "-I",
+            "solve.py"
+          ]
+        },
+        "rust": {
+          "build": [
+            "rustc",
+            "--edition=2021",
+            "solve.rs",
+            "-o",
+            "solve"
+          ],
+          "executable_source_sha256": "224ad9f7d076b783adb33c7c5763a4bbfba19742a90ec40a799ee8277f8f2b7e",
+          "module_sha256": "560bcbc3b18dc7d64ae17477263f08268f7b5fb8de1880c2d103d3b03ccc20c4",
+          "run": [
+            "./solve"
+          ]
+        }
+      },
+      "fixture": "research/c-gonol/fixtures/native_record/within.c",
+      "identical_reclosed_graph_from": [
+        "c",
+        "cpp",
+        "python",
+        "rust"
+      ],
+      "invalid_observations_sha256": "c34f0253794fcb0871020c97fbf26eb8cfab1401577aa41e3ccd117cc321ee7a",
+      "refused_argv_cases": 10,
+      "seeded_defect": {
+        "argv": [
+          "3",
+          "5",
+          "1",
+          "5"
+        ],
+        "builds": {
+          "c": {
+            "build": [
+              "cc",
+              "-std=c17",
+              "-pedantic-errors",
+              "solve.c",
+              "-o",
+              "solve"
+            ],
+            "executable_source_sha256": "b6125f424323a89cbf804c6f7b0aa6bbc2784b508b3b09c8993887b5660086b6",
+            "module_sha256": "0cd2b25c2792b4f40e7fe3e5decd3c2c215a5952eda859cb70fbe4bcdd240cb1",
+            "run": [
+              "./solve"
+            ]
+          },
+          "cpp": {
+            "build": [
+              "c++",
+              "-std=c++23",
+              "-pedantic-errors",
+              "solve.cpp",
+              "-o",
+              "solve"
+            ],
+            "executable_source_sha256": "2875d8601135b2e551d68b6706363187d7eb677b4577f723ad8c8511e38ec4b2",
+            "module_sha256": "a6df938b72a86fca0280ad5b2c405b93cf2ba9751fc24ca064417422b5338819",
+            "run": [
+              "./solve"
+            ]
+          },
+          "original-c": {
+            "build": [
+              "cc",
+              "-std=c17",
+              "-pedantic-errors",
+              "solve.c",
+              "-o",
+              "solve"
+            ],
+            "executable_source_sha256": "d79371fca7296745008f903edce2df97607cf877276640d31b2b32c43d1ad9fb",
+            "module_sha256": "fe320a5253ced8946f8920d0458debe449eb2542e119cc4873f3f964e2834734",
+            "run": [
+              "./solve"
+            ]
+          },
+          "python": {
+            "executable_source_sha256": "fc07b5da6d8ba0c23e644ce15f3e0127f1eae086ca3308b045371b835962e46f",
+            "module_sha256": "a8bd9b3b7bf9dd3be1bbb6c91a6a81abdbf47e80ec1dc332deed454c354d7190",
+            "run": [
+              "python3",
+              "-I",
+              "solve.py"
+            ]
+          },
+          "rust": {
+            "build": [
+              "rustc",
+              "--edition=2021",
+              "solve.rs",
+              "-o",
+              "solve"
+            ],
+            "executable_source_sha256": "4fe849d99804945b280d496a83f7b483d85f26f23f0e0d35abe3e4f7b701df07",
+            "module_sha256": "fccac63f92404214e98c6e6a04e3a2a1e952abae2fb02be34d822ea6838fce5e",
+            "run": [
+              "./solve"
+            ]
+          }
+        },
+        "case": "open-upper",
+        "expected": 0,
+        "from": "probe < reading.high",
+        "observed_mutants": {
+          "c": [
+            0,
+            "1\n"
+          ],
+          "cpp": [
+            0,
+            "1\n"
+          ],
+          "original-c": [
+            0,
+            "1\n"
+          ],
+          "python": [
+            0,
+            "1\n"
+          ],
+          "rust": [
+            0,
+            "1\n"
+          ]
+        },
+        "semantic": {
+          "closed_receipt": "080a38577361345338577716dd713375332d1b1fa0c0ae10dc8b67c6601169fa",
+          "graph_sha256": "0177fd057dfed769992ad014d5e7a922aa13a66e89a557f524ee73e86e2b6f91",
+          "tree_sha256": "d8509e43fd31b5c2df6ba6e96f6078417ef510a8acc443f2598dc611a38fa94e"
+        },
+        "source_sha256": "fe320a5253ced8946f8920d0458debe449eb2542e119cc4873f3f964e2834734",
+        "to": "probe <= reading.high"
+      },
+      "semantic": {
+        "closed_receipt": "52875e7ef8301ffbf0bf12af938a4a7be3c98432bcf3ef2d0a3d4356172312b4",
+        "graph_sha256": "aa94cb93842ba4bae2453ca1787254344f7cca984f42bea8f0be87f3066a4293",
+        "tree_sha256": "201c9ed4ef9d2bde931623a7d6dcac08348ac2ad9dedd26b5b39f9713df9cc5a"
+      },
+      "semantic_refusals": {
+        "arithmetic": "outside C17 value-record profile: expected ';' at token 37, got '+'",
+        "field-missing": "outside fixed-record profile: unknown field 'unknown'",
+        "reordered-root-participants": "CONSTRUCTION_RECEIPT_MISMATCH"
+      },
+      "source_sha256": "7e8476baf38a05a8001bcddae56edf48907c2c718de12b514dcdf069fb5733f2",
+      "target_only_defect": {
+        "argv": [
+          "3",
+          "5",
+          "1",
+          "3"
+        ],
+        "baseline_module_sha256": "560bcbc3b18dc7d64ae17477263f08268f7b5fb8de1880c2d103d3b03ccc20c4",
+        "baseline_observations": {
+          "c": [
+            0,
+            "1\n"
+          ],
+          "cpp": [
+            0,
+            "1\n"
+          ],
+          "original-c": [
+            0,
+            "1\n"
+          ],
+          "python": [
+            0,
+            "1\n"
+          ],
+          "rust": [
+            0,
+            "1\n"
+          ]
+        },
+        "case": "closed-lower",
+        "expected": 1,
+        "from": "reading.low <= probe",
+        "mutant_build": {
+          "build": [
+            "rustc",
+            "--edition=2021",
+            "solve.rs",
+            "-o",
+            "solve"
+          ],
+          "executable_source_sha256": "ae6cb3e7102dab82ed1f05e81bc54d6ffda382d325ae72ab0eb1a94aa5b42369",
+          "module_sha256": "86debf52b020c21767cc1173fb6dfe093aabeebcc785bce0cf26b78dc72d7ebb",
+          "run": [
+            "./solve"
+          ]
+        },
+        "observed_mutant": {
+          "rust": [
+            0,
+            "0\n"
+          ]
+        },
+        "target": "rust",
+        "to": "reading.high <= probe"
+      },
+      "valid_cases": 79,
+      "valid_observations_sha256": "af9aad22bba598349f638ef06122e662dab291e6263d96b8b5d61617cc4f5763"
+    }
+  },
+  "state": "SURVIVED"
+}

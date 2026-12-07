@@ -2,6 +2,59 @@
 
 This forge constructs UTF-8 Rust source with native UCNS glyphs and recovers the precise bytes, including every original line ending. Each physical Unicode scalar indexes its UCNS receipt, UTF-32BE bytes and exact SPACE-relative bearing. The record retains occurrence order and multiplicity. The [base record](BASE.json) identifies the native dependencies and qualification corpus.
 
+## Emit native modules from one saved graph
+
+The `record` profile reads C17, C++23, Python, or Rust 2021. It admits one flat,
+named record passed by value, ordered fields and parameters, unsigned 64-bit
+integers, booleans, field access, comparisons, and a scalar result.
+The `ordered` profile also admits typed collections, earlier helpers, locals,
+range loops, and conditionals in C++, Rust, and Python. The C++ surface supports
+vectors of uint64 or bool. Ordered Rust modules require a 64-bit `usize`.
+
+From the Stack root, use sibling UCNS and UCHC checkouts at the exact commits
+in [BASE.json](BASE.json). In an active Python environment, install UCNS and
+close a source module once. Emit each target from the saved file. Output paths
+must be new. Each generated module exposes `solve`.
+
+```sh
+python -m pip install --no-deps ../ucns
+export PYTHONPATH="$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/../uchc/shared"
+out=$(mktemp -d)
+python -m rust_gonol close-native record c research/c-gonol/fixtures/native_record/within.c "$out/record.json"
+python -m rust_gonol emit-native rust "$out/record.json" "$out/within.rs"
+python -m rust_gonol emit-native cpp "$out/record.json" "$out/within.cpp"
+```
+
+To build and keep the independent executables, run the qualification. Each
+process receives the same decimal arguments, with `0` or `1` for a boolean.
+
+```sh
+python research/rust-gonol/qualify_native.py --build-dir "$out/build" > "$out/observed.json"
+cmp "$out/observed.json" research/rust-gonol/evidence/native-program.json
+"$out/build/record/rust/solve" 3 5 1 5          # 0 (upper limit excluded)
+"$out/build/ordered/cpp/solve" 3 1 6 1 3 6 2 4  # [6,3,6,4]
+```
+
+The Rust qualification workflow also publishes `native-programs-linux-x86_64`.
+Extract the archive and run `record/rust/solve 3 5 1 3` for an inclusive lower
+bound witness, or `python3 -I ordered/python/solve.py 3 1 6 1 3 6 2 4`.
+The archive includes compiler input for each executable and both saved graphs.
+
+The [receipt](evidence/native-program.json) covers 79 valid and 10 invalid
+argument vectors for a C-authored record predicate on all four languages. It
+also covers 29 valid and nine invalid vectors for a C++-authored filter on
+C++, Python, and Rust. Each corpus includes the independent native original.
+Two source mutations change behavior in every translation. Two target-only
+mutations disagree with the unmodified peers. Reordering a participant in
+either graph refuses emission. The experiment binds outputs to typed semantic
+graphs and checks reparsed output against each recovered program.
+UCNS owns the geometry and UCHC supplies the ordinal construction. C and C++
+source admission stays in their respective Stack forges.
+
+**hmmm** — C collections, nested records, and records containing collections
+need separate semantic and executable witnesses. The fixed process drivers
+cover only the two qualified entry signatures.
+
 ## Build and recover
 
 From Stack with the pinned UCNS and UCHC checkouts as siblings:

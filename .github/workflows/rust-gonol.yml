@@ -2,10 +2,20 @@ name: Rust 2021 UCHC construction
 
 on:
   pull_request:
-    paths: ['research/c-gonol/**', 'research/rust-gonol/**', '.github/workflows/rust-gonol.yml']
+    paths:
+      - 'research/c-gonol/**'
+      - 'research/cpp-gonol/cpp_gonol/**'
+      - 'research/cpp-gonol/fixtures/ordered/**'
+      - 'research/rust-gonol/**'
+      - '.github/workflows/rust-gonol.yml'
   push:
     branches: [main]
-    paths: ['research/c-gonol/**', 'research/rust-gonol/**', '.github/workflows/rust-gonol.yml']
+    paths:
+      - 'research/c-gonol/**'
+      - 'research/cpp-gonol/cpp_gonol/**'
+      - 'research/cpp-gonol/fixtures/ordered/**'
+      - 'research/rust-gonol/**'
+      - '.github/workflows/rust-gonol.yml'
 
 permissions:
   contents: read
@@ -56,7 +66,7 @@ jobs:
       - name: Install pinned UCNS and select the forge implementation
         run: |
           python -m pip install --no-deps ./_ucns
-          echo "PYTHONPATH=$PWD/research/rust-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
+          echo "PYTHONPATH=$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
       - name: Check Rust 2021 source replay and scoped integer bindings
         run: |
           rustc -Vv | grep -Fx 'commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688'
@@ -83,6 +93,20 @@ jobs:
         run: |
           python research/rust-gonol/qualify_ordered.py > "$RUNNER_TEMP/ordered-program.json"
           cmp "$RUNNER_TEMP/ordered-program.json" research/rust-gonol/evidence/ordered-program.json
+      - name: Compare native modules emitted from the shared semantic construction
+        run: |
+          build="$RUNNER_TEMP/native-programs"
+          python research/rust-gonol/qualify_native.py --build-dir "$build" > "$build.json"
+          cmp "$build.json" research/rust-gonol/evidence/native-program.json
+          tar -czf "$RUNNER_TEMP/native-programs-linux-x86_64.tar.gz" \
+            -C "$build" record/{semantic.json,c,cpp,python,rust} ordered/{semantic.json,cpp,python,rust} \
+            -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/research/rust-gonol" README.md evidence/native-program.json
+      - name: Retain standalone native programs, sources and verified graphs
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: native-programs-linux-x86_64
+          path: ${{ runner.temp }}/native-programs-linux-x86_64.tar.gz
+          if-no-files-found: error
       - name: Validate source recovery, native behavior and the negative control
         run: |
           python research/rust-gonol/qualify.py _corpus > "$RUNNER_TEMP/unicode-width.json"

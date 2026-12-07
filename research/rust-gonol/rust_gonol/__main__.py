@@ -1,4 +1,4 @@
-# ratios: loc_comments=90:2 imports_exports=9:1 calls_definitions=57:3
+# ratios: loc_comments=111:2 imports_exports=10:1 calls_definitions=72:3
 """Construct and verify Rust UCHC records or recover their exact input bytes."""
 import argparse
 import json
@@ -61,9 +61,30 @@ def main(argv=None):
     ordered.add_argument("direction", choices=("python-to-rust", "rust-to-python"))
     ordered.add_argument("input", type=Path)
     ordered.add_argument("output", type=Path)
+    close_native = commands.add_parser("close-native", help="close a typed source module to a UCHC graph")
+    close_native.add_argument("profile", choices=("record", "ordered"))
+    close_native.add_argument("language", choices=("c", "cpp", "python", "rust"))
+    close_native.add_argument("input", type=Path)
+    close_native.add_argument("output", type=Path)
+    emit_native = commands.add_parser("emit-native", help="generate a target module from a saved UCHC graph")
+    emit_native.add_argument("language", choices=("c", "cpp", "python", "rust"))
+    emit_native.add_argument("input", type=Path)
+    emit_native.add_argument("output", type=Path)
     args = parser.parse_args(argv)
     try:
         data = args.input.read_bytes()
+        if args.action in ("close-native", "emit-native"):
+            from . import native_program
+            if args.action == "close-native":
+                receipt = native_program.close(data.decode("utf-8"), source_language=args.language,
+                                               profile=args.profile)
+                output = json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n"
+            else:
+                receipt = json.loads(data, object_pairs_hook=_unique_members)
+                output = native_program.emit(receipt, target_language=args.language)
+            _write_new(args.output, output.encode("utf-8"))
+            print(receipt["closed_receipt"])
+            return
         if args.action in ("translate-filters", "translate-program", "translate-ordered"):
             if args.action == "translate-ordered":
                 from .ordered_program import python_to_rust as forward_translation, rust_to_python as reverse_translation
@@ -94,10 +115,10 @@ def main(argv=None):
             if args.action == "recover":
                 _write_new(args.output, recovered)
         print(record["receipt"])
-    except (OSError, ValueError, ImportError) as exc:
+    except (OSError, ValueError, ImportError, RecursionError) as exc:
         parser.exit(1, f"rust_gonol: {exc}\n")
 
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=90:2 imports_exports=9:1 calls_definitions=57:3
+# ratios: loc_comments=111:2 imports_exports=10:1 calls_definitions=72:3
