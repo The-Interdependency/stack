@@ -330,6 +330,40 @@ general Rust borrow/lifetime semantics, and broader Python/Rust syntax still
 need independent construction and behavioral qualification before replacing
 that scorer-specific mapping.
 
+## Flat record values in the shared construction
+
+The record profile declares one named flat record and a pure `solve` function
+with scalar or by-value record parameters. Fields retain their names, declared
+order and scalar types (Boolean or unsigned 64-bit integer). The result is a
+scalar. Field access, comparisons and Boolean expressions survive geometric
+recovery. No record memory layout is part of this value contract.
+
+With the Python environment above, a caller can discard the source before
+rendering a new module. A saved receipt is sufficient:
+
+```python
+import json
+from pathlib import Path
+from rust_gonol.native_record import emit_rust, recover_semantic, semantic_receipt
+from rust_gonol.record_readers import parse_python
+
+source = Path("reading.py").read_text(encoding="utf-8")
+Path("reading.json").write_text(json.dumps(semantic_receipt(parse_python(source))))
+recovered = recover_semantic(json.loads(Path("reading.json").read_text()))
+Path("reading.rs").write_text(emit_rust(recovered), encoding="utf-8")
+```
+
+For the other direction, pass Rust source to `parse_rust` and the recovered
+record program to `emit_python`. Run the record tests with:
+
+```sh
+python -m unittest discover -s research/rust-gonol/tests -p 'test_*record*.py' -v
+```
+
+**hmmm** — Nested records, maps, object identity, mutation and memory layout
+remain outside this profile. Its exact-width integer domain applies to admitted
+Python values as well as native values.
+
 ## Qualification
 
 Run the focused tests in the environment above with a Rust compiler supporting edition 2021:
