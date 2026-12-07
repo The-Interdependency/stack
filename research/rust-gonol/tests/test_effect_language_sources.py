@@ -1,4 +1,4 @@
-# ratios: loc_comments=22:97 imports_exports=7:2 calls_definitions=63:7
+# ratios: loc_comments=22:134 imports_exports=7:2 calls_definitions=85:9
 """Check hand-written source, native output and source admission for the byte effect graph."""
 from pathlib import Path
 import subprocess
@@ -80,6 +80,46 @@ class EffectLanguageSourceTests(unittest.TestCase):
                                         timeout=15)
                 self.assertEqual((result.stdout, result.stderr), (expected, b""))
 
+    def test_large_java_keeps_values_and_effects_across_native_method_boundaries(self):
+        size = java._BLOCK_SIZE
+        # The second read occupies the previous block's last slot. Both
+        # observations must remain available to the first subtraction and
+        # to the final write several classes later.
+        graph = ((("take",),) + (("put", 0),) * (size - 2)
+                 + (("take",), ("diff", 0, size - 1), ("put", size))
+                 + (("put", 0),) * (9000 - size)
+                 + (("put", size),))
+        program = java.write(graph)
+        self.assertEqual(java.read(program), graph)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "Large.java"
+            path.write_text(program, encoding="utf-8")
+            subprocess.run(["javac", path.name], cwd=temp, check=True, capture_output=True, timeout=45)
+            expected = b"\xf1" * (size - 2) + b"%" + b"\xf1" * (9000 - size) + b"%"
+            result = subprocess.run(["java", "-Xss256k", "ByteProgram"], cwd=temp, input=b"\xf1\xcc",
+                                    check=True, capture_output=True, timeout=20)
+            self.assertEqual((result.stdout, result.stderr), (expected, b""))
+
+        for old, new in (("return new ByteBlock1();", "return null;"),
+                         (f"new int[{size}]", "new int[1]"),
+                         ("ByteBlock0.values[0]", "ByteBlock9.values[0]")):
+            self.assertIn(old, program)
+            with self.subTest(mutation=new), self.assertRaises(ValueError):
+                java.read(program.replace(old, new, 1))
+
+    def test_oversized_flat_java_has_no_executable_admission(self):
+        declarations = "".join(f"        int out{i} = put(first);\n" for i in range(9000))
+        program = source(java, "        int first = take();\n" + declarations)
+        with self.assertRaisesRegex(ValueError, "single Java main"):
+            java.read(program)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "Flat.java"
+            path.write_text(program, encoding="utf-8")
+            result = subprocess.run(["javac", "-XDrawDiagnostics", path.name], cwd=temp,
+                                    capture_output=True, timeout=45)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b"compiler.err.limit.code", result.stderr)
+
     def test_fortran_explicit_literal_kinds_and_call_binding(self):
         body = """  integer(c_int) :: x, v255_c_int, out
   v255_c_int = 002
@@ -131,4 +171,4 @@ class EffectLanguageSourceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-# ratios: loc_comments=22:97 imports_exports=7:2 calls_definitions=63:7
+# ratios: loc_comments=22:134 imports_exports=7:2 calls_definitions=85:9

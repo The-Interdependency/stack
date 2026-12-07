@@ -69,6 +69,20 @@ MiB of `b` triggers `StackOverflowError` before any output.
 The native checks include empty input, every byte, repeated input and
 order-changing source mutations.
 
+## Preserve byte effects across JVM method boundaries
+
+The byte-effect writer emits a single `ByteProgram.main` for small graphs.
+A JVM method can contain at most 65,535 bytes of instructions. When a
+conservative OpenJDK 21 bytecode estimate exceeds that budget, the writer
+emits multiple package-private block classes in the same Java source file.
+Each block stores its results in indexed slots. Later blocks can consume any
+earlier result, and an iterative dispatcher executes the blocks in order.
+The reader recovers the operations from those executable assignments and
+verifies every slot, array extent and successor against the complete program.
+An oversized handwritten flat method receives an explicit admission error.
+Compile with `javac File.java` and run `java ByteProgram`, or launch the source
+file with `java File.java`. [JVM method size](https://docs.oracle.com/javase/specs/jvms/se21/html/jvms-4.html#jvms-4.7.3)
+
 ## Qualification
 
 Use the Termux fork commit in `BASE.json` and a Java 21 JDK. From Stack's root with the environment above:

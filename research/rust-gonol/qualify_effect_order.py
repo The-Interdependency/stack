@@ -1,4 +1,4 @@
-# ratios: loc_comments=110:8 imports_exports=8:6 calls_definitions=51:6
+# ratios: loc_comments=114:8 imports_exports=8:6 calls_definitions=53:6
 """Translate, compile and execute each directed language pair using a binary process oracle.
 
 Run with the pinned UCNS and UCHC packages, native toolchains on PATH, and an
@@ -27,7 +27,11 @@ def forge(*args):
 
 
 def build(source, language):
-    if language in ("python", "java", "rust", "typescript"):
+    if language == "java":
+        invoke(["javac", "-source", "21", "-target", "21", "-encoding", "UTF-8", "-proc:none",
+                "-d", source.parent, source])
+        return ["java", "-cp", str(source.parent), "ByteProgram"]
+    if language in ("python", "rust", "typescript"):
         return build_existing(source, language)
     if language == "ruby":
         return ["ruby", str(source)]
@@ -136,4 +140,4 @@ if __name__ == "__main__":
         with TemporaryDirectory() as tmp:
             result = qualify(Path(tmp))
     print(json.dumps(result, indent=2))
-# ratios: loc_comments=110:8 imports_exports=8:6 calls_definitions=51:6
+# ratios: loc_comments=114:8 imports_exports=8:6 calls_definitions=53:6

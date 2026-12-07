@@ -461,7 +461,7 @@ Python programs (label routing, integer-band counting, Boolean transforms)
 and a separately authored Rust flag-counting module. It records 108 valid
 stdin observations (104 Python-origin and four Rust-origin), 15 valid
 file-mode observations, 26 invalid stdin cases and three missing-file cases,
-four detected seeded source edits (two in each language), 24 explicit source
+four detected seeded source edits (two in each language), 25 explicit source
 refusals and two geometry corruption refusals. All eight native variants
 compiled; the valid results agreed with their independent obligations and
 the re-emitted programs. The Rust-origin module's noncanonical source bytes
