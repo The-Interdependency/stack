@@ -1,5 +1,7 @@
 # Selected UCHC artifact in Stack
 
+The [language grammar inventory](grammar_inventory/README.md) builds and replays language-specific gonols for seven pinned grammars. It includes the native grammar archive, source-role witnesses, and a command for examining a program at a UTF-8 byte offset.
+
 ## Current Termux aggregate
 
 The [Termux aggregate consumer](termux_corpus/README.md) binds the exact current

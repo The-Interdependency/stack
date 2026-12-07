@@ -1,0 +1,89 @@
+name: UCHC language grammar inventory
+
+on:
+  pull_request:
+    paths:
+      - 'integration/uchc/grammar_inventory/**'
+      - '.github/workflows/uchc-grammar-inventory.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'integration/uchc/grammar_inventory/**'
+      - '.github/workflows/uchc-grammar-inventory.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  grammar-inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12.16'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/ucns
+          ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          path: _ucns
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/uchc
+          ref: 1033b382df599539befe8838f391a66645b93630
+          path: _uchc
+          persist-credentials: false
+      - name: Install the pinned geometry and parser dependencies
+        run: |
+          python -m pip install --no-deps ./_ucns
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r integration/uchc/grammar_inventory/reader-requirements.txt
+          echo "PYTHONPATH=$PWD/_uchc/shared" >> "$GITHUB_ENV"
+      - name: Exercise the language inventory regressions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import unittest
+          suite = unittest.TestSuite()
+          for path in sorted(Path("integration/uchc/grammar_inventory").glob("test_*.py")):
+              tests = unittest.defaultTestLoader.loadTestsFromName(".".join(path.with_suffix("").parts))
+              if not tests.countTestCases():
+                  raise SystemExit(f"no tests in {path}")
+              suite.addTests(tests)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
+      - name: Rebuild grammar inventories and replay the native source witnesses
+        run: |
+          mkdir "$RUNNER_TEMP/deliverables"
+          python tools/check_stack_consistency.py
+          python -m integration.uchc.grammar_inventory.qualification --cache-dir "$RUNNER_TEMP/grammars" --output "$RUNNER_TEMP/deliverables/qualification.json"
+          python -m integration.uchc.grammar_inventory --cache-dir "$RUNNER_TEMP/grammars" --offline export "$RUNNER_TEMP/deliverables/inventory.jsonl.gz"
+          python -m integration.uchc.grammar_inventory.test_source_binding --cache-dir "$RUNNER_TEMP/grammars" --offline > "$RUNNER_TEMP/deliverables/source-bindings.json"
+          cmp integration/uchc/grammar_inventory/evidence/source-bindings.json "$RUNNER_TEMP/deliverables/source-bindings.json"
+          cp integration/uchc/grammar_inventory/{pins.json,UPSTREAM-LICENSES.txt} "$RUNNER_TEMP/deliverables/"
+      - name: Verify complete grammar closures from the saved archive
+        run: |
+          python -m integration.uchc.grammar_inventory.atlas --cache-dir "$RUNNER_TEMP/grammars" --offline build "$RUNNER_TEMP/deliverables/grammar-gonols.zip" > "$RUNNER_TEMP/deliverables/atlas-replay.json"
+          cmp integration/uchc/grammar_inventory/evidence/atlas-replay.json "$RUNNER_TEMP/deliverables/atlas-replay.json"
+          cmp integration/uchc/grammar_inventory/evidence/qualification.json "$RUNNER_TEMP/deliverables/qualification.json"
+      - name: Bind an operator-supplied program and refuse source substitution
+        run: |
+          input="$RUNNER_TEMP/price.py"
+          record="$RUNNER_TEMP/deliverables/price-introducer.json"
+          grammar=(python -m integration.uchc.grammar_inventory --cache-dir "$RUNNER_TEMP/grammars" --offline)
+          printf 'def price(total):\n    return "def"\n' > "$input"
+          "${grammar[@]}" bind-source python "$input" 0 3 > "$record"
+          "${grammar[@]}" replay-source python "$input" "$record" > "$RUNNER_TEMP/observed.json"
+          cp "$input" "$RUNNER_TEMP/deliverables/price.py"
+          printf 'def prize(total):\n    return "def"\n' > "$input"
+          if "${grammar[@]}" replay-source python "$input" "$record"; then exit 1; else test "$?" = 2; fi
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: uchc-grammar-inventory
+          path: ${{ runner.temp }}/deliverables/
+          if-no-files-found: error
