@@ -1,4 +1,4 @@
-# ratios: loc_comments=126:13 imports_exports=3:2 calls_definitions=65:11
+# ratios: loc_comments=199:18 imports_exports=4:2 calls_definitions=104:14
 # === CONTRACTS ===
 # id: java_ordered_byte_stream
 #   given: a whole Java SE 21 byte-stream program using the admitted operations
@@ -9,6 +9,7 @@
 read(java_source) exposes the operations in source order. write(operations)
 emits a Java 21 program runnable via java AnyName.java.
 """
+from graphlib import CycleError, TopologicalSorter
 import re
 
 from .bindings import _EXCLUDED
@@ -17,7 +18,7 @@ from .translation import require_units, translate
 
 _TOKEN = re.compile(
     r"[ \t\n\f]+|//[^\n]*|/\*.*?\*/|[A-Za-z_][A-Za-z_0-9]*|[0-9]+|"
-    r"\+\+|<=|>=|==|&&|[{}()\[\];.=<+&-]", re.DOTALL,
+    r"\+\+|<=|>=|==|&&|[{}()\[\];,.=<+&-]", re.DOTALL,
 )
 _IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z_0-9]*")
 _RESERVED = _EXCLUDED | {"String", "System", "java"}
@@ -79,11 +80,11 @@ class _Reader:
         self.take(token)
         return int(token)
 
-    def operation(self, buffer, argument):
+    def operation(self, buffer, active):
         self.expect("for ( int")
-        index = self.name((argument, buffer))
+        index = self.name((*active, buffer))
         self.expect(f"= 0 ; {index} < {buffer} . length ; {index} ++ ) {{ int")
-        value = self.name((argument, buffer, index))
+        value = self.name((*active, buffer, index))
         self.expect(f"= {buffer} [ {index} ] & 255 ; if ( {value}")
         target = f") {{ {buffer} [ {index} ] = ( byte )"
         if self.current == "==":
@@ -106,26 +107,109 @@ class _Reader:
         self.expect("; } }")
         return operation
 
+    def method(self):
+        visibility = self.current
+        if visibility in ("public", "private"):
+            self.take(visibility)
+        self.expect("static void")
+        name = self.name()
+        self.take("(")
+        if name == "main":
+            _require(visibility == "public", "expected public entry point")
+            self.expect("String [ ]")
+            argument = self.name()
+            self.expect(") throws java . io . IOException { byte [ ]")
+            buffer = self.name((argument,))
+            self.expect("= System . in . readAllBytes ( ) ;")
+            actions = self.actions(buffer, (argument,), "System")
+            self.expect(f"System . out . write ( {buffer} ) ; System . out . flush ( ) ;")
+        else:
+            self.expect("byte [ ]")
+            buffer = self.name()
+            self.expect(") {")
+            actions = self.actions(buffer, (), "}")
+        self.take("}")
+        return name, actions
 
-def read(source):
-    """Read stdin, apply zero or more ordered whole-buffer loops, and write stdout."""
+    def actions(self, buffer, active, terminator):
+        actions = []
+        while self.current != terminator:
+            if self.current == "for":
+                actions.append(self.operation(buffer, active))
+            else:
+                callee = self.name()
+                self.expect(f"( {buffer}")
+                _require(self.current != ",", "indexed or multi-argument helper call requires a call-frame model")
+                self.expect(") ;")
+                actions.append(("call", callee))
+        return tuple(actions)
+
+
+def _inline_helpers(methods, limit):
+    dependencies = {name: tuple(dict.fromkeys(op[1] for op in body if op[0] == "call"))
+                    for name, body in methods.items()}
+    for callees in dependencies.values():
+        for callee in callees:
+            _require(callee in methods and callee != "main", f"unresolved byte-array helper {callee!r}")
+    try:
+        order = tuple(TopologicalSorter(dependencies).static_order())
+    except CycleError as exc:
+        raise ValueError("outside Java byte-stream profile: recursive helper requires call-frame semantics") from exc
+
+    # Retain shared fragments until the output size is known. Remove empty
+    # branches and collapse unary chains once, even if many calls reuse them.
+    fragments, sizes = {}, {}
+    for name in order:
+        parts = []
+        size = 0
+        for op in methods[name]:
+            if op[0] == "call":
+                callee = op[1]
+                if sizes[callee]:
+                    parts.append(fragments[callee])
+                    size += sizes[callee]
+            else:
+                parts.append(op)
+                size += 1
+        fragments[name] = parts[0] if len(parts) == 1 else parts
+        sizes[name] = min(size, limit + 1)
+    _require(sizes["main"] <= limit, f"helper expansion exceeds {limit} operations")
+    pending = [fragments["main"]]
+    operations = []
+    while pending:
+        fragment = pending.pop()
+        if isinstance(fragment, tuple):
+            operations.append(fragment)
+        else:
+            pending.extend(reversed(fragment))
+    return tuple(operations)
+
+
+def read(source, *, max_expanded_operations=65536):
+    """Read ordered mutations, resolving acyclic calls on the same byte array.
+
+    max_expanded_operations bounds helper inlining. Files containing only main
+    retain the original unrestricted linear path.
+    """
+    _require(type(max_expanded_operations) is int and max_expanded_operations >= 0,
+             "expected a nonnegative helper expansion limit")
     reader = _Reader(source)
     if reader.current == "final":
         reader.take("final")
     reader.take("class")
     reader.name()
-    reader.expect("{ public static void main ( String [ ]")
-    argument = reader.name()
-    reader.expect(") throws java . io . IOException { byte [ ]")
-    buffer = reader.name((argument,))
-    reader.expect("= System . in . readAllBytes ( ) ;")
-    operations = []
-    while reader.current == "for":
-        operations.append(reader.operation(buffer, argument))
-    reader.expect(f"System . out . write ( {buffer} ) ;")
-    reader.expect("System . out . flush ( ) ; } }")
+    reader.take("{")
+    methods = {}
+    while reader.current != "}":
+        name, actions = reader.method()
+        _require(name not in methods, f"duplicate method {name!r}")
+        methods[name] = actions
+    reader.take("}")
     _require(reader.current is None, "trailing compilation-unit contents")
-    return tuple(operations)
+    _require("main" in methods, "missing main entry point")
+    if len(methods) == 1 and all(op[0] != "call" for op in methods["main"]):
+        return methods["main"]
+    return _inline_helpers(methods, max_expanded_operations)
 
 
 def write(operations):
@@ -157,4 +241,4 @@ def write(operations):
         ])
     lines.extend(["        System.out.write(data);", "        System.out.flush();", "    }", "}"])
     return "\n".join(lines) + "\n"
-# ratios: loc_comments=126:13 imports_exports=3:2 calls_definitions=65:11
+# ratios: loc_comments=199:18 imports_exports=4:2 calls_definitions=104:14
