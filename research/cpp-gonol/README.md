@@ -66,7 +66,10 @@ The Stack source forge also reads C++ into the common typed construction in
 `research/rust-gonol`. The C++ ordered profile admits `std::uint64_t`, `bool`,
 and homogeneous vectors of either type. Functions take values, call earlier
 helpers, branch, iterate, append to fresh local vectors, and return a value.
-The module uses two fixed headers and a named namespace exporting `solve`.
+The module uses two fixed headers and defines its functions in `ordered_functions`.
+Call the entry as `ordered_functions::solve(...)`. The reader also accepts a
+trailing `using ordered_functions::solve;`. Both spellings close to the same
+typed graph. Emitted `solve` modules include that declaration for existing callers.
 The separate fixed-record profile admits a flat record passed by value and a
 scalar result. Each emitter consumes the typed program recovered from the UCHC
 graph. Unsupported types, operations and source forms raise `ValueError`.

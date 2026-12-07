@@ -1,5 +1,11 @@
 {
-  "schema": "uchc-source-files/1",
+  "schema": "uchc-source-files/2",
+  "cpp_ordered_codec": {
+    "repository": "The-Interdependency/stack",
+    "commit": "21a07cafac50483d04be9d301d20277a3b94d521",
+    "path": "research/cpp-gonol/cpp_gonol/ordered.py",
+    "sha256": "8b86b2a859b298f7c12fcf8a0d4d7489f5ad56a9904ede4705b143b7908cd6cb"
+  },
   "owner": {
     "repository": "The-Interdependency/skill-lib",
     "commit": "32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf",
@@ -43,7 +49,9 @@
         "files": {
           "original/shortfalls.py": "17df4dd4257ca76f95343955033d89fb5379736aa4d6717fa9ec32ea50636f9a",
           "translated/program.rs": "58c7ab646abc50f031303e35637f1f5ef07be2595c2d3e3bd92b81cfa4194ae5",
-          "recovered/program.py": "88b9b1556a476d2e57ac1995d7ca78c139c65511a57eea97df38deed7db9387e"
+          "recovered/program.py": "88b9b1556a476d2e57ac1995d7ca78c139c65511a57eea97df38deed7db9387e",
+          "cpp/program.cpp": "a5584cdd805ece948af69b9dcae42b112798a96f064b6a91c958866e973009a0",
+          "cpp_recovered/program.py": "88b9b1556a476d2e57ac1995d7ca78c139c65511a57eea97df38deed7db9387e"
         },
         "outputs": {
           "empty": 0,
@@ -51,6 +59,13 @@
           "mixed": 2,
           "zero": 0,
           "word-limit": 1
+        },
+        "cpp_executable": {
+          "path": "cpp/run",
+          "driver": "cpp/run.cpp",
+          "dialect": "C++23",
+          "driver_sha256": "909fd000a2f6f1f45fc669d7ffd736303aea3fd31533ee4ed0ee360df9aef367",
+          "case_exit_stdout_stderr_sha256": "79c52036f0020f5fcbbc4f4a682c1015b4a15a54f4c701bef35231baff5b2153"
         },
         "detached_recovery": {
           "saved_graph_sha256": "e268a685a3a010fc8381e3f77443b48a4ab4052f145d78ab0b03d6070cf3c834",
@@ -71,7 +86,9 @@
         "files": {
           "original/shortfalls.py": "25f755dce3a6e7949e51bc439413f97a5b64ff002b34a979086583d65795eda4",
           "translated/program.rs": "0f76c91d2ebe80267fd96720e95bcf5491a253c747f9cea7529e243c1557d3d8",
-          "recovered/program.py": "49e303b02b0b55438d7225c15e2a174a1fee6e23248f22c120c3e3212e5345ba"
+          "recovered/program.py": "49e303b02b0b55438d7225c15e2a174a1fee6e23248f22c120c3e3212e5345ba",
+          "cpp/program.cpp": "f83982c45d58b62657772692cfedbec3b45718c6e70e83fccbf9e3f53304e23f",
+          "cpp_recovered/program.py": "49e303b02b0b55438d7225c15e2a174a1fee6e23248f22c120c3e3212e5345ba"
         },
         "outputs": {
           "empty": 0,
@@ -79,6 +96,13 @@
           "mixed": 4,
           "zero": 2,
           "word-limit": 2
+        },
+        "cpp_executable": {
+          "path": "cpp/run",
+          "driver": "cpp/run.cpp",
+          "dialect": "C++23",
+          "driver_sha256": "909fd000a2f6f1f45fc669d7ffd736303aea3fd31533ee4ed0ee360df9aef367",
+          "case_exit_stdout_stderr_sha256": "f813820e23792f0199a4ba5aa528a6f708c4d8d0f694c4aee393abba84d5738b"
         }
       }
     },
@@ -89,7 +113,9 @@
         "files": {
           "original/quorum.rs": "9d153194b1970ce7ba8d8b72c0a45196944576dad6036b44d9be5fa4cd5678c2",
           "translated/program.py": "76ce4bcfafcbf9eee767e647e25b7b9df9c675616431c3976dc2ddaed5916442",
-          "recovered/program.rs": "9c4acf1d26c5152f16a58821bf1e42f238c1d8c4e68a01d9f4a5ccd0dc0dda32"
+          "recovered/program.rs": "9c4acf1d26c5152f16a58821bf1e42f238c1d8c4e68a01d9f4a5ccd0dc0dda32",
+          "cpp/program.cpp": "6901cf27fbb68b636087aabd46a3e18963b9a9644e3392551119b436ff080e5d",
+          "cpp_recovered/program.rs": "9c4acf1d26c5152f16a58821bf1e42f238c1d8c4e68a01d9f4a5ccd0dc0dda32"
         },
         "outputs": {
           "empty": 0,
@@ -97,6 +123,13 @@
           "mixed": 4,
           "zero": 3,
           "word-limit": 1
+        },
+        "cpp_executable": {
+          "path": "cpp/run",
+          "driver": "cpp/run.cpp",
+          "dialect": "C++23",
+          "driver_sha256": "fc0d763ebc1e4dd066e9a56f3be8ff442935a8aab555533050e94b299f2f5de6",
+          "case_exit_stdout_stderr_sha256": "44a11880ff91515fb59bb4abc970f7645ba4f5f98d892bb5fa2bdb3de3a280f2"
         },
         "detached_recovery": {
           "saved_graph_sha256": "1b7c4825e3ebc384469a7cfccf50e3e0e0df6ae49fd5643b0743b10ea3d2dc03",
@@ -117,7 +150,9 @@
         "files": {
           "original/quorum.rs": "11448e24a136a280175e0db5b3067ded85dd7736252618f46098d2eacf37daba",
           "translated/program.py": "de8691f2556c00c5559a62ed1cc33d66c65301c8cad2c5f9f178d0dac5968670",
-          "recovered/program.rs": "5f8216198205685f78b2966ad8a1e68a6da3b49f7082838780d0fc5238cf1c14"
+          "recovered/program.rs": "5f8216198205685f78b2966ad8a1e68a6da3b49f7082838780d0fc5238cf1c14",
+          "cpp/program.cpp": "1b321dc7414e7025fd0877f3bc66df9ad4b71907b61afd48f64848cd80743f44",
+          "cpp_recovered/program.rs": "5f8216198205685f78b2966ad8a1e68a6da3b49f7082838780d0fc5238cf1c14"
         },
         "outputs": {
           "empty": 0,
@@ -125,6 +160,13 @@
           "mixed": 2,
           "zero": 1,
           "word-limit": 0
+        },
+        "cpp_executable": {
+          "path": "cpp/run",
+          "driver": "cpp/run.cpp",
+          "dialect": "C++23",
+          "driver_sha256": "fc0d763ebc1e4dd066e9a56f3be8ff442935a8aab555533050e94b299f2f5de6",
+          "case_exit_stdout_stderr_sha256": "2621f062fbb0b6a48940c71e12fed1c7d853cc2b4947b5fc486d08ff25476b69"
         }
       }
     }
@@ -210,6 +252,11 @@
     "interior.rs": {
       "exit": 1,
       "diagnostic": "no admitted rust source profile",
+      "output_created": false
+    },
+    "capacity.cpp": {
+      "exit": 1,
+      "diagnostic": "no admitted cpp source profile",
       "output_created": false
     }
   }

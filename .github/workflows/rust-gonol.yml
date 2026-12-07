@@ -56,6 +56,14 @@ jobs:
           ref: 79eab0d9fc2060783b43046f9611648dcd35172f
           path: _corpus
           persist-credentials: false
+      - name: Check out the reviewed C++ source-file reader and writer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/stack
+          ref: 21a07cafac50483d04be9d301d20277a3b94d521
+          path: _cpp_source
+          sparse-checkout: research/cpp-gonol/cpp_gonol
+          persist-credentials: false
       - name: Check out the independent Python scorer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -110,7 +118,7 @@ jobs:
           if-no-files-found: error
       - name: Translate whole source files and compare their behavior
         run: |
-          python research/rust-gonol/qualify_source_files.py _scorer/action-calibration/scripts/identify_rules.py --build-dir "$RUNNER_TEMP/source-files" > "$RUNNER_TEMP/source-files.json"
+          python research/rust-gonol/qualify_source_files.py _scorer/action-calibration/scripts/identify_rules.py --cpp-checkout _cpp_source --build-dir "$RUNNER_TEMP/source-files" > "$RUNNER_TEMP/source-files.json"
           cmp "$RUNNER_TEMP/source-files.json" research/rust-gonol/evidence/source-files.json
           tar -czf "$RUNNER_TEMP/source-file-examples-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/source-files" .
       - name: Build and exercise the offline source-file translator

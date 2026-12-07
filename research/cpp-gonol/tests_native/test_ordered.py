@@ -1,4 +1,4 @@
-# ratios: loc_comments=23:47 imports_exports=6:1 calls_definitions=29:5
+# ratios: loc_comments=27:63 imports_exports=6:1 calls_definitions=40:6
 """Exercise the source-only C++ reader and emitter against independent functions."""
 from pathlib import Path
 import unittest
@@ -32,6 +32,24 @@ int main() {
         run_fixed_witness(source, driver)
         run_fixed_witness(emitted, driver)
 
+    def test_namespace_only_source_matches_legacy_entry_and_runs(self):
+        legacy = FIXTURE.read_text()
+        alias = "using ordered_functions::solve;\n"
+        self.assertTrue(legacy.endswith(alias))
+        source = legacy.removesuffix(alias)
+        receipt = semantic_receipt(parse_cpp(source))
+        self.assertEqual(receipt, semantic_receipt(parse_cpp(legacy)))
+        emitted = emit_cpp(recover_semantic(receipt))
+        self.assertTrue(emitted.endswith(alias))
+        driver = """
+int main() {
+    auto result = ordered_functions::solve({0, 3, 1, 3}, 2, true);
+    return result != std::vector<std::uint64_t>{3, 3};
+}
+"""
+        run_fixed_witness(source, driver)
+        run_fixed_witness(emitted, driver)
+
     def test_independent_typed_inputs(self):
         cases = [
             ("count_band.py", "return solve({0,4,6,4,7}, 4, 6) != 3;"),
@@ -60,6 +78,9 @@ int main() {
             ("selected", "mutable"),
             ("keep(", "offsetof("),
             ("using ordered_functions::solve;", "using namespace ordered_functions;"),
+            ("using ordered_functions::solve;", "using ordered_functions::keep;"),
+            ("using ordered_functions::solve;", "using other::solve;"),
+            ("using ordered_functions::solve;", "using ordered_functions::solve; int extra;"),
             ("// The result", "// continuation\\\n// The result"),
         ]
         for old, new in mutations:
@@ -77,4 +98,4 @@ int main() {
         for source in programs:
             with self.subTest(source=source), self.assertRaisesRegex(ValueError, "C\\+\\+"):
                 emit_cpp(parse_python(source))
-# ratios: loc_comments=23:47 imports_exports=6:1 calls_definitions=29:5
+# ratios: loc_comments=27:63 imports_exports=6:1 calls_definitions=40:6

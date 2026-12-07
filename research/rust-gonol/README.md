@@ -27,8 +27,11 @@ and existing destinations produce a diagnostic.
 | One named flat record with fixed-width fields and a scalar predicate or result | Python, Rust, C, C++ | Callable module |
 
 The [qualification workflow](../../.github/workflows/rust-gonol.yml) publishes
-the translator ZIP and the [source-file qualification](evidence/source-files.json)
-replays separately authored inputs, compiled outputs and seeded edits. To run
+the translator ZIP. The [source-file qualification](evidence/source-files.json)
+replays separately authored inputs, compiled outputs and seeded edits. The C++
+reader and writer are bound to [their producer revision](https://github.com/The-Interdependency/stack/tree/21a07cafac50483d04be9d301d20277a3b94d521/research/cpp-gonol).
+Use `--cpp-checkout PATH` to replay that evidence from a separate Stack checkout
+when the local C++ source has advanced. To run
 from a checkout, set up the pinned dependencies below and use
 `python -m rust_gonol translate INPUT OUTPUT`. To build the offline distribution:
 
