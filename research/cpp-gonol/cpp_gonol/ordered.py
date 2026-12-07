@@ -1,4 +1,4 @@
-# ratios: loc_comments=72:168 imports_exports=2:2 calls_definitions=132:21
+# ratios: loc_comments=73:171 imports_exports=2:2 calls_definitions=134:21
 """Read and emit C++23 value functions in the shared ordered program construction.
 
 The module surface uses the two standard headers, uint64_t, bool and vectors
@@ -202,9 +202,12 @@ class _Reader:
             self.expect("(")
             args = self.series(")", self.argument)
             functions.append(Function(name, args, result, self.block()))
-        self.expect("using", _NAMESPACE, "::", "solve", ";")
+        program = validate(Program(tuple(functions)))
+        if self.accept("using"):
+            _require(program.entry.name == "solve", "only the solve entry can have a global using declaration")
+            self.expect(_NAMESPACE, "::", "solve", ";")
         _require(self.token is None, "unexpected trailing declarations")
-        return validate(Program(tuple(functions)))
+        return program
 
 
 def parse_cpp(source: str) -> Program:
@@ -271,5 +274,6 @@ def emit_cpp(program: Program) -> str:
         header = f"{_type(fn.returns)} {_name(fn.name)}({args}) {{"
         functions.append("\n".join((header, *_body(fn.body, 1), "}")))
     definition = "\n\n".join(functions)
-    return f"{_HEADERS}\nnamespace {_NAMESPACE} {{\n{definition}\n}}\nusing {_NAMESPACE}::solve;\n"
-# ratios: loc_comments=72:168 imports_exports=2:2 calls_definitions=132:21
+    alias = f"using {_NAMESPACE}::solve;\n" if program.entry.name == "solve" else ""
+    return f"{_HEADERS}\nnamespace {_NAMESPACE} {{\n{definition}\n}}\n{alias}"
+# ratios: loc_comments=73:171 imports_exports=2:2 calls_definitions=134:21
