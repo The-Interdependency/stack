@@ -1,4 +1,4 @@
-# ratios: loc_comments=110:3 imports_exports=9:2 calls_definitions=41:12
+# ratios: loc_comments=113:3 imports_exports=10:2 calls_definitions=42:12
 """Resolve pinned skill definitions through a native UCHC construction or graph control."""
 
 from __future__ import annotations
@@ -47,12 +47,15 @@ class SkillResolver:
         self.activation_packet = None
         if experiment == "uchc":
             from . import geometry
+            from uchc_construction import records
             module = geometry.halving
             if (version("uchc") != lock["uchc"]["version"]
                     or sha256(Path(module.__file__).read_bytes()).hexdigest()
                     != lock["uchc"]["halving_module_sha256"]
+                    or sha256(Path(records.__file__).read_bytes()).hexdigest()
+                    != lock["uchc"]["record_module_sha256"]
                     or module.authority()["commit"] != lock["uchc"]["ucns_commit"]):
-                raise CatalogError("ordinal-halving producer differs from the pilot lock")
+                raise CatalogError("UCHC construction producer differs from the pilot lock")
             self._geometry = geometry
 
     @property
@@ -131,4 +134,4 @@ class SkillResolver:
                 or [record["name"] for record in records] != decision["order"]):
             raise CatalogError("activation does not match the requested, source-derived plan")
         return decision
-# ratios: loc_comments=110:3 imports_exports=9:2 calls_definitions=41:12
+# ratios: loc_comments=113:3 imports_exports=10:2 calls_definitions=42:12
