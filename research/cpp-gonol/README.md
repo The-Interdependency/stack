@@ -99,3 +99,23 @@ c++ -std=c++23 -c /tmp/select_values.cpp -o /tmp/select_values.o
 
 **hmmm** — References, pointer operations, custom allocators, arbitrary standard
 library calls and general C++ templates are outside these two value profiles.
+
+## Ordered binary I/O
+
+`cpp_gonol.effect_order.read(source)` reads the body of the verified native adapter
+as a sequence of byte operations. `write(ops)` emits a standalone C++23 program using the
+C forge's binary stream adapter. Each `take()` consumes one byte and yields
+zero at EOF. Each `put(byte)` flushes its byte before execution continues.
+`diff(a, b)` subtracts modulo 256. When two operands both perform I/O, the source must give their calls an
+explicit execution order. The C++ reader checks local identifiers against
+C++'s double-underscore reservation. The [packet example](fixtures/effect_order/packet.cpp)
+compiles with a C++23 compiler.
+
+```sh
+c++ -std=c++23 -O2 research/cpp-gonol/fixtures/effect_order/packet.cpp -o /tmp/cpp-packet
+printf ABC | /tmp/cpp-packet | od -An -tu1
+```
+
+The expected bytes are 65 66 255 67. Include `research/c-gonol`,
+`research/cpp-gonol` and `research/rust-gonol` on `PYTHONPATH` to use the
+reader and writer from a Stack checkout.
