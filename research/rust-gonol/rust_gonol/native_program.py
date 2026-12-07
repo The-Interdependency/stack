@@ -7,12 +7,12 @@ Translation never executes source. Qualification compiles the fixed fixture corp
 from io import BytesIO
 import tokenize
 
-from . import byte_stream, native_record, ordered_ir, program_translation, record_readers
+from . import byte_stream, effect_order, native_record, ordered_ir, program_translation, record_readers
 from .ordered_python import emit_python, parse_python
 from .ordered_rust import emit_rust, parse_rust
 
 _PROFILES = {"record": native_record, "ordered": ordered_ir,
-             "scorer": program_translation, "stream": byte_stream}
+             "scorer": program_translation, "stream": byte_stream, "effect-order": effect_order}
 LANGUAGES = ("c", "cpp", "java", "python", "rust", "typescript")
 # The established ordered Rust profile represents an integer as usize.
 _WIDTH_GUARD = ('#[cfg(not(target_pointer_width = "64"))]\n'
@@ -24,7 +24,7 @@ class UnsupportedCodec(ValueError):
 
 
 def _codec(profile, language):
-    if profile in ("scorer", "stream") and language in ("python", "rust"):
+    if profile in ("scorer", "stream", "effect-order") and language in ("python", "rust"):
         model = _PROFILES[profile]
         return (lambda source: model.read(source, source_language=language),
                 lambda program: model.write(program, target_language=language))

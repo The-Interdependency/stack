@@ -22,9 +22,24 @@ and existing destinations produce a diagnostic.
 | Admitted source | Languages in either direction | Generated file |
 | --- | --- | --- |
 | Binary stdin/stdout with ordered ASCII case conversion and single-byte replacements | Python, Rust, Java, TypeScript | Executable source |
+| One-byte stdin reads, flushed writes and unsigned differences | Python, Rust | Executable source |
 | Pinned skill-lib rule scorer on its scalar JSON domain | Python, Rust | Executable source, with a locked Cargo manifest for Rust |
 | Typed functions, earlier helpers, collection iteration and conditionals | Python, Rust, C++ | Callable module with the source function names; C++ supports the unsigned integer and Boolean collection subset |
 | One named flat record with fixed-width fields and a scalar predicate or result | Python, Rust, C, C++ | Callable module |
+
+The `effect-order` profile retains the order of every `take()` and `put(value)`
+and the two operands of each `diff(left, right)`. Each read consumes one byte
+from the inherited input position, returning zero at EOF. Each write flushes
+before the next operation. The profile covers successful blocking binary
+streams with a single reader and writer. Python and Rust admit nested calls
+with left-to-right arguments. From this checkout with the pinned packages on
+`PYTHONPATH`, translate and run the independently written packet fixture:
+
+```sh
+python -m rust_gonol translate research/rust-gonol/fixtures/effect_order/packet.py /tmp/packet.rs
+rustc --edition=2021 /tmp/packet.rs -o /tmp/packet
+printf '\012\003\011' | /tmp/packet | od -An -tu1   # 10 3 7 9
+```
 
 The ZIP includes independently written Java and TypeScript versions of the
 normalizer. Each operates on bytes, preserving NUL and non-ASCII bytes through
