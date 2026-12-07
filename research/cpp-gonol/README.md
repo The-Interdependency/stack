@@ -89,7 +89,7 @@ and provide a C++23 compiler.
 
 ```sh
 python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
-export PYTHONPATH="$PWD/research/cpp-gonol:$PWD/research/rust-gonol"
+export PYTHONPATH="$PWD/research/cpp-gonol:$PWD/research/c-gonol:$PWD/research/rust-gonol"
 python -m unittest discover -s research/cpp-gonol/tests_native -v
 ```
 
