@@ -1,0 +1,76 @@
+{
+  "total_pairs": 1600,
+  "composition": {
+    "pairs": 1600,
+    "distinct": 0
+  },
+  "evaluated_excitation_keV": {
+    "pairs": 1486,
+    "distinct": 1486
+  },
+  "equal_Jpi": [
+    {
+      "Z": 4,
+      "A": 12,
+      "state": 1,
+      "Jpi": "0+",
+      "excitation_keV": "2251"
+    },
+    {
+      "Z": 16,
+      "A": 44,
+      "state": 1,
+      "Jpi": "0+",
+      "excitation_keV": "1365.0"
+    },
+    {
+      "Z": 28,
+      "A": 68,
+      "state": 1,
+      "Jpi": "0+",
+      "excitation_keV": "1603.51"
+    },
+    {
+      "Z": 32,
+      "A": 72,
+      "state": 1,
+      "Jpi": "0+",
+      "excitation_keV": "691.43"
+    },
+    {
+      "Z": 92,
+      "A": 238,
+      "state": 1,
+      "Jpi": "0+",
+      "excitation_keV": "2557.9"
+    }
+  ],
+  "definite": {
+    "spin": {
+      "pairs": 854,
+      "distinct": 842
+    },
+    "parity": {
+      "pairs": 854,
+      "distinct": 561
+    },
+    "Jpi": {
+      "pairs": 854,
+      "distinct": 849
+    }
+  },
+  "direct_spin": {
+    "spin": {
+      "pairs": 181,
+      "distinct": 181
+    },
+    "parity": {
+      "pairs": 181,
+      "distinct": 142
+    },
+    "Jpi": {
+      "pairs": 181,
+      "distinct": 181
+    }
+  }
+}

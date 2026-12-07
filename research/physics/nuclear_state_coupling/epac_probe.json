@@ -1,0 +1,17 @@
+{
+  "degree_counts": {
+    "43": 56,
+    "56": 43
+  },
+  "element_ordinal": 191,
+  "epac_commit": "39a1014394e9e1c413d66abebdc785011f5e7f18",
+  "id_rename_isomorphic": true,
+  "native_atomic_record_refusal": "this candidate table is Z=1-36",
+  "oriented_edges": 2408,
+  "same_graph_for_neutron_control": false,
+  "same_graph_for_two_levels": true,
+  "supplied_reseating_isomorphic": false,
+  "supplied_reseating_same_bag": true,
+  "tc_states_in_harmonic_table": false,
+  "ucns_commit": "6eea1828a34ed8ec99879f8090ea5d48352d8c2d"
+}
