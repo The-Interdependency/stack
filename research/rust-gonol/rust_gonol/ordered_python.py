@@ -130,7 +130,7 @@ def parse_python(source: str) -> Program:
         raise ValueError(f"outside ordered Python profile: invalid source: {exc}") from exc
     _require(not module.type_ignores, "type-ignore directives")
     program = Program(functions=tuple(_function(node) for node in module.body))
-    validate(program)
+    validate(program, forward_calls=True)
     return program
 
 
@@ -192,7 +192,7 @@ def _emit_block(body, level):
 
 def emit_python(program: Program) -> str:
     """Emit ordinary typed Python functions; validate before producing source."""
-    validate(program)
+    validate(program, forward_calls=True)
     functions = []
     for fn in program.functions:
         args = ", ".join(f"{name}: {typ}" for name, typ in fn.args)
