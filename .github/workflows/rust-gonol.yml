@@ -154,7 +154,7 @@ jobs:
       - name: Qualify reusable typed ordered programs through recovered UCHC constructions
         run: |
           python research/rust-gonol/qualify_ordered.py > "$RUNNER_TEMP/ordered-program.json"
-          cmp "$RUNNER_TEMP/ordered-program.json" research/rust-gonol/evidence/ordered-program.json
+          cmp "$RUNNER_TEMP/ordered-program.json" research/rust-gonol/evidence/ordered-program-calls.json
       - name: Compare native modules emitted from the shared semantic construction
         run: |
           build="$RUNNER_TEMP/native-programs"

@@ -374,7 +374,12 @@ empty stdout and status 2.
 - A module holds one or more distinctly named functions. Its final function is
   the entry for the optional process driver. Parameters, return types, and
   local declarations are explicit.
-  Helper calls bind earlier functions; recursion and forward calls refuse.
+  Python and Rust bind all typed module signatures before checking function bodies,
+  including forward calls, direct recursion and mutual recursion. Other readers
+  retain their own declaration rules. The [native recursion test](tests/test_recursive_program.py)
+  checks all four Boolean argument pairs for terminating self-calls and mutual calls.
+  Removing one recursive negation changes two outputs and the semantic receipt.
+  The comparison assumes sufficient stack space.
 - Types are Unicode scalar strings, booleans, 64-bit unsigned integers, and
   ordered homogeneous lists of those scalars. Python `int` is admitted only
   at this target domain. Boolean and integer literals and values are distinct.
@@ -424,17 +429,17 @@ ingressed Rust physical source before publishing a fresh output file.
 
 ```sh
 python research/rust-gonol/qualify_ordered.py > /tmp/ordered-program.json
-cmp /tmp/ordered-program.json research/rust-gonol/evidence/ordered-program.json
+cmp /tmp/ordered-program.json research/rust-gonol/evidence/ordered-program-calls.json
 ```
 
 The fixture corpus is separate from the translator. The original CPython
 functions and compiled native programs are independent process witnesses.
-The [receipt](evidence/ordered-program.json) covers three independent typed
+The [current receipt](evidence/ordered-program-calls.json) covers three independent typed
 Python programs (label routing, integer-band counting, Boolean transforms)
 and a separately authored Rust flag-counting module. It records 108 valid
 stdin observations (104 Python-origin and four Rust-origin), 15 valid
 file-mode observations, 26 invalid stdin cases and three missing-file cases,
-four detected seeded source edits (two in each language), 24 explicit source
+four detected seeded source edits (two in each language), 25 explicit source
 refusals and two geometry corruption refusals. All eight native variants
 compiled; the valid results agreed with their independent obligations and
 the re-emitted programs. The Rust-origin module's noncanonical source bytes

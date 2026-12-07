@@ -123,7 +123,7 @@ def _body_source(body, level):
 
 def emit_rust(program: Program) -> str:
     """Emit conventional Rust source for every function in a validated IR."""
-    validate(program)
+    validate(program, forward_calls=True)
     functions = []
     for fn in program.functions:
         args = ", ".join(f"{name}: {_type_source(kind)}" for name, kind in fn.args)
@@ -302,7 +302,7 @@ def parse_rust(source: str) -> Program:
     _require(isinstance(source, str), "source must be text")
     try:
         result = _Parser(source).program()
-        validate(result)
+        validate(result, forward_calls=True)
     except RecursionError as exc:
         raise ValueError("outside ordered Rust profile: nesting exceeds parser capacity") from exc
     return result

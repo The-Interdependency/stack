@@ -1,8 +1,8 @@
-# ratios: loc_comments=116:186 imports_exports=7:13 calls_definitions=149:25
+# ratios: loc_comments=118:187 imports_exports=7:13 calls_definitions=154:25
 """Typed common constructions for admitted ordered Python and Rust programs.
 
-Use validate(program) after either source reader and semantic_receipt(program)
-to close the typed tree with the pinned UCHC ordinal constructor. Each function,
+Use validate(program, forward_calls=True) for whole-module function lookup.
+semantic_receipt(program) closes the tree with the pinned UCHC constructor. Each function,
 statement, binding, value and ordered child tuple survives as a distinct
 participant; source spelling is preserved separately by physical replay.
 """
@@ -77,14 +77,14 @@ class _Binding:
 
 
 class _Checker:
-    def __init__(self, function, previous, names):
+    def __init__(self, function, functions, visible):
         self.function = function
-        self.previous = previous
-        self.names = names
+        self.functions = functions
+        self.visible = visible
         self.seen = set()
 
     def declare(self, scope, name, typ, role, fresh=False):
-        require(name_ok(name) and name not in self.names and name not in self.seen,
+        require(name_ok(name) and name not in self.functions and name not in self.seen,
                 f"invalid or reused binding {name!r}")
         require(typ in TYPES, f"unknown type {typ!r}")
         scope[name] = _Binding(typ, role, fresh)
@@ -118,8 +118,9 @@ class _Checker:
             typ = "int"
         elif tag == "call" and len(args) == 2:
             name, values = args
-            require(name in self.previous, f"call must bind a previously declared helper: {name!r}")
-            helper = self.previous[name]
+            require(name in self.functions, f"unknown function {name!r}")
+            require(name in self.visible, f"call must bind a previously declared helper: {name!r}")
+            helper = self.functions[name]
             require(isinstance(values, tuple) and len(values) == len(helper.args), "call arity")
             for value, (_, typ) in zip(values, helper.args, strict=True):
                 self.expression(value, scope, typ)
@@ -202,33 +203,35 @@ class _Checker:
         if terminal:
             require(statements[-1][0] == "return", "function requires a terminal return")
 
-    def run(self):
+    def parameters(self):
         scope = {}
         require(isinstance(self.function.args, tuple), "invalid parameter inventory")
         for arg in self.function.args:
             require(isinstance(arg, tuple) and len(arg) == 2, "invalid parameter")
             self.declare(scope, arg[0], arg[1], "parameter")
-        self.block(self.function.body, scope, terminal=True)
+        return scope
 
 
-def validate(program):
-    """Check declared types, prior function identities, scope and alias boundaries."""
+def validate(program, *, forward_calls=False):
+    """Type-check signatures first, then resolve calls using the reader's declaration rules."""
     require(isinstance(program, Program) and isinstance(program.functions, tuple)
             and bool(program.functions), "expected a nonempty program")
     require(all(isinstance(f, Function) and name_ok(f.name) and f.returns in TYPES
                 for f in program.functions), "invalid function name or return type")
-    names = tuple(f.name for f in program.functions)
-    require(len(names) == len(set(names)), "duplicate function name")
-    previous = {}
-    for function in program.functions:
-        _Checker(function, previous, names).run()
-        previous[function.name] = function
+    functions = {fn.name: fn for fn in program.functions}
+    require(len(program.functions) == len(functions), "duplicate function name")
+    visible = set(functions) if forward_calls else set()
+    checkers = [_Checker(fn, functions, visible) for fn in program.functions]
+    scopes = [checker.parameters() for checker in checkers]
+    for checker, scope in zip(checkers, scopes, strict=True):
+        checker.block(checker.function.body, scope, terminal=True)
+        visible.add(checker.function.name)
     return program
 
 
 def semantic_tree(program):
     """Retain the full ordered typed source construction as immutable participants."""
-    validate(program)
+    validate(program, forward_calls=True)
     return (PROFILE, tuple(("function", fn.name, fn.args, fn.returns, fn.body)
                            for fn in program.functions))
 
@@ -290,7 +293,7 @@ def recover_semantic(receipt):
             require(isinstance(item, tuple) and len(item) == 5 and item[0] == "function",
                     "semantic function structure")
             functions.append(Function(*item[1:]))
-        return validate(Program(tuple(functions)))
+        return validate(Program(tuple(functions)), forward_calls=True)
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("outside ordered program profile: invalid semantic record") from exc
 
@@ -350,4 +353,4 @@ def recover_tree(receipt, profile):
         return tree
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("outside ordered program profile: invalid semantic record") from exc
-# ratios: loc_comments=116:186 imports_exports=7:13 calls_definitions=149:25
+# ratios: loc_comments=118:187 imports_exports=7:13 calls_definitions=154:25
