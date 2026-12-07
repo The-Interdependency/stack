@@ -109,7 +109,7 @@ not define the construction.
 
 [C++23 source construction](research/cpp-gonol/README.md) preserves physical UTF-8 files and replays scalar identities against their native UTF-32BE glyphs. Its integer profile records declared names, reaching writes and ordinal token, statement, block and function interiors. Stack verifies the UCHC C++ wheel against its checksum.
 
-[TypeScript byte-stream source](research/typescript-gonol/README.md) reads and emits Node.js programs for the shared binary stdin/stdout operations. TypeScript grammar and glyph evidence lives in the [UCHC grammar inventory](integration/uchc/grammar_inventory/README.md).
+[TypeScript byte-stream source](research/typescript-gonol/README.md) reads and emits Node.js programs for the shared binary stdin/stdout operations. The UCHC package constructs language-scoped glyphs. Their grammar and source bindings are verified in the [UCHC grammar inventory](integration/uchc/grammar_inventory/README.md).
 
 [Java SE 21 source construction](research/java-gonol/README.md) preserves physical UTF-8 bytes and maps translated UTF-16 units back to their source spans. Its optional integer-method profile tracks declarations, reads, writes and ordinal frames. The forge qualifies recovery against the pinned Termux source.
 

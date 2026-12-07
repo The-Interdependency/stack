@@ -35,9 +35,9 @@ def parse_args():
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("pins", help="show exact upstream inputs")
 
-    def language_command(name, help_text):
+    def language_command(name, help_text, *, choices=PINS):
         sub = commands.add_parser(name, help=help_text)
-        sub.add_argument("language", choices=PINS)
+        sub.add_argument("language", choices=choices)
         return sub
 
     lookup = language_command("lookup", "find exact grammar spellings, patterns and symbols")
@@ -67,11 +67,11 @@ def parse_args():
     bind.add_argument("index", type=int, help="zero-based role index in the language's qualified examples")
     bound = language_command("replay-example", "verify an occurrence against its source and grammar")
     bound.add_argument("record", type=Path)
-    glyph = language_command("glyph", "look up a scalar in the language's pre-input inventory")
+    glyph = language_command("glyph", "look up a scalar in the language's pre-input inventory", choices=None)
     scalar = glyph.add_mutually_exclusive_group(required=True)
     scalar.add_argument("character", nargs="?")
     scalar.add_argument("--codepoint", type=codepoint, help="Unicode scalar, such as U+0000")
-    page = language_command("page", "record an ordered sequence of keystrokes")
+    page = language_command("page", "record an ordered sequence of keystrokes", choices=None)
     page.add_argument("text")
     export = commands.add_parser("export", help="export the complete pinned-language index as gzipped JSON Lines")
     export.add_argument("output", type=Path)
@@ -180,7 +180,7 @@ def run(args):
         emit(recovered)
         return
     if args.command in ("glyph", "page"):
-        from .void import LanguageVoid
+        from uchc_construction import LanguageVoid
         void = LanguageVoid(args.language)
         if args.command == "glyph":
             emit(void.describe(args.character if args.codepoint is None else args.codepoint))

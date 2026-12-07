@@ -13,7 +13,7 @@ import re
 import uchc_halving as h
 
 from .inventory import entries, operator_entry
-from .void import SPELLING_SOURCE, recover_spelling_slots, spelling_slots
+from uchc_construction import SPELLING_SOURCE, recover_spelling_slots, spelling_slots
 
 
 PROFILE = "stack.uchc.grammar-inventory/1"

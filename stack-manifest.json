@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "4a62eea0d3a9ea93d0360ae6ff4682d7f5b313616f7b47e09df8f4c0d8492fb0",
+  "work_graph_sha256": "118a2d69a9b0592d1ab532efe81c1361eea8510be5c4b248cb6acf70c3dd0ed4",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -1235,6 +1235,24 @@
       "relation": "TypeScript 5.9.3 strict compiler witness",
       "canonical_release": false,
       "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/",
+      "participant_id": "language-construction-source",
+      "repository": "The-Interdependency/uchc",
+      "relation": "Physical language voids, spellings, pages, ordered trees and typed record construction",
+      "canonical_release": false,
+      "authority_transfer": false,
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200"
+    },
+    {
+      "workspace": "integration/uchc/",
+      "participant_id": "language-construction-wheel",
+      "repository": "The-Interdependency/uchc",
+      "relation": "Installed construction wheel for Stack grammar, translation and skill resolver consumers",
+      "canonical_release": false,
+      "authority_transfer": false,
+      "artifact_sha256": "84d821531a5c4767b3d5a09b9feb0d76a0498d2ab34a1fda3e4b8d4300027b84"
     }
   ]
 }
