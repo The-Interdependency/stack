@@ -1,0 +1,1484 @@
+{
+  "hmmm": [
+    "Whole-grammar replay covers the pinned Tree-sitter syntax and its declared externals.",
+    "Geometric replays and parser examples below qualify their recorded productions and inputs. External scanner behavior, full language semantics and general translation remain open."
+  ],
+  "languages": {
+    "c": {
+      "commit": "b780e47fc780ddc8da13afa35a3f4ed5c157823d",
+      "entry_rule": "translation_unit",
+      "external_token_declarations": 0,
+      "geometric_replay": {
+        "body_sha256": "2d77ad246cbd21848a5520caea8e804f7f531d3f6a57866e089681693a79a51b",
+        "graph_root": "63e707161f5b77ccbe23383503365512fe38127c8db94c7dfde99d2e9e27cb7b",
+        "production": "return_statement"
+      },
+      "grammar_operators": 2310,
+      "inventory_rows": 2385,
+      "operators_by_kind": {
+        "ALIAS": 110,
+        "BLANK": 97,
+        "CHOICE": 234,
+        "FIELD": 291,
+        "IMMEDIATE_TOKEN": 7,
+        "PATTERN": 77,
+        "PREC": 42,
+        "PREC_DYNAMIC": 10,
+        "PREC_LEFT": 40,
+        "PREC_RIGHT": 18,
+        "REPEAT": 76,
+        "REPEAT1": 21,
+        "SEQ": 263,
+        "STRING": 384,
+        "SYMBOL": 632,
+        "TOKEN": 8
+      },
+      "productions": 182,
+      "replayed_grammar_sha256": "de279dc80169e74beb4f4db6ea985c1af3977965ded9773fd570e4affbdb17f3",
+      "seeded_defects": [
+        {
+          "caught_by": "c: grammar replay differs",
+          "defect": "renamed_field",
+          "location": [
+            "rules",
+            "preproc_include",
+            "members",
+            1
+          ]
+        },
+        {
+          "caught_by": "c: operator census differs from source",
+          "defect": "swapped_fields",
+          "location": [
+            "rules",
+            "preproc_def"
+          ]
+        },
+        {
+          "caught_by": "c: grammar replay differs",
+          "defect": "changed_spelling",
+          "location": [
+            "rules",
+            "preproc_params",
+            "members",
+            0,
+            "content"
+          ]
+        },
+        {
+          "caught_by": "duplicate or mismatched record at c/rules/preproc_params/members/0/content",
+          "defect": "substituted_language",
+          "location": [
+            "rules",
+            "preproc_params",
+            "members",
+            0,
+            "content"
+          ]
+        },
+        {
+          "caught_by": "HALVING_VECTOR_MISMATCH",
+          "defect": "altered_placement_coefficient",
+          "location": [
+            "vectors",
+            "placement_endpoint",
+            0,
+            "coefficient"
+          ]
+        }
+      ],
+      "source_sha256": "d0bc53bfd8e9eff4d5e0c3ca2c8049bec2caa8a15f119807de68fd527f172368"
+    },
+    "cpp": {
+      "commit": "f41e1a044c8a84ea9fa8577fdd2eab92ec96de02",
+      "entry_rule": "translation_unit",
+      "external_token_declarations": 2,
+      "geometric_replay": {
+        "body_sha256": "99f5b426a2a9feec37ea076cdefb94a373c095c992f8ef5fbdde051ac89ac8a7",
+        "graph_root": "0ccb5c35d6056807cde002b903f2317be99937108f7e39ee4a09c876dd94ad65",
+        "production": "return_statement"
+      },
+      "grammar_operators": 4048,
+      "inventory_rows": 4178,
+      "operators_by_kind": {
+        "ALIAS": 152,
+        "BLANK": 169,
+        "CHOICE": 418,
+        "FIELD": 449,
+        "IMMEDIATE_TOKEN": 8,
+        "PATTERN": 103,
+        "PREC": 56,
+        "PREC_DYNAMIC": 26,
+        "PREC_LEFT": 51,
+        "PREC_RIGHT": 32,
+        "REPEAT": 113,
+        "REPEAT1": 45,
+        "SEQ": 494,
+        "STRING": 852,
+        "SYMBOL": 1070,
+        "TOKEN": 10
+      },
+      "productions": 303,
+      "replayed_grammar_sha256": "050c7c921ef5adaa56303270fd37ce3aee927742f48551665afa7cdb72829bb2",
+      "seeded_defects": [
+        {
+          "caught_by": "cpp: grammar replay differs",
+          "defect": "renamed_field",
+          "location": [
+            "rules",
+            "preproc_include",
+            "members",
+            1
+          ]
+        },
+        {
+          "caught_by": "cpp: operator census differs from source",
+          "defect": "swapped_fields",
+          "location": [
+            "rules",
+            "preproc_def"
+          ]
+        },
+        {
+          "caught_by": "cpp: grammar replay differs",
+          "defect": "changed_spelling",
+          "location": [
+            "rules",
+            "preproc_params",
+            "members",
+            0,
+            "content"
+          ]
+        },
+        {
+          "caught_by": "duplicate or mismatched record at cpp/rules/preproc_params/members/0/content",
+          "defect": "substituted_language",
+          "location": [
+            "rules",
+            "preproc_params",
+            "members",
+            0,
+            "content"
+          ]
+        },
+        {
+          "caught_by": "HALVING_VECTOR_MISMATCH",
+          "defect": "altered_placement_coefficient",
+          "location": [
+            "vectors",
+            "placement_endpoint",
+            0,
+            "coefficient"
+          ]
+        }
+      ],
+      "source_sha256": "c0a93751d708440bb2c1929d738a5b03c4b835f61e5aeb580d0af269faf68f8d"
+    },
+    "fortran": {
+      "commit": "48593829df8a929bfe58528eedcf405171921005",
+      "entry_rule": "translation_unit",
+      "external_token_declarations": 12,
+      "geometric_replay": {
+        "body_sha256": "984aa45b41f2cef5df1c5cdaf5b878aadb721d62d854651e192c68a1141a051b",
+        "graph_root": "e51347d249d758b2c1eedec00b8430e41bee75a8ea1cbe76493c32fff330a24f",
+        "production": "function_statement"
+      },
+      "grammar_operators": 5430,
+      "inventory_rows": 5517,
+      "operators_by_kind": {
+        "ALIAS": 754,
+        "BLANK": 343,
+        "CHOICE": 711,
+        "FIELD": 306,
+        "IMMEDIATE_TOKEN": 7,
+        "PATTERN": 553,
+        "PREC": 102,
+        "PREC_DYNAMIC": 3,
+        "PREC_LEFT": 47,
+        "PREC_RIGHT": 21,
+        "REPEAT": 155,
+        "REPEAT1": 4,
+        "SEQ": 581,
+        "STRING": 379,
+        "SYMBOL": 1459,
+        "TOKEN": 5
+      },
+      "productions": 330,
+      "replayed_grammar_sha256": "fcbdfb05ddd543b05b5af08e557a936966a6ab11da31040f9e2a1175881bdc11",
+      "seeded_defects": [
+        {
+          "caught_by": "fortran: grammar replay differs",
+          "defect": "renamed_field",
+          "location": [
+            "rules",
+            "preproc_include",
+            "members",
+            1
+          ]
+        },
+        {
+          "caught_by": "fortran: operator census differs from source",
+          "defect": "swapped_fields",
+          "location": [
+            "rules",
+            "preproc_def"
+          ]
+        },
+        {
+          "caught_by": "fortran: grammar replay differs",
+          "defect": "changed_spelling",
+          "location": [
+            "rules",
+            "preproc_params",
+            "members",
+            0,
+            "content"
+          ]
+        },
+        {
+          "caught_by": "duplicate or mismatched record at fortran/rules/preproc_params/members/0/content",
+          "defect": "substituted_language",
+          "location": [
+            "rules",
+            "preproc_params",
+            "members",
+            0,
+            "content"
+          ]
+        },
+        {
+          "caught_by": "HALVING_VECTOR_MISMATCH",
+          "defect": "altered_placement_coefficient",
+          "location": [
+            "vectors",
+            "placement_endpoint",
+            0,
+            "coefficient"
+          ]
+        }
+      ],
+      "source_sha256": "fa2bdfe9e6a43e449cac69cc7d33590410f8fe2ff14a2f29d0290abb8d091e19"
+    },
+    "java": {
+      "commit": "94703d5a6bed02b98e438d7cad1136c01a60ba2c",
+      "entry_rule": "program",
+      "external_token_declarations": 0,
+      "geometric_replay": {
+        "body_sha256": "9afbedf2ee7b6c6e4c66506747e9b504a4af288693fde91005ab1172c97635f3",
+        "graph_root": "e4864f3b067edada5d8583fd992a4a6778d33cb26c98df65f5c7a6e1dccac257",
+        "production": "return_statement"
+      },
+      "grammar_operators": 1876,
+      "inventory_rows": 1944,
+      "operators_by_kind": {
+        "ALIAS": 8,
+        "BLANK": 108,
+        "CHOICE": 213,
+        "FIELD": 203,
+        "IMMEDIATE_TOKEN": 3,
+        "PATTERN": 68,
+        "PREC": 10,
+        "PREC_DYNAMIC": 2,
+        "PREC_LEFT": 25,
+        "PREC_RIGHT": 6,
+        "REPEAT": 71,
+        "REPEAT1": 7,
+        "SEQ": 271,
+        "STRING": 339,
+        "SYMBOL": 518,
+        "TOKEN": 24
+      },
+      "productions": 168,
+      "replayed_grammar_sha256": "1355039b8279cb9bc378a79ce549974b5f2793cffda5bbb986990d014c1111a6",
+      "seeded_defects": [
+        {
+          "caught_by": "java: grammar replay differs",
+          "defect": "changed_spelling",
+          "location": [
+            "rules",
+            "decimal_integer_literal",
+            "content",
+            "members",
+            0,
+            "content",
+            "members",
+            0
+          ]
+        },
+        {
+          "caught_by": "java: grammar replay differs",
+          "defect": "swapped_fields",
+          "location": [
+            "rules",
+            "cast_expression",
+            "content",
+            "members",
+            0
+          ]
+        },
+        {
+          "caught_by": "java: grammar replay differs",
+          "defect": "renamed_field",
+          "location": [
+            "rules",
+            "cast_expression",
+            "content",
+            "members",
+            0,
+            "members",
+            1
+          ]
+        },
+        {
+          "caught_by": "duplicate or mismatched record at java/rules/decimal_integer_literal/content/members/0/content/members/0",
+          "defect": "substituted_language",
+          "location": [
+            "rules",
+            "decimal_integer_literal",
+            "content",
+            "members",
+            0,
+            "content",
+            "members",
+            0
+          ]
+        },
+        {
+          "caught_by": "HALVING_VECTOR_MISMATCH",
+          "defect": "altered_placement_coefficient",
+          "location": [
+            "vectors",
+            "placement_endpoint",
+            0,
+            "coefficient"
+          ]
+        }
+      ],
+      "source_sha256": "47ca521cd7a888d671d9f26301e8697fa686e04912032e959d242b5f25877eb6"
+    },
+    "python": {
+      "commit": "293fdc02038ee2bf0e2e206711b69c90ac0d413f",
+      "entry_rule": "module",
+      "external_token_declarations": 12,
+      "geometric_replay": {
+        "body_sha256": "b0bdb2af887eb7ba0333ed8cfe62127a54d76f1975f28fe2f2ddfb3627214f3d",
+        "graph_root": "0137e576a2600bed182e66e748d48fe9691a4f437c3698e1f0a6992770a3953c",
+        "production": "function_definition"
+      },
+      "grammar_operators": 1529,
+      "inventory_rows": 1581,
+      "operators_by_kind": {
+        "ALIAS": 18,
+        "BLANK": 79,
+        "CHOICE": 158,
+        "FIELD": 141,
+        "IMMEDIATE_TOKEN": 2,
+        "PATTERN": 33,
+        "PREC": 25,
+        "PREC_DYNAMIC": 3,
+        "PREC_LEFT": 22,
+        "PREC_RIGHT": 7,
+        "REPEAT": 35,
+        "REPEAT1": 20,
+        "SEQ": 215,
+        "STRING": 325,
+        "SYMBOL": 440,
+        "TOKEN": 6
+      },
+      "productions": 149,
+      "replayed_grammar_sha256": "9ba03dc0229676a43e3f0a1b6fdb3dfd4cb741cba50dfb26d92e44cb0dab379f",
+      "seeded_defects": [
+        {
+          "caught_by": "python: grammar replay differs",
+          "defect": "changed_spelling",
+          "location": [
+            "rules",
+            "_simple_statements",
+            "members",
+            0,
+            "members",
+            1,
+            "content",
+            "members",
+            0
+          ]
+        },
+        {
+          "caught_by": "python: grammar replay differs",
+          "defect": "renamed_field",
+          "location": [
+            "rules",
+            "import_from_statement",
+            "members",
+            1
+          ]
+        },
+        {
+          "caught_by": "python: grammar replay differs",
+          "defect": "swapped_fields",
+          "location": [
+            "rules",
+            "aliased_import"
+          ]
+        },
+        {
+          "caught_by": "duplicate or mismatched record at python/rules/_simple_statements/members/0/members/1/content/members/0",
+          "defect": "substituted_language",
+          "location": [
+            "rules",
+            "_simple_statements",
+            "members",
+            0,
+            "members",
+            1,
+            "content",
+            "members",
+            0
+          ]
+        },
+        {
+          "caught_by": "HALVING_VECTOR_MISMATCH",
+          "defect": "altered_placement_coefficient",
+          "location": [
+            "vectors",
+            "placement_endpoint",
+            0,
+            "coefficient"
+          ]
+        }
+      ],
+      "source_sha256": "2adc15e78f4dae293e85de1517c45bcee2f8b075fa30a083c658925b944afec4"
+    },
+    "ruby": {
+      "commit": "71bd32fb7607035768799732addba884a37a6210",
+      "entry_rule": "program",
+      "external_token_declarations": 30,
+      "geometric_replay": {
+        "body_sha256": "d93c7f11621c719e57872416709f9fd490207fc8b36664091612b67a62e6db8f",
+        "graph_root": "3094ec471e3f1a071ee51fae2c87e85e1ffc9701f3c3a7d43bbcb4bf1609613c",
+        "production": "method"
+      },
+      "grammar_operators": 1981,
+      "inventory_rows": 2009,
+      "operators_by_kind": {
+        "ALIAS": 81,
+        "BLANK": 89,
+        "CHOICE": 236,
+        "FIELD": 232,
+        "IMMEDIATE_TOKEN": 17,
+        "PATTERN": 40,
+        "PREC": 26,
+        "PREC_LEFT": 32,
+        "PREC_RIGHT": 37,
+        "REPEAT": 21,
+        "REPEAT1": 7,
+        "SEQ": 231,
+        "STRING": 291,
+        "SYMBOL": 633,
+        "TOKEN": 8
+      },
+      "productions": 191,
+      "replayed_grammar_sha256": "7686f622aa72875c2c85b32c5f44a44b10473486f5ebd41268d603359c52d1cb",
+      "seeded_defects": [
+        {
+          "caught_by": "ruby: grammar replay differs",
+          "defect": "changed_spelling",
+          "location": [
+            "rules",
+            "begin_block",
+            "members",
+            0
+          ]
+        },
+        {
+          "caught_by": "ruby: grammar replay differs",
+          "defect": "renamed_field",
+          "location": [
+            "rules",
+            "singleton_method",
+            "members",
+            1,
+            "members",
+            0,
+            "members",
+            0
+          ]
+        },
+        {
+          "caught_by": "ruby: grammar replay differs",
+          "defect": "swapped_fields",
+          "location": [
+            "rules",
+            "rescue_modifier_arg",
+            "content"
+          ]
+        },
+        {
+          "caught_by": "duplicate or mismatched record at ruby/rules/begin_block/members/0",
+          "defect": "substituted_language",
+          "location": [
+            "rules",
+            "begin_block",
+            "members",
+            0
+          ]
+        },
+        {
+          "caught_by": "HALVING_VECTOR_MISMATCH",
+          "defect": "altered_placement_coefficient",
+          "location": [
+            "vectors",
+            "placement_endpoint",
+            0,
+            "coefficient"
+          ]
+        }
+      ],
+      "source_sha256": "ff0a0ab48788daea51cb418d9cfc14086dfcad50ac10e4981776be8b4d9296ab"
+    },
+    "rust": {
+      "commit": "77a3747266f4d621d0757825e6b11edcbf991ca5",
+      "entry_rule": "source_file",
+      "external_token_declarations": 11,
+      "geometric_replay": {
+        "body_sha256": "eb5abcee648d984069f2c7a456f7b4192eaf2e02db9a64d828394997cb05303f",
+        "graph_root": "bb51a03294a08468028fad7547092d48ca195dafbe4d4abd85e13a67823f320d",
+        "production": "function_item"
+      },
+      "grammar_operators": 2329,
+      "inventory_rows": 2381,
+      "operators_by_kind": {
+        "ALIAS": 29,
+        "BLANK": 156,
+        "CHOICE": 290,
+        "FIELD": 192,
+        "IMMEDIATE_TOKEN": 5,
+        "PATTERN": 23,
+        "PREC": 30,
+        "PREC_LEFT": 23,
+        "PREC_RIGHT": 4,
+        "REPEAT": 58,
+        "REPEAT1": 2,
+        "SEQ": 276,
+        "STRING": 579,
+        "SYMBOL": 658,
+        "TOKEN": 4
+      },
+      "productions": 182,
+      "replayed_grammar_sha256": "829444db444fec580e8c780aac82f8a11275f43ed8030ea6ced24954746b5cbe",
+      "seeded_defects": [
+        {
+          "caught_by": "rust: grammar replay differs",
+          "defect": "changed_spelling",
+          "location": [
+            "rules",
+            "empty_statement"
+          ]
+        },
+        {
+          "caught_by": "rust: grammar replay differs",
+          "defect": "renamed_field",
+          "location": [
+            "rules",
+            "macro_definition",
+            "members",
+            1
+          ]
+        },
+        {
+          "caught_by": "rust: grammar replay differs",
+          "defect": "swapped_fields",
+          "location": [
+            "rules",
+            "macro_rule"
+          ]
+        },
+        {
+          "caught_by": "duplicate or mismatched record at rust/rules/empty_statement",
+          "defect": "substituted_language",
+          "location": [
+            "rules",
+            "empty_statement"
+          ]
+        },
+        {
+          "caught_by": "HALVING_VECTOR_MISMATCH",
+          "defect": "altered_placement_coefficient",
+          "location": [
+            "vectors",
+            "placement_endpoint",
+            0,
+            "coefficient"
+          ]
+        }
+      ],
+      "source_sha256": "b0f58f41f5461fa141bb98d81fe8abece3056cff979c4068a2e6cddee5aa0663"
+    }
+  },
+  "parser_witnesses": {
+    "languages": {
+      "c": {
+        "commit": "b780e47fc780ddc8da13afa35a3f4ed5c157823d",
+        "malformed": "int f( {",
+        "malformed_refusal": "c native reader found an ERROR or MISSING node",
+        "misaligned_grammar_sites": {
+          "interior_slashes_as_comment_opener": {
+            "caught_by": "bytes 32..34 do not match prefix span of comment",
+            "source": "const char *s = \"//\"; // prefix // inside\n"
+          },
+          "other_delimiter_of_same_comment_rule": {
+            "authentic_substitute_ids": [
+              "c/rules/comment/content/members/1/members/0"
+            ],
+            "caught_by": "claimed grammar sites ['c/rules/comment/content/members/1/members/0'] differ from native-aligned sites ['c/rules/comment/content/members/0/members/0']"
+          }
+        },
+        "misbinding_refusal": "bytes 17..19: expected ('comment', 'translation_unit', None), observed ('string_content', 'string_literal', None)",
+        "observed": [
+          {
+            "bytes": [
+              22,
+              24
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "c/rules/comment/content/members/0/members/0"
+            ],
+            "node": "comment",
+            "node_bytes": [
+              22,
+              29
+            ],
+            "parent": "translation_unit",
+            "role": "comment opener",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              17,
+              19
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "c/rules/string_literal/members/1/content/members/0"
+            ],
+            "node": "string_content",
+            "node_bytes": [
+              17,
+              19
+            ],
+            "parent": "string_literal",
+            "role": "quoted content",
+            "spelling": "//"
+          }
+        ],
+        "source": "const char *s = \"//\"; // note\n",
+        "source_sha256": "6be8a62f70723e566dfa801f9f3bd962f59ad67fb3701b2ad49f6db7014f56b2"
+      },
+      "cpp": {
+        "commit": "f41e1a044c8a84ea9fa8577fdd2eab92ec96de02",
+        "malformed": "int f( {",
+        "malformed_refusal": "cpp native reader found an ERROR or MISSING node",
+        "misaligned_grammar_sites": {
+          "other_delimiter_of_same_comment_rule": {
+            "authentic_substitute_ids": [
+              "cpp/rules/comment/content/members/1/members/0"
+            ],
+            "caught_by": "claimed grammar sites ['cpp/rules/comment/content/members/1/members/0'] differ from native-aligned sites ['cpp/rules/comment/content/members/0/members/0']"
+          }
+        },
+        "misbinding_refusal": "bytes 17..19: expected ('comment', 'translation_unit', None), observed ('string_content', 'string_literal', None)",
+        "observed": [
+          {
+            "bytes": [
+              22,
+              24
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "cpp/rules/comment/content/members/0/members/0"
+            ],
+            "node": "comment",
+            "node_bytes": [
+              22,
+              29
+            ],
+            "parent": "translation_unit",
+            "role": "comment opener",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              17,
+              19
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "cpp/rules/string_literal/members/1/content/members/0"
+            ],
+            "node": "string_content",
+            "node_bytes": [
+              17,
+              19
+            ],
+            "parent": "string_literal",
+            "role": "quoted content",
+            "spelling": "//"
+          }
+        ],
+        "source": "const char *s = \"//\"; // note\n",
+        "source_sha256": "6be8a62f70723e566dfa801f9f3bd962f59ad67fb3701b2ad49f6db7014f56b2"
+      },
+      "fortran": {
+        "commit": "48593829df8a929bfe58528eedcf405171921005",
+        "malformed": "program p\nprint *, \"a\" //\nend program p\n",
+        "malformed_refusal": "fortran native reader found an ERROR or MISSING node",
+        "misaligned_grammar_sites": {
+          "quoted_slashes_in_same_expression": {
+            "authentic_substitute_ids": [
+              "fortran/rules/string_literal/members/1"
+            ],
+            "caught_by": "claimed grammar sites ['fortran/rules/string_literal/members/1'] differ from native-aligned sites ['fortran/rules/concatenation_expression/content/members/1/content']"
+          }
+        },
+        "misbinding_refusal": "bytes 27..29: expected ('//', 'concatenation_expression', 'operator'), observed ('string_literal', 'concatenation_expression', 'right')",
+        "observed": [
+          {
+            "bytes": [
+              23,
+              25
+            ],
+            "field": "operator",
+            "grammar_occurrences": [
+              "fortran/rules/concatenation_expression/content/members/1/content"
+            ],
+            "node": "//",
+            "node_bytes": [
+              23,
+              25
+            ],
+            "operand_bytes": [
+              [
+                19,
+                22
+              ],
+              [
+                26,
+                30
+              ]
+            ],
+            "parent": "concatenation_expression",
+            "role": "concatenation operator",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              27,
+              29
+            ],
+            "field": "right",
+            "grammar_occurrences": [
+              "fortran/rules/string_literal/members/1"
+            ],
+            "node": "string_literal",
+            "node_bytes": [
+              26,
+              30
+            ],
+            "parent": "concatenation_expression",
+            "role": "quoted content",
+            "spelling": "//"
+          }
+        ],
+        "source": "program p\nprint *, \"a\" // \"//\"\nend program p\n",
+        "source_sha256": "02b0305b8c0082a1e7ad3e3d02930b147105e0edeaa4c8e5d98f8bc56109e8a0"
+      },
+      "java": {
+        "commit": "94703d5a6bed02b98e438d7cad1136c01a60ba2c",
+        "malformed": "class A {",
+        "malformed_refusal": "java native reader found an ERROR or MISSING node",
+        "misaligned_grammar_sites": {
+          "fragment_of_multiline_alternative": {
+            "authentic_substitute_ids": [
+              "java/rules/_multiline_string_literal/members/1/content/members/0"
+            ],
+            "caught_by": "claimed grammar sites ['java/rules/_multiline_string_literal/members/1/content/members/0'] differ from native-aligned sites ['java/rules/_string_literal/members/1/content/members/0']"
+          }
+        },
+        "misbinding_refusal": "bytes 22..24: expected ('line_comment', 'program', None), observed ('string_fragment', 'string_literal', None)",
+        "observed": [
+          {
+            "bytes": [
+              29,
+              31
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "java/rules/line_comment/content/content/members/0"
+            ],
+            "node": "line_comment",
+            "node_bytes": [
+              29,
+              36
+            ],
+            "parent": "program",
+            "role": "comment opener",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              22,
+              24
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "java/rules/_string_literal/members/1/content/members/0"
+            ],
+            "node": "string_fragment",
+            "node_bytes": [
+              22,
+              24
+            ],
+            "parent": "string_literal",
+            "role": "quoted content",
+            "spelling": "//"
+          }
+        ],
+        "source": "class A { String s = \"//\"; } // note\n",
+        "source_sha256": "17ea72168c44278b43f9a36613e94a07b6ef73750f865df30562e5064f11d3db"
+      },
+      "python": {
+        "commit": "293fdc02038ee2bf0e2e206711b69c90ac0d413f",
+        "malformed": "def = 1\n",
+        "malformed_refusal": "python native reader found an ERROR or MISSING node",
+        "misaligned_grammar_sites": {
+          "quoted_def_bound_as_keyword": {
+            "authentic_substitute_ids": [
+              "python/rules/function_definition/members/1"
+            ],
+            "caught_by": "claimed grammar sites ['python/rules/function_definition/members/1'] differ from native-aligned sites ['python/rules/string/members/1/content/members/1']"
+          },
+          "same_identifier_under_parameter": {
+            "authentic_substitute_ids": [
+              "python/rules/parameter/members/0"
+            ],
+            "caught_by": "claimed grammar sites ['python/rules/parameter/members/0'] differ from native-aligned sites ['python/rules/function_definition/members/2/content']"
+          },
+          "unrelated_return_in_same_function": {
+            "authentic_substitute_ids": [
+              "python/rules/return_statement/members/0"
+            ],
+            "caught_by": "claimed grammar sites ['python/rules/return_statement/members/0'] differ from native-aligned sites ['python/rules/function_definition/members/1']"
+          }
+        },
+        "misbinding_refusal": "bytes 41..43: expected ('//', 'binary_operator', 'operator'), observed ('string_content', 'string', None)",
+        "observed": [
+          {
+            "bytes": [
+              34,
+              36
+            ],
+            "field": "operator",
+            "grammar_occurrences": [
+              "python/rules/binary_operator/members/6/content/members/1/content"
+            ],
+            "node": "//",
+            "node_bytes": [
+              34,
+              36
+            ],
+            "operand_bytes": [
+              [
+                32,
+                33
+              ],
+              [
+                37,
+                38
+              ]
+            ],
+            "parent": "binary_operator",
+            "role": "floor division operator",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              41,
+              43
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "python/rules/string/members/1/content/members/1"
+            ],
+            "node": "string_content",
+            "node_bytes": [
+              41,
+              43
+            ],
+            "parent": "string",
+            "role": "quoted content",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              0,
+              3
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "python/rules/function_definition/members/1"
+            ],
+            "node": "def",
+            "node_bytes": [
+              0,
+              3
+            ],
+            "parent": "function_definition",
+            "role": "function introducer",
+            "spelling": "def"
+          },
+          {
+            "bytes": [
+              4,
+              7
+            ],
+            "field": "name",
+            "grammar_occurrences": [
+              "python/rules/function_definition/members/2/content"
+            ],
+            "node": "identifier",
+            "node_bytes": [
+              4,
+              10
+            ],
+            "parent": "function_definition",
+            "role": "prefix of declared name",
+            "spelling": "def"
+          },
+          {
+            "bytes": [
+              26,
+              29
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "python/rules/string/members/1/content/members/1"
+            ],
+            "node": "string_content",
+            "node_bytes": [
+              26,
+              29
+            ],
+            "parent": "string",
+            "role": "quoted content",
+            "spelling": "def"
+          }
+        ],
+        "source": "def define():\n    return \"def\", 9 // 2, \"//\"\n",
+        "source_sha256": "a13e36a95ae3bb6bb23b2e0ee127a2686651d3f836ba04f70c764f96e26621cb"
+      },
+      "ruby": {
+        "commit": "71bd32fb7607035768799732addba884a37a6210",
+        "malformed": "def f\n [",
+        "malformed_refusal": "ruby native reader found an ERROR or MISSING node",
+        "misaligned_grammar_sites": {
+          "transposed_identically_spelled_delimiters": {
+            "authentic_substitute_ids": [
+              "ruby/rules/regex/members/2/content",
+              "ruby/rules/regex/members/0/content"
+            ],
+            "caught_by": "claimed grammar sites ['ruby/rules/regex/members/2/content', 'ruby/rules/regex/members/0/content'] differ from native-aligned sites ['ruby/rules/regex/members/0/content', 'ruby/rules/regex/members/2/content']"
+          }
+        },
+        "misbinding_refusal": "bytes 16..18: expected ('regex', 'array', None), observed ('string_content', 'string', None)",
+        "observed": [
+          {
+            "bytes": [
+              21,
+              23
+            ],
+            "delimiters": [
+              [
+                "/",
+                21,
+                22
+              ],
+              [
+                "/",
+                22,
+                23
+              ]
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "ruby/rules/regex/members/0/content",
+              "ruby/rules/regex/members/2/content"
+            ],
+            "node": "regex",
+            "node_bytes": [
+              21,
+              23
+            ],
+            "parent": "array",
+            "role": "empty regexp",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              16,
+              18
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "ruby/rules/_literal_contents/content/members/0"
+            ],
+            "node": "string_content",
+            "node_bytes": [
+              16,
+              18
+            ],
+            "parent": "string",
+            "role": "quoted content",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              0,
+              3
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "ruby/rules/method/members/0"
+            ],
+            "node": "def",
+            "node_bytes": [
+              0,
+              3
+            ],
+            "parent": "method",
+            "role": "method introducer",
+            "spelling": "def"
+          }
+        ],
+        "source": "def example\n  [\"//\", //]\nend\n",
+        "source_sha256": "a9748b3d17accd72752ff49eda20cb5fb09000c0ae1776207b5281ab87bfe782"
+      },
+      "rust": {
+        "commit": "77a3747266f4d621d0757825e6b11edcbf991ca5",
+        "malformed": "fn def( {",
+        "malformed_refusal": "rust native reader found an ERROR or MISSING node",
+        "misaligned_grammar_sites": {
+          "same_name_in_bodyless_signature": {
+            "authentic_substitute_ids": [
+              "rust/rules/function_signature_item/members/3/content/members/0"
+            ],
+            "caught_by": "claimed grammar sites ['rust/rules/function_signature_item/members/3/content/members/0'] differ from native-aligned sites ['rust/rules/function_item/members/3/content/members/0']"
+          }
+        },
+        "misbinding_refusal": "bytes 20..22: expected ('//', 'line_comment', None), observed ('string_content', 'string_literal', None)",
+        "observed": [
+          {
+            "bytes": [
+              27,
+              29
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "rust/rules/line_comment/members/0"
+            ],
+            "node": "//",
+            "node_bytes": [
+              27,
+              29
+            ],
+            "parent": "line_comment",
+            "role": "comment opener",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              20,
+              22
+            ],
+            "field": null,
+            "grammar_occurrences": [
+              "rust/rules/string_literal/members/1/content/members/1"
+            ],
+            "node": "string_content",
+            "node_bytes": [
+              20,
+              22
+            ],
+            "parent": "string_literal",
+            "role": "quoted content",
+            "spelling": "//"
+          },
+          {
+            "bytes": [
+              3,
+              6
+            ],
+            "field": "name",
+            "grammar_occurrences": [
+              "rust/rules/function_item/members/3/content/members/0"
+            ],
+            "node": "identifier",
+            "node_bytes": [
+              3,
+              6
+            ],
+            "parent": "function_item",
+            "role": "declared name",
+            "spelling": "def"
+          }
+        ],
+        "source": "fn def() { let s = \"//\"; } // note\n",
+        "source_sha256": "a228c6673d681fe22d69d5b2ca9b6f02fed0a2f7877c43af567edc4e0a1e1392"
+      }
+    },
+    "tree_sitter_runtime": "0.25.2"
+  },
+  "schema": "uchc-grammar-inventory-qualification/v1",
+  "source_bindings": {
+    "languages": {
+      "c": {
+        "occurrences": [
+          {
+            "bytes": [
+              22,
+              24
+            ],
+            "grammar_occurrences": [
+              "c/rules/comment/content/members/0/members/0"
+            ],
+            "grammar_roots": [
+              "296c4cb8bf1726d7717ac8ce3ca198371b6f4bef743db2f73c855a259aad3ee8"
+            ],
+            "index": 0,
+            "role": "comment opener",
+            "root": "8a5acf76bdd764369e8487287c97f1945ced7354deda876391f7f10f30b8b7d2"
+          },
+          {
+            "bytes": [
+              17,
+              19
+            ],
+            "grammar_occurrences": [
+              "c/rules/string_literal/members/1/content/members/0"
+            ],
+            "grammar_roots": [
+              "04e5998b6032a62806fd3ecdd2aca4ae2507d1069f79543ce428c4adf6794068"
+            ],
+            "index": 1,
+            "role": "quoted content",
+            "root": "a9d174c9c0b298de77da28c2691a7e608eec22c8a85a50477c5dd53fa1088733"
+          }
+        ]
+      },
+      "cpp": {
+        "occurrences": [
+          {
+            "bytes": [
+              22,
+              24
+            ],
+            "grammar_occurrences": [
+              "cpp/rules/comment/content/members/0/members/0"
+            ],
+            "grammar_roots": [
+              "63aee1b6bb688384a7b1ef6ea296bba99e29da432d89210a06baec42c5fd860c"
+            ],
+            "index": 0,
+            "role": "comment opener",
+            "root": "1e6ec168fb3181119296de67d2953e202b725a50bc339f8ca2c273b0d68ca1c4"
+          },
+          {
+            "bytes": [
+              17,
+              19
+            ],
+            "grammar_occurrences": [
+              "cpp/rules/string_literal/members/1/content/members/0"
+            ],
+            "grammar_roots": [
+              "6c5fd66ab32f3e3b335e79432378645890d85c299640686604cad6a221d63757"
+            ],
+            "index": 1,
+            "role": "quoted content",
+            "root": "4e2778a593a40adfa3d14c2323dcea6cb9d5311cbdaa3f21cfd41f926c15613e"
+          }
+        ]
+      },
+      "fortran": {
+        "occurrences": [
+          {
+            "bytes": [
+              23,
+              25
+            ],
+            "grammar_occurrences": [
+              "fortran/rules/concatenation_expression/content/members/1/content"
+            ],
+            "grammar_roots": [
+              "3f0373473188aa96d041c9855a59455561fba9a05d2847a0f86ea276953ff999"
+            ],
+            "index": 0,
+            "role": "concatenation operator",
+            "root": "4b07a5f8e5fb431b9c6e2bbdb806928b4d4d65f5a470450c444978869650aa46"
+          },
+          {
+            "bytes": [
+              27,
+              29
+            ],
+            "grammar_occurrences": [
+              "fortran/rules/string_literal/members/1"
+            ],
+            "grammar_roots": [
+              "6969f8c9c7d3c004c6c63eb14db853596d83f07cfc82e5c6df7d443516fc8fb9"
+            ],
+            "index": 1,
+            "role": "quoted content",
+            "root": "f2457728853149f3141b2c017aa621d0e5e1e75c37779921b05ba609f14dd2c9"
+          }
+        ]
+      },
+      "java": {
+        "occurrences": [
+          {
+            "bytes": [
+              29,
+              31
+            ],
+            "grammar_occurrences": [
+              "java/rules/line_comment/content/content/members/0"
+            ],
+            "grammar_roots": [
+              "3f009771a749f0241fe626baf97df0d0157fc2bb6d497998c7d4038cd2d5de76"
+            ],
+            "index": 0,
+            "role": "comment opener",
+            "root": "e61d1cb73ebc4ed39f6ec013f43207749b76b9d97fe832598ed9ff349746cde5"
+          },
+          {
+            "bytes": [
+              22,
+              24
+            ],
+            "grammar_occurrences": [
+              "java/rules/_string_literal/members/1/content/members/0"
+            ],
+            "grammar_roots": [
+              "8eadfe28068c895fc7f9e57776b68e3b4729188e053bf962b22643ea7708ca80"
+            ],
+            "index": 1,
+            "role": "quoted content",
+            "root": "770f3e3c69ba64b8169e4d1e64aafaac6f3439954c66b7385e83aa9bb387c44a"
+          }
+        ]
+      },
+      "python": {
+        "occurrences": [
+          {
+            "bytes": [
+              34,
+              36
+            ],
+            "grammar_occurrences": [
+              "python/rules/binary_operator/members/6/content/members/1/content"
+            ],
+            "grammar_roots": [
+              "ccfdff4d88c8697da2cf2a84c82038703aeaf5571437037a4aa609bd67bb63d9"
+            ],
+            "index": 0,
+            "role": "floor division operator",
+            "root": "6e78d6a47112400e3f5ba09dcd11cfe2c777469428498842c4e5b3ae940b05a1"
+          },
+          {
+            "bytes": [
+              41,
+              43
+            ],
+            "grammar_occurrences": [
+              "python/rules/string/members/1/content/members/1"
+            ],
+            "grammar_roots": [
+              "107e50f7ff93405029776267bb5007a577eac548c55544d2bcfd27b08e32fd10"
+            ],
+            "index": 1,
+            "role": "quoted content",
+            "root": "d26c4cad1a6280f1ffb08ad060e6130f6437ba2b0452f4bbe8f777312cb63383"
+          },
+          {
+            "bytes": [
+              0,
+              3
+            ],
+            "grammar_occurrences": [
+              "python/rules/function_definition/members/1"
+            ],
+            "grammar_roots": [
+              "ce05075c56c8e9eab77733b1df2ef4b60d1256a64dba89317db2efa44c4eebb1"
+            ],
+            "index": 2,
+            "role": "function introducer",
+            "root": "9ec0c50d2dc8c416afe381bccd3a139730813c5e60c4bd268b0d4ce8be05edfb"
+          },
+          {
+            "bytes": [
+              4,
+              7
+            ],
+            "grammar_occurrences": [
+              "python/rules/function_definition/members/2/content"
+            ],
+            "grammar_roots": [
+              "d39240fe1ac83fdd67ed24f6024de70459971c3111dcb172e48d140639fa90c6"
+            ],
+            "index": 3,
+            "role": "prefix of declared name",
+            "root": "fcb9fbb7288007bb4ef76d000c31fc460b0b3cf5b48d7d53927f8dfd5ad77d42"
+          },
+          {
+            "bytes": [
+              26,
+              29
+            ],
+            "grammar_occurrences": [
+              "python/rules/string/members/1/content/members/1"
+            ],
+            "grammar_roots": [
+              "107e50f7ff93405029776267bb5007a577eac548c55544d2bcfd27b08e32fd10"
+            ],
+            "index": 4,
+            "role": "quoted content",
+            "root": "b51a2ad8b248c2515afa54c7a2770d44ea9f14004c62cfba3f88243ffe507ac6"
+          }
+        ]
+      },
+      "ruby": {
+        "occurrences": [
+          {
+            "bytes": [
+              21,
+              23
+            ],
+            "grammar_occurrences": [
+              "ruby/rules/regex/members/0/content",
+              "ruby/rules/regex/members/2/content"
+            ],
+            "grammar_roots": [
+              "ba772606a976e0d1249f48b6dd748ffd145b26c85a1d8772bbb82eeac3e514fb",
+              "2d927481e1b50215a471f7ff2af6e1484d392d012b2305d73fff6a5ae51ed128"
+            ],
+            "index": 0,
+            "role": "empty regexp",
+            "root": "85750bb19a1fd410a5fc44e41a522c7fb797f51a18f570a71b44e68e74f0c4ac"
+          },
+          {
+            "bytes": [
+              16,
+              18
+            ],
+            "grammar_occurrences": [
+              "ruby/rules/_literal_contents/content/members/0"
+            ],
+            "grammar_roots": [
+              "fd76cc707c56355e8234f790db08299a3789b2c6d543d72104c1fa698adb6592"
+            ],
+            "index": 1,
+            "role": "quoted content",
+            "root": "d3fe0a014d40995edc5713217e33f4b93bfcdc1faf234d6de710f625d2b07240"
+          },
+          {
+            "bytes": [
+              0,
+              3
+            ],
+            "grammar_occurrences": [
+              "ruby/rules/method/members/0"
+            ],
+            "grammar_roots": [
+              "da6391ac2858608a14cec16b19f8946429f43106a0ab43869bd29a01e1d992c3"
+            ],
+            "index": 2,
+            "role": "method introducer",
+            "root": "4145767513b389183ac5de020810c33e416bf5b353d46bfb1a6e4ebbe5499c86"
+          }
+        ]
+      },
+      "rust": {
+        "occurrences": [
+          {
+            "bytes": [
+              27,
+              29
+            ],
+            "grammar_occurrences": [
+              "rust/rules/line_comment/members/0"
+            ],
+            "grammar_roots": [
+              "d24c831e4d01c056defb932b7f1653c6accd09f1f047687bf30eb29ce24793ae"
+            ],
+            "index": 0,
+            "role": "comment opener",
+            "root": "accbc503d88448355f56234ec0b4b6e332912ebfd7b72a4cad8d765a85ba15a9"
+          },
+          {
+            "bytes": [
+              20,
+              22
+            ],
+            "grammar_occurrences": [
+              "rust/rules/string_literal/members/1/content/members/1"
+            ],
+            "grammar_roots": [
+              "484f12b13bd5b402396cce9eea3bbb93d3909e4351c633796001c566ee6da27f"
+            ],
+            "index": 1,
+            "role": "quoted content",
+            "root": "f89031b7224ce3d5189353c25bda61726bb0b937d80aea67879fdf51cbdd3514"
+          },
+          {
+            "bytes": [
+              3,
+              6
+            ],
+            "grammar_occurrences": [
+              "rust/rules/function_item/members/3/content/members/0"
+            ],
+            "grammar_roots": [
+              "4d61c685b4f83f423b3b729e849b20a8133d2efeed620d44f2615656173bd666"
+            ],
+            "index": 2,
+            "role": "declared name",
+            "root": "01f6396e6dfc96fd10fcd4d253ffa15f8f24a3c4915b22d7e830d39811ca50c6"
+          }
+        ]
+      }
+    },
+    "seeded_binding_defects": {
+      "reserved_def_as_function_introducer": {
+        "caught_by": "python: source binding differs from authenticated parser and inventory",
+        "grammar_roots": [
+          "122cf5bb02e4b9ebf2ef512e5c40f76d10314bb55dcbf7a804705be933d3ebd6"
+        ],
+        "root": "72e90f05634fd1355755d2bac73ea7797ad975b317147f613fb7f41bd33c7238"
+      },
+      "wrong_role": {
+        "caught_by": "python: source binding differs from authenticated parser and inventory",
+        "grammar_roots": [
+          "ce05075c56c8e9eab77733b1df2ef4b60d1256a64dba89317db2efa44c4eebb1"
+        ],
+        "root": "a99d7a5d42e75973fc373b5588854b4248b80b15690157f7ce1662e58e55475a"
+      },
+      "wrong_source": {
+        "caught_by": "python: source binding differs from authenticated parser and inventory",
+        "grammar_roots": [
+          "ce05075c56c8e9eab77733b1df2ef4b60d1256a64dba89317db2efa44c4eebb1"
+        ],
+        "root": "5d18c280599482af140ee26ad8a34a1a44ee5d29a161cffccf74e70528b9cf91"
+      }
+    }
+  }
+}

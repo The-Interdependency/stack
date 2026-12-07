@@ -1,0 +1,2 @@
+# CPython 3.12, Linux x86-64. Used only for native parser witnesses and inspect.
+tree-sitter==0.25.2 --hash=sha256:b43a9e4c89d4d0839de27cd4d6902d33396de700e9ff4c5ab7631f277a85ead9
