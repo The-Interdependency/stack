@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `c0bf6561f485f2873054acdf2fb1cccf12d186fc6c4f2d6bf742e638b7a04d76`
+Work-graph SHA-256: `4a62eea0d3a9ea93d0360ae6ff4682d7f5b313616f7b47e09df8f4c0d8492fb0`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -86,6 +86,9 @@ release identity.
 | `research/java-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
 | `research/java-gonol/` | `The-Interdependency/uchc` | `18d055c690fa4552420ab3732b140486441f907c` | Ordinal-halving constructor and replay for Java token and program frames | no |
 | `research/java-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux Java corpus for physical replay and a fixed JVM behavior witness | no |
+| `research/typescript-gonol/` | `The-Interdependency/stack` | `658a7a956a197f9b162a85081e830f4600253fa0` | Shared byte-stream operation model and file translation baseline | no |
+| `research/typescript-gonol/` | `The-Interdependency/stack` | `932e05e548c20ebd85bd0d7d1f8e1212c801c4cd` | Qualified TypeScript language-specific void, glyphs and grammar occurrences | no |
+| `research/typescript-gonol/` | `microsoft/TypeScript` | `c63de15a992d37f0d6cec03ac7631872838602cb` | TypeScript 5.9.3 strict compiler witness | no |
 | `research/c-gonol/` | `The-Interdependency/stack` | `d38b16cd8f63db8792c6daf78c0358f1bae9b9db` | Stack development baseline for C source construction and qualification | no |
 | `research/c-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
 | `research/c-gonol/` | `The-Interdependency/uchc` | `1033b382df599539befe8838f391a66645b93630` | Ordinal-halving constructor and replay for C token and function frames | no |

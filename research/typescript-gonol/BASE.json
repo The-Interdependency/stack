@@ -1,0 +1,23 @@
+{
+  "schema": "the-interdependency.stack-research-base",
+  "version": "1.0.0",
+  "project": "typescript-gonol",
+  "source_repository": "The-Interdependency/stack",
+  "source_commit": "658a7a956a197f9b162a85081e830f4600253fa0",
+  "authority": "Stack TypeScript byte-stream source admission and emission",
+  "canon_path": null,
+  "standing": "stack-local-research",
+  "inputs": [
+    {
+      "repository": "The-Interdependency/stack",
+      "commit": "932e05e548c20ebd85bd0d7d1f8e1212c801c4cd",
+      "relation": "Qualified TypeScript language-specific void, glyphs and grammar occurrences"
+    },
+    {
+      "repository": "microsoft/TypeScript",
+      "commit": "c63de15a992d37f0d6cec03ac7631872838602cb",
+      "relation": "TypeScript 5.9.3 strict compiler witness"
+    }
+  ],
+  "authority_transfer": false
+}

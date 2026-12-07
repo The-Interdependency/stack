@@ -41,6 +41,7 @@ not establish a useful construction, valid measurement or secure cipher.
   `docs/hyperspace-views-full-v1.md` bind a complete 164,864-word four-view census;
   address metadata and independent information contribution do not establish inference quality.
 - `research/cpp-gonol/` owns the C++23 source forge and qualification corpus. UCHC supplies ordinal halving and the packaged constructor. UCNS supplies native glyphs and disc geometry. Compile only the fixed independent behavior fixtures in this workflow.
+- `research/typescript-gonol/` owns TypeScript source admission, emission and its Node.js compiler/runtime witnesses. The UCHC grammar inventory owns the Stack language-specific glyph and grammar constructions.
 - `research/java-gonol/` owns the Java SE 21 source forge and its Termux qualification. UCNS supplies scalar identities and disc geometry. UCHC supplies ordinal halving. The Java compiler and JVM witness the admitted behavior.
 - `research/c-gonol/` owns the C17 source forge and fixed compiler qualification. UCNS owns the native glyph geometry and UCHC supplies ordinal halving.
 - `integration/uchc/termux_corpus/` owns the current aggregate installed-package
