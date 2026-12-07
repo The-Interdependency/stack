@@ -86,7 +86,7 @@ def main(argv=None):
     ordered.add_argument("input", type=Path)
     ordered.add_argument("output", type=Path)
     close_native = commands.add_parser("close-native", help="close a typed source module to a UCHC graph")
-    close_native.add_argument("profile", choices=("record", "ordered", "scorer", "stream"))
+    close_native.add_argument("profile", choices=("record", "ordered", "scorer", "stream", "effect-order"))
     close_native.add_argument("language", choices=native_program.LANGUAGES)
     close_native.add_argument("input", type=Path)
     close_native.add_argument("output", type=Path)
