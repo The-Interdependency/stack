@@ -1,8 +1,8 @@
-# ratios: loc_comments=73:171 imports_exports=2:2 calls_definitions=134:21
+# ratios: loc_comments=83:215 imports_exports=2:2 calls_definitions=164:24
 """Read and emit C++23 value functions in the shared ordered program construction.
 
-The module surface uses the two standard headers, uint64_t, bool and vectors
-of either scalar. Functions take values; a range loop copies its element.
+The module surface uses uint64_t, bool and vectors of either scalar.
+Functions take values; a range loop copies its element.
 List literals are confined to typed local initializers.
 """
 import re
@@ -11,6 +11,7 @@ from rust_gonol.ordered_ir import Function, Program, name_ok, validate
 
 
 _HEADERS = "#include <cstdint>\n#include <vector>\n"
+_ORDER_HEADERS = "#include <functional>\n#include <tuple>\n"
 _NAMESPACE = "ordered_functions"
 _TYPES = {"int": "std::uint64_t", "bool": "bool", "list[int]": "std::vector<std::uint64_t>",
           "list[bool]": "std::vector<bool>"}
@@ -28,6 +29,24 @@ _CPP_RESERVED = frozenset("""
 _TOKEN = re.compile(r"[ \t\n]+|//[^\n]*|/\*.*?\*/|[a-zA-Z_][a-zA-Z_0-9]*|"
                     r"[0-9]+(?:ULL)?|::|&&|\|\||==|!=|<=|>=|[{}()<>,;:=.!]", re.DOTALL)
 _LEVEL = {"||": 1, "&&": 2, "==": 3, "!=": 3, "<": 4, ">": 4, "<=": 4, ">=": 4}
+_COMPARATORS = {"==": "equal_to", "!=": "not_equal_to", "<": "less",
+                ">": "greater", "<=": "less_equal", ">=": "greater_equal"}
+_COMPARISON_BY_NAME = {name: op for op, name in _COMPARATORS.items()}
+
+
+def _contains_call(expr):
+    if expr[0] == "call":
+        return True
+    if expr[0] == "list":
+        return any(map(_contains_call, expr[1]))
+    return any(_contains_call(item) for item in expr[1:] if isinstance(item, tuple))
+
+
+def _order_matters(operands):
+    # Parameters are immutable values and locals are private to each call.
+    # Distinct calls, including calls below Boolean operators, can be observed
+    # in either order in a plain C++ argument list or comparison.
+    return sum(map(_contains_call, operands)) >= 2
 
 
 def _require(test, message):
@@ -53,6 +72,9 @@ def _tokens(source):
     source = source.replace("\r\n", "\n").replace("\r", "\n")
     _require(source.startswith(_HEADERS), "expected the cstdint and vector headers")
     pos = len(_HEADERS)
+    if source.startswith(_ORDER_HEADERS, pos):
+        yield _ORDER_HEADERS
+        pos += len(_ORDER_HEADERS)
     while pos < len(source):
         match = _TOKEN.match(source, pos)
         _require(match is not None, f"unsupported token at offset {pos}")
@@ -66,6 +88,7 @@ class _Reader:
     def __init__(self, source):
         self.tokens = iter(_tokens(source))
         self.token = next(self.tokens, None)
+        self.has_order_headers = self.accept(_ORDER_HEADERS)
 
     def take(self):
         token = self.token
@@ -104,6 +127,27 @@ class _Reader:
         self.expect(end)
         return tuple(result)
 
+    def sequenced(self):
+        _require(self.has_order_headers, "sequenced operands require functional and tuple headers")
+        self.expect("::", "apply", "(")
+        if self.accept(_NAMESPACE):
+            self.expect("::")
+            name = _name(self.take())
+            comparison = False
+        else:
+            self.expect("std", "::")
+            name = self.take()
+            _require(name in _COMPARISON_BY_NAME, "unsupported comparison function")
+            self.expect("<", ">", "{", "}")
+            comparison = True
+        self.expect(",", "std", "::", "tuple", "{")
+        operands = self.series("}", self.expression)
+        self.expect(")")
+        if comparison:
+            _require(len(operands) == 2, "comparison requires two operands")
+            return "cmp", _COMPARISON_BY_NAME[name], *operands
+        return "call", name, operands
+
     def atom(self):
         if self.accept("!"):
             return "not", self.atom()
@@ -120,11 +164,15 @@ class _Reader:
             number = int(digits)
             _require(token.endswith("ULL") or number <= 32767, "use ULL for large literals")
             value = ("literal", number)
+        elif self.accept("std"):
+            value = self.sequenced()
         elif self.accept(_NAMESPACE):
             self.expect("::")
             name = _name(self.take())
             self.expect("(")
-            value = ("call", name, self.series(")", self.expression))
+            operands = self.series(")", self.expression)
+            _require(not _order_matters(operands), "argument call order unspecified; use a braced tuple")
+            value = ("call", name, operands)
         else:
             value = ("var", _name(self.take()))
         if self.accept("."):
@@ -140,6 +188,8 @@ class _Reader:
             if op in ("&&", "||"):
                 left = ("bool", "and" if op == "&&" else "or", left, right)
             else:
+                _require(not _order_matters((left, right)),
+                         "comparison operand call order unspecified; use a braced tuple")
                 left = ("cmp", op, left, right)
         return left
 
@@ -227,14 +277,22 @@ def _expression(expr):
         _require(type(value) in (int, bool), "string literal")
         return str(value).lower() if type(value) is bool else f"{value}ULL"
     if tag == "call":
-        return f"{_NAMESPACE}::{_name(expr[1])}({', '.join(map(_expression, expr[2]))})"
+        callee = f"{_NAMESPACE}::{_name(expr[1])}"
+        operands = expr[2]
+        arguments = ", ".join(map(_expression, operands))
+        if _order_matters(operands):
+            return f"std::apply({callee}, std::tuple{{{arguments}}})"
+        return f"{callee}({arguments})"
     if tag == "len":
         return f"({_expression(expr[1])}).size()"
     if tag == "not":
         return f"(!{_expression(expr[1])})"
     _require(tag in ("cmp", "bool"), "vector literals require a typed local initializer")
     op = {"and": "&&", "or": "||"}.get(expr[1], expr[1])
-    return f"({_expression(expr[2])} {op} {_expression(expr[3])})"
+    left, right = _expression(expr[2]), _expression(expr[3])
+    if tag == "cmp" and _order_matters(expr[2:]):
+        return f"std::apply(std::{_COMPARATORS[op]}<>{{}}, std::tuple{{{left}, {right}}})"
+    return f"({left} {op} {right})"
 
 
 def _body(statements, indent):
@@ -275,5 +333,6 @@ def emit_cpp(program: Program) -> str:
         functions.append("\n".join((header, *_body(fn.body, 1), "}")))
     definition = "\n\n".join(functions)
     alias = f"using {_NAMESPACE}::solve;\n" if program.entry.name == "solve" else ""
-    return f"{_HEADERS}\nnamespace {_NAMESPACE} {{\n{definition}\n}}\n{alias}"
-# ratios: loc_comments=73:171 imports_exports=2:2 calls_definitions=134:21
+    headers = _HEADERS + (_ORDER_HEADERS if "std::apply(" in definition else "")
+    return f"{headers}\nnamespace {_NAMESPACE} {{\n{definition}\n}}\n{alias}"
+# ratios: loc_comments=83:215 imports_exports=2:2 calls_definitions=164:24
