@@ -1,0 +1,1 @@
+{"file": "rec_pos_t5_s3_kissat404.bin", "lanes_eq_planted_wire": true, "wire_bytes_bitexact": true, "rec_eq_planted_msg": true, "tier": "planted: forward re-encode bit-for-bit + equals planted message (not a real recovery)"}

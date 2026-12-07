@@ -1226,3 +1226,40 @@ not cumulative across restores; stamp from a parent wrapper and size jobs to fit
 typical uptime; (2) negatives: near-miss bit-flip first, several planted seeds
 before calling a size infeasible, one seed is thin evidence; (3) stop own jobs by
 recorded PID; read the challenge fingerprint without listing its parent folder.
+
+## Round 27 result (reconstructed from leftover files, Dec 7 2026)
+r27 pos t=5 seed 3 XCCC cadical195 ended without a model: wrap.py row rc -9, start Nov 30
+10:32 PST, end Dec 4 22:11 PST, wall 387541 s, monotonic 54006 s, child CPU 53837 s
+(past the nominal 43200 s RLIMIT_CPU; kill cause unknown, possibly a box restore or the
+CPU limit after restores). No recovery, no uniqueness result. Runtime is a bound across
+pauses/restores. Conclusion: cadical195 does not finish this planted instance in ~15 h CPU.
+
+## Round 32 — Dec 7, 2026 7:37 AM (America/Los_Angeles), pre-reset window (RECONSTRUCTED)
+The pre-reset routine run that launched this round is recorded as failed (7:34 AM PST) and
+left no log entry; this entry is rebuilt from work/r32 files, which are left unedited.
+Launched kport4.py (kport3 + early 'first_model' row + fresh-solver uniqueness for kissat)
+under a wrapper with timeout -s KILL: pos t=5 XCCC kissat404 seeds 3, 2, 4 (3 parallel,
+cap 2820 s) and near1 t=5 seed 2 (cap 2640 s), 4 jobs on the shared box.
+- pos seed 3: first model at 683 s CPU equals the planted message; fresh-solver
+  uniqueness check returned unique (total 1774 s CPU). fwd.py: forward re-encode of the
+  recovered bytes reproduces the planted wire bit-for-bit and equals the planted message.
+  Tier: planted, forward re-encode bit-for-bit (not a real recovery).
+- pos seeds 2 and 4, near1 seed 2: SIGKILLed at cap with no output (monotonic 2820/2640 s;
+  wall 4820/4640 s, so a ~2000 s box pause occurred). Their child CPU logged 0.0 because
+  timeout without --foreground signals its own process group and is killed before reaping;
+  real CPU unknown.
+- real_t5_labels.jsonl relabels the three real t=5 XCCC rows (1623779c..., 82f63a40...,
+  a1f4c212...) from none_UNCONFIRMED to none_CONDITIONAL_1SEED, scoped to the modeled family;
+  r21/real.jsonl is unchanged. Comment (Dec 7 daily): this is one seed per check, and two of
+  three planted pos seeds did not finish in 47 min while sharing CPU, so treat as thin.
+Lesson: kissat404 solved the planted pos instance that cadical195 could not in ~15 h.
+
+## Round 33 — Dec 7, 2026 ~10:36 AM (America/Los_Angeles), daily check
+Shared weekly usage 1.3% at start (weekly reset was 9:10 AM PST today; next Mon Dec 14 9:10
+AM PST). Ceiling frozen at the 35% bot cap (below half of remaining). Challenge folder
+unchanged (tree fingerprint: README 897241dd, v1 380bced0, v2 2bde7b12; last commit 978951d
+Nov 16). No other Cypher job running (r32 PIDs gone). Note: no daily log entries exist for
+Dec 5 (box files restored ~2:24 PM PST that day); cause of the gap unknown.
+Wrote up r27 and reconstructed r32 above. Launched r33: planted pos t=5 XCCC kissat404 seeds
+2 then 4, one at a time, SIGKILL cap 7200 s each, wrapper now uses timeout --foreground so
+killed jobs report CPU. Results go in the next session's write-up.

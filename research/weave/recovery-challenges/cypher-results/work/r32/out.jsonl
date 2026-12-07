@@ -1,0 +1,4 @@
+{"mode": "pos", "t": 5, "seed": 3, "sched": "XCCC", "solver": "kissat404", "clauses": 3067473, "stage": "first_model", "status": "sat", "rec_eq_planted": true, "wall": 692.6, "mono": 692.6, "cpu": 683.2}
+{"mode": "pos", "t": 5, "seed": 3, "sched": "XCCC", "solver": "kissat404", "clauses": 3067473, "stage": "final", "status": "unique", "rec_eq_planted": true, "wall": 2228.0, "mono": 1792.2, "cpu": 1773.9}
+{"DONE":"run2"}
+{"DONE":1}

@@ -1,0 +1,8 @@
+{"stamp": "pos 5 4 XCCC kissat404", "event": "start", "start": 1796657860}
+{"stamp": "pos 5 2 XCCC kissat404", "event": "start", "start": 1796657860}
+{"stamp": "pos 5 3 XCCC kissat404", "event": "start", "start": 1796657860}
+{"stamp": "near1 5 2 XCCC kissat404", "event": "start", "start": 1796657931}
+{"stamp": "pos 5 3 XCCC kissat404", "event": "end", "rc": 0, "cap": 2820, "start": 1796657860, "end": 1796660093, "wall": 2232.9, "mono": 1797.1, "child_cpu": 1778.4}
+{"stamp": "near1 5 2 XCCC kissat404", "event": "end", "rc": -9, "cap": 2640, "start": 1796657931, "end": 1796662572, "wall": 4640.4, "mono": 2640.0, "child_cpu": 0.0}
+{"stamp": "pos 5 2 XCCC kissat404", "event": "end", "rc": -9, "cap": 2820, "start": 1796657860, "end": 1796662681, "wall": 4820.4, "mono": 2820.0, "child_cpu": 0.0}
+{"stamp": "pos 5 4 XCCC kissat404", "event": "end", "rc": -9, "cap": 2820, "start": 1796657860, "end": 1796662681, "wall": 4820.4, "mono": 2820.0, "child_cpu": 0.0}
