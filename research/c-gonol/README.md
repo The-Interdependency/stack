@@ -61,6 +61,20 @@ The shared record construction binds field order and types and the result
 expression. The C emitter uses no foreign runtime. The compiler witness runs
 both the input and emitted module at inclusive and exclusive uint64 boundaries.
 
+## Ordered byte I/O
+
+The [packet](fixtures/effect_order/packet.c) reads three binary bytes, echoes
+the first two, emits their difference modulo 256, then echoes the third.
+Input exhaustion supplies zero. Each output becomes visible before the next
+operation. On input `ABC` the output bytes are `41 42 ff 43` in hexadecimal.
+
+`c_gonol.effect_order.read` recovers each input, output and subtraction
+in its execution order. Multiple I/O-producing arguments in one C call require
+explicit sequencing. `write` emits one operation per full expression and reuses
+earlier result slots. The [native tests](tests/test_effect_order.py) compile the
+source and recovered output, wait for replies over a live pipe, and verify the
+input position after the process exits.
+
 ## Qualification
 
 The tests use a C17 compiler available as `cc`. The Termux corpus qualification also uses a Linux JDK with `java` and JNI headers. Run:
