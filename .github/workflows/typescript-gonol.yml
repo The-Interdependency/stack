@@ -1,0 +1,30 @@
+name: TypeScript UCHC byte-stream source
+
+on:
+  pull_request:
+    paths: ['research/typescript-gonol/**', '.github/workflows/typescript-gonol.yml']
+  push:
+    branches: [main]
+    paths: ['research/typescript-gonol/**', '.github/workflows/typescript-gonol.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  typescript-byte-stream:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version: '24.22.3'
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12.16'
+      - name: Compile and execute original, emitted, and seeded byte filters
+        working-directory: research/typescript-gonol
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          TSC="$PWD/node_modules/.bin/tsc" PYTHONPATH="$PWD" python -m unittest discover -s tests -p test_byte_stream.py -v

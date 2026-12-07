@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "c0bf6561f485f2873054acdf2fb1cccf12d186fc6c4f2d6bf742e638b7a04d76",
+  "work_graph_sha256": "4a62eea0d3a9ea93d0360ae6ff4682d7f5b313616f7b47e09df8f4c0d8492fb0",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -1206,6 +1206,33 @@
       "repository": "The-Interdependency/uchc",
       "commit": "74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e",
       "relation": "English, ordinal and Rust construction and replay for the inverse Mermaid exporter",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/typescript-gonol/",
+      "participant_id": "typescript-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "658a7a956a197f9b162a85081e830f4600253fa0",
+      "relation": "Shared byte-stream operation model and file translation baseline",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/typescript-gonol/",
+      "participant_id": "typescript-language-inventory",
+      "repository": "The-Interdependency/stack",
+      "commit": "932e05e548c20ebd85bd0d7d1f8e1212c801c4cd",
+      "relation": "Qualified TypeScript language-specific void, glyphs and grammar occurrences",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/typescript-gonol/",
+      "participant_id": "typescript-compiler",
+      "repository": "microsoft/TypeScript",
+      "commit": "c63de15a992d37f0d6cec03ac7631872838602cb",
+      "relation": "TypeScript 5.9.3 strict compiler witness",
       "canonical_release": false,
       "authority_transfer": false
     }
