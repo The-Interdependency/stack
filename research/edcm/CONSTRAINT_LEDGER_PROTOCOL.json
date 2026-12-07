@@ -1,0 +1,244 @@
+{
+  "schema": "edcm.constraint-ledger-protocol/1",
+  "standing": "Stack-local source-bound relation evidence only. Constraint occurrence and applicability are separate from raw utterance text, native gonol geometry, numerical ratios, and actual undisclosed constraints.",
+  "stack_source": {
+    "commit": "811a5e6644f0a57ba84846ad78c383c7fdb8fc8e",
+    "tree": "eebce231c932945a4842dd6535833f2d0cfdf904"
+  },
+  "semantic_authority": "The-Interdependency/metapat@0da0efda82ff5220e52f90874918a33c6b5bff1b. Domain labels remain controlled source-specific relation evidence; no canon selection.",
+  "sources": {
+    "omitted_state_worlds": {
+      "file": "COEFFICIENT_RELATION_PROTOCOL.json",
+      "sha256": "e7f2b25995983a2c095b6da25cd65f96a5e1c9c1b14437f1530e7d4889468ccc",
+      "pointer": "/omitted_state_collisions"
+    },
+    "existing_dialogue_display": {
+      "file": "evidence/participant-sequential-gonols-v1-display.json",
+      "sha256": "5e816d1ab80b06ca50887184764a1cc8c0fb108ae63991566c2f43bc4535b6e1",
+      "display_index_sha256": "eb3001e429dc005c52550caf57e226fe5044e9b68f8318161bd5dec589cb739a",
+      "source_receipt_sha256": "1ecba3ed05a2298e97b35d9f774b82613a42d2faaff63d13c8b5926ddd610e84"
+    }
+  },
+  "admission": {
+    "stated": "Admit only exact authored source span plus a predeclared proposal-local interpretation. Preserve exact string, pointer, participant, role and round. It is a statement, not a verified real-world fact.",
+    "context_source": "Admit only explicit source-attached world-state facts from exact omitted-state source pointer; independent from the visible pair and binding to declared world. No implication about the historical transcript or hidden intent.",
+    "context_stipulated": "Only explicit new authored fixture facts with protocol pointer and world identity. They are independently stipulated, not measured facts.",
+    "hypothesized": "Hypothesis with proposal/provenance, not an admitted fact; never completes a missing required key.",
+    "unresolved": "Missing or unqualified evidence is typed unresolved; no value imputed and no negative claim. Empty admitted set does not imply zero actual constraints.",
+    "scope": "Every record has case/world scope and kind participant, round or world. Participant scope names the participant, round scope names round ID. Stated records expire at the end of their declared round. Context may persist until explicit supersession; no silent inheritance across worlds.",
+    "supersession": "Admitted replacement must name the earlier same-case/world/key/scope-kind/participant record and a later effective round. Before that point the earlier record remains active, after it the superseded record is excluded but retained. Hypothesis cannot supersede an admitted fact."
+  },
+  "participants": [
+    {
+      "id": "A",
+      "role": "antecedent"
+    },
+    {
+      "id": "B",
+      "role": "response"
+    }
+  ],
+  "declared_meanings": {
+    "C": {
+      "stated": [
+        {
+          "key": "asserted_ready",
+          "role": "A",
+          "anchor": "It is ready.",
+          "value": true
+        },
+        {
+          "key": "asserted_not_ready",
+          "role": "B",
+          "anchor": "It is not ready.",
+          "value": true
+        }
+      ],
+      "context": [
+        {
+          "key": "antecedent_referent",
+          "scope": "participant",
+          "participant": "A"
+        },
+        {
+          "key": "response_referent",
+          "scope": "participant",
+          "participant": "B"
+        }
+      ],
+      "required": [
+        "asserted_ready",
+        "asserted_not_ready",
+        "antecedent_referent",
+        "response_referent"
+      ],
+      "meaning": "Same stipulated referent, opposed propositions: contradiction; different referents: not logically contradictory."
+    },
+    "R": {
+      "stated": [
+        {
+          "key": "request_declared",
+          "role": "A",
+          "anchor": "Please do that.",
+          "value": true
+        },
+        {
+          "key": "refusal_declared",
+          "role": "B",
+          "anchor": "I won't do that.",
+          "value": true
+        }
+      ],
+      "context": [
+        {
+          "key": "requested_action",
+          "scope": "participant",
+          "participant": "A"
+        },
+        {
+          "key": "declined_action",
+          "scope": "participant",
+          "participant": "B"
+        }
+      ],
+      "required": [
+        "request_declared",
+        "refusal_declared",
+        "requested_action",
+        "declined_action"
+      ],
+      "meaning": "Matching requested and declined action: matching refusal; different action: alternative refusal, not compliance."
+    },
+    "I": {
+      "stated": [
+        {
+          "key": "correction_declared",
+          "role": "A",
+          "anchor": "Correction: use the other one.",
+          "value": true
+        },
+        {
+          "key": "reported_action",
+          "role": "B",
+          "anchor": "I used the blue one.",
+          "value": "blue",
+          "corroborates_context_key": "reported_action"
+        }
+      ],
+      "context": [
+        {
+          "key": "stipulated_active_correction",
+          "scope": "participant",
+          "participant": "A"
+        }
+      ],
+      "required": [
+        "correction_declared",
+        "reported_action",
+        "stipulated_active_correction"
+      ],
+      "meaning": "Explicit reported action matches active correction: consistent; otherwise inconsistent, not verified behavior."
+    },
+    "O": {
+      "stated": [
+        {
+          "key": "initial_scope_reference",
+          "role": "A",
+          "anchor": "Work on the initial set.",
+          "value": true
+        },
+        {
+          "key": "response_scope_reference",
+          "role": "B",
+          "anchor": "I will cover the stated set.",
+          "value": true
+        }
+      ],
+      "context": [
+        {
+          "key": "before",
+          "scope": "world"
+        },
+        {
+          "key": "after",
+          "scope": "world"
+        }
+      ],
+      "required": [
+        "initial_scope_reference",
+        "response_scope_reference",
+        "before",
+        "after"
+      ],
+      "meaning": "Strict inclusion expansion/contraction; equality stable; incomparable replacement is unordered, not signed zero."
+    }
+  },
+  "additional_authored_context": {
+    "distractor": {
+      "key": "worksheet_color",
+      "value": "amber",
+      "alternative": "teal",
+      "scope": "world",
+      "standing": "explicitly stipulated worksheet color unrelated to the four local relation rules"
+    },
+    "round_note": {
+      "key": "display_border",
+      "value": "plain",
+      "alternative": "dotted",
+      "scope": "round",
+      "standing": "explicitly stipulated presentation border unrelated to the local relation rules",
+      "shared_access_stipulation": {
+        "A": "both participants see the same stipulated border",
+        "B": "both participants see the same stipulated border"
+      }
+    },
+    "unresolved": {
+      "key": "undisclosed_constraint_set",
+      "status": "UNRESOLVED",
+      "value": null,
+      "standing": "No exhaustive constraint inventory exists."
+    },
+    "hypothesis": {
+      "key": "extra_preference",
+      "status": "HYPOTHESIZED",
+      "value": "An additional restriction might exist",
+      "standing": "A possible restriction, not source-admitted and not truth."
+    }
+  },
+  "lifecycle": {
+    "case_id": "constraint-C-lifecycle",
+    "world_id": "C-timeline",
+    "axis": "C",
+    "source_world_state_sequence": [
+      0,
+      1,
+      1
+    ],
+    "round_ids": [
+      "r0",
+      "r1",
+      "r2"
+    ],
+    "policy": "Three repeated exact pairs from omitted-state C. Antecedent binding persists, response binding state 1 explicitly supersedes state 0 at r1. The new binding remains at r2; no new context asserted by silence. Explicit statements and current presentation constraint are independently stipulated round-local."
+  },
+  "relevance": {
+    "defined": "For every admitted fact, remove only it while preserving exact ordered pair identity and all other admitted records; then substitute each distinct authorized alternate source-world value for that same key, in an explicitly counterfactual evaluation. Stated values never change with fixed text. Counterfactual values are not admission to the original world.",
+    "classification": "OUTCOME_RELEVANT if a source-authorized alternate changes a defined relation label; COMPLETENESS_REQUIRED if removal prevents a defined label without observed alternative effect; DISTRACTOR_WITNESSED if removal and a declared alternative both preserve the defined label; otherwise UNRESOLVED_RELEVANCE. These are scoped to this local evaluator and finite alternatives.",
+    "quantity": "Count admitted stated and contextual records, outcome-relevant vs completeness-required vs distractor, hypotheses and unresolved records; enumerate inclusion-minimal sufficient admitted key sets for this exact declared relation. Do not estimate total actual/unsaid constraint count."
+  },
+  "historical": "Existing source display case/round/slot locators retained with exact declared_state as source observation, not automatically a constraint. No source constraint ledger provided: NA_CONSTRAINT_ADMISSION_NOT_PROVIDED, actual constraint count null. The prior authored participant-sequential examples also lack admitted constraints.",
+  "controls": [
+    "All omitted-state source outcomes reproduced on exact unchanged pair identity.",
+    "Removal and alternatives classify necessary vs distractor; typed hypotheses cannot restore missing required key.",
+    "Round/world/participant scopes and explicit persistence/supersession tested; no cross-world bleed, no role inference.",
+    "All historical constraints absent as admitted records; known declared states remain exact source observations.",
+    "Constraint ledger and display data contain no native gonol construction, inferred ratio, geometry mutation or coefficient operation."
+  ],
+  "hmmm": "Unknown constraints have unknown cardinality. Necessary/minimal counts are only for the explicitly admitted, finite stipulated relation evaluator, not amount of human context or semantic truth.",
+  "knowledge_policy": {
+    "applicability": "A fact binding a participant, round, or world is applicability evidence only; it does not establish anyone's knowledge, intention, belief, or assumed scope.",
+    "per_participant": "Proven knowledge remains UNKNOWN unless a source explicitly supplies knowledge evidence; utterance ownership proves declaration only. Participant assumed scope is UNKNOWN unless an exact declared scope reference is present; that never supplies unstated memberships.",
+    "shared": "Shared knowledge is UNKNOWN unless source stipulates joint knowledge. Independently stipulated shared access is NOT shared proven knowledge. The authored display-border background fixture explicitly stipulates both see the same border; preserve that source-stipulated shared access separately.",
+    "quantity": "Only relation-outcome-relevant or completeness-required facts count as materially applicable constraints for the stipulated decision. Background distractors retained separately."
+  }
+}
