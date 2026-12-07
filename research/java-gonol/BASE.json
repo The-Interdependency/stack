@@ -16,8 +16,8 @@
     },
     {
       "repository": "The-Interdependency/uchc",
-      "commit": "18d055c690fa4552420ab3732b140486441f907c",
-      "relation": "Ordinal-halving constructor and replay for Java token and program frames"
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "UCHC ordinal construction of Java frames and ordered trees"
     },
     {
       "repository": "The-Interdependency/termux-app",

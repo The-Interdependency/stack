@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "b3464010cbd202f5435cf8aaf2f940d73fc3598e7eab54a67e8565a806bf5db6",
+  "work_graph_sha256": "5a006b212c74d9a3e64957cddb9e6c7d91cf7b29513d51ec1d4c5d47b8cd3d48",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -261,8 +261,8 @@
       "workspace": "research/java-gonol/",
       "participant_id": "java-uchc-halving",
       "repository": "The-Interdependency/uchc",
-      "commit": "18d055c690fa4552420ab3732b140486441f907c",
-      "relation": "Ordinal-halving constructor and replay for Java token and program frames",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "UCHC ordinal construction of Java frames and ordered trees",
       "canonical_release": false,
       "authority_transfer": false
     },

@@ -4,10 +4,12 @@ This forge constructs UTF-8 Java files from native UCNS glyphs, retains Java's U
 
 ## Construct and replay
 
-With this repository, the pinned UCNS and UCHC checkouts as siblings, run from Stack's root:
+From Stack's root, with the pinned UCNS checkout beside it:
 
 ```sh
-export PYTHONPATH="$PWD/research/java-gonol:$PWD/research/rust-gonol:$PWD/../ucns/src:$PWD/../uchc/shared"
+python -m pip install --no-deps ../ucns
+python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+export PYTHONPATH="$PWD/research/java-gonol:$PWD/research/rust-gonol"
 python -m java_gonol build Example.java Example.uchc.json
 python -m java_gonol verify Example.uchc.json --original Example.java
 python -m java_gonol recover Example.uchc.json recovered.java

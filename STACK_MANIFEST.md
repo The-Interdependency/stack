@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `b3464010cbd202f5435cf8aaf2f940d73fc3598e7eab54a67e8565a806bf5db6`
+Work-graph SHA-256: `5a006b212c74d9a3e64957cddb9e6c7d91cf7b29513d51ec1d4c5d47b8cd3d48`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -85,7 +85,7 @@ release identity.
 | `research/cpp-gonol/` | `fmtlib/fmt` | `40626af88bd7df9a5fb80be7b25ac85b122d6c21` | fmt 11.2.0 Git corpus for physical source replay | no |
 | `research/java-gonol/` | `The-Interdependency/stack` | `67951c10a34c1a96ee7a73223186a6b56c9719bd` | Stack development baseline for Java source construction and qualification | no |
 | `research/java-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
-| `research/java-gonol/` | `The-Interdependency/uchc` | `18d055c690fa4552420ab3732b140486441f907c` | Ordinal-halving constructor and replay for Java token and program frames | no |
+| `research/java-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | UCHC ordinal construction of Java frames and ordered trees | no |
 | `research/java-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux Java corpus for physical replay and a fixed JVM behavior witness | no |
 | `research/typescript-gonol/` | `The-Interdependency/stack` | `658a7a956a197f9b162a85081e830f4600253fa0` | Shared byte-stream operation model and file translation baseline | no |
 | `research/typescript-gonol/` | `The-Interdependency/stack` | `932e05e548c20ebd85bd0d7d1f8e1212c801c4cd` | Qualified TypeScript language-specific void, glyphs and grammar occurrences | no |
