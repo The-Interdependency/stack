@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `4a62eea0d3a9ea93d0360ae6ff4682d7f5b313616f7b47e09df8f4c0d8492fb0`
+Work-graph SHA-256: `118a2d69a9b0592d1ab532efe81c1361eea8510be5c4b248cb6acf70c3dd0ed4`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -389,6 +389,8 @@ CI continues to enforce acceptance.
 | `ordinal-halving-language` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | selected a11 package source for ordinal affixiation and paired epicycle results |
 | `ordinal-halving-geometry` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | native scalar-bearing geometry and recursive vector addition at the installed producer pin |
 | `ordinal-halving-wheel` | `The-Interdependency/uchc` | `d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6` | exact a11 artifact for ordinal and additive epicycle replay; installed-consumer CI enforces public retrieval and replay |
+| `language-construction-source` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | Physical language voids, spellings, pages, ordered trees and typed record construction |
+| `language-construction-wheel` | `The-Interdependency/uchc` | `84d821531a5c4767b3d5a09b9feb0d76a0498d2ab34a1fda3e4b8d4300027b84` | Installed construction wheel for Stack grammar, translation and skill resolver consumers |
 | `skill-resolver-catalog` | `The-Interdependency/skill-lib` | `0375a146a05cd61bb924290c5427752a2c0ded67` | skill definitions and declared loading relations; catalog source for the UCHC resolver and typed-graph control |
 
 The [skill resolver pilot](integration/uchc/skill_resolver/README.md) uses this

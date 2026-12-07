@@ -2,7 +2,7 @@
 
 Python’s `def` has an address as the introducer in `function_definition`. Its three ordered glyphs close into a spelling. The closed spelling retains the same language-specific scalar slots that are available before typing. It participates in the grammar production alongside the declared name, parameters and body. The same bytes inside a string have a different source binding.
 
-Stack constructs this inventory from eight pinned Tree-sitter grammars. UCNS owns the scalar and disc geometry. UCHC owns ordinal halving and closure. The upstream projects own their grammars and scanners. The native parsers supply observations about specific input bytes. [Source pins](pins.json) · [Upstream notices](UPSTREAM-LICENSES.txt)
+Stack constructs this inventory from eight pinned Tree-sitter grammars. UCNS owns the scalar and disc geometry. UCHC owns language voids, scoped scalar slots, physical pages, spellings and ordinal closure. These constructors run before a grammar is selected. The upstream projects own their grammars and scanners. The native parsers supply observations about specific input bytes. [Source pins](pins.json) · [Upstream notices](UPSTREAM-LICENSES.txt)
 
 | Grammar | Upstream tag | Productions | Addressed grammar occurrences | External token declarations |
 |---|---|---:|---:|---:|
@@ -29,11 +29,11 @@ python -m "$grammar" lookup python --literal def
 
 This finds `python/rules/function_definition/members/1` and `python/reserved/global/21`. The first is the introducer in a definition. The second is its declaration in the global reserved-word set.
 
-Install the geometry owners to close and replay a unit. The example uses the same owner commits as the existing native-program qualification. The reader requirements file pins the Linux x86-64 CPython 3.12 wheel. Other platforms need the same Tree-sitter binding version and a working C11 shared-library toolchain for source inspection.
+Install the geometry owners to close and replay a unit. The construction requirement pins the public wheel by SHA-256. The reader requirements file pins the Linux x86-64 CPython 3.12 wheel. Other platforms need the same Tree-sitter binding version and a working C11 shared-library toolchain for source inspection.
 
 ```sh
 python -m pip install --no-deps 'ucns @ git+https://github.com/The-Interdependency/ucns.git@1edfa593ae9d8c9ad394b5462638bcc717f99fbd'
-python -m pip install --no-deps 'uchc @ git+https://github.com/The-Interdependency/uchc.git@1033b382df599539befe8838f391a66645b93630'
+python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
 python -m pip install --no-deps --only-binary=:all: --require-hashes -r integration/uchc/grammar_inventory/reader-requirements.txt
 python -m "$grammar" close python --id python/rules/function_definition/members/1 > def.json
 python -m "$grammar" replay python occurrence def.json

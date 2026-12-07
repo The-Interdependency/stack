@@ -3,11 +3,13 @@ name: UCHC language grammar inventory
 on:
   pull_request:
     paths:
+      - 'integration/uchc/construction-requirements.txt'
       - 'integration/uchc/grammar_inventory/**'
       - '.github/workflows/uchc-grammar-inventory.yml'
   push:
     branches: [main]
     paths:
+      - 'integration/uchc/construction-requirements.txt'
       - 'integration/uchc/grammar_inventory/**'
       - '.github/workflows/uchc-grammar-inventory.yml'
 
@@ -31,17 +33,11 @@ jobs:
           ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
           path: _ucns
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: The-Interdependency/uchc
-          ref: 1033b382df599539befe8838f391a66645b93630
-          path: _uchc
-          persist-credentials: false
       - name: Install the pinned geometry and parser dependencies
         run: |
           python -m pip install --no-deps ./_ucns
+          python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
           python -m pip install --no-deps --only-binary=:all: --require-hashes -r integration/uchc/grammar_inventory/reader-requirements.txt
-          echo "PYTHONPATH=$PWD/_uchc/shared" >> "$GITHUB_ENV"
       - name: Exercise the language inventory regressions
         run: |
           python - <<'PY'
