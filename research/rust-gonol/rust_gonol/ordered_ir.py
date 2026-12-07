@@ -1,4 +1,4 @@
-# ratios: loc_comments=108:183 imports_exports=7:10 calls_definitions=145:22
+# ratios: loc_comments=117:186 imports_exports=7:13 calls_definitions=149:25
 """Typed common constructions for admitted ordered Python and Rust programs.
 
 Use validate(program) after either source reader and semantic_receipt(program)
@@ -236,7 +236,12 @@ def semantic_tree(program):
 
 def semantic_bytes(program):
     """Canonical typed tree bytes; unlike tuple equality, bool and int differ."""
-    return json.dumps(semantic_tree(program), ensure_ascii=True,
+    return tree_bytes(semantic_tree(program))
+
+
+def tree_bytes(tree):
+    """Serialize the supported typed tree without conflating integers with booleans."""
+    return json.dumps(tree, ensure_ascii=True,
                       separators=(",", ":"), allow_nan=False).encode("ascii")
 
 
@@ -247,21 +252,27 @@ def semantic_receipt(program):
     prevent conflating bool/int/string. The record preserves actual child order,
     not just a digest; its graph and exact vector readouts are replayed.
     """
+    result = close_tree(semantic_tree(program), PROFILE)
+    require(semantic_bytes(recover_semantic(result)) == semantic_bytes(program),
+            "semantic closure recovery disagreement")
+    return result
+
+
+def close_tree(tree, profile):
+    """Close the ordered tuple/scalar participants using the native constructor."""
     from uchc_halving import construct_text, construct_sequence, closed_record
-    tree = semantic_tree(program)
+
     def close(value, path):
         if isinstance(value, tuple):
             marker = construct_text("tuple", source=path + "/kind")
             parts = (marker,) + tuple(close(child, path + f"/{i}") for i, child in enumerate(value))
             return construct_sequence(parts, source=path)
+        _literal_type(value)
         return construct_text(json.dumps(value, ensure_ascii=True, allow_nan=False), source=path)
-    frame = close(tree, PROFILE)
+    frame = close(tree, profile)
     record = closed_record(frame)
-    result = {"profile": PROFILE, "tree_sha256": sha256(semantic_bytes(program)).hexdigest(),
-              "closed_receipt": frame.receipt, "closed": record}
-    require(semantic_bytes(recover_semantic(result)) == semantic_bytes(program),
-            "semantic closure recovery disagreement")
-    return result
+    return {"profile": profile, "tree_sha256": sha256(tree_bytes(tree)).hexdigest(),
+            "closed_receipt": frame.receipt, "closed": record}
 
 
 def recover_semantic(receipt):
@@ -271,11 +282,27 @@ def recover_semantic(receipt):
     AST, Python source, Rust source, or sidecar IR is needed to recover the
     semantic program. A separate physical source record preserves spellings.
     """
+    try:
+        tree = recover_tree(receipt, PROFILE)
+        require(isinstance(tree, tuple) and len(tree) == 2 and tree[0] == PROFILE
+                and isinstance(tree[1], tuple), "semantic root structure")
+        functions = []
+        for item in tree[1]:
+            require(isinstance(item, tuple) and len(item) == 5 and item[0] == "function",
+                    "semantic function structure")
+            functions.append(Function(*item[1:]))
+        return validate(Program(tuple(functions)))
+    except (KeyError, TypeError, AttributeError, IndexError) as exc:
+        raise ValueError("outside ordered program profile: invalid semantic record") from exc
+
+
+def recover_tree(receipt, profile):
+    """Recover all participants from a verified graph at their occurrence addresses."""
     from uchc_halving import PROFILE as HALVING, replay_closed
     try:
         require(isinstance(receipt, dict) and set(receipt) ==
                 {"profile", "tree_sha256", "closed_receipt", "closed"}
-                and receipt["profile"] == PROFILE, "semantic receipt format")
+                and receipt["profile"] == profile, "semantic receipt format")
         closed = receipt["closed"]
         root = replay_closed(closed)
         require(root.receipt == receipt["closed_receipt"], "semantic root identity")
@@ -317,19 +344,11 @@ def recover_semantic(receipt):
             return tuple(decode(p["interior"], path + f"/{i}")
                          for i, p in enumerate(parts[1:]))
 
-        tree = decode(graph["root"], PROFILE)
+        tree = decode(graph["root"], profile)
         require(seen == set(nodes), "unconsumed semantic construction")
-        require(isinstance(tree, tuple) and len(tree) == 2 and tree[0] == PROFILE
-                and isinstance(tree[1], tuple), "semantic root structure")
-        functions = []
-        for item in tree[1]:
-            require(isinstance(item, tuple) and len(item) == 5 and item[0] == "function",
-                    "semantic function structure")
-            functions.append(Function(*item[1:]))
-        program = validate(Program(tuple(functions)))
-        require(sha256(semantic_bytes(program)).hexdigest() == receipt["tree_sha256"],
+        require(sha256(tree_bytes(tree)).hexdigest() == receipt["tree_sha256"],
                 "semantic tree identity")
-        return program
+        return tree
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("outside ordered program profile: invalid semantic record") from exc
-# ratios: loc_comments=108:183 imports_exports=7:10 calls_definitions=145:22
+# ratios: loc_comments=117:186 imports_exports=7:13 calls_definitions=149:25
