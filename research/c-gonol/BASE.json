@@ -16,8 +16,8 @@
     },
     {
       "repository": "The-Interdependency/uchc",
-      "commit": "1033b382df599539befe8838f391a66645b93630",
-      "relation": "Ordinal-halving constructor and replay for C token and function frames"
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "UCHC ordinal construction of C frames and ordered trees"
     },
     {
       "repository": "The-Interdependency/termux-app",
