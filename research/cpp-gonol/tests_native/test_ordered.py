@@ -1,4 +1,4 @@
-# ratios: loc_comments=23:46 imports_exports=6:1 calls_definitions=28:5
+# ratios: loc_comments=23:47 imports_exports=6:1 calls_definitions=29:5
 """Exercise the source-only C++ reader and emitter against independent functions."""
 from pathlib import Path
 import unittest
@@ -58,6 +58,7 @@ int main() {
             ("selected.push_back(value)", "selected.emplace_back(value)"),
             ("selected.push_back(value)", "values.push_back(value)"),
             ("selected", "mutable"),
+            ("keep(", "offsetof("),
             ("using ordered_functions::solve;", "using namespace ordered_functions;"),
             ("// The result", "// continuation\\\n// The result"),
         ]
@@ -76,4 +77,4 @@ int main() {
         for source in programs:
             with self.subTest(source=source), self.assertRaisesRegex(ValueError, "C\\+\\+"):
                 emit_cpp(parse_python(source))
-# ratios: loc_comments=23:46 imports_exports=6:1 calls_definitions=28:5
+# ratios: loc_comments=23:47 imports_exports=6:1 calls_definitions=29:5
