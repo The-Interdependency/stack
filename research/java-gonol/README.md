@@ -31,6 +31,29 @@ class Example {
 
 Build with `--bindings` and inspect `int_method.return_value` for **−2147483648**. The profile accepts a single class with one static parameterless `int` method, nested blocks, initialized `int` locals, assignments, decimal integer literals, addition and a final return. `public` is optional on the class and method. Reads resolve to the declaration and most recent write, overlapping local declarations are refused, and disjoint blocks may reuse a name. Tokens carry the source spans of their translated spelling. Tokens, statements, blocks, the method and class close through the native ordinal-halving constructor. The profile restricts names to an ASCII identifier subset and refuses unsupported syntax.
 
+## Translate binary stream programs
+
+The Java reader and writer expose one program shape to the shared UCHC
+byte-stream construction. A package-private class reads binary stdin, runs an
+ordered sequence of whole-array ASCII case conversions or single-byte
+substitutions, then writes the resulting bytes to stdout. The original
+source and generated Java run independently on Java 21.
+
+```sh
+printf 'Hello World\n' | java research/java-gonol/fixtures/stream/Normalize.java
+```
+
+The example prints `hello-world`. In Python, call
+`java_gonol.byte_stream.read(source)` to obtain the operations and
+`java_gonol.byte_stream.write(operations)` to emit Java. The output declares
+a package-private `ByteFilter`; `java Output.java` launches it directly.
+The reader applies Java Unicode-escape translation before parsing the whole
+file. The single compilation unit uses `System.in.readAllBytes()`, indexed
+unsigned-byte loops, `System.out.write(buffer)`, and `System.out.flush()`.
+Unsupported constructs fail admission. Successful finite binary I/O is the
+execution domain. The qualification includes empty input, every byte value,
+repeated input, and a space-to-0xFF mutation.
+
 ## Qualification
 
 Use the Termux fork commit in `BASE.json` and a Java 21 JDK. From Stack's root with the environment above:
