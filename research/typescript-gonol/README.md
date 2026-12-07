@@ -26,10 +26,31 @@ module statements. The fixed local declaration for `require("node:fs")`
 describes the synchronous binary I/O adapter. Unknown operations receive a
 refusal. Translation does not execute the source.
 
+## Evaluate ordered byte I/O
+
+The second profile, `uchc.effect-order/1`, reads individual bytes from the
+current position of inherited stdin. `take()` consumes one byte and returns
+zero at EOF. `put(value)` synchronously writes that byte to stdout and returns
+its value. `diff(left, right)` subtracts modulo 256. Each source call binds
+to its operand values in ECMAScript's left-to-right argument evaluation order.
+The reader checks the executable CommonJS adapter and all body statements.
+
+Compile the [independently written packet program](fixtures/effect_order/packet.ts)
+from this directory after `npm ci`:
+
+```sh
+./node_modules/.bin/tsc --strict --noEmitOnError --target ES2022 --module commonjs --outDir build fixtures/effect_order/packet.ts
+printf 'ABC' | node build/packet.js | od -An -tx1
+```
+
+The output is `41 42 ff 43`. Call `typescript_gonol.effect_order.read(source)`
+to obtain the instruction sequence. `write(sequence)` emits TypeScript that
+executes each instruction once and reuses its result at later references.
+
 Run the qualification with a strict compiler and the Node runtime on `PATH`:
 
 ```sh
-PATH="$PWD/node_modules/.bin:$PATH" PYTHONPATH="$PWD" python -m unittest discover -s tests -v
+PATH="$PWD/node_modules/.bin:$PATH" PYTHONPATH="$PWD:$PWD/../rust-gonol" python -m unittest discover -s tests -v
 ```
 
 The tests execute the independent original and generated filters on empty

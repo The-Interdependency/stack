@@ -27,4 +27,4 @@ jobs:
         working-directory: research/typescript-gonol
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
-          TSC="$PWD/node_modules/.bin/tsc" PYTHONPATH="$PWD" python -m unittest discover -s tests -p test_byte_stream.py -v
+          TSC="$PWD/node_modules/.bin/tsc" PYTHONPATH="$PWD:$GITHUB_WORKSPACE/research/rust-gonol" python -m unittest discover -s tests -v
