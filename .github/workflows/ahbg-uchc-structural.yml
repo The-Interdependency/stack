@@ -10,6 +10,8 @@ on:
       - "ahbg/runtime/protocol.py"
       - "research/zfae/uchc_input.py"
       - "integration/uchc/halving-requirements.txt"
+      - "integration/uchc/current-release.json"
+      - "integration/uchc/verify_release.py"
       - ".github/workflows/ahbg-uchc-structural.yml"
   push:
     branches: [main]
@@ -21,6 +23,8 @@ on:
       - "ahbg/runtime/protocol.py"
       - "research/zfae/uchc_input.py"
       - "integration/uchc/halving-requirements.txt"
+      - "integration/uchc/current-release.json"
+      - "integration/uchc/verify_release.py"
       - ".github/workflows/ahbg-uchc-structural.yml"
 
 permissions:
@@ -62,6 +66,7 @@ jobs:
           .uchc-structural/bin/python -m pip download --no-deps --require-hashes \
             -r integration/uchc/halving-requirements.txt -d _state/dist
           .uchc-structural/bin/python -m pip install --no-index --no-deps _state/dist/*.whl
+          .uchc-structural/bin/python -I integration/uchc/verify_release.py _state/dist/*.whl > _state/release-selection.json
       - name: Build and verify full structural corpus through installed UCHC
         run: |
           set -euo pipefail
@@ -98,6 +103,7 @@ jobs:
           name: ahbg-uchc-structural-evidence
           path: |
             _state/structural/manifest.json
+            _state/release-selection.json
             ahbg/integration/UCHC_STRUCTURAL.json
           retention-days: 14
           if-no-files-found: warn

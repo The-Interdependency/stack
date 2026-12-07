@@ -5,6 +5,8 @@
 
 The installed UCHC `0.2.0a3` release closes the eleven EDCM metric origins and retains ordinal placement and the exact additive resultant at every closed epicycle. The instrument below consumes those two load-bearing results, all nested occurrences, and the maintained independent EDCM transcript readouts. Canonical EDCM remains in its owning repository; the imported view in `../../libs/edcm/` is unchanged.
 
+The [Python contract evaluation experiment](python_contracts/README.md) independently checks source-owned obligations against UCHC-recovered programs and records witnessed failures, surviving defects and unresolved cases.
+
 ## Decision and evidence
 
 The frozen [projection protocol](EPICYCLE_PROTOCOL.json) tests the largest shared decision available after UCHC graduation: determine which geometric fields preserve the distinctions required by the existing measurements, and test the proposed origin axes and proximity rules. [BASE](BASE.json) and the [work graph](EPICYCLE_WORK_GRAPH.json) pin the exact EDCM, UCHC, UCNS, METAPAT, and doctrine identities. The pass/failure conditions are the protocol's acceptance rules. A native record must admit exact source recovery and both vector results before any comparison; a counterexample falsifies the specified candidate at its declared grain. All eleven targeted baseline readout changes occurred.
@@ -31,13 +33,16 @@ The [summary](evidence/epicycle-projection-v1-summary.json) and [complete compre
 
 ## Run and reuse
 
+The local UCHC requirement preserves the exact released producer in the frozen
+protocol. Current Stack consumers select their release separately.
+
 From the Stack root, use a fresh Python 3.12.14 environment:
 
 ```sh
 python3.12 -m venv /tmp/edcm-epicycle
 . /tmp/edcm-epicycle/bin/activate
 python -m pip download --no-deps --require-hashes \
-  -r integration/uchc/halving-requirements.txt -d /tmp/edcm-wheel
+  -r research/edcm/uchc-requirements.txt -d /tmp/edcm-wheel
 python -m pip install --no-deps -r research/edcm/requirements.txt /tmp/edcm-wheel/*.whl
 python -m pip install pytest==8.3.5
 python -m pip check
@@ -339,6 +344,27 @@ reconstruct the new round disk; the new round and stack geometry are separate,
 unmeasured objects. Native local ray geometry and coefficient annotations
 therefore have distinct display and authority boundaries. See the frozen
 protocol for exact admission, lineage, controls, and replay.
+
+## Central dialogue cylinder and contextual constraints
+
+The [central dialogue set](CENTRAL_DIALOGUE_GONOLS.md) affixiates the
+already-closed participant-round disks at each complete aligned round, then
+affixiates complete dialogue disks into contiguous chronological segments.
+The signed directed coefficient ratios (each participant over each other
+participant, both directions) are source-bound readout evidence, not native
+geometry. Preserve the original measured targets, same-axis ratios and full
+cross-axis matrices. Unavailable participant slots, unmeasured operands and
+unsafe denominators remain distinct typed absences; a central geometry gap
+does not justify inventing a disk.
+
+The [constraint ledger](CONSTRAINT_LEDGER.md) is a separate, source-bound
+contextual evidence set. Admit exact stated and source-supported/explicitly
+stipulated constraints with participant/world/round and temporal scope.
+Unknown or merely hypothesized conditions remain unresolved; silence is
+not evidence of absence or of a participant's knowledge. Omitted-state
+collision witnesses test whether a contextual change alters the stipulated
+relation while preserving the same utterances. Retain relevant constraints
+rather than treating all background context or undisclosed intent as known.
 
 ## hmmm
 

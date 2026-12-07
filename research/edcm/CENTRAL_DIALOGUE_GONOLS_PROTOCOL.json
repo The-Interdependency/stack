@@ -1,0 +1,63 @@
+{
+  "schema": "edcm.central-dialogue-gonols-protocol/1",
+  "standing": "Stack-local central dialogue round/sequence native affixiation with separate ordered coefficient-ratio evidence",
+  "identity": {
+    "stack_pr139_head": "92a57dcaa657ae484f8356c6c78935cb8a180119",
+    "stack_pr139_merged_commit": "811a5e6644f0a57ba84846ad78c383c7fdb8fc8e",
+    "stack_pr139_tree": "eebce231c932945a4842dd6535833f2d0cfdf904",
+    "participant_protocol_sha256": "663109471e45516c50203e52acfe3be6db70a73912b01102dbd726abd009e092",
+    "participant_instrument_sha256": "e9c397f596a4a41131cb80866c2b7483881b83d2ef83c8b021035cb04b30b90e",
+    "participant_receipt_path": "evidence/participant-sequential-gonols-v1.json.gz",
+    "participant_receipt_sha256": "1ecba3ed05a2298e97b35d9f774b82613a42d2faaff63d13c8b5926ddd610e84",
+    "participant_receipt_file_sha256": "b73bc6f72e85d9001695e16fe3318c478cd4c438b1ba06fe15fea12065c2327e",
+    "participant_receipt_decompressed_sha256": "419cb98c2aa258fb80f8ce13394754e1b951c66d80e541d2457cb69ad09e163c",
+    "participant_display_path": "evidence/participant-sequential-gonols-v1-display.json",
+    "participant_display_sha256": "eb3001e429dc005c52550caf57e226fe5044e9b68f8318161bd5dec589cb739a",
+    "participant_display_file_sha256": "5e816d1ab80b06ca50887184764a1cc8c0fb108ae63991566c2f43bc4535b6e1",
+    "trajectory_source_receipt_sha256": "4c1422645c5c6ce2596db620e6c5e3285e048aae387f2304c668b0634770d68b",
+    "producer_work_graph_sha256": "ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb83980755c0e4b50ef7dd",
+    "edcm_commit": "acadaae913846613c9bbb9ef82d5ce6cf57214b3",
+    "ucns_commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+    "uchc_version": "0.2.0a3",
+    "uchc_source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+    "uchc_wheel_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+    "metapat_commit": "0da0efda82ff5220e52f90874918a33c6b5bff1b",
+    "skill_lib_commit": "b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc"
+  },
+  "runtime": {"python":"3.12.14","numpy":"2.2.6","mpmath":"1.3.0","platform":"Linux","machine":"x86_64","openblas_num_threads":"1"},
+  "axis_order": ["C","R","F","E","D","N","I","O","L","P","kappa"],
+  "geometry": {
+    "source_admission": "Independently regenerate and byte-compare the exact PR139 participant receipt and its display projection before deriving from it. Reuse its already-closed native participant-round packet, root identity and graph identity unchanged.",
+    "central_round": "For a declared participant inventory of at least two, a complete central dialogue round exists only when every declared participant has a closed participant-round disk in that aligned round. Native construct_sequence affixiates those closed disks in declared participant order at frame radius one and root-endpoint-v1 binding. Direct children are the original already-closed round root IDs, not raw text, numerical coefficients or invented glyphs. Recovered scalar concatenation is grouped by declared participant order; do not misstate it as global interleaved utterance chronology. Retain original participant/round/occurrence addresses and metadata.",
+    "central_sequence": "Native construct_sequence affixiates only complete already-closed central dialogue rounds in each maximal contiguous chronological run. Keep ordered round IDs and root receipts, exact vectors and native display. No bridge across unavailable round.",
+    "unavailable": "Less than two declared participants is NA_FEWER_THAN_TWO_DECLARED_PARTICIPANTS. Any missing/unadmitted declared participant slot in a multi-participant round is NA_INCOMPLETE_PARTICIPANT_ROUND, retain specific original slot state and IDs. Unavailable round has dialogue_disk=null, not a zero disk or partial native dialogue. A gapped aligned collection has separate closed contiguous segments and no complete root.",
+    "display": "The central cylinder is a display of registered aligned rounds and their native local rays; axial placement is not a new native z-coordinate. Exact native graph, placement/additive expressions, root/graph receipts and direct local rays remain authoritative and separate from ratio evidence."
+  },
+  "ratio_measurement": {
+    "scope": "Every ordered distinct declared participant pair (numerator,denominator) in each aligned round, independent of geometry completeness. Operand values are only the original same-round source-bound historical raw coordinates from PR139; preserve each exact raw object digest, full raw q, axis order, original measured target graph/root identity, and source locator. Never calculate coefficients on or encode ratios as the new native central disk.",
+    "ordered_pairs": "Nested enumeration in declared participant order, numerator outer, denominator inner, exclude self. Both A/B and B/A are independently evaluated, not derived by reciprocal shorthand.",
+    "corresponding_axis": "q_num[k]/q_den[k]",
+    "cross_axis_inspection": "Full ordered matrix rows=numerator axes, columns=denominator axes; cell q_num[i]/q_den[j]. Diagonal equals corresponding-axis result; this is inspection only, not a calibrated metric.",
+    "denominator_guard": {"epsilon":1e-12,"rule":"epsilon*max(abs(q_denominator))","defined":"abs(denominator)>threshold","undefined_reason":"DENOMINATOR_AT_OR_BELOW_RELATIVE_GUARD"},
+    "typed_absence": "An unavailable participant round gives a distinct participant-slot typed reason, identifying numerator/denominator/both. A closed participant round without original historical measured q gives measurement-unavailable typed reason, independent of native completeness. For a measured pair, zero or nearzero denominator gives NA_DENOMINATOR with exact threshold and raw value. Zero numerator with safe nonzero denominator is numeric zero; no fake neutral value. Nonfinite quotient refuses numeric result as typed NA. Reciprocal direction and each cross-axis column are checked independently."
+  },
+  "expected_historical_census": {"cases":9,"aligned_rounds":27,"complete_dialogue_disks":26,"gaps":1,"segments":10,"ordered_pair_slots":54,"available_pairs":52,"missing_pair_slots":2,"unmeasured_pair_slots":0},
+  "expected_authored_census": {"cases":4,"aligned_rounds":8,"complete_dialogue_disks":2,"gaps":6,"segments":2,"ordered_pair_slots":24,"available_pairs":0,"missing_pair_slots":16,"unmeasured_pair_slots":8},
+  "numeric_controls": {
+    "A": [2,0,1e-15,-4,5,6,7,8,9,10,11],
+    "B": [4,2,1,-2,0,1e-14,7,-8,3,2,1],
+    "C": "NA_MISSING_PARTICIPANT_ROUND",
+    "standing": "Artificial coefficient arithmetic only, no source-native or empirical evidence, no geometry admission"
+  },
+  "controls": [
+    "Every complete central round direct closed member list exactly equals declared participant round-root order; original graph and root receipts retained separately. No synthetic label or separator and no flattening, exact grouped source recovery.",
+    "Each complete chronological native segment directly retains its ordered central-round root identities; unavailable gaps cannot be crossed. Singleton complete round still closes a segment; fewer than two declared participants never supplies a dialogue round.",
+    "Reconstruct synthetic reversed participant order of one complete direct-route round using the identical closed participant round packets; direct child root list reverses and parent receipt changes. This is an explicit mathematical construction-order control, not historical reassignment.",
+    "Reconstruct synthetic reversal of direct-route complete central round order using identical central round packets; direct child IDs reverse, segment root changes. No raw source or numerical vectors are reconstructed from coefficients.",
+    "For every historical pair, exact original measured target identity and raw coordinate record preserved; all available same-axis and full cross-axis ratios match their independently evaluated operands and denominator guard, independent reverse-pair order.",
+    "Synthetic A/B and B/A: zero numerator gives numeric zero; its reverse has typed zero denominator. Nearzero numerator may remain numeric while reverse denominator is guarded. Full cross-axis diagonals agree with corresponding ratios; reciprocal transpose only where both directions valid. All-zero denominator gives all typed guards.",
+    "Synthetic 3-participant pair availability: A/B and B/A remain available while C missing; all four C-involving pairs unavailable. Do not treat incomplete central geometry as reason to erase an otherwise observed pair."
+  ],
+  "output": "Exact complete new receipt and display projection retaining parent source identity, source participant references, central round/segment native packets, exact vectors, native direct rays and ordered pair ratios. The historical/authored case display projection retains the same records, omitting only embedded native_packet fields; separate full control witnesses remain in the full receipt. Preserve full original measurement targets and raw vectors. No raw external corpus publication.",
+  "hmmm": "No declared native admission for arbitrary signed EDCM coefficient-ratio vectors. Native central dialogue geometry is affixiation of participant round disks; coefficient ratios remain separately attached measurement evidence. A ratio is not a UCNS angle, radius, z-coordinate, semantic metric or independently validated relation."
+}

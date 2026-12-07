@@ -65,11 +65,11 @@
     "profile": "uchc.ordinal-halving/1",
     "workspace": "integration/uchc/",
     "source_repository": "The-Interdependency/uchc",
-    "source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+    "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
     "geometry_repository": "The-Interdependency/ucns",
     "geometry_commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
-    "wheel_url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a3/uchc-0.2.0a3-py3-none-any.whl",
-    "wheel_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+    "wheel_url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-0.2.0a11-py3-none-any.whl",
+    "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
     "encoding_research_owner": "The-Interdependency/stack",
     "transition_scope": "ordinal placement and recursive additive vectors on closed epicycles"
   }

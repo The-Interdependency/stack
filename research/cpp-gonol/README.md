@@ -9,9 +9,10 @@ and the complete function retain their child frames, ordinal radii, endpoint and
 additive resultant. Each name read identifies its declaration and reaching write.
 
 The implementation and acceptance suite originate in this Stack workspace.
-The extracted UCHC package supplies the running consumer. Exact dependencies,
+The selected UCHC artifact supplies the running consumer. Public retrieval and
+installed acceptance are tracked in [the current selection](../../integration/uchc/current-release.json). Exact dependencies,
 language revision, corpus and wheel identity are in [BASE.json](BASE.json).
-[The UCHC guide](https://github.com/The-Interdependency/uchc/blob/455c74cfab50f346380a7327feb01fe871b4c346/programming/cpp/README.md)
+[The UCHC guide](https://github.com/The-Interdependency/uchc/blob/0aa9c7023fdf78632e09af6c253e26957572fe32/programming/cpp/README.md)
 specifies the admitted integer grammar and shows how to inspect its return value.
 
 ## Run a clean consumer
@@ -25,8 +26,8 @@ python -m venv /tmp/cpp-uchc
 p=/tmp/cpp-uchc/bin/python
 "$p" -m pip install --no-deps ../ucns
 mkdir -p /tmp/cpp-dist
-curl -fsSL -o /tmp/cpp-dist/uchc-0.2.0a5-py3-none-any.whl \
-  https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a5/uchc-0.2.0a5-py3-none-any.whl
+curl -fsSL -o /tmp/cpp-dist/uchc-0.2.0a11-py3-none-any.whl \
+  https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-0.2.0a11-py3-none-any.whl
 "$p" -m pip install --no-deps --require-hashes --find-links /tmp/cpp-dist --no-index -r integration/uchc/cpp-requirements.txt
 "$p" -I -m cpp_gonol build example.cpp binding.json --bindings
 "$p" -I -m cpp_gonol verify binding.json --original example.cpp

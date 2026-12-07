@@ -1,0 +1,107 @@
+name: EDCM Python contract evaluation
+
+on:
+  pull_request:
+    paths:
+      - 'research/edcm/python_contracts/**'
+      - 'research/edcm/evidence/python-contract-evaluation-v*.json.gz'
+      - '.github/workflows/edcm-python-contracts.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/edcm/python_contracts/**'
+      - 'research/edcm/evidence/python-contract-evaluation-v*.json.gz'
+      - '.github/workflows/edcm-python-contracts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qualify:
+    name: Evaluate Python contracts and replay the evidence
+    runs-on: ubuntu-24.04
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out Stack
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12.16'
+      - name: Check out UCHC
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/uchc
+          ref: 18d055c690fa4552420ab3732b140486441f907c
+          path: producers/uchc
+          persist-credentials: false
+      - name: Check out UCNS
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/ucns
+          ref: ee8addc0af36f02b64b42cb355734cb72a126ea5
+          path: producers/ucns
+          persist-credentials: false
+      - name: Check out EDCM
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/edcm
+          ref: 39a8bbe49560291c516dc79ae84984eb80b029c6
+          path: producers/edcm
+          persist-credentials: false
+      - name: Check out source and witnesses
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/skill-lib
+          ref: 9f96af7e786abea066003518a168f1ea3c1408c3
+          path: producers/skill-lib
+          persist-credentials: false
+      - name: Check out the independent rule scorer and witnesses
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/skill-lib
+          ref: 32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf
+          path: producers/rule-scorer
+          persist-credentials: false
+      - name: Run evaluator and witness tests
+        env:
+          UCHC_SOURCE_ROOT: ${{ github.workspace }}/producers/uchc
+          UCNS_SOURCE_ROOT: ${{ github.workspace }}/producers/ucns
+          EDCM_SOURCE_ROOT: ${{ github.workspace }}/producers/edcm
+          RULE_SCORER_SOURCE: ${{ github.workspace }}/producers/rule-scorer
+        run: python -m unittest discover -s research/edcm/python_contracts -p 'test_*.py' -v
+      - name: Qualify pinned programs and repeat in a fresh process
+        id: qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          sources=(
+            --uchc "$GITHUB_WORKSPACE/producers/uchc"
+            --ucns "$GITHUB_WORKSPACE/producers/ucns"
+            --edcm "$GITHUB_WORKSPACE/producers/edcm"
+            --skill-lib "$GITHUB_WORKSPACE/producers/skill-lib"
+            --rule-scorer "$GITHUB_WORKSPACE/producers/rule-scorer"
+          )
+          for result in contract-results contract-replay; do
+            python -m research.edcm.python_contracts qualify "${sources[@]}" --output "$RUNNER_TEMP/$result.json"
+          done
+          cmp "$RUNNER_TEMP/contract-results.json" "$RUNNER_TEMP/contract-replay.json"
+          gzip -dc research/edcm/evidence/python-contract-evaluation-v3.json.gz | cmp - "$RUNNER_TEMP/contract-results.json"
+      - name: Preserve the verified qualification report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: edcm-python-contract-results-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/contract-results.json
+          if-no-files-found: error
+      - name: Preserve reports from the failed qualification or replay
+        if: ${{ failure() && steps.qualification.outcome == 'failure' }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: edcm-python-contract-failure-diagnostics-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/contract-results.json
+            ${{ runner.temp }}/contract-replay.json
+          if-no-files-found: warn

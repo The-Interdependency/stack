@@ -1,0 +1,101 @@
+{
+  "candidate_mode_scope": "The candidate-mode local runs use the original exact a11 CI archives and exact 0aa9c Git objects, exercising the explicit candidate verifier. Freshly rebuilt archive/full-native evidence is a separate dedicated CI obligation.",
+  "files": 208,
+  "full_native_probe": {
+    "archive": "wheel",
+    "exit_code": 1,
+    "new_receipt_written": false,
+    "package_verification": "frozen-a11",
+    "stderr": "Termux qualification refused: Linux JNI headers required: JDK/include/jni.h and include/linux/jni_md.h, or UCHC_JNI_INCLUDE"
+  },
+  "hmmm": [
+    "Full C/JNI native evidence requires complete Linux JDK headers in dedicated CI.",
+    "Rebuilt candidate full-native qualification and original frozen archive full-native qualification are separate ordered gates.",
+    "No whole-app or native C++ behavior, compression advantage, or cryptographic security is established."
+  ],
+  "language_counts": {
+    "c": 2,
+    "cpp": 1,
+    "java": 205
+  },
+  "python": "3.12.16",
+  "runs": [
+    {
+      "archive": {
+        "filename": "uchc-0.2.0a11-py3-none-any.whl",
+        "kind": "wheel",
+        "sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6"
+      },
+      "gzip_sha256": "bd153f3690a8d4134a0e5b594cf4e1327dea2ec85dabfc2e578353c96f52fccb",
+      "json_sha256": "d4b16348fffc7ed63ee389e53956ab8e67708315fc991ee22cadef0529e3e826",
+      "native_witnesses_status": "java_only",
+      "observations_sha256": "512b6b2543f7e3cc1888ccb1262ac27b27e7e8dd70e3477bfd560d158a928361",
+      "package_verification": "frozen-a11",
+      "path": "wheel-java.json.gz",
+      "qualification_sha256": "3d378df0649c7c0d8575a3e8525a7a3c24f4142ab00fdc08ce3ceeaf5619ef9e",
+      "scope": "physical-source"
+    },
+    {
+      "archive": {
+        "filename": "uchc-0.2.0a11.tar.gz",
+        "kind": "sdist",
+        "sha256": "ddd72f559e9b0a2251330dab2918e57140397677592770b24d7f223f3bff0eb5"
+      },
+      "gzip_sha256": "4b035b1cdd0fbc1a6f32f30596c4f17e09efd178dbcad760bc888ee14d1657a6",
+      "json_sha256": "83368a9df0cae415a48279f5d24bc7e958368cdea2da94487dbcba1a79f5b6c0",
+      "native_witnesses_status": "java_only",
+      "observations_sha256": "512b6b2543f7e3cc1888ccb1262ac27b27e7e8dd70e3477bfd560d158a928361",
+      "package_verification": "frozen-a11",
+      "path": "sdist-java.json.gz",
+      "qualification_sha256": "3d378df0649c7c0d8575a3e8525a7a3c24f4142ab00fdc08ce3ceeaf5619ef9e",
+      "scope": "physical-source"
+    },
+    {
+      "archive": {
+        "filename": "uchc-0.2.0a11-py3-none-any.whl",
+        "kind": "wheel",
+        "sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6"
+      },
+      "gzip_sha256": "acd82b594e423c1b5969d05df724d7408956b9fdbdbcfd658e2e26c1d6eb1efa",
+      "json_sha256": "a4a9e9ac97333063ceab37d19983e1b02d09510d111b336f2e814eb36444e23f",
+      "native_witnesses_status": "java_only",
+      "observations_sha256": "512b6b2543f7e3cc1888ccb1262ac27b27e7e8dd70e3477bfd560d158a928361",
+      "package_verification": "source-candidate",
+      "path": "candidate-wheel-java.json.gz",
+      "qualification_sha256": "74208689e1f9ce710e565a47e2d98ce5457abcfc4bda6f7beb82ccdb2318bb60",
+      "scope": "physical-source"
+    },
+    {
+      "archive": {
+        "filename": "uchc-0.2.0a11.tar.gz",
+        "kind": "sdist",
+        "sha256": "ddd72f559e9b0a2251330dab2918e57140397677592770b24d7f223f3bff0eb5"
+      },
+      "gzip_sha256": "8a5c08b1a6eced9c4f7f1213748ad3cf96299a0b0a2000f0d09485a78ba0e740",
+      "json_sha256": "7f8fa1b487148911200c640948915e91d731ca189fc96495e36d825c830de7bf",
+      "native_witnesses_status": "java_only",
+      "observations_sha256": "512b6b2543f7e3cc1888ccb1262ac27b27e7e8dd70e3477bfd560d158a928361",
+      "package_verification": "source-candidate",
+      "path": "candidate-sdist-java.json.gz",
+      "qualification_sha256": "74208689e1f9ce710e565a47e2d98ce5457abcfc4bda6f7beb82ccdb2318bb60",
+      "scope": "physical-source"
+    }
+  ],
+  "schema": "uchc.termux-local-qualification/1",
+  "source_and_recovered_bytes": 2200287,
+  "source_commit": "b5d95474d3feca4e0649c4b5ea88b1b58e45c620",
+  "source_tree": "9fd5749a0c4ab6415ddfd29d62913005c81efdfe",
+  "status": "physical-and-java-passed-c-jni-blocked",
+  "test_runs": {
+    "sdist": {
+      "passed": true,
+      "skipped": 0,
+      "tests": 35
+    },
+    "wheel": {
+      "passed": true,
+      "skipped": 0,
+      "tests": 35
+    }
+  }
+}

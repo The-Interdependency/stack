@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "340252e478df46e62ec0db03e4f7c74f0b4b0f50e25b048831ef03af0cb747fb",
+  "work_graph_sha256": "c0bf6561f485f2873054acdf2fb1cccf12d186fc6c4f2d6bf742e638b7a04d76",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -168,6 +168,15 @@
       "authority_transfer": false
     },
     {
+      "workspace": "research/python-gonol/",
+      "participant_id": "python-uchc-package",
+      "repository": "The-Interdependency/uchc",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "relation": "0.2.0a11 package source for the hash-locked Python consumer",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
       "workspace": "research/cpp-gonol/",
       "participant_id": "cpp-gonol",
       "repository": "The-Interdependency/stack",
@@ -189,8 +198,8 @@
       "workspace": "research/cpp-gonol/",
       "participant_id": "cpp-uchc-halving",
       "repository": "The-Interdependency/uchc",
-      "commit": "4776e293d88ef3e70c516e6b9d9b18a0874eb1ae",
-      "relation": "Existing UCHC ordinal-halving API used by the C++ source forge",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "relation": "0.2.0a11 ordinal-halving API used by the C++ source forge",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -198,8 +207,8 @@
       "workspace": "research/cpp-gonol/",
       "participant_id": "cpp-uchc-package",
       "repository": "The-Interdependency/uchc",
-      "commit": "455c74cfab50f346380a7327feb01fe871b4c346",
-      "relation": "0.2.0a5 package source for the hash-locked C++ consumer",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "relation": "0.2.0a11 package source for the hash-locked C++ consumer",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -227,6 +236,164 @@
       "repository": "fmtlib/fmt",
       "commit": "40626af88bd7df9a5fb80be7b25ac85b122d6c21",
       "relation": "fmt 11.2.0 Git corpus for physical source replay",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/java-gonol/",
+      "participant_id": "java-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "67951c10a34c1a96ee7a73223186a6b56c9719bd",
+      "relation": "Stack development baseline for Java source construction and qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/java-gonol/",
+      "participant_id": "java-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/java-gonol/",
+      "participant_id": "java-uchc-halving",
+      "repository": "The-Interdependency/uchc",
+      "commit": "18d055c690fa4552420ab3732b140486441f907c",
+      "relation": "Ordinal-halving constructor and replay for Java token and program frames",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/java-gonol/",
+      "participant_id": "java-termux-corpus",
+      "repository": "The-Interdependency/termux-app",
+      "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+      "relation": "Termux Java corpus for physical replay and a fixed JVM behavior witness",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/c-gonol/",
+      "participant_id": "c-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "d38b16cd8f63db8792c6daf78c0358f1bae9b9db",
+      "relation": "Stack development baseline for C source construction and qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/c-gonol/",
+      "participant_id": "c-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/c-gonol/",
+      "participant_id": "c-uchc-halving",
+      "repository": "The-Interdependency/uchc",
+      "commit": "1033b382df599539befe8838f391a66645b93630",
+      "relation": "Ordinal-halving constructor and replay for C token and function frames",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/c-gonol/",
+      "participant_id": "c-corpus",
+      "repository": "The-Interdependency/termux-app",
+      "commit": "3df69d1da197dd9bd71a3bafd902dffd720576b4",
+      "relation": "Termux C source corpus and fixed native behavior qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-witness-baseline",
+      "authority": "Integration qualification and unchanged source-owned fixed witnesses; no language-construction authority transfer",
+      "commit": "b9c33bad997f0a9cbff762dc07ff044d7faae33b",
+      "relation": "Consumer baseline and Java/C witness helper source",
+      "repository": "The-Interdependency/stack",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-uchc-candidate",
+      "authority": "Packaged language construction and replay implementation",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+      "relation": "Exact a11 source and original archive locks; maintained installed consumer requires public frozen-mode downloads and complete native qualification",
+      "repository": "The-Interdependency/uchc",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-ucns-native",
+      "authority": "Native scalar identities and disc geometry",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Installed mathematical representation producer",
+      "repository": "The-Interdependency/ucns",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-current-corpus",
+      "authority": "External Java/C/C++ source bytes and application implementation",
+      "commit": "b5d95474d3feca4e0649c4b5ea88b1b58e45c620",
+      "relation": "Complete bounded source corpus and two fixed native witnesses",
+      "repository": "The-Interdependency/termux-app",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/termux_corpus/",
+      "participant_id": "termux-build-doctrine",
+      "authority": "Build, evidence, and cross-repository coordination doctrine",
+      "commit": "4efdbe850a2feed28edb2c1aae6ee5d7720c8083",
+      "relation": "Operational discipline source",
+      "repository": "The-Interdependency/skill-lib",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/rust-gonol/",
+      "participant_id": "rust-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "a5967d32acf7ecd3ec8e3151846226a473fec450",
+      "relation": "Stack development baseline for Rust source construction and qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/rust-gonol/",
+      "participant_id": "rust-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/rust-gonol/",
+      "participant_id": "rust-uchc-halving",
+      "repository": "The-Interdependency/uchc",
+      "commit": "1033b382df599539befe8838f391a66645b93630",
+      "relation": "Ordinal-halving constructor and replay for Rust token and function frames",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/rust-gonol/",
+      "participant_id": "rust-corpus",
+      "repository": "unicode-rs/unicode-width",
+      "commit": "79eab0d9fc2060783b43046f9611648dcd35172f",
+      "relation": "Rust source and terminal-width behavior from unicode-width v0.2.0",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -399,9 +566,9 @@
       "workspace": "research/zfae/",
       "participant_id": "uchc-input-release",
       "repository": "The-Interdependency/uchc",
-      "commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
       "authority": "published UCHC English corpus readers and their public contracts",
-      "relation": "ZFAE and AHBG read the exact released wheel and verify each complete corpus through its lock",
+      "relation": "a11 source for English input and structural readers; acceptance is enforced by the installed complete-corpus workflows",
       "canonical_release": true,
       "authority_transfer": false
     },
@@ -909,9 +1076,9 @@
       "workspace": "integration/uchc/",
       "participant_id": "ordinal-halving-language",
       "repository": "The-Interdependency/uchc",
-      "commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+      "commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
       "authority": "ordinal disc affixiation and additive epicycle results in UCHC",
-      "relation": "source of the released ordinal and additive epicycle wheel",
+      "relation": "source of the selected a11 ordinal and additive epicycle wheel",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -929,9 +1096,9 @@
       "workspace": "integration/uchc/",
       "participant_id": "ordinal-halving-wheel",
       "repository": "The-Interdependency/uchc",
-      "artifact_sha256": "ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88",
+      "artifact_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
       "authority": "released UCHC ordinal-halving/1 implementation",
-      "relation": "Stack installs the hash-locked release and replays both epicycle results",
+      "relation": "Exact a11 artifact for Stack ordinal and additive epicycle replay; public retrieval is enforced by the installed-consumer workflow",
       "canonical_release": true,
       "authority_transfer": false
     },
@@ -1013,6 +1180,33 @@
       "authority": "released UCHC native epicycle construction",
       "relation": "hash-locked wheel used to construct and replay every origin and observation",
       "canonical_release": true,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/mermaid-gonol/",
+      "participant_id": "mermaid-gonol",
+      "repository": "The-Interdependency/stack",
+      "commit": "28d17460c03dd10ad23d61759f37ad4384d55e2b",
+      "relation": "Stack development baseline for Mermaid flowchart source and relation research",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/mermaid-gonol/",
+      "participant_id": "mermaid-unicode",
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs and exact scalar bearings",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/mermaid-gonol/",
+      "participant_id": "mermaid-uchc-replay",
+      "repository": "The-Interdependency/uchc",
+      "commit": "74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e",
+      "relation": "English, ordinal and Rust construction and replay for the inverse Mermaid exporter",
+      "canonical_release": false,
       "authority_transfer": false
     }
   ]

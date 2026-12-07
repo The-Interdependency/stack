@@ -40,6 +40,10 @@ stack/
 │   ├── ucns/                # current UCNS research + BASE.json
 │   ├── english-gonol/       # English lexical/gonol construction; distinct from EDCM
 │   ├── cpp-gonol/           # C++23 physical source, ordinal blocks and local integer bindings
+│   ├── java-gonol/          # Java source, Unicode escape translation and local integer bindings
+│   ├── c-gonol/             # C17 UTF-8 source, trigraphs, splices and local integer bindings
+│   ├── mermaid-gonol/       # Mermaid flowchart source and explicit relations
+│   ├── rust-gonol/          # Rust 2021 UTF-8 source, local bindings and ordinal frames
 │   ├── python-gonol/        # Python 3.12 source affixiation from characters upward
 │   ├── edcm/                # current EDCM measurement research + BASE.json
 │   ├── pcea/                # current PCEA research + BASE.json
@@ -75,6 +79,9 @@ Install the [hash-locked UCHC wheel](integration/uchc/README.md#ordinal-radius-h
 to build Unicode-bearing disc stacks with ordinal placement and full additive
 vectors. Stack owns the 16 b rad encoding
 experiment and its corpus in `research/english-gonol/`.
+The [current a11 selection](integration/uchc/current-release.json) tracks exact
+published bytes and the required installed-consumer CI gates; whole-domain
+graduation stays separate.
 
 ### Read canon
 
@@ -100,6 +107,21 @@ English text-domain construction candidate. EDCM may evaluate those outputs but 
 not define the construction.
 
 [C++23 source construction](research/cpp-gonol/README.md) preserves physical UTF-8 files and replays scalar identities against their native UTF-32BE glyphs. Its integer profile records declared names, reaching writes and ordinal token, statement, block and function interiors. Stack verifies the UCHC C++ wheel against its checksum.
+
+[Java SE 21 source construction](research/java-gonol/README.md) preserves physical UTF-8 bytes and maps translated UTF-16 units back to their source spans. Its optional integer-method profile tracks declarations, reads, writes and ordinal frames. The forge qualifies recovery against the pinned Termux source.
+
+[C17 source construction](research/c-gonol/README.md) preserves UTF-8 bytes across trigraph replacement and line splicing. The scoped integer profile retains local bindings and ordinal frames. Native compiler checks and the pinned Termux C corpus qualify the forge.
+
+The [current Termux aggregate](integration/uchc/termux_corpus/README.md) checks
+all 208 Java/C/C++ files at the current pinned tree through separately installed
+original UCHC a11 wheel and source archives from the public release. Its frozen
+archive checks retain the fixed Java-width and C/JNI negative controls. The
+source-candidate bootstrap receipts retain their original scope; whole-app and
+native C++ behavior remain outside the aggregate's claim.
+
+[Mermaid flowchart candidate](research/mermaid-gonol/README.md) preserves exact source and explicit directed, nested and reciprocal relationships.
+
+[Rust 2021 source construction](research/rust-gonol/README.md) preserves physical UTF-8 source and resolves scoped integer bindings through native ordinal frames. The forge qualifies source recovery and terminal-width behavior against the pinned unicode-width crate.
 
 Python Gonol Construction in `research/python-gonol/` assigns the native UCNS
 Unicode identity to every decoded Python 3.12 source occurrence. It records the

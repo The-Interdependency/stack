@@ -1,0 +1,24 @@
+{
+  "schema": "the-interdependency.stack-research-base",
+  "version": "1.0.0",
+  "project": "mermaid-gonol",
+  "source_repository": "The-Interdependency/stack",
+  "source_commit": "28d17460c03dd10ad23d61759f37ad4384d55e2b",
+  "authority": "Stack Mermaid flowchart source and relation candidate research",
+  "canon_path": null,
+  "standing": "stack-local-research",
+  "language_specification": "https://mermaid.js.org/syntax/flowchart.html",
+  "inputs": [
+    {
+      "repository": "The-Interdependency/ucns",
+      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "relation": "Native Unicode glyphs and exact scalar bearings"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "74e64947aea8d89a9bf58a8ab8a4d4f6d9cc918e",
+      "relation": "English, ordinal and Rust construction and replay for the inverse Mermaid exporter"
+    }
+  ],
+  "authority_transfer": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "stack.uchc.release-consumption",
+  "version": "1.0.0",
+  "source_repository": "The-Interdependency/uchc",
+  "source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
+  "package": "uchc",
+  "package_version": "0.2.0a11",
+  "wheel": "uchc-0.2.0a11-py3-none-any.whl",
+  "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6",
+  "wheel_url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-0.2.0a11-py3-none-any.whl",
+  "release_url": "https://github.com/The-Interdependency/uchc/releases/tag/uchc-v0.2.0a11",
+  "source_date_epoch": 1796462385,
+  "candidate_evidence": {
+    "workflow_run": "https://github.com/The-Interdependency/uchc/actions/runs/47503681502",
+    "artifact_id": 15926265311,
+    "source_manifest_sha256": "63c6056830c648365e543ec4417b913c0ce937b29dc1431b60a45284390072aa"
+  },
+  "standing": "Published exact a11 archives selected; ongoing acceptance is enforced by the named installed-consumer CI workflows.",
+  "authority_transfer": false,
+  "historical_receipts": [
+    "integration/uchc/epicycle-release.json",
+    "docs/evidence/python-gonol-unicode-v3/comparison.json",
+    "research/cpp-gonol/evidence/fmt-11.2.0.json",
+    "research/cpp-gonol/evidence/unicode.json"
+  ],
+  "hmmm": [
+    "Every consumer retains its declared installed-artifact and complete-scope CI acceptance gates.",
+    "Complete English input and structural corpus gates require the declared external sources and pinned Python/SQLite runtime.",
+    "English, Python and Hilbert domain graduation and the scoped authority transition remain separate from this artifact selection."
+  ],
+  "sdist": "uchc-0.2.0a11.tar.gz",
+  "sdist_sha256": "ddd72f559e9b0a2251330dab2918e57140397677592770b24d7f223f3bff0eb5",
+  "sdist_url": "https://github.com/The-Interdependency/uchc/releases/download/uchc-v0.2.0a11/uchc-0.2.0a11.tar.gz",
+  "acceptance_workflows": [
+    ".github/workflows/uchc-halving.yml",
+    ".github/workflows/uchc-input.yml",
+    ".github/workflows/ahbg-uchc-structural.yml",
+    ".github/workflows/python-gonol.yml",
+    ".github/workflows/cpp-gonol.yml",
+    ".github/workflows/uchc-termux.yml"
+  ],
+  "publication_evidence": "integration/uchc/evidence/a11-public-download.json"
+}

@@ -1,0 +1,91 @@
+name: Rust 2021 UCHC construction
+
+on:
+  pull_request:
+    paths: ['research/c-gonol/**', 'research/rust-gonol/**', '.github/workflows/rust-gonol.yml']
+  push:
+    branches: [main]
+    paths: ['research/c-gonol/**', 'research/rust-gonol/**', '.github/workflows/rust-gonol.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  rust-source-and-bindings:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12.16'
+      - name: Select the Rust 1.85.0 compiler
+        run: |
+          rustup toolchain install 1.85.0 --profile minimal
+          echo "RUSTUP_TOOLCHAIN=1.85.0" >> "$GITHUB_ENV"
+      - name: Check out native UCNS geometry
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/ucns
+          ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          path: _ucns
+          persist-credentials: false
+      - name: Check out UCHC ordinal halving
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/uchc
+          ref: 1033b382df599539befe8838f391a66645b93630
+          path: _uchc
+          persist-credentials: false
+      - name: Check out unicode-width corpus
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: unicode-rs/unicode-width
+          ref: 79eab0d9fc2060783b43046f9611648dcd35172f
+          path: _corpus
+          persist-credentials: false
+      - name: Check out the independent Python scorer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/skill-lib
+          ref: 32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf
+          path: _scorer
+          sparse-checkout: action-calibration/scripts
+          persist-credentials: false
+      - name: Install pinned UCNS and select the forge implementation
+        run: |
+          python -m pip install --no-deps ./_ucns
+          echo "PYTHONPATH=$PWD/research/rust-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
+      - name: Check Rust 2021 source replay and scoped integer bindings
+        run: |
+          rustc -Vv | grep -Fx 'commit-hash: 4d91de4e48198da2e33413efdcd9cd2cc0c46688'
+          python - <<'PY'
+          import unittest
+          suite = unittest.defaultTestLoader.discover("research/rust-gonol/tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
+      - name: Compare the complete scorer decision count grid
+        run: |
+          python research/rust-gonol/qualify_decision.py _scorer/action-calibration/scripts/identify_rules.py > "$RUNNER_TEMP/scorer-decision.json"
+          cmp "$RUNNER_TEMP/scorer-decision.json" research/rust-gonol/evidence/scorer-decision.json
+      - name: Replay ordered scorer filters across Python and Rust
+        run: |
+          python research/rust-gonol/qualify_filters.py _scorer/action-calibration/scripts/identify_rules.py > "$RUNNER_TEMP/scorer-filters.json"
+          cmp "$RUNNER_TEMP/scorer-filters.json" research/rust-gonol/evidence/scorer-filters.json
+      - name: Qualify independently executable scorer programs in both directions
+        run: |
+          python research/rust-gonol/qualify_program.py _scorer/action-calibration/scripts/identify_rules.py > "$RUNNER_TEMP/scorer-program.json"
+          cmp "$RUNNER_TEMP/scorer-program.json" research/rust-gonol/evidence/scorer-program.json
+      - name: Qualify reusable typed ordered programs through recovered UCHC constructions
+        run: |
+          python research/rust-gonol/qualify_ordered.py > "$RUNNER_TEMP/ordered-program.json"
+          cmp "$RUNNER_TEMP/ordered-program.json" research/rust-gonol/evidence/ordered-program.json
+      - name: Validate source recovery, native behavior and the negative control
+        run: |
+          python research/rust-gonol/qualify.py _corpus > "$RUNNER_TEMP/unicode-width.json"
+          cmp "$RUNNER_TEMP/unicode-width.json" research/rust-gonol/evidence/unicode-width.json
+      - name: Call recovered Rust code through the host C ABI
+        run: PYTHONPATH="$PWD/research/c-gonol:$PYTHONPATH" python research/rust-gonol/qualify_c_abi.py

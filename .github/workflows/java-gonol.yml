@@ -1,0 +1,66 @@
+name: Java SE 21 UCHC construction
+
+on:
+  pull_request:
+    paths: ['research/java-gonol/**', '.github/workflows/java-gonol.yml']
+  push:
+    branches: [main]
+    paths: ['research/java-gonol/**', '.github/workflows/java-gonol.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  java-source-and-bindings:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12.16'
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check out native UCNS geometry
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/ucns
+          ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          path: _ucns
+          persist-credentials: false
+      - name: Check out UCHC ordinal halving
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/uchc
+          ref: 18d055c690fa4552420ab3732b140486441f907c
+          path: _uchc
+          persist-credentials: false
+      - name: Check out Termux corpus
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/termux-app
+          ref: 3df69d1da197dd9bd71a3bafd902dffd720576b4
+          path: _corpus
+          persist-credentials: false
+      - name: Install pinned UCNS and select the forge implementation
+        run: |
+          python -m pip install --no-deps ./_ucns
+          echo "PYTHONPATH=$PWD/research/java-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
+      - name: Check source replay, Java translation and integer bindings
+        run: |
+          python - <<'PY'
+          import unittest
+          suite = unittest.defaultTestLoader.discover("research/java-gonol/tests")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
+      - name: Replay every Java file in the pinned Termux tree
+        run: |
+          python research/java-gonol/qualify.py _corpus > "$RUNNER_TEMP/termux.json"
+          cmp "$RUNNER_TEMP/termux.json" research/java-gonol/evidence/termux.json
+      - name: Compare a recovered Termux class and a planted defect on the JVM
+        run: python research/java-gonol/qualify_termux_behavior.py _corpus

@@ -1,0 +1,235 @@
+{
+  "cargo": "cargo 1.85.0 (d73d2caf9 2024-12-31)",
+  "dependencies": {
+    "Cargo.lock": "c305cac464d5e8e575f0813c11040d77a305c1540588153e9fab02768c68f642",
+    "Cargo.toml": "518ea2252895a9ec615d22e075e997a88142db1c06690c2e52d1ef51b0589ead"
+  },
+  "disagreements": [],
+  "distinct_golden_decisions": 6,
+  "hand_derived_studies": [
+    "discovery-falsified",
+    "validation-falsified",
+    "sole-candidate",
+    "ambiguous-discovery",
+    "absent-holdout",
+    "identified",
+    "ordered-repeats",
+    "unicode-scalars",
+    "successive-elimination"
+  ],
+  "input_sha256": "de9b86811e983a2ecc26c709f0be4f639184e9cc403842470ec47e165e1e8ab9",
+  "invalid_case_ids": [
+    "not-object",
+    "missing-names",
+    "duplicate-names",
+    "unicode-whitespace-name",
+    "python-whitespace-name",
+    "outcomes-type",
+    "missing-cases",
+    "case-type",
+    "case-id",
+    "case-split",
+    "prediction-keys",
+    "prediction-value",
+    "observation-value",
+    "mixed-split-repeat",
+    "conflicting-repeat",
+    "no-discovery",
+    "duplicate-json-member",
+    "duplicate-nested-member",
+    "invalid-utf8",
+    "malformed-json"
+  ],
+  "invalid_file_cases": 1,
+  "invalid_input_sha256": "f11c91f52a72828d38210b91d9a8c7927ff0581d18014f3518eb74747a95f5de",
+  "invalid_observations_sha256": "18d81cf9c2a3b0b20d99f369a2875a69d5378a53e62ef1b65762dc2ecd52574d",
+  "invalid_stdin_cases": 20,
+  "out_of_profile_controls": {
+    "-Infinity": {
+      "input_sha256": "830f4c90d79a0ee20dc5e065488edd6130eaa0cce1f7f180298277a8392cb644",
+      "native_exit": 2,
+      "owner_exit": 3,
+      "owner_report_sha256": "5f5fcb4a7100fe17898dd542df3b34113707ee90559286ab09f5b167890b051f",
+      "refusal_has_explicit_diagnostic": true,
+      "reverse_exit": 2
+    },
+    "1e400": {
+      "input_sha256": "b2964f3306d0b6b6a6694b859b8f962f7b81b3f9b8db7ae6c63a6de14ad09ef9",
+      "native_exit": 2,
+      "owner_exit": 3,
+      "owner_report_sha256": "5f5fcb4a7100fe17898dd542df3b34113707ee90559286ab09f5b167890b051f",
+      "refusal_has_explicit_diagnostic": true,
+      "reverse_exit": 2
+    },
+    "Infinity": {
+      "input_sha256": "97908d278384aee9f06f6a8e29c7315d0e925b07674c721b0b8919018c97b02b",
+      "native_exit": 2,
+      "owner_exit": 3,
+      "owner_report_sha256": "5f5fcb4a7100fe17898dd542df3b34113707ee90559286ab09f5b167890b051f",
+      "refusal_has_explicit_diagnostic": true,
+      "reverse_exit": 2
+    },
+    "NaN": {
+      "input_sha256": "49a9e59f698a9c77baab4a9a84bb288d966077cc38ce42248bfebaafc6bbf8b1",
+      "native_exit": 2,
+      "owner_exit": 3,
+      "owner_report_sha256": "5f5fcb4a7100fe17898dd542df3b34113707ee90559286ab09f5b167890b051f",
+      "refusal_has_explicit_diagnostic": true,
+      "reverse_exit": 2
+    },
+    "depth-101": {
+      "input_sha256": "0a645c16bf32ce5d82939fd0af18ca3258ce3cbb233e448d18a5fbcf6c57cfaa",
+      "native_exit": 2,
+      "owner_exit": 3,
+      "owner_report_sha256": "5f5fcb4a7100fe17898dd542df3b34113707ee90559286ab09f5b167890b051f",
+      "refusal_has_explicit_diagnostic": true,
+      "reverse_exit": 2
+    },
+    "lone-surrogate": {
+      "input_sha256": "c2f16f0503f02b0f7fa3dd5e8fb2a117012c5fd8644b5ef07500158a926ccdcc",
+      "native_exit": 2,
+      "owner_exit": 3,
+      "owner_report_sha256": "378e640c36f8f9ed5c7df59c4d3f090cd87679837e9502b4566b50c0acb85838",
+      "refusal_has_explicit_diagnostic": true,
+      "reverse_exit": 2
+    }
+  },
+  "profile": "rust-gonol.scorer-program-differential/1",
+  "python_owner": {
+    "commit": "32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf",
+    "path": "action-calibration/scripts/identify_rules.py",
+    "repository": "The-Interdependency/skill-lib",
+    "sha256": "6a160a7a96a0eb4d94b366a7de596468b57d05cda5060d1d1cd449f1af18f4da"
+  },
+  "python_version": "3.12.16",
+  "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
+  "scope": "strict scalar JSON, validated/admission cases, independent file/stdin processes; exact report bytes, key/array order, exit status",
+  "seeded_defects": {
+    "python-decision": {
+      "first_witness": "ambiguous-discovery",
+      "mutant_python_sha256": "b9c9821f2eeaf51867dda3aa7637c347bc572858b75df75aebf0e07d7b242f9a",
+      "observations_sha256": "d3f9fb47839db2c47c64975dd4c24753b5d52613d78097e94632de740e83730e",
+      "physical_receipt": "1770aac6ff7799a0d5f7b548cf62abe824969ce2d74b1ff6759b9ea101e790fb",
+      "reforward_matches_rust": true,
+      "reverse_python_sha256": "980065e80211aff07b0ed97134210f928f87aa47af9bdec6170dae04298ab797",
+      "rust_source_sha256": "0a8186a59984c4dee43c4f5084b48888075737cdcef9301709cae1119ac37818",
+      "witness_ids": [
+        "ambiguous-discovery"
+      ],
+      "witnesses_detecting": 1
+    },
+    "python-filter": {
+      "first_witness": "discovery-falsified",
+      "mutant_python_sha256": "d987ffaa62f17a8a9c0a72ce53f084f7a6390273f0e0f58bb325b554bec16c49",
+      "observations_sha256": "e69ce7f70f6ee312646a8a2d68342223cef8fbac8151bf171c3062705abc8cd2",
+      "physical_receipt": "671722aadca6a91ee3e2f518c930facdb03283d8f98278daf21185114dfbb913",
+      "reforward_matches_rust": true,
+      "reverse_python_sha256": "a2e57f232c793060be50905e9ee0582106f13e2eb6d6c1dc8976b1e67ddd66ff",
+      "rust_source_sha256": "729a630e0dd23746b379a357fb052c072b4fe47fd2c8b7b4acda9c5b163969e3",
+      "witness_ids": [
+        "discovery-falsified",
+        "validation-falsified",
+        "sole-candidate",
+        "ambiguous-discovery",
+        "absent-holdout",
+        "identified",
+        "ordered-repeats",
+        "unicode-scalars",
+        "successive-elimination"
+      ],
+      "witnesses_detecting": 9
+    },
+    "python-trace": {
+      "first_witness": "discovery-falsified",
+      "mutant_python_sha256": "c9a30df7d93202dba9dfd11fcdc72ed44011e3d3cbe5d32020ffda9eef5dd8a6",
+      "observations_sha256": "167758494d2535793ea263bf03a08a900c7cb6f5a646f56ace25e9682cb19bd1",
+      "physical_receipt": "f9b9605a27d0a5bc1c5cdce03e84efb0e3117d256dfb59e1d945f166068cfb55",
+      "reforward_matches_rust": true,
+      "reverse_python_sha256": "ff6fab711c3d275d4a6f72cf09b300ab7c982e12b6cee0eba23340a51e21b782",
+      "rust_source_sha256": "f5338a51a2869a24a86b1b529eadd0f3e435f39d0a041efadf8e4ffa178e2db7",
+      "witness_ids": [
+        "discovery-falsified",
+        "validation-falsified",
+        "sole-candidate",
+        "ambiguous-discovery",
+        "absent-holdout",
+        "identified",
+        "ordered-repeats",
+        "unicode-scalars",
+        "successive-elimination"
+      ],
+      "witnesses_detecting": 9
+    },
+    "rust-decision": {
+      "first_witness": "ambiguous-discovery",
+      "mutant_python_sha256": "b9c9821f2eeaf51867dda3aa7637c347bc572858b75df75aebf0e07d7b242f9a",
+      "observations_sha256": "d3f9fb47839db2c47c64975dd4c24753b5d52613d78097e94632de740e83730e",
+      "physical_receipt": "1770aac6ff7799a0d5f7b548cf62abe824969ce2d74b1ff6759b9ea101e790fb",
+      "reforward_matches_rust": true,
+      "reverse_python_sha256": "980065e80211aff07b0ed97134210f928f87aa47af9bdec6170dae04298ab797",
+      "rust_source_sha256": "0a8186a59984c4dee43c4f5084b48888075737cdcef9301709cae1119ac37818",
+      "witness_ids": [
+        "ambiguous-discovery"
+      ],
+      "witnesses_detecting": 1
+    },
+    "rust-filter": {
+      "first_witness": "discovery-falsified",
+      "mutant_python_sha256": "d987ffaa62f17a8a9c0a72ce53f084f7a6390273f0e0f58bb325b554bec16c49",
+      "observations_sha256": "e69ce7f70f6ee312646a8a2d68342223cef8fbac8151bf171c3062705abc8cd2",
+      "physical_receipt": "671722aadca6a91ee3e2f518c930facdb03283d8f98278daf21185114dfbb913",
+      "reforward_matches_rust": true,
+      "reverse_python_sha256": "a2e57f232c793060be50905e9ee0582106f13e2eb6d6c1dc8976b1e67ddd66ff",
+      "rust_source_sha256": "729a630e0dd23746b379a357fb052c072b4fe47fd2c8b7b4acda9c5b163969e3",
+      "witness_ids": [
+        "discovery-falsified",
+        "validation-falsified",
+        "sole-candidate",
+        "ambiguous-discovery",
+        "absent-holdout",
+        "identified",
+        "ordered-repeats",
+        "unicode-scalars",
+        "successive-elimination"
+      ],
+      "witnesses_detecting": 9
+    },
+    "rust-trace": {
+      "first_witness": "discovery-falsified",
+      "mutant_python_sha256": "c9a30df7d93202dba9dfd11fcdc72ed44011e3d3cbe5d32020ffda9eef5dd8a6",
+      "observations_sha256": "167758494d2535793ea263bf03a08a900c7cb6f5a646f56ace25e9682cb19bd1",
+      "physical_receipt": "f9b9605a27d0a5bc1c5cdce03e84efb0e3117d256dfb59e1d945f166068cfb55",
+      "reforward_matches_rust": true,
+      "reverse_python_sha256": "ff6fab711c3d275d4a6f72cf09b300ab7c982e12b6cee0eba23340a51e21b782",
+      "rust_source_sha256": "f5338a51a2869a24a86b1b529eadd0f3e435f39d0a041efadf8e4ffa178e2db7",
+      "witness_ids": [
+        "discovery-falsified",
+        "validation-falsified",
+        "sole-candidate",
+        "ambiguous-discovery",
+        "absent-holdout",
+        "identified",
+        "ordered-repeats",
+        "unicode-scalars",
+        "successive-elimination"
+      ],
+      "witnesses_detecting": 9
+    }
+  },
+  "translated_sources": {
+    "physical_receipt": "b6dba329dab2806fe207b083b1a6bc301a716139ed7ab69db0c6a39bf4f98c74",
+    "reforward_matches_rust": true,
+    "reverse_python_sha256": "c25b7decc73ad906e0225be2a443a08bf24ee5dca7bea10876786e7cee652a79",
+    "rust_source_sha256": "366f7c728b01d3674be0df8ee6928a3edfc7be612b3de4ced44b5e60d071d673"
+  },
+  "unsupported_source_refusals": {
+    "python-admission": "outside scorer program profile: Python source differs outside admitted slots",
+    "python-report": "outside scorer program profile: Python source differs outside admitted slots",
+    "rust-admission": "outside scorer program profile: Rust source differs outside admitted slots",
+    "rust-report": "outside scorer program profile: Rust source differs outside admitted slots"
+  },
+  "valid_file_cases": 9,
+  "valid_file_observations_sha256": "5138e7f5dd3b2f9afde9ca93cfb5e64e0ab1f34b367375bf55c95c948a6db994",
+  "valid_observations_sha256": "8400cecfa6977e00c18bb807f8d57ccd8bc233fb147e73f9c8952e71a85b6448",
+  "valid_stdin_cases": 137
+}

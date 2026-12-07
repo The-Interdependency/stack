@@ -52,11 +52,11 @@
       "reviewed_commit": "229110f92aac17f81ab8ccddbda813ca9b93af9a",
       "authority": "source-bound language construction and candidate inference input",
       "relation": "optional-observation-evidence-peer",
-      "integration": "published-wheel-input-and-structural-readers",
-      "decision": "AHBG installs the released UCHC wheel and independently verifies the input and structural corpora. The corresponding locks bind exact application behavior, artifacts and corpus receipts.",
-      "artifact_source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+      "integration": "a11-published-exact-artifact-selected",
+      "decision": "AHBG selects the published exact a11 UCHC wheel. Independent installed complete-corpus input and structural CI gates enforce acceptance; locks retain the corpus identities.",
+      "artifact_source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
       "artifact_lock": "research/zfae/UCHC_INPUT.json",
-      "structural_artifact_source_commit": "e8f57c7b663142d98c78e0ed201816327a9fa9cf",
+      "structural_artifact_source_commit": "0aa9c7023fdf78632e09af6c253e26957572fe32",
       "structural_artifact_lock": "ahbg/integration/UCHC_STRUCTURAL.json"
     },
     {

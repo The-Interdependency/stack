@@ -1,0 +1,65 @@
+{
+  "authority_transfer": false,
+  "digital_metric_receipt": {
+    "changed_fields_from_prior": [
+      ".inputs[1].sha256",
+      ".receipt_sha256"
+    ],
+    "path": "research/digital-metrics/receipts/native-mobius-v0-stack-4d51f014.json",
+    "receipt_sha256": "b54c2bc2c9ff343e11c6b922dc11ddc4e1b2eab17f88a1a516b7c6d6ca8c1510",
+    "status": "generated, verifier-attested, replayed"
+  },
+  "hmmm": [
+    "Public original wheel and sdist retrieval is not established by this local preparation.",
+    "Final artifact publication flags are prepared for the gated migration; this branch must not land before verified public download.",
+    "Full English/C++ corpora and the public frozen-mode full-native workflow remain hosted acceptance obligations; local original tests retain their earlier bounded scope."
+  ],
+  "installed_identity": {
+    "isolated": true,
+    "python": "3.12.16",
+    "verified_payloads": 88,
+    "verified_record_files": 101,
+    "wheel_sha256": "d9ce6dc1593e992d9c4d2a81617bf38754e58acfa12baa6a2a90908dce7f29a6"
+  },
+  "instrument_sha256": {
+    ".github/workflows/uchc-termux.yml": "3a8ad57f3f936057d32c94c6c15cc793aabc72158ab56894c8d3cc139fa47b11",
+    "integration/uchc/termux_corpus/qualify.py": "87a6b0ef40416b24d7ddaa4157714d330772508533bebe17d7464e11fdea2f37",
+    "integration/uchc/tests/test_release_selection.py": "457b090e97e6e46e7e79e42f7181d59656b7d7f21df41e9ab35a897bd5f90ff8",
+    "integration/uchc/verify_release.py": "a07c938d7e60254b6872ea7152a6442b0b78bf8836e8a6aa30977db75bb7f5a9",
+    "research/digital-metrics/generate_receipt.py": "4f47e73b2fc2df51758f9d3e219cc72fa87dcd6f2f68d2f123da344719065c77",
+    "research/digital-metrics/verify_receipt.py": "f67397c913da60df7b3e7636a3235a2d7baa0e99c2f63306c511186e08b106f7"
+  },
+  "preservation": {
+    "all_prior_digital_metric_receipts": "byte-identical to reviewed prerequisite",
+    "edcm_files_and_workflow": "byte-identical to reviewed prerequisite",
+    "five_termux_participant_identities": "unchanged; active UCHC relation updated",
+    "termux_contract_instrument_tests_and_all_prior_evidence": "byte-identical to reviewed prerequisite"
+  },
+  "prior_compatibility_receipt": "integration/uchc/evidence/a11-local-compatibility.json",
+  "prior_consumer_patch": "5e54f3a21cc2a0153f2b7e198199dfacea9a31fa",
+  "research_participants": 112,
+  "reviewed_prerequisite_head": "f6972f2bcfcf135ea109e8ffb1748851cdccf0ec",
+  "reviewed_prerequisite_tree": "9bf06bfbca9c0290bc2d0c4441c13241e0200bf7",
+  "schema": "stack.uchc.consumer-integration/1",
+  "scope": "Local integrated preparation; public archive retrieval and hosted acceptance are separate required gates.",
+  "tests": {
+    "frozen_termux_aggregate": {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 35
+    },
+    "projection": {
+      "errors": 0,
+      "failures": 0,
+      "skips": 0,
+      "tests": 2
+    }
+  },
+  "work_graph_sha256": "4d51f014a8cff39876a5105b153e3b6a8cee47a358f24fd81582e3a351aefc14",
+  "workflow_syntax": {
+    "bash_run_blocks": 25,
+    "status": "PASS",
+    "workflows": 6
+  }
+}

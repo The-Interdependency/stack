@@ -14,9 +14,11 @@ them or treats structural similarity as a game rule or consciousness proof.
 
 ## Source and installation
 
-The release selection is in `research/zfae/UCHC_INPUT.json`. AHBG uses the
-existing `research/zfae/uchc_input.py` verifier with UCHC `0.2.0a3`,
-source `e8f57c7b663142d98c78e0ed201816327a9fa9cf`.
+The published artifact selection and public download evidence are in
+`integration/uchc/current-release.json`; complete-corpus CI enforces acceptance. The input
+lock is `research/zfae/UCHC_INPUT.json`. AHBG uses the
+existing `research/zfae/uchc_input.py` verifier with UCHC `0.2.0a11`,
+source `0aa9c7023fdf78632e09af6c253e26957572fe32`.
 Wheel SHA-256, logical receipt, and database byte SHA-256 are **read from the
 trusted lock**, never discovered from the supplied database or guessed at run time.
 
@@ -76,8 +78,8 @@ It never supplies missing UCNS geometric displacement.
 
 The exact release and corpus identities are in
 [`UCHC_STRUCTURAL.json`](UCHC_STRUCTURAL.json): UCHC source
-`e8f57c7b663142d98c78e0ed201816327a9fa9cf`, wheel hash
-`ff5341a8...`, complete 711,983,104-byte structural database hash
+`0aa9c7023fdf78632e09af6c253e26957572fe32`, wheel hash
+`d9ce6dc1...`, complete 711,983,104-byte structural database hash
 `13ba2411...`, logical receipt `26ab095f...`. The consumer verifies the
 **full** stored identities, not the abbreviated identifiers printed here.
 

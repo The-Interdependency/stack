@@ -1,0 +1,351 @@
+# Rust 2021 source, unsigned functions and typed decisions
+
+This forge constructs UTF-8 Rust source with native UCNS glyphs and recovers the precise bytes, including every original line ending. Each physical Unicode scalar indexes its UCNS receipt, UTF-32BE bytes and exact SPACE-relative bearing. The record retains occurrence order and multiplicity. The [base record](BASE.json) identifies the native dependencies and qualification corpus.
+
+## Build and recover
+
+From Stack with the pinned UCNS and UCHC checkouts as siblings:
+
+```sh
+export PYTHONPATH="$PWD/research/rust-gonol:$PWD/../ucns/src:$PWD/../uchc/shared"
+python -m rust_gonol build sample.rs sample.uchc.json
+python -m rust_gonol verify sample.uchc.json --original sample.rs
+python -m rust_gonol recover sample.uchc.json recovered.rs
+```
+
+The input basename supplies the source identity by default; `--source-id` overrides it. Both output commands require a fresh destination. Verification reconstructs the bytes from glyph diameters, then rederives the complete record. `--original` additionally checks independently supplied bytes.
+
+The translated view strips one leading BOM, folds CRLF in a single pass and recognizes a first-line shebang while preserving inner attributes. Each translated scalar retains its half-open physical scalar span. The record also retains the spans of a removed BOM or shebang. `rust_gonol.translated_text(record)` verifies the record and returns this character stream. General tokenization and syntax checking lie outside the physical profile. [Rust input format](https://doc.rust-lang.org/reference/input-format.html) and [shebang syntax](https://doc.rust-lang.org/reference/shebang.html).
+
+## Close a function
+
+```rust
+pub fn value() -> u32 {
+    let mut x: u32 = 4294967295;
+    { let x: u32 = x.wrapping_add(9); }
+    x = x.wrapping_add(2);
+    x
+}
+```
+
+Build with `--bindings`. The result `u32_function.return_value` is **1**. The inner declaration reads the outer value during initialization. The assignment after the block updates the outer binding. Each read records its declaration and reaching write, both addressed by token occurrence. Native ordinal frames close tokens, statements, blocks and the function in order.
+
+The profile accepts one optionally public, parameterless library function returning `u32`. Initialized local declarations require an explicit `: u32` type. `mut` enables reassignment. Names may shadow within the same block or a nested block. Unqualified binding patterns respect the four standard prelude variants. The admitted expression forms are ASCII decimal literals with optional `u32` suffix, local reads and chains of `wrapping_add` on a typed receiver with one atomic argument per call. A final expression supplies the result. Inner blocks have unit value. Names use an ASCII subset. Whitespace and ordinary comments, including nested block comments, can separate tokens. [Rust scopes](https://doc.rust-lang.org/reference/names/scopes.html) and [unsigned wrapping addition](https://doc.rust-lang.org/std/primitive.u32.html#method.wrapping_add).
+
+## Evaluate a typed decision
+
+The [scorer fixture](fixtures/scorer_decision.rs) returns a status and reason given
+four counts in order: hypotheses, discovery survivors, validation survivors and
+validation cases. From the Stack root, with the dependencies installed as in the
+Rust workflow, build a record for a 64-bit target and call it twice:
+
+```sh
+python -m rust_gonol build research/rust-gonol/fixtures/scorer_decision.rs /tmp/scorer.json --decision --usize-bits 64
+python -m rust_gonol evaluate /tmp/scorer.json 2 1 1 1
+python -m rust_gonol evaluate /tmp/scorer.json 2 1 0 1
+```
+
+The first call returns `["IDENTIFIED", "One discovery candidate matched all held-out observations."]`.
+The second returns `["FALSIFIED", "Validation contradicted every discovery survivor."]`.
+Both calls verify the entire saved record before binding their arguments.
+
+The opt-in decision profile admits one Rust 2021 function with named, positional
+`usize` parameters and an `if` / `else if` / terminal `else` expression. Each
+guard reads one declared parameter, compares it with an unsigned decimal literal
+using `==` or `>`, and each arm returns two ordered `&'static str` literals. The
+literal profile accepts plain printable ASCII without escapes. The caller declares
+the target width (16, 32 or 64 bits). Invalid calls, unsupported syntax anywhere
+in the function, undeclared reads and out-of-range literals produce errors.
+
+The physical layer preserves the original bytes. Ordinal frames close tokens,
+parameters, signature, guards, tuples, arms and the function. Read edges refer
+to token-addressed declarations. The original source, signatures and emitted
+result order can therefore be checked independently.
+
+The [native tests](tests/test_decision_witness.py) exercise all six outcomes,
+overlapping guards, maximum host-width input, parameter renaming and compiler
+agreement on four source defects. The separate
+[API tests](tests/test_decision.py) exercise refusal, replay, CLI calls and
+compatibility with historical receipts. The fixture's exact bytes have SHA-256
+`64da038e275a76be491c74dcfa26ebdb6af0a73fb5b1b3dadd3192e91e40f9d4`.
+Its [Python source owner](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/action-calibration/scripts/identify_rules.py)
+defines the six status decisions. This qualification covers the classification
+function. Study loading, collection traversal and process effects remain separate
+operations in the complete scorer.
+
+The [three-way qualification](qualify_decision.py) compares the exact status and
+reason from the original CPython decision, the interpreter, and the recovered
+function compiled by Rust. It evaluates each of the four counts from zero through
+three, including combinations that never arise in a well-formed study. The
+[receipt](evidence/scorer-decision.json) records 256 agreements and six distinct
+results. Replay with CPython 3.12.16, rustc 1.85.0 on 64-bit Linux and the pinned
+scorer from skill-lib:
+
+```sh
+python research/rust-gonol/qualify_decision.py /path/to/identify_rules.py > /tmp/scorer-decision.json
+cmp /tmp/scorer-decision.json research/rust-gonol/evidence/scorer-decision.json
+```
+
+## Translate ordered scorer filters
+
+The two collection functions consume validated names and cases. One keeps each
+hypothesis that matches every supplied observation, in input order. The other
+emits every held-out mismatch, ordered by case then candidate, with the case ID,
+hypothesis, prediction and observation. The original scorer counts raw discovery
+observations and supplies each distinct context once to the discovery trace.
+
+With the pinned Python scorer and the forge dependencies above, run from Stack:
+
+```sh
+python -m rust_gonol translate-filters python-to-rust /path/to/identify_rules.py /tmp/filters.rs
+python -m rust_gonol translate-filters rust-to-python /tmp/filters.rs /tmp/filters.py
+python research/rust-gonol/qualify_filters.py /path/to/identify_rules.py > /tmp/scorer-filters.json
+cmp /tmp/scorer-filters.json research/rust-gonol/evidence/scorer-filters.json
+```
+
+The forward command extracts the helper and the validation comprehension. The
+reverse command parses both Rust functions from the supplied file. Both commands
+replay the physical Rust source before writing a fresh output file. The Rust
+functions use a caller-provided `Case` with string `id` and `observed` fields and
+a prediction map keyed by hypothesis. Names, IDs, observations and predictions
+must contain Unicode scalar values. Python can accept a JSON string containing
+an escaped lone surrogate even as a surviving hypothesis. Its transfer into
+Rust's UTF-8 `String` is refused. The [native witness](fixtures/filter_witness.rs)
+supplies this type. The reverse module exports `_survivors` and `failures` for
+Python callers with validated dictionaries. Module setup, study validation,
+context deduplication, and process I/O remain responsibilities of the caller.
+
+The [qualification receipt](evidence/scorer-filters.json) records 132 matching
+studies across the original Python scorer, the compiled replayed Rust, and the
+Python functions recovered from Rust. Two Python edits and two Rust edits
+exercise the comparison. Transposing the counterexample loops preserves the
+counts and every record but changes their order in nine studies.
+
+## Translate the scalar JSON scorer program
+
+The `translate-program` profile extends the earlier two filters and typed
+decision to the whole scorer process on a declared scalar JSON input domain.
+A Rust executable can validate and score a JSON file or standard input without
+Python, Stack or UCHC at runtime. The reverse-generated Python can do the same
+with only its standard library; neither calls the other implementation.
+
+From the Stack root with the pinned dependencies above and Rust 1.85.0 on a
+64-bit target, choose fresh destinations:
+
+```sh
+mkdir /tmp/scorer-rust
+cp research/rust-gonol/rust_gonol/program-cargo/Cargo.{toml,lock} /tmp/scorer-rust/
+python -m rust_gonol translate-program python-to-rust /path/to/identify_rules.py /tmp/scorer-rust/main.rs
+cargo build --locked --manifest-path /tmp/scorer-rust/Cargo.toml
+/tmp/scorer-rust/target/debug/rust-gonol-scorer study.json
+python -m rust_gonol translate-program rust-to-python /tmp/scorer-rust/main.rs /tmp/scorer-reversed.py
+python /tmp/scorer-reversed.py study.json
+```
+
+For example, either executable can score this study (the sole discovery
+survivor passes validation, so the result is IDENTIFIED):
+
+```json
+{"hypotheses":["a","b"],"outcomes":["yes","no"],"cases":[{"id":"d","split":"discovery","observed":"yes","predictions":{"a":"yes","b":"no"}},{"id":"v","split":"validation","observed":"yes","predictions":{"a":"yes","b":"no"}}]}
+```
+
+Use `-` to read a JSON study from standard input. Both outputs carry the full
+11-field scorer report and the original status exit codes (0 identified, 1
+falsified, 2 invalid, 3 unresolved). Admission includes distinct names,
+declared outcomes, matching prediction keys, required discovery, duplicate JSON
+object fields even in ignored fields, and repeat/split consistency. Raw discovery
+observations, first-insertion context order, incremental eliminations, prediction
+signatures in hypothesis order, and ordered held-out failures remain distinct.
+No Unicode normalization occurs.
+
+**Source admission:** this is a closed program profile, not arbitrary
+Python/Rust compilation. The Python input must match the pinned module's AST
+outside four variable semantic slots: the survivor helper, failure comprehension,
+discovery trace predicate, and final decision. The Rust input must match the
+complete fixed skeleton outside the corresponding three delimited regions.
+The filters are parsed with the ordered-filter profile; the trace predicate
+is parsed in both languages; the decision is read from ordered typed guards and
+literal result pairs through the UCHC decision profile on reverse. The
+decision accepts only the original three process statuses. Unrecognized
+source changes are refused before publishing an output, including changes in
+untaken fixed statements. The complete Rust input/output is physically
+constructed and replayed by the CLI before writing. Reversed Python can
+be admitted forward again. Formatting changes in fixed Rust text are outside
+this deliberately strict first profile.
+
+The fixed Python reference is a byte-preserved MPL-2.0 snapshot of
+[skill-lib's identify_rules.py](https://github.com/The-Interdependency/skill-lib/blob/32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf/action-calibration/scripts/identify_rules.py),
+SHA-256 `6a160a7a96a0eb4d94b366a7de596468b57d05cda5060d1d1cd449f1af18f4da`.
+It defines the admitted source skeleton, not a new canonical owner. The
+native fixed skeleton separately implements the corresponding admission and
+report assembly; it is not inferred instruction-by-instruction. A locked
+Cargo manifest supplies the JSON parser/serializer dependencies. Existing
+UCNS, UCHC and skill-lib producer pins remain unchanged.
+
+**Input boundary:** standard UTF-8 JSON, strings consisting only of Unicode
+scalar values, finite representable JSON numbers, no repeated object members,
+maximum JSON nesting depth 100, and exactly one path or `-` argument.
+Invalid studies within that domain have no report and return 2. Escaped lone
+surrogates, nonstandard numbers and out-of-domain input are explicitly refused;
+parser diagnostic wording and OS-dependent file/argument errors are not a
+byte-equivalence claim. Argparse help/options, extreme numeric lexical
+boundaries, other targets, resource-exhaustion behavior and arbitrary source
+programs remain `hmmm`.
+
+Replay the independent process qualification on the exact owner:
+
+```sh
+python research/rust-gonol/qualify_program.py /path/to/identify_rules.py > /tmp/scorer-program.json
+cmp /tmp/scorer-program.json research/rust-gonol/evidence/scorer-program.json
+```
+
+The [program receipt](evidence/scorer-program.json) records 137 valid stdin
+studies (nine independently specified full reports and 128 combinations), nine
+file-mode runs, 20 invalid stdin cases and one missing-file case, and six
+out-of-domain inputs accepted by the original owner but refused by both
+translations. Every valid observation compares the whole ordered, ASCII JSON
+report and exit code, not just counts. Six seeded source edits (three semantic
+slots, two source languages) reproduce their altered behavior on native Rust
+and reverse Python and differ from the baseline. Four changes to fixed source
+regions are explicitly refused. Each variant is physically constructed,
+replayed, compiled and independently invoked, and its reverse translation
+regenerates the canonical Rust source on retranslation.
+
+## Translate reusable ordered typed programs
+
+The `translate-ordered` profile removes the scorer-specific algorithm
+template for a bounded family of explicitly typed functions. Its two complete
+source readers construct the same typed ordered tree. The tree is affixiated
+with the pinned UCHC ordinal-halving constructor; both emitters recover and
+validate the program from the replayed native semantic graph. Neither emitter
+requires a per-program template or the other source language at runtime.
+
+For example, this is a complete admitted Python module:
+
+```python
+def solve(items: list[str], target: str) -> list[str]:
+    selected: list[str] = []
+    for item in items:
+        if item == target:
+            selected.append(item)
+    return selected
+```
+
+From the Stack root with the pinned UCNS and UCHC dependencies selected as
+above, run with fresh output paths:
+
+```sh
+mkdir /tmp/ordered-rust
+cp research/rust-gonol/rust_gonol/program-cargo/Cargo.{toml,lock} /tmp/ordered-rust/
+python -m rust_gonol translate-ordered python-to-rust /path/to/typed_module.py /tmp/ordered-rust/main.rs
+cargo build --locked --manifest-path /tmp/ordered-rust/Cargo.toml
+printf '%s\n' '[["é","é","é"],"é"]' | /tmp/ordered-rust/target/debug/rust-gonol-scorer -
+python -m rust_gonol translate-ordered rust-to-python /tmp/ordered-rust/main.rs /tmp/ordered-reverse.py
+printf '%s\n' '[["é","é","é"],"é"]' | python /tmp/ordered-reverse.py -
+```
+
+Both programs return `["é","é"]`. The ABI reuses the scorer's locked Cargo
+dependencies (hence the executable filename); the actual function bodies and
+typed argument conversions are emitted from the recovered program. Pass a
+JSON file path instead of `-` for file input. Input is a JSON array of the
+entry's ordered arguments, not a hard-coded study schema. Valid input yields
+one JSON value and newline with status 0; invalid input yields a diagnostic,
+empty stdout and status 2.
+
+### Explicit semantic profile
+
+- A module holds one or more distinct functions, with `solve` as its last
+  entry. Parameters, return types, and local declarations are explicit.
+  Helper calls bind earlier functions; recursion and forward calls refuse.
+- Types are Unicode scalar strings, booleans, 64-bit unsigned integers, and
+  ordered homogeneous lists of those scalars. Python `int` is admitted only
+  at this target domain. Boolean and integer literals and values are distinct.
+- Statements: typed declaration, scalar local assignment, fresh-list append,
+  ordered iteration, Boolean `if`/`else`, and terminal function return.
+  Expressions include typed literals, bound reads, list construction, list
+  length, helper calls, same-type equality, integer comparisons, and Boolean
+  short-circuit operations. Variable names are lowercase ASCII non-keywords.
+- Lists have value semantics at the transfer boundary. Parameters and loop
+  bindings are read-only, a local list must be newly constructed or returned
+  from a fresh-list helper, list returns must be fresh, and mutation of a list
+  being iterated refuses. Local declarations and loop bindings cannot escape
+  their block or be shadowed/reused. Untyped empty lists in comparisons refuse;
+  use a typed binding or a length comparison instead.
+- Standard UTF-8 JSON only; reject lone surrogate strings, nonintegral numbers,
+  negative integer lexemes (including negative zero), numbers outside the
+  unsigned 64-bit range and mismatched argument types. Parser and OS error
+  wording, arbitrary argument options, performance, and runtime resource
+  exhaustion are not equivalence claims.
+
+The independently parsed Rust subset uses explicit `String`, `usize`,
+`bool`, `Vec`, typed mutable locals, cloned bound reads, explicit return
+statements and grouped expressions. Input may contain functions only or
+a complete generated executable; the signature-derived process adapter is
+checked in full, not discarded as an unchecked tail. Rust comments, other
+syntax, and changes to the generated adapter outside the supported profile
+are refused. Canonical emission can normalize the source spelling; physical
+replay remains separate and exact.
+
+For direct semantic construction and recovery:
+
+```python
+from rust_gonol.ordered_program import read_python
+from rust_gonol.ordered_ir import semantic_receipt, recover_semantic, semantic_bytes
+
+program = read_python(open("typed_module.py", encoding="utf-8").read())
+receipt = semantic_receipt(program)
+assert semantic_bytes(recover_semantic(receipt)) == semantic_bytes(program)
+```
+
+The closed graph holds each ordered tuple marker, scalar participant, and
+occurrence address. Native graph replay precedes recovery and type/binding
+validation. The CLI also constructs and replays the complete generated or
+ingressed Rust physical source before publishing a fresh output file.
+
+### Qualification
+
+```sh
+python research/rust-gonol/qualify_ordered.py > /tmp/ordered-program.json
+cmp /tmp/ordered-program.json research/rust-gonol/evidence/ordered-program.json
+```
+
+The fixture corpus is separate from the translator. The original CPython
+functions and compiled native programs are independent process witnesses.
+The [receipt](evidence/ordered-program.json) covers three independent typed
+Python programs (label routing, integer-band counting, Boolean transforms)
+and a separately authored Rust flag-counting module. It records 108 valid
+stdin observations (104 Python-origin and four Rust-origin), 15 valid
+file-mode observations, 26 invalid stdin cases and three missing-file cases,
+four detected seeded source edits (two in each language), 24 explicit source
+refusals and two geometry corruption refusals. All eight native variants
+compiled; the valid results agreed with their independent obligations and
+the re-emitted programs. The Rust-origin module's noncanonical source bytes
+are recovered exactly, while its canonical reforward has the same semantic
+construction. The optional `--python-only` run reports native execution as
+unresolved; it does not satisfy the native qualification gate.
+
+**hmmm** — The previous scorer profile remains unchanged. Reusable typed
+records/maps, dictionary iteration, signatures, exceptions, arbitrary integers,
+general Rust borrow/lifetime semantics, and broader Python/Rust syntax still
+need independent construction and behavioral qualification before replacing
+that scorer-specific mapping.
+
+## Qualification
+
+Run the focused tests in the environment above with a Rust compiler supporting edition 2021:
+
+```sh
+rustc --version
+python -m unittest discover -s research/rust-gonol/tests -v
+python research/rust-gonol/qualify.py /path/to/unicode-width > /tmp/rust-width.json
+cmp /tmp/rust-width.json research/rust-gonol/evidence/unicode-width.json
+PYTHONPATH="$PWD/research/c-gonol:$PYTHONPATH" python research/rust-gonol/qualify_c_abi.py
+```
+
+The fixed compiler witness builds recovered source modules and compares their output with the UCHC evaluator. It checks wraparound with overflow checks enabled, lexical shadowing, reaching writes and constructor-pattern resolution. Independent rejection cases include assigning an immutable binding and reading a name after its block closes. Without a compiler the suite reports this witness as skipped. The physical and negative-control tests also exercise input translation, corrupted geometry, duplicate receipt fields and exact source recovery.
+
+All four Rust files in the pinned `unicode-width` v0.2.0 tree replayed byte-for-byte (1,522,294 bytes). The compiler built the recovered library, and 352 character and string width observations passed in standard and CJK modes. Changing one lookup boundary from `>=` to `>` changed the standard character result for U+00A0 from `Some(1)` to `None`. The [qualification receipt](evidence/unicode-width.json) binds the source and observations.
+
+A Linux C caller also invokes recovered C and Rust functions through the host C ABI. Both native results and both UCHC evaluations give the pair `[0, 0]`. Changing only Rust’s `wrapping_add(1)` to `wrapping_add(2)` changes the pair to `[0, 1]` in each run. The native compiler and linker exercise the Rust `extern "C"` wrapper. UCHC evaluates the enclosed integer functions. [Cross-language witness](qualify_c_abi.py).
+
+**hmmm** — Borrow checking, lifetimes, general type inference, macros, raw identifiers, Cargo dependency resolution, other ABI signatures, targets and Android execution require additional profiles and independent witnesses.

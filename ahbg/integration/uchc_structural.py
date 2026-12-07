@@ -1,4 +1,4 @@
-"""AHBG read-only consumer of the verified UCHC 0.1.0a2 structural field.
+"""AHBG read-only consumer of the verified UCHC structural field.
 
 This is a separate native contract from the historical English input
 candidate: its wheel and 711 MB full-corpus field have different identities.

@@ -1,10 +1,10 @@
 name: EDCM epicycle projection
 on:
   pull_request:
-    paths: ['research/edcm/**', 'stack-manifest.json', 'integration/uchc/halving-requirements.txt', '.github/workflows/edcm-epicycle-projection.yml']
+    paths: ['research/edcm/**', 'stack-manifest.json', '.github/workflows/edcm-epicycle-projection.yml']
   push:
     branches: [main]
-    paths: ['research/edcm/**', 'stack-manifest.json', 'integration/uchc/halving-requirements.txt', '.github/workflows/edcm-epicycle-projection.yml']
+    paths: ['research/edcm/**', 'stack-manifest.json', '.github/workflows/edcm-epicycle-projection.yml']
 permissions:
   contents: read
 jobs:
@@ -22,7 +22,7 @@ jobs:
           python-version: '3.12.14'
       - name: Install exact public producers
         run: |
-          python -m pip download --require-hashes --no-deps -r integration/uchc/halving-requirements.txt -d "$RUNNER_TEMP/edcm-wheel"
+          python -m pip download --require-hashes --no-deps -r research/edcm/uchc-requirements.txt -d "$RUNNER_TEMP/edcm-wheel"
           python -m pip install --no-deps -r research/edcm/requirements.txt "$RUNNER_TEMP"/edcm-wheel/*.whl
           python -m pip install pytest==8.3.5
           python -m pip check
@@ -52,6 +52,13 @@ jobs:
           python -m research.edcm.participant_sequential_gonols --output "$w/participant-tensors.json" --display-index "$w/participant-display.json"
           python -m research.edcm.participant_sequential_gonols --verify "$w/participant-tensors.json" --display-index "$w/participant-display-repeat.json"
           cmp "$w/participant-display.json" "$w/participant-display-repeat.json"
+          python -m research.edcm.central_dialogue_gonols --output "$w/dialogue-tensors.json" --display-index "$w/dialogue-display.json"
+          python -m research.edcm.central_dialogue_gonols --verify "$w/dialogue-tensors.json" --display-index "$w/dialogue-display-repeat.json"
+          cmp "$w/dialogue-display.json" "$w/dialogue-display-repeat.json"
+          python -m research.edcm.constraint_ledger --output "$w/constraint-ledger.json" --display "$w/constraint-display.json"
+          python -m research.edcm.constraint_ledger --verify "$w/constraint-ledger.json" --verify-display "$w/constraint-display.json"
+          cp "$w/dialogue-display.json" "$RUNNER_TEMP/central-dialogue-display.json"
+          cp "$w/constraint-display.json" "$RUNNER_TEMP/constraint-ledger-display.json"
           cp "$w/participant-display.json" "$RUNNER_TEMP/participant-tensor-display.json"
           cp "$w/origin-summary.json" "$RUNNER_TEMP/coefficient-origin-summary.json"
           cp "$w/relation-summary.json" "$RUNNER_TEMP/coefficient-relation-summary.json"
@@ -65,3 +72,5 @@ jobs:
             ${{ runner.temp }}/coefficient-origin-summary.json
             ${{ runner.temp }}/coefficient-relation-summary.json
             ${{ runner.temp }}/participant-tensor-display.json
+            ${{ runner.temp }}/central-dialogue-display.json
+            ${{ runner.temp }}/constraint-ledger-display.json
