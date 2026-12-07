@@ -1,5 +1,5 @@
 # ratios: loc_comments=118:6 imports_exports=7:4 calls_definitions=53:11
-"""Close and check concrete source occurrences in the seven fixed witness programs."""
+"""Close and check concrete source occurrences in the fixed witness programs."""
 
 import json
 from copy import deepcopy

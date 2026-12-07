@@ -1,0 +1,82 @@
+{
+  "c": {
+    "commit": "b780e47fc780ddc8da13afa35a3f4ed5c157823d",
+    "grammar_sha256": "d0bc53bfd8e9eff4d5e0c3ca2c8049bec2caa8a15f119807de68fd527f172368",
+    "productions": 182,
+    "grammar_occurrences": 2310,
+    "literal_occurrences": 384,
+    "literal_scalar_occurrences": 1250,
+    "native_graph_nodes": 8306,
+    "native_root": "2a8312825be505dd85cfb1defb0dde3565e022fce2194c0e6dfe9f23373f81ab"
+  },
+  "cpp": {
+    "commit": "f41e1a044c8a84ea9fa8577fdd2eab92ec96de02",
+    "grammar_sha256": "c0a93751d708440bb2c1929d738a5b03c4b835f61e5aeb580d0af269faf68f8d",
+    "productions": 303,
+    "grammar_occurrences": 4048,
+    "literal_occurrences": 852,
+    "literal_scalar_occurrences": 2572,
+    "native_graph_nodes": 14041,
+    "native_root": "c7cc777d40596243753415678f0fd2e8eab959bb24558ae5fa84c01ba1edb068"
+  },
+  "fortran": {
+    "commit": "48593829df8a929bfe58528eedcf405171921005",
+    "grammar_sha256": "fa2bdfe9e6a43e449cac69cc7d33590410f8fe2ff14a2f29d0290abb8d091e19",
+    "productions": 330,
+    "grammar_occurrences": 5430,
+    "literal_occurrences": 379,
+    "literal_scalar_occurrences": 448,
+    "native_graph_nodes": 18330,
+    "native_root": "bc8082924a04dbb24d068179192c0f639e468856f20c43248e992527658cc6f1"
+  },
+  "java": {
+    "commit": "94703d5a6bed02b98e438d7cad1136c01a60ba2c",
+    "grammar_sha256": "47ca521cd7a888d671d9f26301e8697fa686e04912032e959d242b5f25877eb6",
+    "productions": 168,
+    "grammar_occurrences": 1876,
+    "literal_occurrences": 339,
+    "literal_scalar_occurrences": 826,
+    "native_graph_nodes": 6881,
+    "native_root": "b4cfd4642fb1f37a94d87ae20c25007d699512e93877bc7f9c72127b53c1c7b9"
+  },
+  "python": {
+    "commit": "293fdc02038ee2bf0e2e206711b69c90ac0d413f",
+    "grammar_sha256": "2adc15e78f4dae293e85de1517c45bcee2f8b075fa30a083c658925b944afec4",
+    "productions": 149,
+    "grammar_occurrences": 1529,
+    "literal_occurrences": 325,
+    "literal_scalar_occurrences": 721,
+    "native_graph_nodes": 5622,
+    "native_root": "c4cec8c3c76aebb16ee09d3d6f89f78acd4e59420de21ee948fe2258104c68db"
+  },
+  "ruby": {
+    "commit": "71bd32fb7607035768799732addba884a37a6210",
+    "grammar_sha256": "ff0a0ab48788daea51cb418d9cfc14086dfcad50ac10e4981776be8b4d9296ab",
+    "productions": 191,
+    "grammar_occurrences": 1981,
+    "literal_occurrences": 291,
+    "literal_scalar_occurrences": 658,
+    "native_graph_nodes": 7202,
+    "native_root": "11f19fb3aedb7567272dd8b925d4132fdc1d3b2ad53492a769c0a5edf8181260"
+  },
+  "rust": {
+    "commit": "77a3747266f4d621d0757825e6b11edcbf991ca5",
+    "grammar_sha256": "b0f58f41f5461fa141bb98d81fe8abece3056cff979c4068a2e6cddee5aa0663",
+    "productions": 182,
+    "grammar_occurrences": 2329,
+    "literal_occurrences": 579,
+    "literal_scalar_occurrences": 1367,
+    "native_graph_nodes": 8116,
+    "native_root": "27027abe6acbc767f041ab516ec9bfa800be02d1d5a6d9ffe63056b64cde6169"
+  },
+  "typescript": {
+    "commit": "f975a621f4e7f532fe322e13c4f79495e0a7b2e7",
+    "grammar_sha256": "99dc4b95424dff47c89acb50d5d3f25b081b07eaff43994b7881dccd4186b214",
+    "productions": 229,
+    "grammar_occurrences": 2779,
+    "literal_occurrences": 477,
+    "literal_scalar_occurrences": 1417,
+    "native_graph_nodes": 9967,
+    "native_root": "bd3d68080700ee2f9a3e78903780cb3b0d9288abb5f140a596891fb9f50686db"
+  }
+}

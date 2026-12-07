@@ -30,7 +30,7 @@ class BindingTests(unittest.TestCase):
 
     def test_native_literal_must_select_its_own_unique_grammar_site(self):
         # This isolates the alignment check. Qualification also runs the actual
-        # seven native parsers with ten independently valid wrong-site controls.
+        # pinned native parsers with independently valid wrong-site controls.
         token = SimpleNamespace(type="def", text=b"def", is_named=False, is_extra=False,
                                 start_byte=0, end_byte=3, child_count=0)
         token.parent = SimpleNamespace(type="function_definition", children=[token],

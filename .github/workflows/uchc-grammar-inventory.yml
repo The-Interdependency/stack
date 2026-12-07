@@ -64,13 +64,13 @@ jobs:
           python -m integration.uchc.grammar_inventory.qualification --cache-dir "$RUNNER_TEMP/grammars" --output "$RUNNER_TEMP/deliverables/qualification.json"
           python -m integration.uchc.grammar_inventory --cache-dir "$RUNNER_TEMP/grammars" --offline export "$RUNNER_TEMP/deliverables/inventory.jsonl.gz"
           python -m integration.uchc.grammar_inventory.test_source_binding --cache-dir "$RUNNER_TEMP/grammars" --offline > "$RUNNER_TEMP/deliverables/source-bindings.json"
-          cmp integration/uchc/grammar_inventory/evidence/source-bindings.json "$RUNNER_TEMP/deliverables/source-bindings.json"
+          cmp integration/uchc/grammar_inventory/evidence/eight-language/source-bindings.json "$RUNNER_TEMP/deliverables/source-bindings.json"
           cp integration/uchc/grammar_inventory/{pins.json,UPSTREAM-LICENSES.txt} "$RUNNER_TEMP/deliverables/"
       - name: Verify complete grammar closures from the saved archive
         run: |
           python -m integration.uchc.grammar_inventory.atlas --cache-dir "$RUNNER_TEMP/grammars" --offline build "$RUNNER_TEMP/deliverables/grammar-gonols.zip" > "$RUNNER_TEMP/deliverables/atlas-replay.json"
-          cmp integration/uchc/grammar_inventory/evidence/atlas-replay.json "$RUNNER_TEMP/deliverables/atlas-replay.json"
-          cmp integration/uchc/grammar_inventory/evidence/qualification.json "$RUNNER_TEMP/deliverables/qualification.json"
+          cmp integration/uchc/grammar_inventory/evidence/eight-language/atlas-replay.json "$RUNNER_TEMP/deliverables/atlas-replay.json"
+          cmp integration/uchc/grammar_inventory/evidence/eight-language/qualification.json "$RUNNER_TEMP/deliverables/qualification.json"
       - name: Bind an operator-supplied program and refuse source substitution
         run: |
           input="$RUNNER_TEMP/price.py"
