@@ -1,0 +1,63 @@
+name: C++23 shared value programs
+
+on:
+  pull_request:
+    paths:
+      - 'research/cpp-gonol/cpp_gonol/**'
+      - 'research/cpp-gonol/fixtures/**'
+      - 'research/cpp-gonol/tests_native/**'
+      - 'research/rust-gonol/rust_gonol/ordered_ir.py'
+      - 'research/rust-gonol/rust_gonol/native_record.py'
+      - 'research/rust-gonol/rust_gonol/record_readers.py'
+      - 'research/rust-gonol/rust_gonol/ordered_python.py'
+      - 'research/rust-gonol/fixtures/ordered_programs/**'
+      - '.github/workflows/cpp-native-values.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/cpp-gonol/cpp_gonol/**'
+      - 'research/cpp-gonol/fixtures/**'
+      - 'research/cpp-gonol/tests_native/**'
+      - 'research/rust-gonol/rust_gonol/ordered_ir.py'
+      - 'research/rust-gonol/rust_gonol/native_record.py'
+      - 'research/rust-gonol/rust_gonol/record_readers.py'
+      - 'research/rust-gonol/rust_gonol/ordered_python.py'
+      - 'research/rust-gonol/fixtures/ordered_programs/**'
+      - '.github/workflows/cpp-native-values.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native-values:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.12.16'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/ucns
+          ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          path: _ucns
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: The-Interdependency/uchc
+          ref: 1033b382df599539befe8838f391a66645b93630
+          path: _uchc
+          persist-credentials: false
+      - name: Exercise independent and geometrically recovered C++ programs
+        run: |
+          python -m pip install --no-deps ./_ucns
+          export PYTHONPATH="$PWD/research/cpp-gonol:$PWD/research/rust-gonol:$PWD/_uchc/shared"
+          python - <<'PY'
+          import unittest
+          suite = unittest.defaultTestLoader.discover("research/cpp-gonol/tests_native")
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              raise SystemExit(1)
+          PY
