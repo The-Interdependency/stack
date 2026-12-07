@@ -16,8 +16,8 @@
     },
     {
       "repository": "The-Interdependency/uchc",
-      "commit": "1033b382df599539befe8838f391a66645b93630",
-      "relation": "Ordinal-halving constructor and replay for Rust token and function frames"
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "UCHC ordinal construction of Rust frames and physical language slots, spellings and ordered trees"
     },
     {
       "repository": "unicode-rs/unicode-width",

@@ -2,15 +2,16 @@
 
 The [Ubuntu 24.04 workflow](../../.github/workflows/rust-gonol.yml) builds the translator, exercises each owner reader and runs the native probes. It selects CPython 3.12.16, Rust 1.85.0, Java 21, TypeScript 5.9.3 and Node 24, plus a C17 compiler, a C++23 compiler, Ruby and GNU Fortran. The native comparison exercises C, C++, Fortran and Rust at optimization levels zero and two. The pipe handshake and inherited file-position test run on POSIX. The Fortran adapter uses POSIX descriptors.
 
-The [producer identities](evidence/evaluation-order-producers.json) identify the nine owning PR heads and the selected owner files by SHA-256. The all-pairs replay checks these files and loads the codecs from this checkout. The ZIP build checks the same hashes against the Git revision it packages and includes the manifest alongside its provenance. The native probe and translated-route receipts record their respective fixture hashes.
+The [historical producer identities](evidence/evaluation-order-producers.json) identify the nine owning PR heads and their selected files. The [construction migration](evidence/ordered-tree-migration.json) binds that frozen manifest to the replacement Stack adapter and the public UCHC ordered-tree producer. Both the all-pairs replay and the ZIP builder check the source bytes for this transition. The all-pairs output preserves its original manifest identity for byte-for-byte behavioral comparison. The ZIP includes both manifests and their hashes alongside the selected UCHC revision. The native probe and translated-route receipts record their fixture hashes.
 
 ## Set up the checkout
 
-Run the following in a Stack checkout. Supply Git checkouts at the UCNS and UCHC revisions in [BASE.json](BASE.json). With these checkouts in the workflow's usual locations, install UCNS in the active Python environment and expose the language owners on the module path.
+Run the following in a Stack checkout. Supply Git checkouts at the UCNS and UCHC revisions in [BASE.json](BASE.json). With these checkouts in the workflow's usual locations, install UCNS and the hash-locked UCHC construction wheel in the active Python environment and expose the language owners on the module path.
 
 ```sh
 python -m pip install --no-deps ./_ucns
-export PYTHONPATH="$PWD:$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol:$PWD/_uchc/shared"
+python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+export PYTHONPATH="$PWD:$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol"
 forge=research/rust-gonol
 results="$(mktemp -d)"
 ```
