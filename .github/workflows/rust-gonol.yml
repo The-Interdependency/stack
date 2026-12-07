@@ -3,6 +3,7 @@ name: Rust 2021 UCHC construction
 on:
   pull_request:
     paths:
+      - 'integration/uchc/construction-requirements.txt'
       - 'research/c-gonol/**'
       - 'research/cpp-gonol/cpp_gonol/**'
       - 'research/cpp-gonol/fixtures/ordered/**'
@@ -19,6 +20,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'integration/uchc/construction-requirements.txt'
       - 'research/c-gonol/**'
       - 'research/cpp-gonol/cpp_gonol/**'
       - 'research/cpp-gonol/fixtures/ordered/**'
@@ -73,11 +75,11 @@ jobs:
           ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
           path: _ucns
           persist-credentials: false
-      - name: Check out UCHC ordinal halving
+      - name: Check out UCHC for the offline build
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: The-Interdependency/uchc
-          ref: 1033b382df599539befe8838f391a66645b93630
+          ref: ae685bb03c74945bdb21dadd66f12730c4e2b200
           path: _uchc
           persist-credentials: false
       - name: Check out unicode-width corpus
@@ -115,14 +117,6 @@ jobs:
             research/typescript-gonol/typescript_gonol
             research/typescript-gonol/fixtures/stream
           persist-credentials: false
-      - name: Check out the qualified grammar inventory
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: The-Interdependency/stack
-          ref: 932e05e548c20ebd85bd0d7d1f8e1212c801c4cd
-          path: _grammar_stream
-          sparse-checkout: integration/uchc/grammar_inventory
-          persist-credentials: false
       - name: Check out the independent Python scorer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -134,7 +128,8 @@ jobs:
       - name: Install pinned UCNS and select the forge implementation
         run: |
           python -m pip install --no-deps ./_ucns
-          echo "PYTHONPATH=$PWD:$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol:$PWD/_uchc/shared" >> "$GITHUB_ENV"
+          python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+          echo "PYTHONPATH=$PWD:$PWD/research/rust-gonol:$PWD/research/c-gonol:$PWD/research/cpp-gonol:$PWD/research/java-gonol:$PWD/research/typescript-gonol" >> "$GITHUB_ENV"
       - name: Compare native evaluation order and exercise all eight byte translators
         run: |
           if ! command -v gfortran || ! command -v ruby; then
@@ -176,10 +171,10 @@ jobs:
         run: |
           build="$RUNNER_TEMP/native-programs"
           python research/rust-gonol/qualify_native.py --build-dir "$build" > "$build.json"
-          cmp "$build.json" research/rust-gonol/evidence/native-program.json
+          cmp "$build.json" research/rust-gonol/evidence/native-program-a12.json
           tar -czf "$RUNNER_TEMP/native-programs-linux-x86_64.tar.gz" \
             -C "$build" record/{semantic.json,c,cpp,python,rust} ordered/{semantic.json,cpp,python,rust} \
-            -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/research/rust-gonol" README.md evidence/native-program.json
+            -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/research/rust-gonol" README.md evidence/native-program-a12.json
       - name: Retain standalone native programs, sources and verified graphs
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -193,8 +188,8 @@ jobs:
           tar -czf "$RUNNER_TEMP/source-file-examples-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/source-files" .
       - name: Recover source grammar occurrences and their executable operands
         run: |
-          python -m pip install --no-deps --only-binary=:all: --require-hashes -r _grammar_stream/integration/uchc/grammar_inventory/reader-requirements.txt
-          export PYTHONPATH="$PWD/_grammar_stream:$PWD/_java_stream/research/java-gonol:$PWD/_typescript_stream/research/typescript-gonol:$PYTHONPATH"
+          python -m pip install --no-deps --only-binary=:all: --require-hashes -r integration/uchc/grammar_inventory/reader-requirements.txt
+          export PYTHONPATH="$PWD/_java_stream/research/java-gonol:$PWD/_typescript_stream/research/typescript-gonol:$PYTHONPATH"
           python research/rust-gonol/qualify_stream_bindings.py --cache-dir "$RUNNER_TEMP/grammar-cache" --java-file _java_stream/research/java-gonol/fixtures/stream/Normalize.java --typescript-file _typescript_stream/research/typescript-gonol/fixtures/stream/normalize.ts > "$RUNNER_TEMP/stream-bindings.json"
           cmp "$RUNNER_TEMP/stream-bindings.json" research/rust-gonol/evidence/stream-bindings.json
       - name: Compile and execute the four-language byte stream matrix

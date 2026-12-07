@@ -1,4 +1,4 @@
-# ratios: loc_comments=44:223 imports_exports=15:2 calls_definitions=96:7
+# ratios: loc_comments=46:235 imports_exports=16:2 calls_definitions=101:7
 # === CONTRACTS ===
 # id: offline_source_file_distribution
 #   given: committed Stack sources and the declared UCHC and UCNS Git objects
@@ -21,9 +21,12 @@ import tarfile
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from verify_order_producers import verify_producers
+
 
 STACK = Path(__file__).resolve().parents[2]
 FORGE = Path("research/rust-gonol")
+UCHC_PACKAGES = ("uchc_halving", "uchc_construction")
 EFFECT_EXAMPLES = (
     Path("research/c-gonol/fixtures/effect_order/packet.c"),
     Path("research/cpp-gonol/fixtures/effect_order/packet.cpp"),
@@ -145,7 +148,7 @@ def _zip(root, dest):
                 archive.writestr(member, path.read_bytes())
 
 
-def _check_delivery(archive, temp):
+def _check_delivery(archive, temp, *, uchc_mpl):
     # Exercise the actual deliverable, with no site packages, PYTHONPATH or
     # working-directory imports. Only these fixed inputs are executed as tests.
     outside = temp / "consumer"
@@ -153,6 +156,10 @@ def _check_delivery(archive, temp):
     with ZipFile(archive) as bundle:
         bundle.extractall(outside)
     launcher = outside / "uchc-source-translator" / "translate.py"
+    licenses = launcher.parent / "licenses"
+    if ((licenses / "LICENSES/MPL-2.0.txt").read_bytes() != uchc_mpl
+            or "LICENSES/MPL-2.0.txt" not in (licenses / "UCHC-NOTICE.txt").read_text("utf-8")):
+        raise ValueError("offline UCHC source lacks its MPL-2.0 notice and license")
     python = [sys.executable, "-I", "-S"]
     source = outside / "source.py"
     source.write_text("def solve(value: bool) -> bool:\n    return not value\n", encoding="utf-8")
@@ -233,17 +240,19 @@ def build(ucns, uchc, output):
         stack, geom, halving = (temp / name for name in ("stack", "ucns", "uchc"))
         owner_evidence = FORGE / "evidence/scorer-program.json"
         evaluation_pins = FORGE / "evidence/evaluation-order-producers.json"
-        _snapshot(STACK, head, [*PACKAGES, *EXAMPLES, FORGE / "BASE.json", owner_evidence, evaluation_pins, "LICENSE"], stack)
+        migration_pins = evaluation_pins.with_name("ordered-tree-migration.json")
+        _snapshot(STACK, head, [*PACKAGES, *EXAMPLES, FORGE / "BASE.json", owner_evidence,
+                                evaluation_pins, migration_pins, "LICENSE"], stack)
         manifest = (stack / evaluation_pins).read_bytes()
-        for producer in json.loads(manifest)["producers"]:
-            for path, digest in producer["sha256"].items():
-                if sha256(_git(STACK, "show", f"{head}:{path}")).hexdigest() != digest:
-                    raise ValueError(f"{path} differs from the producer qualified at {producer['commit']}")
+        migration = (stack / migration_pins).read_bytes()
         pins = {p["repository"]: p["commit"] for p in json.loads((stack / FORGE / "BASE.json").read_bytes())["inputs"]}
         ucns_commit = pins["The-Interdependency/ucns"]
         uchc_commit = pins["The-Interdependency/uchc"]
         _snapshot(ucns, ucns_commit, ["src", "pyproject.toml", "README.md", "LICENSE", "MANIFEST.in"], geom)
-        _snapshot(uchc, uchc_commit, ["shared/uchc_halving", "LICENSE", "NOTICE"], halving)
+        shared_packages = ["shared/" + package for package in UCHC_PACKAGES]
+        _snapshot(uchc, uchc_commit, [*shared_packages, "LICENSE", "NOTICE", "LICENSES/MPL-2.0.txt"], halving)
+        verify_producers(manifest, migration, lambda path: _git(STACK, "show", f"{head}:{path}"),
+                         (halving / "shared/uchc_construction/ordered_tree.py").read_bytes())
 
         bundle = temp / "bundle"
         lib = bundle / "lib"
@@ -251,7 +260,8 @@ def build(ucns, uchc, output):
         licenses.mkdir(parents=True)
         for source in PACKAGES:
             shutil.copytree(stack / source, lib / source.name)
-        shutil.copytree(halving / "shared/uchc_halving", lib / "uchc_halving")
+        for package in UCHC_PACKAGES:
+            shutil.copytree(halving / "shared" / package, lib / package)
         (bundle / "examples").mkdir()
         for example in EXAMPLES:
             shutil.copyfile(stack / example, bundle / "examples" / example.name)
@@ -259,6 +269,7 @@ def build(ucns, uchc, output):
         for directory, name in ((stack, "Stack"), (geom, "UCNS"), (halving, "UCHC")):
             shutil.copyfile(directory / "LICENSE", licenses / (name + ".txt"))
         shutil.copyfile(halving / "NOTICE", licenses / "UCHC-NOTICE.txt")
+        shutil.copytree(halving / "LICENSES", licenses / "LICENSES")
         (bundle / "translate.py").write_text(LAUNCHER, encoding="utf-8")
         (bundle / "README.txt").write_text(GUIDE.replace("{STACK_REVISION}", head), encoding="utf-8")
 
@@ -268,7 +279,8 @@ def build(ucns, uchc, output):
             raise ValueError("bundled scorer differs from the pinned skill-lib owner")
         provenance = {
             "The-Interdependency/stack": {"commit": head, "paths": [p.as_posix() for p in (*PACKAGES, *EXAMPLES)]},
-            "The-Interdependency/uchc": {"commit": uchc_commit, "path": "shared/uchc_halving"},
+            "The-Interdependency/uchc": {"commit": uchc_commit, "path": "shared/uchc_halving",
+                                         "paths": shared_packages},
             "The-Interdependency/ucns": {"commit": ucns_commit, "path": "src/ucns"},
             scorer["repository"]: {
                 "commit": scorer["commit"], "path": scorer["path"], "sha256": scorer["sha256"],
@@ -277,12 +289,15 @@ def build(ucns, uchc, output):
         }
         qualification_name = "evaluation-order-producers.json"
         (bundle / qualification_name).write_bytes(manifest)
+        (bundle / migration_pins.name).write_bytes(migration)
+        provenance["The-Interdependency/stack"]["ordered_tree_migration"] = {
+            "file": migration_pins.name, "sha256": sha256(migration).hexdigest()}
         provenance["The-Interdependency/stack"]["evaluation_order_qualification"] = {
             "file": qualification_name, "sha256": sha256(manifest).hexdigest()}
         (bundle / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
         archive = temp / "translator.zip"
         _zip(bundle, archive)
-        _check_delivery(archive, temp)
+        _check_delivery(archive, temp, uchc_mpl=(halving / "LICENSES/MPL-2.0.txt").read_bytes())
         # Publish only a verified archive. An existing concurrent output wins.
         os.link(archive, output)
         return sha256(archive.read_bytes()).hexdigest()
@@ -303,4 +318,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=44:223 imports_exports=15:2 calls_definitions=96:7
+# ratios: loc_comments=46:235 imports_exports=16:2 calls_definitions=101:7

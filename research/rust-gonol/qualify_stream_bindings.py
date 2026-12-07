@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from integration.uchc.grammar_inventory.source_binding import bind_source, replay_source
-from integration.uchc.grammar_inventory.void import LanguageVoid, recover_glyph
+from uchc_construction import LanguageVoid, recover_glyph
 from integration.uchc.grammar_inventory.witnesses import WitnessError
 from rust_gonol import byte_stream, native_program
 from uchc_halving import closed_record, construct_sequence, replay_closed

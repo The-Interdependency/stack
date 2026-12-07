@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "df943cd1d63b59cd842de287b93232f02bd2c7aa4456eef129f5700775451a9e",
+  "work_graph_sha256": "de1bc6431078e262971692b19cadf01f7f50cd54db0fe7098b6e36797d102946",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -383,8 +383,8 @@
       "workspace": "research/rust-gonol/",
       "participant_id": "rust-uchc-halving",
       "repository": "The-Interdependency/uchc",
-      "commit": "1033b382df599539befe8838f391a66645b93630",
-      "relation": "Ordinal-halving constructor and replay for Rust token and function frames",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "UCHC ordinal construction of Rust frames and physical language slots, spellings and ordered trees",
       "canonical_release": false,
       "authority_transfer": false
     },

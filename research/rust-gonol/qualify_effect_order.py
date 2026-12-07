@@ -1,4 +1,4 @@
-# ratios: loc_comments=133:8 imports_exports=9:6 calls_definitions=61:6
+# ratios: loc_comments=134:8 imports_exports=11:6 calls_definitions=61:6
 """Translate, compile and execute each directed language pair using a binary process oracle.
 
 Run with the pinned UCNS and UCHC packages, native toolchains on PATH, and an
@@ -14,6 +14,8 @@ from tempfile import TemporaryDirectory
 
 from qualify_stream_files import build as build_existing
 from qualify_stream_files import invoke, require
+from uchc_construction import ordered_tree
+from verify_order_producers import verify_producers
 
 
 RESEARCH = Path(__file__).resolve().parents[1]
@@ -125,10 +127,9 @@ def qualify(directory):
     evidence = Path(__file__).resolve().parent / "evidence/evaluation-order-producers.json"
     manifest = evidence.read_bytes()
     root = evidence.parents[3]
-    for producer in json.loads(manifest)["producers"]:
-        for path, digest in producer["sha256"].items():
-            require(sha256((root / path).read_bytes()).hexdigest() == digest,
-                    f"{path} differs from the producer qualified at {producer['commit']}")
+    migration = evidence.with_name("ordered-tree-migration.json").read_bytes()
+    verify_producers(manifest, migration, lambda path: (root / path).read_bytes(),
+                     Path(ordered_tree.__file__).read_bytes())
     program = FIXTURE.read_text(encoding="utf-8")
     first, second = "put(diff(put(take()), put(take())))\n", "put(take())\n"
     require(program.count(first + second) == 1, "cannot locate the two effectful statements")
@@ -159,4 +160,4 @@ if __name__ == "__main__":
         with TemporaryDirectory() as tmp:
             result = qualify(Path(tmp))
     print(json.dumps(result, indent=2))
-# ratios: loc_comments=133:8 imports_exports=9:6 calls_definitions=61:6
+# ratios: loc_comments=134:8 imports_exports=11:6 calls_definitions=61:6
