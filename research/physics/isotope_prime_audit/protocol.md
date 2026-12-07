@@ -1,0 +1,21 @@
+# Held-out experiment protocol, version 1
+
+Written before inspection of empirical outcomes. Each endpoint uses ground-state rows with finite evaluated binding energy per nucleon and an admitted, observed target from the source parser. The compared models see identical rows. Stable means the source's evaluated designation. Half-life uses log10(seconds) for admitted radioactive observations. Decay mode uses the parser's resolved majority-branch label. Eligibility and label exclusions are reported separately by endpoint.
+
+## Split and estimand
+
+Using NumPy PCG64 seed 271828, select one atomic number from each consecutive quartet of integers from 1 through 118, including the last partial quartet. Withhold every selected element's complete isotope chain, including its targets, from all fitting. Report admitted training and test counts, number of represented elements, and held-out label support. All nuclides sharing Z stay together. This estimates interpolation to held-out elements of the evaluated chart. A temporal or far-from-known-region prediction requires another design.
+
+For each endpoint fit 128 extremely randomized trees, min_samples_leaf=3, max_features=1.0, random_state=314159, n_jobs=1, unweighted training rows, all other sklearn defaults. Fix settings across variants. The physics baseline includes Z, N, A, pairing, shell distances, neutron/proton balance and binding energy. Add each of five families separately and then all together. Deterministic transformations of counts can change finite-model performance without supplying additional measurements.
+
+Score stability by binary Brier loss, mode by multiclass Brier loss (sum over classes), and half-life by absolute error in log10 seconds. A test-only class receives probability zero. Average losses first within each held-out element, then across held-out elements with eligible observations, so long chains do not dominate. The quoted gain subtracts the augmented loss from the comparator loss.
+
+## Controls
+
+Each endpoint includes a training-marginal predictor (training median for half-life). Shuffle training targets with PCG64 seed 161803, fit both the physics and combined models, and score against the original holdout. This checks whether fitting arbitrary training labels produces a comparable gain. For factors and the combined model, use jointly shuffled candidate columns as the matched control, independently reordering training and test rows with seeds 57721 and 57722. Physical inputs stay attached to the original rows. For ordinals use permuted prime addresses, for bases 27 and 360 use the corresponding projections at bases 26 and 359, and for the product use reassigned particle primes. These controls probe the specific chosen representations. Finite negative controls cannot rule out all alternative encodings.
+
+## Decision rule
+
+The minimum meaningful gain is 0.005 binary Brier units for stability, 0.010 multiclass Brier units for mode, and 0.10 log10 seconds for half-life. These are design choices. For each endpoint and candidate, compare the same held-out element losses against both the physics baseline and the matched control. Use 50,000 paired element bootstrap resamples (PCG64 seed 141421), conditioning on the single fitted training sample. Use two-sided percentile intervals with tail probability 0.05/(2 × 36) across six candidates, three endpoints, and two contrasts. Bonferroni adjusts the nominal family coverage; cluster bootstrap coverage is approximate and depends on held-out elements being representative. Correlated neighboring elements and the finite sample limit inference.
+
+SURVIVED requires the adjusted lower bound against physics to exceed the endpoint margin, the adjusted lower bound against the matched control to exceed zero, and the gain against physics to exceed the gain from adding all candidates under shuffled training labels. FALSIFIED means the adjusted upper bound against physics falls below the margin, or the adjusted upper bound against the matched control falls below zero. Other outcomes are UNRESOLVED. With fewer than ten represented holdout elements, record UNRESOLVED independently of the bounds. These decisions concern this cohort, estimator, split and material-gain criterion. Do not use this holdout to retune a candidate.
