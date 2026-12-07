@@ -211,6 +211,125 @@ regions are explicitly refused. Each variant is physically constructed,
 replayed, compiled and independently invoked, and its reverse translation
 regenerates the canonical Rust source on retranslation.
 
+## Translate reusable ordered typed programs
+
+The `translate-ordered` profile removes the scorer-specific algorithm
+template for a bounded family of explicitly typed functions. Its two complete
+source readers construct the same typed ordered tree. The tree is affixiated
+with the pinned UCHC ordinal-halving constructor; both emitters recover and
+validate the program from the replayed native semantic graph. Neither emitter
+requires a per-program template or the other source language at runtime.
+
+For example, this is a complete admitted Python module:
+
+```python
+def solve(items: list[str], target: str) -> list[str]:
+    selected: list[str] = []
+    for item in items:
+        if item == target:
+            selected.append(item)
+    return selected
+```
+
+From the Stack root with the pinned UCNS and UCHC dependencies selected as
+above, run with fresh output paths:
+
+```sh
+mkdir /tmp/ordered-rust
+cp research/rust-gonol/rust_gonol/program-cargo/Cargo.{toml,lock} /tmp/ordered-rust/
+python -m rust_gonol translate-ordered python-to-rust /path/to/typed_module.py /tmp/ordered-rust/main.rs
+cargo build --locked --manifest-path /tmp/ordered-rust/Cargo.toml
+printf '%s\n' '[["é","é","é"],"é"]' | /tmp/ordered-rust/target/debug/rust-gonol-scorer -
+python -m rust_gonol translate-ordered rust-to-python /tmp/ordered-rust/main.rs /tmp/ordered-reverse.py
+printf '%s\n' '[["é","é","é"],"é"]' | python /tmp/ordered-reverse.py -
+```
+
+Both programs return `["é","é"]`. The ABI reuses the scorer's locked Cargo
+dependencies (hence the executable filename); the actual function bodies and
+typed argument conversions are emitted from the recovered program. Pass a
+JSON file path instead of `-` for file input. Input is a JSON array of the
+entry's ordered arguments, not a hard-coded study schema. Valid input yields
+one JSON value and newline with status 0; invalid input yields a diagnostic,
+empty stdout and status 2.
+
+### Explicit semantic profile
+
+- A module holds one or more distinct functions, with `solve` as its last
+  entry. Parameters, return types, and local declarations are explicit.
+  Helper calls bind earlier functions; recursion and forward calls refuse.
+- Types are Unicode scalar strings, booleans, 64-bit unsigned integers, and
+  ordered homogeneous lists of those scalars. Python `int` is admitted only
+  at this target domain. Boolean and integer literals and values are distinct.
+- Statements: typed declaration, scalar local assignment, fresh-list append,
+  ordered iteration, Boolean `if`/`else`, and terminal function return.
+  Expressions include typed literals, bound reads, list construction, list
+  length, helper calls, same-type equality, integer comparisons, and Boolean
+  short-circuit operations. Variable names are lowercase ASCII non-keywords.
+- Lists have value semantics at the transfer boundary. Parameters and loop
+  bindings are read-only, a local list must be newly constructed or returned
+  from a fresh-list helper, list returns must be fresh, and mutation of a list
+  being iterated refuses. Local declarations and loop bindings cannot escape
+  their block or be shadowed/reused. Untyped empty lists in comparisons refuse;
+  use a typed binding or a length comparison instead.
+- Standard UTF-8 JSON only; reject lone surrogate strings, nonintegral numbers,
+  negative integer lexemes (including negative zero), numbers outside the
+  unsigned 64-bit range and mismatched argument types. Parser and OS error
+  wording, arbitrary argument options, performance, and runtime resource
+  exhaustion are not equivalence claims.
+
+The independently parsed Rust subset uses explicit `String`, `usize`,
+`bool`, `Vec`, typed mutable locals, cloned bound reads, explicit return
+statements and grouped expressions. Input may contain functions only or
+a complete generated executable; the signature-derived process adapter is
+checked in full, not discarded as an unchecked tail. Rust comments, other
+syntax, and changes to the generated adapter outside the supported profile
+are refused. Canonical emission can normalize the source spelling; physical
+replay remains separate and exact.
+
+For direct semantic construction and recovery:
+
+```python
+from rust_gonol.ordered_program import read_python
+from rust_gonol.ordered_ir import semantic_receipt, recover_semantic, semantic_bytes
+
+program = read_python(open("typed_module.py", encoding="utf-8").read())
+receipt = semantic_receipt(program)
+assert semantic_bytes(recover_semantic(receipt)) == semantic_bytes(program)
+```
+
+The closed graph holds each ordered tuple marker, scalar participant, and
+occurrence address. Native graph replay precedes recovery and type/binding
+validation. The CLI also constructs and replays the complete generated or
+ingressed Rust physical source before publishing a fresh output file.
+
+### Qualification
+
+```sh
+python research/rust-gonol/qualify_ordered.py > /tmp/ordered-program.json
+cmp /tmp/ordered-program.json research/rust-gonol/evidence/ordered-program.json
+```
+
+The fixture corpus is separate from the translator. The original CPython
+functions and compiled native programs are independent process witnesses.
+The [receipt](evidence/ordered-program.json) covers three independent typed
+Python programs (label routing, integer-band counting, Boolean transforms)
+and a separately authored Rust flag-counting module. It records 108 valid
+stdin observations (104 Python-origin and four Rust-origin), 15 valid
+file-mode observations, 26 invalid stdin cases and three missing-file cases,
+four detected seeded source edits (two in each language), 24 explicit source
+refusals and two geometry corruption refusals. All eight native variants
+compiled; the valid results agreed with their independent obligations and
+the re-emitted programs. The Rust-origin module's noncanonical source bytes
+are recovered exactly, while its canonical reforward has the same semantic
+construction. The optional `--python-only` run reports native execution as
+unresolved; it does not satisfy the native qualification gate.
+
+**hmmm** — The previous scorer profile remains unchanged. Reusable typed
+records/maps, dictionary iteration, signatures, exceptions, arbitrary integers,
+general Rust borrow/lifetime semantics, and broader Python/Rust syntax still
+need independent construction and behavioral qualification before replacing
+that scorer-specific mapping.
+
 ## Qualification
 
 Run the focused tests in the environment above with a Rust compiler supporting edition 2021:

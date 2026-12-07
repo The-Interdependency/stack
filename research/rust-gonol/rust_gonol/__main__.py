@@ -1,4 +1,4 @@
-# ratios: loc_comments=84:2 imports_exports=8:1 calls_definitions=53:3
+# ratios: loc_comments=90:2 imports_exports=9:1 calls_definitions=57:3
 """Construct and verify Rust UCHC records or recover their exact input bytes."""
 import argparse
 import json
@@ -57,11 +57,17 @@ def main(argv=None):
     program.add_argument("direction", choices=("python-to-rust", "rust-to-python"))
     program.add_argument("input", type=Path)
     program.add_argument("output", type=Path)
+    ordered = commands.add_parser("translate-ordered", help="translate typed ordered functions into an executable")
+    ordered.add_argument("direction", choices=("python-to-rust", "rust-to-python"))
+    ordered.add_argument("input", type=Path)
+    ordered.add_argument("output", type=Path)
     args = parser.parse_args(argv)
     try:
         data = args.input.read_bytes()
-        if args.action in ("translate-filters", "translate-program"):
-            if args.action == "translate-program":
+        if args.action in ("translate-filters", "translate-program", "translate-ordered"):
+            if args.action == "translate-ordered":
+                from .ordered_program import python_to_rust as forward_translation, rust_to_python as reverse_translation
+            elif args.action == "translate-program":
                 from .program_translation import python_to_rust as forward_translation, rust_to_python as reverse_translation
             else:
                 forward_translation, reverse_translation = python_to_rust, rust_to_python
@@ -94,4 +100,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=84:2 imports_exports=8:1 calls_definitions=53:3
+# ratios: loc_comments=90:2 imports_exports=9:1 calls_definitions=57:3

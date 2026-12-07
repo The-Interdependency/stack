@@ -1,0 +1,226 @@
+{
+  "cargo": "cargo 1.85.0 (d73d2caf9 2024-12-31)",
+  "dependencies": {
+    "Cargo.lock": "c305cac464d5e8e575f0813c11040d77a305c1540588153e9fab02768c68f642",
+    "Cargo.toml": "518ea2252895a9ec615d22e075e997a88142db1c06690c2e52d1ef51b0589ead"
+  },
+  "disagreements": [],
+  "explicit_source_refusals": {
+    "alias-mutation": "outside ordered program profile: list alias declaration",
+    "ambiguous-empty-list-comparison": "outside ordered program profile: empty list comparison requires a typed binding",
+    "block-leak": "outside ordered program profile: unbound or out-of-scope name 'y'",
+    "forward-call": "outside ordered program profile: call must bind a previously declared helper: 'tail'",
+    "import": "outside ordered Python profile: module must contain only functions",
+    "iterated-list-mutation": "outside ordered program profile: append requires a fresh local list not being iterated",
+    "loop-leak": "outside ordered program profile: unbound or out-of-scope name 'y'",
+    "missing-annotation": "outside ordered program profile: unbound or out-of-scope name 'y'",
+    "negative-literal": "outside ordered Python profile: unsupported unary operation",
+    "non-ascii-identifier-spelling": "outside ordered Python profile: invalid source: outside ordered Python profile: non-ASCII identifier spelling",
+    "nonterminal-return": "outside ordered program profile: return must terminate the function",
+    "oversized-literal": "outside ordered program profile: integer outside 64-bit unsigned domain",
+    "parameter-mutation": "outside ordered program profile: append requires a fresh local list not being iterated",
+    "python-adapter-mutation": "outside ordered program profile: process adapter differs from declared entry ABI",
+    "recursion": "outside ordered program profile: call must bind a previously declared helper: 'solve'",
+    "return-list-alias": "outside ordered program profile: list result must be fresh",
+    "rust-adapter-mutation": "outside ordered program profile: process adapter differs from declared entry ABI",
+    "rust-trailing-source": "outside ordered program profile: process adapter differs from declared entry ABI",
+    "rust-unsupported-op": "outside ordered Rust profile: unrecognized token at character 93",
+    "unbound-read": "outside ordered program profile: unbound or out-of-scope name 'y'",
+    "unsupported-arithmetic": "outside ordered Python profile: unsupported expression BinOp",
+    "unsupported-type": "outside ordered Python profile: unsupported scalar annotation",
+    "untyped-parameter": "outside ordered Python profile: expected an exact scalar or list annotation",
+    "wrong-return-type": "outside ordered program profile: expected bool, got int"
+  },
+  "independently_authored_rust": {
+    "hand_derived_stdin_cases": 4,
+    "input_sha256": "a446361ce3302c7db17cfc1829de61eedbcc6202206f3f13cf2684d289acf27e",
+    "noncanonical_source_preserved": true,
+    "observations_sha256": "f8689fb0ab1adac5d471333e16cfe267810eeeaac9ccadca7c06ea47f3b30e44",
+    "original_rust_source_sha256": "b1ddbedfcfb158c9b6315238530a184b1ae57db02ccc0d3c981255049237637b",
+    "physical_receipt": "efc351d93265a8d302088bbd60565480658ddd56ad95ae5de5b43bfbd681a6f1",
+    "recovered_from_geometry": true,
+    "reforward_matches_rust": false,
+    "reforward_sha256": "e7b75ba1ae95e9b830bd30835c81f836cc162e8e36b7c42c8b23ab6c4f8e72d0",
+    "reverse_python_sha256": "220f285b04c63f322535604ad961e924bb7112c8e96105c49e26e61c2d06328f",
+    "rust_sha256": "6e6c7859ad243e72a32277d29f1c3616271ba446c59f3e7642cacfa2251e6742",
+    "semantic_closed_receipt": "7523b978075b0bbe07cf03c347025a4fd4eb1d7c981a72a0351acc6cadc0dec8",
+    "semantic_record_sha256": "5f42b7a2e50749a88f7c7719de14947ace0b145f787d6942c05bc838e4d7d054",
+    "semantic_tree_sha256": "2358091754ff0a5c44a54eda5c7626dc50a230526292f5d9ae85a7127bcb0b22"
+  },
+  "native_observed": true,
+  "profile": "rust-gonol.ordered-program-differential/1",
+  "programs": {
+    "count_band": {
+      "file_observations_sha256": "51ba7d771c42ae77a44bd679e8b444c6120ebdd8898b15ca93e58ce8daeb4a6a",
+      "goldens": [
+        "empty",
+        "inclusive",
+        "reversed-band",
+        "max-u64",
+        "zero-lower"
+      ],
+      "input_sha256": "b3c3e98fadb14592e7bfbb4f563c0ae56dd34bdde4ebd87814ffc16d6341a1c9",
+      "invalid_file_cases": 1,
+      "invalid_input_sha256": "7f88b18c762d42f73b024f9026aab042284927e99f1e1770f53fa6fe6baa4e3a",
+      "invalid_observations_sha256": "73aa765f20bdbea86eb324fb3a5a396a0ad3ba96c1e44fbdbbdf12f0e6d56aff",
+      "invalid_stdin_cases": 11,
+      "missing_file_observations_sha256": "157259b79d2f364fe8db09a059093bf235ecc73f615fea99b6bcf8df59610513",
+      "physical_receipt": "259e1049b76145df5344ec9d2c5416ad782db307283d47255a318a8112d0139f",
+      "recovered_from_geometry": true,
+      "reforward_matches_rust": true,
+      "reforward_sha256": "9d9c0acb73dca43df859cb23f99222f4b308d49c9e61bee6dc5d2fdc793a3ab6",
+      "reverse_python_sha256": "3f8cb99d40cd50226cca50e2c577f48eea129e3eb05514d8c27ef8090616c434",
+      "rust_sha256": "9d9c0acb73dca43df859cb23f99222f4b308d49c9e61bee6dc5d2fdc793a3ab6",
+      "seeded_defects": {
+        "python": {
+          "counterpart_source_sha256": "6de0f515eea5796b1a2e4d1948b98d8e484c8348a0dd79dbeab17c946dcff944",
+          "detected": [
+            "inclusive",
+            "max-u64",
+            "zero-lower"
+          ],
+          "observation_sha256": "1ae82a1652e896fed76099f82862593f9d518027d4837e63479c198b303f387f",
+          "physical_receipt": "e6e6c4de41d2aebcb4bbed1be88206ecf01eedad6a09bc95d365316b4d854b0b",
+          "recovered_from_geometry": true,
+          "reforward_matches_rust": true,
+          "reforward_sha256": "79f47bbcf8d785069a0801472d551bc7d010e3f36383242f9f0a1c1d4db4bee8",
+          "reverse_python_sha256": "53142ffe03b6accea940bc5b51886fb53b72651ec4865f158a98f5fede9541ec",
+          "rust_sha256": "79f47bbcf8d785069a0801472d551bc7d010e3f36383242f9f0a1c1d4db4bee8",
+          "semantic_closed_receipt": "e1b2fb11c1d4c02b45a1577549d3039306e322322e5802817912890776633d24",
+          "semantic_record_sha256": "eeaf759ecde98f81b98fee33e9fca3733acc041ffcd606481db239f7f36a0fa8",
+          "semantic_tree_sha256": "623976c78e9f251dbdbae51cb72973dfc11f998011a1f424b02e4a6cc9083800"
+        },
+        "rust": {
+          "counterpart_source_sha256": "6de0f515eea5796b1a2e4d1948b98d8e484c8348a0dd79dbeab17c946dcff944",
+          "detected": [
+            "inclusive",
+            "max-u64",
+            "zero-lower"
+          ],
+          "observation_sha256": "1ae82a1652e896fed76099f82862593f9d518027d4837e63479c198b303f387f",
+          "physical_receipt": "e6e6c4de41d2aebcb4bbed1be88206ecf01eedad6a09bc95d365316b4d854b0b",
+          "recovered_from_geometry": true,
+          "reforward_matches_rust": true,
+          "reforward_sha256": "79f47bbcf8d785069a0801472d551bc7d010e3f36383242f9f0a1c1d4db4bee8",
+          "reverse_python_sha256": "53142ffe03b6accea940bc5b51886fb53b72651ec4865f158a98f5fede9541ec",
+          "rust_sha256": "79f47bbcf8d785069a0801472d551bc7d010e3f36383242f9f0a1c1d4db4bee8",
+          "semantic_closed_receipt": "e1b2fb11c1d4c02b45a1577549d3039306e322322e5802817912890776633d24",
+          "semantic_record_sha256": "eeaf759ecde98f81b98fee33e9fca3733acc041ffcd606481db239f7f36a0fa8",
+          "semantic_tree_sha256": "623976c78e9f251dbdbae51cb72973dfc11f998011a1f424b02e4a6cc9083800"
+        }
+      },
+      "semantic_closed_receipt": "e419fe61dd4cdc02081a1cea583ad57119e45b5bf54a991dca897e3785b80415",
+      "semantic_record_sha256": "ef121c5b3d32366cd3b0461058497bcbc427ecd8da4d695c93608647425e8511",
+      "semantic_tree_sha256": "47c763f3dde4c51ba4625dadf1ee64d39db166bdd6b01704ccf0e4f048117683",
+      "source_sha256": "6c2e3028f6f582c9b72f102edb71db36d0cdc94c9add95df661f41514b824152",
+      "valid_file_cases": 5,
+      "valid_observations_sha256": "c326ce068545ea78370c7a6f8135196a2b09a28cf978b7f8e6a8f0e1fe4cfd02",
+      "valid_stdin_cases": 32
+    },
+    "route_labels": {
+      "file_observations_sha256": "ca7834261fdb6fbc4c7833678e4b4d045fce408793eefb6bd0b28d5d4e5cf1aa",
+      "goldens": [
+        "empty",
+        "disabled",
+        "order-and-repeats",
+        "unicode-exact",
+        "control-data",
+        "blocked",
+        "escaped-source-literal"
+      ],
+      "input_sha256": "c9b85ca0922c776d1f498dee8e66dbc9133e90d4cf0924c47a40666c9513e55e",
+      "invalid_file_cases": 1,
+      "invalid_input_sha256": "d528a2c0ae829d0e07a4c39a9fd085a1cf4821ef2675fa408aca426b642f7024",
+      "invalid_observations_sha256": "e2613e4d18eee31a1bb948b604d9ec37a26a9b7e0de04851e4151b9afdc811ae",
+      "invalid_stdin_cases": 9,
+      "missing_file_observations_sha256": "157259b79d2f364fe8db09a059093bf235ecc73f615fea99b6bcf8df59610513",
+      "physical_receipt": "0e407e55d79125ac69e6bad6d791fe3f35ba05aeda27b3385a0654ce6fd9a5ea",
+      "recovered_from_geometry": true,
+      "reforward_matches_rust": true,
+      "reforward_sha256": "1bd06242f3e3426d515f0caec630ee2d2e2ad1631e78014e0d1c93a0e2684515",
+      "reverse_python_sha256": "a938059ef0c8bc58f46c3b3e62cd15e3846f449f888d19e6ef7af3c2c15c8913",
+      "rust_sha256": "1bd06242f3e3426d515f0caec630ee2d2e2ad1631e78014e0d1c93a0e2684515",
+      "seeded_defects": {
+        "python": {
+          "counterpart_source_sha256": "f4efecf40e12fe96023783068f33f97ff2825abb7ef004096a04378d46a18fbb",
+          "detected": [
+            "order-and-repeats",
+            "unicode-exact",
+            "control-data",
+            "escaped-source-literal"
+          ],
+          "observation_sha256": "30b1661d2315dc97316aaf7661ae51a86773a6278436b5064441ec678aeb8501",
+          "physical_receipt": "c60c459bff29cc89a47112833d67f13ecfdd06b9477252373f28fd9321773af1",
+          "recovered_from_geometry": true,
+          "reforward_matches_rust": true,
+          "reforward_sha256": "f7a8039fa3f77bc27d609400f99ebfdf2f0fbb558e7945b048799e16e59ca05c",
+          "reverse_python_sha256": "1cb7eb2e6790971d5e7a87ff51a44e28e6f9df902ab83a48f73df7eb81c38b76",
+          "rust_sha256": "f7a8039fa3f77bc27d609400f99ebfdf2f0fbb558e7945b048799e16e59ca05c",
+          "semantic_closed_receipt": "3f9b11de86b13f8c42d5f810eec527b025de9ec3171e04d7ad72a2184234264c",
+          "semantic_record_sha256": "e8f0ff62f42bfdcf77bf3b9fb5910abc68a2cc0d0c200dc6135d26ceaec8a892",
+          "semantic_tree_sha256": "c949625c87de7453c5491f5ad071471a02573b491a31487b6745a52648f6b49f"
+        },
+        "rust": {
+          "counterpart_source_sha256": "f4efecf40e12fe96023783068f33f97ff2825abb7ef004096a04378d46a18fbb",
+          "detected": [
+            "order-and-repeats",
+            "unicode-exact",
+            "control-data",
+            "escaped-source-literal"
+          ],
+          "observation_sha256": "30b1661d2315dc97316aaf7661ae51a86773a6278436b5064441ec678aeb8501",
+          "physical_receipt": "c60c459bff29cc89a47112833d67f13ecfdd06b9477252373f28fd9321773af1",
+          "recovered_from_geometry": true,
+          "reforward_matches_rust": true,
+          "reforward_sha256": "f7a8039fa3f77bc27d609400f99ebfdf2f0fbb558e7945b048799e16e59ca05c",
+          "reverse_python_sha256": "1cb7eb2e6790971d5e7a87ff51a44e28e6f9df902ab83a48f73df7eb81c38b76",
+          "rust_sha256": "f7a8039fa3f77bc27d609400f99ebfdf2f0fbb558e7945b048799e16e59ca05c",
+          "semantic_closed_receipt": "3f9b11de86b13f8c42d5f810eec527b025de9ec3171e04d7ad72a2184234264c",
+          "semantic_record_sha256": "e8f0ff62f42bfdcf77bf3b9fb5910abc68a2cc0d0c200dc6135d26ceaec8a892",
+          "semantic_tree_sha256": "c949625c87de7453c5491f5ad071471a02573b491a31487b6745a52648f6b49f"
+        }
+      },
+      "semantic_closed_receipt": "cb11b0f0144e6b708e1b19391fc740b37bb71bc199e0eed4a3e1b5a98e04df6a",
+      "semantic_record_sha256": "da4c999d86adbaacccb052591998e34ed75ac20e00dd4ad53b93222b532e3ab4",
+      "semantic_tree_sha256": "a3de49f7723a69b731b16a85729ede10ed53f91bd4862d523e1fd1083add3d0c",
+      "source_sha256": "3c05a0e569ab4a04058e5a492e77e72b44ca3a13cad2e2400cbbe878457664eb",
+      "valid_file_cases": 7,
+      "valid_observations_sha256": "b2bceaffc41ff4b06f24f7550a3f8f8982d091e1ab9c32597eeadf3f08740ce2",
+      "valid_stdin_cases": 39
+    },
+    "toggle_flags": {
+      "file_observations_sha256": "8c9aaa554099d128583a40623b7138b17984a300eea0fab35d795e3592d1e8a2",
+      "goldens": [
+        "empty",
+        "unchanged",
+        "inverted"
+      ],
+      "input_sha256": "3bd7b0f27614d203513b5d29d109efaf9883e396d7576e9890591e7f71f8f0b3",
+      "invalid_file_cases": 1,
+      "invalid_input_sha256": "0a07a3cafc9ce0b3c52a8b1a83c323ef83856f86a301251b45d8141adad94150",
+      "invalid_observations_sha256": "2d662b018a918a8c9543f41b7f7f3579337062c435171cab353fc8e4e19b6a24",
+      "invalid_stdin_cases": 6,
+      "missing_file_observations_sha256": "157259b79d2f364fe8db09a059093bf235ecc73f615fea99b6bcf8df59610513",
+      "physical_receipt": "148c3d44c5cd2a929b1057a647be578b81583ccc7c299ed6bde28e2f3647a99d",
+      "recovered_from_geometry": true,
+      "reforward_matches_rust": true,
+      "reforward_sha256": "4c82747bef4c425bdc936c995c90bd157dce712a594ed1ec729821688f9195cf",
+      "reverse_python_sha256": "e5bb564278020d6c7d8d8800ce034d9389029a750103e1d9be387937574eb6f2",
+      "rust_sha256": "4c82747bef4c425bdc936c995c90bd157dce712a594ed1ec729821688f9195cf",
+      "semantic_closed_receipt": "ddb721985972fd7a215bf214d48df1b8e9b46467484e368a0b65a8a6cb884fb8",
+      "semantic_record_sha256": "897dfb3d1209eba463bcf869c517dfc364dc988d054374fdfc1e0b834f731a7c",
+      "semantic_tree_sha256": "3d02e5ab00c4aace0f4e9cb92e4a43a17f1a438167797c79303865d35171f71c",
+      "source_sha256": "bef4c658aecffd50e8020656d34d68c2e78d9b83514861a8609b079227d0a1d8",
+      "valid_file_cases": 3,
+      "valid_observations_sha256": "eefbc3b64096ab5663c774217b2884560d7ce720a06a9f7b8b77c7cf8f2da6c6",
+      "valid_stdin_cases": 33
+    }
+  },
+  "python_version": "3.12.16",
+  "rustc": "rustc 1.85.0 (4d91de4e4 2025-02-17)",
+  "semantic_corruption_refusals": {
+    "geometry-order": "CONSTRUCTION_RECEIPT_MISMATCH",
+    "tree-digest": "outside ordered program profile: semantic tree identity"
+  },
+  "state": "SURVIVED"
+}
