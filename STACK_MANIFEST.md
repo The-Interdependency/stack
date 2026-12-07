@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `5a006b212c74d9a3e64957cddb9e6c7d91cf7b29513d51ec1d4c5d47b8cd3d48`
+Work-graph SHA-256: `df943cd1d63b59cd842de287b93232f02bd2c7aa4456eef129f5700775451a9e`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -87,8 +87,9 @@ release identity.
 | `research/java-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
 | `research/java-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | UCHC ordinal construction of Java frames and ordered trees | no |
 | `research/java-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux Java corpus for physical replay and a fixed JVM behavior witness | no |
+| `research/typescript-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | Physical language slots, spellings and ordered trees for TypeScript byte operations and source bindings | no |
 | `research/typescript-gonol/` | `The-Interdependency/stack` | `658a7a956a197f9b162a85081e830f4600253fa0` | Shared byte-stream operation model and file translation baseline | no |
-| `research/typescript-gonol/` | `The-Interdependency/stack` | `932e05e548c20ebd85bd0d7d1f8e1212c801c4cd` | Qualified TypeScript language-specific void, glyphs and grammar occurrences | no |
+| `research/typescript-gonol/` | `The-Interdependency/stack` | `932e05e548c20ebd85bd0d7d1f8e1212c801c4cd` | Historical TypeScript grammar and source-binding qualification | no |
 | `research/typescript-gonol/` | `microsoft/TypeScript` | `c63de15a992d37f0d6cec03ac7631872838602cb` | TypeScript 5.9.3 strict compiler witness | no |
 | `research/c-gonol/` | `The-Interdependency/stack` | `d38b16cd8f63db8792c6daf78c0358f1bae9b9db` | Stack development baseline for C source construction and qualification | no |
 | `research/c-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
