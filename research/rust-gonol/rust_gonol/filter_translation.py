@@ -1,4 +1,4 @@
-# ratios: loc_comments=174:116 imports_exports=4:3 calls_definitions=160:27
+# ratios: loc_comments=179:116 imports_exports=4:3 calls_definitions=162:30
 """Translate the rule scorer's two ordered comprehensions on validated study rows.
 
 The Python owner is a module. Only the named helper and the direct failures
@@ -178,7 +178,10 @@ def _read_python(source):
 def python_to_rust(source: str) -> str:
     """Extract scorer operations and emit native Rust on ordered string and Case slices."""
     _require(isinstance(source, str), "Python source must be text")
-    filters = _read_python(source)
+    return _emit_rust(_read_python(source))
+
+
+def _emit_rust(filters):
     first, second = filters.order
     sequence = {"name": "candidates", "case": "validation"}
     columns = ", ".join(f"{_RUST[field]}.clone()" for field in filters.columns)
@@ -323,20 +326,28 @@ class _Rust:
 def rust_to_python(source: str) -> str:
     """Parse both complete Rust bodies and emit import-free Python on validated row dictionaries."""
     _require(isinstance(source, str), "Rust source must be text")
+    return _emit_python(_read_rust(source))
+
+
+def _read_rust(source):
     rust = _Rust(source)
     quantifier, survivor = rust.survivor()
     order, failure, columns = rust.failures()
     _require(rust.pos == len(rust.tokens), "trailing Rust source")
+    return _Filters(quantifier, survivor, order, failure, columns)
+
+
+def _emit_python(filters):
     sequence = {"name": "candidates", "case": "validation"}
-    loops = " ".join(f"for {role} in {sequence[role]}" for role in order)
-    row = ", ".join(f"{key!r}: {_PYTHON[field]}" for key, field in zip(_KEYS, columns))
+    loops = " ".join(f"for {role} in {sequence[role]}" for role in filters.order)
+    row = ", ".join(f"{key!r}: {_PYTHON[field]}" for key, field in zip(_KEYS, filters.columns))
     return f"""def _survivors(hypotheses, cases):
     return [name for name in hypotheses
-            if {quantifier}({survivor.render(_PYTHON)} for case in cases)]
+            if {filters.quantifier}({filters.survivor.render(_PYTHON)} for case in cases)]
 
 
 def failures(candidates, validation):
     return [{{{row}}}
-            {loops} if {failure.render(_PYTHON)}]
+            {loops} if {filters.failure.render(_PYTHON)}]
 """
-# ratios: loc_comments=174:116 imports_exports=4:3 calls_definitions=160:27
+# ratios: loc_comments=179:116 imports_exports=4:3 calls_definitions=162:30

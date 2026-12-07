@@ -1,4 +1,4 @@
-# ratios: loc_comments=117:186 imports_exports=7:13 calls_definitions=149:25
+# ratios: loc_comments=116:186 imports_exports=7:13 calls_definitions=149:25
 """Typed common constructions for admitted ordered Python and Rust programs.
 
 Use validate(program) after either source reader and semantic_receipt(program)
@@ -218,8 +218,7 @@ def validate(program):
     require(all(isinstance(f, Function) and name_ok(f.name) and f.returns in TYPES
                 for f in program.functions), "invalid function name or return type")
     names = tuple(f.name for f in program.functions)
-    require(len(names) == len(set(names)) and names[-1] == "solve",
-            "distinct functions with solve as the last entry")
+    require(len(names) == len(set(names)), "duplicate function name")
     previous = {}
     for function in program.functions:
         _Checker(function, previous, names).run()
@@ -351,4 +350,4 @@ def recover_tree(receipt, profile):
         return tree
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("outside ordered program profile: invalid semantic record") from exc
-# ratios: loc_comments=117:186 imports_exports=7:13 calls_definitions=149:25
+# ratios: loc_comments=116:186 imports_exports=7:13 calls_definitions=149:25

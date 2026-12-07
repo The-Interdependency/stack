@@ -26,6 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
@@ -106,6 +107,22 @@ jobs:
         with:
           name: native-programs-linux-x86_64
           path: ${{ runner.temp }}/native-programs-linux-x86_64.tar.gz
+          if-no-files-found: error
+      - name: Translate whole source files and compare their behavior
+        run: |
+          python research/rust-gonol/qualify_source_files.py _scorer/action-calibration/scripts/identify_rules.py --build-dir "$RUNNER_TEMP/source-files" > "$RUNNER_TEMP/source-files.json"
+          cmp "$RUNNER_TEMP/source-files.json" research/rust-gonol/evidence/source-files.json
+          tar -czf "$RUNNER_TEMP/source-file-examples-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/source-files" .
+      - name: Build and exercise the offline source-file translator
+        run: python research/rust-gonol/package_translator.py --ucns _ucns --uchc _uchc --output "$RUNNER_TEMP/uchc-source-translator.zip"
+      - name: Publish the translator and independently executable examples
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: uchc-source-file-translation
+          path: |
+            ${{ runner.temp }}/uchc-source-translator.zip
+            ${{ runner.temp }}/source-file-examples-linux-x86_64.tar.gz
+            ${{ runner.temp }}/source-files.json
           if-no-files-found: error
       - name: Validate source recovery, native behavior and the negative control
         run: |

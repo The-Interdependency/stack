@@ -1,4 +1,4 @@
-# ratios: loc_comments=86:44 imports_exports=6:4 calls_definitions=62:11
+# ratios: loc_comments=87:47 imports_exports=6:4 calls_definitions=61:11
 """Reusable ordered-program translation and a typed scalar JSON process ABI.
 
 Usage: python -m rust_gonol translate-ordered DIRECTION INPUT OUTPUT.
@@ -17,6 +17,9 @@ _NATIVE = {"str": "String", "int": "usize", "bool": "bool",
 
 
 def _python_adapter(entry):
+    # Keep the original solve adapter byte-for-byte. A user-selected entry
+    # can share a name with an adapter local (for example args or result).
+    target = "solve" if entry.name == "solve" else f"_builtins.globals()[{entry.name!r}]"
     types = repr(tuple(typ for _, typ in entry.args))
     args = ", ".join(f"_values[{i}]" for i in range(len(entry.args)))
     return f'''import builtins as _builtins
@@ -55,7 +58,7 @@ def _ordered_main():
         raise _builtins.ValueError("argument array arity")
     if not _builtins.all(_value_matches(value, kind) for value, kind in _builtins.zip(_values, types, strict=True)):
         raise _builtins.ValueError("argument type")
-    result = solve({args})
+    result = {target}({args})
     _sys.stdout.buffer.write((_json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\\n").encode("utf-8"))
 
 if __name__ == "__main__":
@@ -68,6 +71,7 @@ if __name__ == "__main__":
 
 
 def _rust_adapter(entry):
+    target = "solve" if entry.name == "solve" else f"crate::{entry.name}"
     declarations = "\n".join(f"    let arg{i}: {_NATIVE[typ]} = serde_json::from_value(values[{i}].clone())?;"
                              for i, (_, typ) in enumerate(entry.args))
     args = ", ".join(f"arg{i}" for i in range(len(entry.args)))
@@ -97,7 +101,7 @@ fn _ordered_run() -> Result<(), Box<dyn std::error::Error>> {{
         return Err("argument array arity".into());
     }}
 {declarations}
-    let result = solve({args});
+    let result = {target}({args});
     let mut output = serde_json::to_vec(&result)?;
     output.push(b'\\n');
     std::io::Write::write_all(&mut std::io::stdout().lock(), &output)?;
@@ -152,4 +156,4 @@ def rust_to_python(source):
     require(semantic_bytes(read_python(output)) == semantic_bytes(program),
             "emitted Python changes the typed construction")
     return output
-# ratios: loc_comments=86:44 imports_exports=6:4 calls_definitions=62:11
+# ratios: loc_comments=87:47 imports_exports=6:4 calls_definitions=61:11

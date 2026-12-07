@@ -1,5 +1,5 @@
-# ratios: loc_comments=111:2 imports_exports=10:1 calls_definitions=72:3
-"""Construct and verify Rust UCHC records or recover their exact input bytes."""
+# ratios: loc_comments=128:2 imports_exports=10:1 calls_definitions=82:4
+"""Translate source files through UCHC, or construct and replay Rust source records."""
 import argparse
 import json
 import os
@@ -8,6 +8,17 @@ from tempfile import NamedTemporaryFile
 
 from . import construct, evaluate_decision, replay
 from .filter_translation import python_to_rust, rust_to_python
+
+
+_EXTENSIONS = {".py": "python", ".rs": "rust", ".c": "c",
+               ".cpp": "cpp", ".cc": "cpp", ".cxx": "cpp", ".C": "cpp", ".c++": "cpp"}
+
+
+def _language(path):
+    if path.suffix not in _EXTENSIONS:
+        raise ValueError(f"unsupported source-file extension for {path.name!r}: "
+                         f"expected one of {', '.join(_EXTENSIONS)}")
+    return _EXTENSIONS[path.suffix]
 
 
 def _unique_members(pairs):
@@ -32,6 +43,9 @@ def _write_new(path, data):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+    translate = commands.add_parser("translate", help="translate a source file into the language of the output filename")
+    translate.add_argument("input", type=Path)
+    translate.add_argument("output", type=Path)
     build = commands.add_parser("build", help="construct one UTF-8 source file")
     build.add_argument("input", type=Path)
     build.add_argument("output", type=Path)
@@ -62,7 +76,7 @@ def main(argv=None):
     ordered.add_argument("input", type=Path)
     ordered.add_argument("output", type=Path)
     close_native = commands.add_parser("close-native", help="close a typed source module to a UCHC graph")
-    close_native.add_argument("profile", choices=("record", "ordered"))
+    close_native.add_argument("profile", choices=("record", "ordered", "scorer", "stream"))
     close_native.add_argument("language", choices=("c", "cpp", "python", "rust"))
     close_native.add_argument("input", type=Path)
     close_native.add_argument("output", type=Path)
@@ -73,9 +87,16 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         data = args.input.read_bytes()
-        if args.action in ("close-native", "emit-native"):
+        if args.action in ("translate", "close-native", "emit-native"):
             from . import native_program
-            if args.action == "close-native":
+            if args.action == "translate":
+                source_language = _language(args.input)
+                target_language = _language(args.output)
+                if source_language == target_language:
+                    raise ValueError("source and target filenames select the same language")
+                receipt = native_program.close(data.decode("utf-8"), source_language=source_language)
+                output = native_program.emit(receipt, target_language=target_language)
+            elif args.action == "close-native":
                 receipt = native_program.close(data.decode("utf-8"), source_language=args.language,
                                                profile=args.profile)
                 output = json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n"
@@ -121,4 +142,4 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=111:2 imports_exports=10:1 calls_definitions=72:3
+# ratios: loc_comments=128:2 imports_exports=10:1 calls_definitions=82:4

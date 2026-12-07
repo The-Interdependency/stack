@@ -1,0 +1,230 @@
+# ratios: loc_comments=27:170 imports_exports=15:2 calls_definitions=76:7
+# === CONTRACTS ===
+# id: offline_source_file_distribution
+#   given: committed Stack sources and the declared UCHC and UCNS Git objects
+#   then: an isolated consumer translates both ways or refuses before creating output
+# === END CONTRACTS ===
+"""Build and exercise the offline source-file translator from exact Git revisions.
+
+python research/rust-gonol/package_translator.py --ucns _ucns --uchc _uchc --output translator.zip
+"""
+import argparse
+from hashlib import sha256
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+
+STACK = Path(__file__).resolve().parents[2]
+FORGE = Path("research/rust-gonol")
+EXAMPLE = FORGE / "fixtures/source_files/normalize.py"
+PACKAGES = (
+    FORGE / "rust_gonol",
+    Path("research/c-gonol/c_gonol"),
+    Path("research/cpp-gonol/cpp_gonol"),
+)
+LAUNCHER = '''"""Translate a supported source file using the bundled language readers and geometry."""
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from rust_gonol.__main__ import main
+
+if __name__ == "__main__":
+    main(["translate", *sys.argv[1:]])
+'''
+GUIDE = """UCHC source-file translator
+
+Extract this ZIP and open the uchc-source-translator directory. Use Python 3.12
+to translate the included stdin/stdout filter in both directions.
+
+    python translate.py examples/normalize.py normalize.rs
+    python translate.py normalize.rs recovered.py
+    echo 'Hello UCHC' | python recovered.py
+
+The filter prints hello-uchc. The Rust source builds as a standalone executable
+on a system with rustc. Run it in a Unix shell with these commands.
+
+    rustc --edition=2021 normalize.rs -o normalize
+    echo 'Hello UCHC' | ./normalize
+
+For your own source, run python translate.py INPUT OUTPUT. The extensions select
+the languages and the output path must be new. Translation runs offline without
+executing the input file. An unsupported operation yields a refusal.
+
+The Python, Rust, C, and C++ profiles are documented at the Stack source revision.
+https://github.com/The-Interdependency/stack/tree/{STACK_REVISION}/research/rust-gonol
+
+To build the translated scalar JSON scorer in Rust, copy
+lib/rust_gonol/program-cargo/Cargo.toml, Cargo.lock from the same directory,
+and your generated file (as main.rs) into one directory. Run cargo build --locked
+there with the locked dependencies available.
+
+Source and license ownership are recorded in provenance.json and licenses/.
+"""
+
+
+def _git(repo, *args):
+    return subprocess.check_output(["git", "-C", str(repo), *map(str, args)])
+
+
+def _snapshot(repo, revision, paths, destination):
+    data = _git(repo, "archive", "--format=tar", revision, *paths)
+    with tarfile.open(fileobj=io.BytesIO(data), mode="r:") as archive:
+        archive.extractall(destination, filter="data")
+
+
+def _ucns_wheel(snapshot, temp, dest):
+    # Keep the real distribution metadata consumed by uchc_halving. Build from
+    # the pinned source object, independent of installed or untracked modules.
+    subprocess.run([sys.executable, "-m", "pip", "wheel", "--disable-pip-version-check",
+                    "--no-deps", "--wheel-dir", str(temp), str(snapshot)], check=True)
+    wheel, = temp.glob("ucns-*-py3-none-any.whl")
+    with ZipFile(wheel) as archive:
+        archive.extractall(dest)
+
+
+def _zip(root, dest):
+    with ZipFile(dest, "w", compression=ZIP_DEFLATED) as archive:
+        for path in sorted(root.rglob("*")):
+            if path.is_file():
+                member = ZipInfo("uchc-source-translator/" + path.relative_to(root).as_posix())
+                member.compress_type = ZIP_DEFLATED
+                member.create_system = 3
+                member.external_attr = 0o100644 << 16
+                archive.writestr(member, path.read_bytes())
+
+
+def _check_delivery(archive, temp):
+    # Exercise the actual deliverable, with no site packages, PYTHONPATH or
+    # working-directory imports. Only these fixed inputs are executed as tests.
+    outside = temp / "consumer"
+    outside.mkdir()
+    with ZipFile(archive) as bundle:
+        bundle.extractall(outside)
+    launcher = outside / "uchc-source-translator" / "translate.py"
+    python = [sys.executable, "-I", "-S"]
+    source = outside / "source.py"
+    source.write_text("def solve(value: bool) -> bool:\n    return not value\n", encoding="utf-8")
+    rust = outside / "target.rs"
+    reverse = outside / "reverse.py"
+    subprocess.run([*python, str(launcher), str(source), str(rust)], cwd=outside, check=True)
+    subprocess.run([*python, str(launcher), str(rust), str(reverse)], cwd=outside, check=True)
+    # The parser also checks the emitted Rust. Verify an independently observable
+    # result in the returned Python rather than accepting a nonempty file.
+    subprocess.run([*python, "-c",
+                    "import runpy,sys; f=runpy.run_path(sys.argv[1])['solve'];"
+                    "assert f(False) is True and f(True) is False", str(reverse)],
+                   cwd=outside, check=True)
+    # Reach both independently owned C-family readers and the scorer templates
+    # inside the extracted archive; a Python/Rust function alone cannot do this.
+    source_c = outside / "reading.c"
+    source_c.write_text("#include <stdint.h>\n#include <stdbool.h>\n"
+                        "struct Reading { uint64_t low; uint64_t high; bool enabled; };\n"
+                        "bool solve(struct Reading reading, uint64_t probe) {\n"
+                        "    return reading.enabled && reading.low <= probe && probe < reading.high;\n}\n",
+                        encoding="utf-8")
+    cpp = outside / "reading.cpp"
+    subprocess.run([*python, str(launcher), str(source_c), str(cpp)], cwd=outside, check=True)
+    subprocess.run([*python, str(launcher), str(cpp), str(outside / "reading-roundtrip.c")],
+                   cwd=outside, check=True)
+    scorer = outside / "scorer.py"
+    shutil.copyfile(launcher.parent / "lib/rust_gonol/program.py.template", scorer)
+    scorer_rs = outside / "scorer.rs"
+    subprocess.run([*python, str(launcher), str(scorer), str(scorer_rs)], cwd=outside, check=True)
+    subprocess.run([*python, str(launcher), str(scorer_rs), str(outside / "scorer-roundtrip.py")],
+                   cwd=outside, check=True)
+    example = launcher.parent / "examples/normalize.py"
+    executable_rs = outside / "normalize.rs"
+    executable_py = outside / "normalize.py"
+    subprocess.run([*python, str(launcher), str(example), str(executable_rs)], cwd=outside, check=True)
+    subprocess.run([*python, str(launcher), str(executable_rs), str(executable_py)], cwd=outside, check=True)
+    result = subprocess.run([*python, str(executable_py)], cwd=outside, check=True,
+                            input=b"Hello UCHC\n\x00\xff", capture_output=True)
+    if result.stdout != b"hello-uchc\n\x00\xff" or result.stderr:
+        raise ValueError("portable example failed its byte-stream comparison")
+    invalid = outside / "invalid.py"
+    invalid.write_text("raise RuntimeError('input executed')\n", encoding="utf-8")
+    refused = outside / "refused.rs"
+    result = subprocess.run([*python, str(launcher), str(invalid), str(refused)],
+                            cwd=outside, capture_output=True, text=True)
+    if result.returncode == 0 or refused.exists() or "no admitted python source profile" not in result.stderr:
+        raise ValueError("portable translator failed the unsupported-source check")
+
+
+def build(ucns, uchc, output):
+    head = _git(STACK, "rev-parse", "HEAD").decode().strip()
+    if output.exists():
+        raise FileExistsError(output)
+    with tempfile.TemporaryDirectory(dir=output.parent) as scratch:
+        temp = Path(scratch).resolve()
+        stack, geom, halving = (temp / name for name in ("stack", "ucns", "uchc"))
+        owner_evidence = FORGE / "evidence/scorer-program.json"
+        _snapshot(STACK, head, [*PACKAGES, EXAMPLE, FORGE / "BASE.json", owner_evidence, "LICENSE"], stack)
+        pins = {p["repository"]: p["commit"] for p in json.loads((stack / FORGE / "BASE.json").read_bytes())["inputs"]}
+        ucns_commit = pins["The-Interdependency/ucns"]
+        uchc_commit = pins["The-Interdependency/uchc"]
+        _snapshot(ucns, ucns_commit, ["src", "pyproject.toml", "README.md", "LICENSE", "MANIFEST.in"], geom)
+        _snapshot(uchc, uchc_commit, ["shared/uchc_halving", "LICENSE", "NOTICE"], halving)
+
+        bundle = temp / "bundle"
+        lib = bundle / "lib"
+        licenses = bundle / "licenses"
+        licenses.mkdir(parents=True)
+        for source in PACKAGES:
+            shutil.copytree(stack / source, lib / source.name)
+        shutil.copytree(halving / "shared/uchc_halving", lib / "uchc_halving")
+        (bundle / "examples").mkdir()
+        shutil.copyfile(stack / EXAMPLE, bundle / "examples/normalize.py")
+        _ucns_wheel(geom, temp, lib)
+        for directory, name in ((stack, "Stack"), (geom, "UCNS"), (halving, "UCHC")):
+            shutil.copyfile(directory / "LICENSE", licenses / (name + ".txt"))
+        shutil.copyfile(halving / "NOTICE", licenses / "UCHC-NOTICE.txt")
+        (bundle / "translate.py").write_text(LAUNCHER, encoding="utf-8")
+        (bundle / "README.txt").write_text(GUIDE.replace("{STACK_REVISION}", head), encoding="utf-8")
+
+        scorer = json.loads((stack / owner_evidence).read_bytes())["python_owner"]
+        template = "lib/rust_gonol/program.py.template"
+        if sha256((bundle / template).read_bytes()).hexdigest() != scorer["sha256"]:
+            raise ValueError("bundled scorer differs from the pinned skill-lib owner")
+        provenance = {
+            "The-Interdependency/stack": {"commit": head, "paths": [p.as_posix() for p in (*PACKAGES, EXAMPLE)]},
+            "The-Interdependency/uchc": {"commit": uchc_commit, "path": "shared/uchc_halving"},
+            "The-Interdependency/ucns": {"commit": ucns_commit, "path": "src/ucns"},
+            scorer["repository"]: {
+                "commit": scorer["commit"], "path": scorer["path"], "sha256": scorer["sha256"],
+                "bundled_as": template, "license": "MPL-2.0 (licenses/Stack.txt)",
+            },
+        }
+        (bundle / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+        archive = temp / "translator.zip"
+        _zip(bundle, archive)
+        _check_delivery(archive, temp)
+        # Publish only a verified archive. An existing concurrent output wins.
+        os.link(archive, output)
+        return sha256(archive.read_bytes()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ucns", type=Path, required=True, help="Git checkout containing the pinned UCNS commit")
+    parser.add_argument("--uchc", type=Path, required=True, help="Git checkout containing the pinned UCHC commit")
+    parser.add_argument("--output", type=Path, required=True, help="new distribution ZIP")
+    args = parser.parse_args()
+    try:
+        digest = build(args.ucns, args.uchc, args.output)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"package_translator: {error}\n")
+    print(f"{digest}  {args.output}")
+
+
+if __name__ == "__main__":
+    main()
+# ratios: loc_comments=27:170 imports_exports=15:2 calls_definitions=76:7

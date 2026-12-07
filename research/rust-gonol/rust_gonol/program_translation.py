@@ -1,4 +1,4 @@
-# ratios: loc_comments=47:198 imports_exports=8:10 calls_definitions=116:22
+# ratios: loc_comments=47:239 imports_exports=13:16 calls_definitions=145:30
 # === CONTRACTS ===
 # id: scorer_program_profile_admission
 #   given: a complete supported Python or Rust scorer source
@@ -8,10 +8,10 @@
 
 Use python -m rust_gonol translate-program DIRECTION INPUT OUTPUT.
 The pinned owner snapshot supplies the fixed Python skeleton. A separately
-implemented Rust skeleton supplies the corresponding process boundary. Only
-explicitly parsed filter, trace and decision slots are variable; all other
-source changes are refused, not silently replaced. The executable outputs do
-not import the forge, UCHC, UCNS, or the other language.
+implemented Rust skeleton supplies the corresponding process boundary. Both
+readers place ordered filters, decisions, trace predicates and report expressions
+in the same replayable UCHC graph. Digests identify the fixed process adapters.
+Emitted executables run independently of the forge and the source language.
 """
 import ast
 from hashlib import sha256
@@ -20,17 +20,17 @@ import re
 from copy import deepcopy
 
 from . import construct, replay
-from .filter_translation import (
-    _Rust, _predicate, python_to_rust as filters_to_rust,
-    rust_to_python as filters_to_python, _PYTHON, _RUST,
-)
+from . import filter_translation as filters
+from . import scorer_report
+from .filter_translation import _Rust, _predicate, _PYTHON, _RUST
+from .ordered_ir import close_tree, recover_tree, tree_bytes
+from .scorer_ir import COUNTS, PROFILE, STATUSES, ScorerProgram, read_tree, require
 
 ROOT = Path(__file__).resolve().parent
 OWNER_SHA256 = "6a160a7a96a0eb4d94b366a7de596468b57d05cda5060d1d1cd449f1af18f4da"
 OWNER_COMMIT = "32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf"
-COUNTS = ("hypotheses", "candidates", "remaining", "validation")
-STATUSES = {"IDENTIFIED", "FALSIFIED", "UNRESOLVED"}
-MARKERS = ("FILTERS", "DECISION", "TRACE_PREDICATE")
+MARKERS = ("FILTERS", "DECISION", "TRACE_PREDICATE", "REPORT", "REPORT_ORDER")
+_MARKER = re.compile(r"\{\{(" + "|".join(MARKERS) + r")\}\}")
 
 # The reverse program has the same input domain as Rust String. Do not execute
 # a Python program over a value that has no corresponding native input.
@@ -71,11 +71,6 @@ def _scalar_load(raw):
 '''
 
 
-def require(condition, reason):
-    if not condition:
-        raise ValueError(f"outside scorer program profile: {reason}")
-
-
 def parse(source):
     require(isinstance(source, str), "source must be text")
     try:
@@ -100,7 +95,7 @@ def assignment(body, name):
 
 
 def slots(module):
-    """Locate only the four admitted variable components at their owning scopes."""
+    """Locate admitted components at their original owning scopes."""
     owner = function(module, "identify")
     helper = function(module, "_survivors")
     failures = assignment(owner.body, "failures")
@@ -112,17 +107,19 @@ def slots(module):
     loops = [node for node in traces[0].body if isinstance(node, ast.For)]
     require(len(loops) == 1 and len(loops[0].body) == 1 and isinstance(loops[0].body[0], ast.If),
             "discovery trace partition")
-    return owner, helper, failures, decision, loops[0].body[0]
+    require(isinstance(owner.body[-1], ast.Return), "expected final report return")
+    return owner, helper, failures, decision, loops[0].body[0], owner.body[-1]
 
 
 def skeleton(module):
     """Erase only admitted slots, leaving even untaken/fixed statements checked."""
     module = deepcopy(module)
-    owner, helper, failures, decision, trace = slots(module)
+    owner, helper, failures, decision, trace, report = slots(module)
     module.body[module.body.index(helper)] = ast.Expr(ast.Constant("FILTER_HELPER"))
     failures.value = ast.Constant("FAILURE_EXPRESSION")
     owner.body[owner.body.index(decision)] = ast.Expr(ast.Constant("DECISION"))
     trace.test = ast.Constant("TRACE_PREDICATE")
+    report.value = ast.Constant("REPORT")
     return ast.dump(module, include_attributes=False)
 
 
@@ -192,15 +189,15 @@ def _read_decision(branch):
         if len(branch.orelse) == 1 and isinstance(branch.orelse[0], ast.If):
             branch = branch.orelse[0]
         else:
-            rows.append((None, _result(branch.orelse)))
-            return rows
+            rows.append(((), _result(branch.orelse)))
+            return tuple(rows)
 
 
 def _rust_decision(rows):
     lines = ["pub fn decide(hypotheses: usize, candidates: usize, remaining: usize, validation: usize) -> (&'static str, &'static str) {"]
     for index, (guard, pair) in enumerate(rows):
         status, reason = pair
-        if guard is None:
+        if not guard:
             head = "else"
         else:
             role, op, number = guard
@@ -209,7 +206,7 @@ def _rust_decision(rows):
     return "\n".join(lines + ["}"])
 
 
-def _python_decision(source):
+def _read_rust_decision(source):
     """Read Rust's typed positional guards via the existing UCHC decision profile."""
     raw = source.encode("utf-8")
     record = construct(raw, source_id="scorer-program-decision.rs", decision=True, usize_bits=64)
@@ -217,16 +214,24 @@ def _python_decision(source):
     profile = record["decision_function"]
     require(profile["name"] == "decide" and len(profile["parameters"]) == len(COUNTS),
             "decision signature")
-    lines = []
-    for index, branch in enumerate(profile["branches"]):
+    rows = []
+    for branch in profile["branches"]:
         guard = branch["guard"]
-        status, reason = branch["result"]
-        require(status in STATUSES, "decision result status")
-        if guard is None:
-            head = "else"
+        expression = ()
+        if guard is not None:
+            expression = (COUNTS[guard["parameter"]], guard["operator"], guard["literal"])
+        rows.append((expression, tuple(branch["result"])))
+    return tuple(rows)
+
+
+def _python_decision(rows):
+    lines = []
+    for index, (guard, (status, reason)) in enumerate(rows):
+        if guard:
+            role, operator, literal = guard
+            head = f"{'elif' if index else 'if'} len({role}) {operator} {literal}"
         else:
-            role = COUNTS[guard["parameter"]]
-            head = f"{'elif' if index else 'if'} len({role}) {guard['operator']} {guard['literal']}"
+            head = "else"
         lines.extend([head + ":", f"    status, reason = {status!r}, {reason!r}"])
     return ast.parse("\n".join(lines)).body[0]
 
@@ -236,57 +241,109 @@ def _template():
 
 
 def _fill(template, values):
-    for marker in MARKERS:
-        token = "{{" + marker + "}}"
-        require(template.count(token) == 1, f"unique Rust {marker} slot")
-        template = template.replace(token, values[marker])
-    return template
+    require(sorted(_MARKER.findall(template)) == sorted(MARKERS), "unique Rust program slots")
+    return _MARKER.sub(lambda match: values[match[1]], template)
 
 
 def _unfill(source):
-    # Match the complete fixed skeleton literally, with exactly three variable
-    # regions. No source outside the variable regions can disappear on reverse.
-    tokens = re.split(r"(\{\{(?:FILTERS|DECISION|TRACE_PREDICATE)\}\})", _template())
-    pattern = "".join(f"(?P<{part[2:-2]}>.*?)" if part.startswith("{{") and part.endswith("}}")
-                      and part[2:-2] in MARKERS else re.escape(part) for part in tokens)
+    # Every byte outside the admitted regions must match the fixed Rust program.
+    parts = _MARKER.split(_template())
+    pattern = "".join(f"(?P<{part}>.*?)" if index % 2 else re.escape(part)
+                      for index, part in enumerate(parts))
     match = re.fullmatch(pattern, source, flags=re.DOTALL)
     require(match is not None, "Rust source differs outside admitted slots")
     return match.groupdict()
 
 
+def _boundary():
+    # Include identities of the fixed owner body, stricter Python scalar loader,
+    # and Rust process skeleton so detached recovery checks exactly what it uses.
+    return ("fixed-process", OWNER_COMMIT, OWNER_SHA256,
+            sha256(SCALAR_LOADER.encode()).hexdigest(), sha256(_template().encode()).hexdigest())
+
+
+def read(source, *, source_language):
+    require(isinstance(source, str), "source must be text")
+    if source_language == "python":
+        from .native_program import require_python_utf8
+        require_python_utf8(source)
+        module = parse(source)
+        require(skeleton(module) in (skeleton(reference()), skeleton(strict_reference())),
+                "Python source differs outside admitted slots")
+        _, _, _, decision, trace, report = slots(module)
+        program = ScorerProgram(filters._read_python(source), _predicate(trace.test, "name", "case"),
+                                _read_decision(decision), scorer_report.read_python(report.value))
+    elif source_language == "rust":
+        values = _unfill(source)
+        rust = _Rust(values["TRACE_PREDICATE"])
+        predicate = rust.predicate("name", "case")
+        require(rust.pos == len(rust.tokens), "trailing trace expression")
+        program = ScorerProgram(filters._read_rust(values["FILTERS"]), predicate,
+                                _read_rust_decision(values["DECISION"]),
+                                scorer_report.read_rust(values["REPORT"], values["REPORT_ORDER"]))
+    else:
+        raise ValueError(f"unsupported scorer source language: {source_language!r}")
+    boundary = _boundary()
+    return read_tree(program.tree(boundary), boundary)
+
+
+def semantic_bytes(program):
+    return tree_bytes(program.tree(_boundary()))
+
+
+def semantic_receipt(program):
+    boundary = _boundary()
+    tree = program.tree(boundary)
+    read_tree(tree, boundary)
+    receipt = close_tree(tree, PROFILE)
+    require(tree_bytes(recover_tree(receipt, PROFILE)) == tree_bytes(tree),
+            "semantic closure recovery disagreement")
+    return receipt
+
+
+def recover_semantic(receipt):
+    return read_tree(recover_tree(receipt, PROFILE), _boundary())
+
+
+def close(source, *, source_language):
+    return semantic_receipt(read(source, source_language=source_language))
+
+
+def write(program, *, target_language):
+    """Emit both executable algorithms from recovered, validated operations."""
+    if target_language == "rust":
+        report, order = scorer_report.emit_rust(program.report)
+        return _fill(_template(), {
+            "FILTERS": filters._emit_rust(program.filters).rstrip("\n"),
+            "TRACE_PREDICATE": program.trace.render(_RUST, ".as_str()"),
+            "DECISION": _rust_decision(program.decision), "REPORT": report, "REPORT_ORDER": order,
+        })
+    require(target_language == "python", f"unsupported scorer target language: {target_language!r}")
+    filter_module = parse(filters._emit_python(program.filters))
+    module = strict_reference()
+    owner, helper, failures, decision, trace, report = slots(module)
+    module.body[module.body.index(helper)] = function(filter_module, "_survivors")
+    failures.value = function(filter_module, "failures").body[0].value
+    trace.test = ast.parse(program.trace.render(_PYTHON), mode="eval").body
+    owner.body[owner.body.index(decision)] = _python_decision(program.decision)
+    report.value = scorer_report.emit_python(program.report)
+    return ("# SPDX-License-Identifier: MPL-2.0\n"
+            "# Derived from The-Interdependency/skill-lib@" + OWNER_COMMIT + "\n"
+            + ast.unparse(ast.fix_missing_locations(module)) + "\n")
+
+
+def emit(receipt, *, target_language):
+    program = recover_semantic(receipt)
+    source = write(program, target_language=target_language)
+    checked = read(source, source_language=target_language)
+    require(semantic_bytes(program) == semantic_bytes(checked), "target changed recovered scorer operations")
+    return source
+
+
 def python_to_rust(source: str) -> str:
-    """Admit a complete Python scorer shape and translate its variable slots."""
-    module = parse(source)
-    require(skeleton(module) in (skeleton(reference()), skeleton(strict_reference())),
-            "Python source differs outside admitted slots")
-    _, _, _, decision, trace = slots(module)
-    predicate = _predicate(trace.test, "name", "case")
-    values = {
-        "FILTERS": filters_to_rust(source).rstrip("\n"),
-        "DECISION": _rust_decision(_read_decision(decision)),
-        "TRACE_PREDICATE": predicate.render(_RUST, ".as_str()"),
-    }
-    return _fill(_template(), values)
+    return emit(close(source, source_language="python"), target_language="rust")
 
 
 def rust_to_python(source: str) -> str:
-    """Admit the complete Rust executable shape, reconstruct callable Python."""
-    require(isinstance(source, str), "Rust source must be text")
-    values = _unfill(source)
-    filter_module = parse(filters_to_python(values["FILTERS"]))
-    rust = _Rust(values["TRACE_PREDICATE"])
-    predicate = rust.predicate("name", "case")
-    require(rust.pos == len(rust.tokens), "trailing trace expression")
-    module = strict_reference()
-    owner, helper, failures, decision, trace = slots(module)
-    module.body[module.body.index(helper)] = function(filter_module, "_survivors")
-    failures.value = function(filter_module, "failures").body[0].value
-    # Reverse filter emission binds these exact parameter names.
-    trace.test = ast.parse(predicate.render(_PYTHON), mode="eval").body
-    owner.body[owner.body.index(decision)] = _python_decision(values["DECISION"])
-    result = ("# SPDX-License-Identifier: MPL-2.0\n"
-              "# Derived from The-Interdependency/skill-lib@" + OWNER_COMMIT + "\n"
-              + ast.unparse(ast.fix_missing_locations(module)) + "\n")
-    parse(result)
-    return result
-# ratios: loc_comments=47:198 imports_exports=8:10 calls_definitions=116:22
+    return emit(close(source, source_language="rust"), target_language="python")
+# ratios: loc_comments=47:239 imports_exports=13:16 calls_definitions=145:30
