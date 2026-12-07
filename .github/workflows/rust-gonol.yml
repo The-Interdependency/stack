@@ -171,10 +171,10 @@ jobs:
         run: |
           build="$RUNNER_TEMP/native-programs"
           python research/rust-gonol/qualify_native.py --build-dir "$build" > "$build.json"
-          cmp "$build.json" research/rust-gonol/evidence/native-program.json
+          cmp "$build.json" research/rust-gonol/evidence/native-program-a12.json
           tar -czf "$RUNNER_TEMP/native-programs-linux-x86_64.tar.gz" \
             -C "$build" record/{semantic.json,c,cpp,python,rust} ordered/{semantic.json,cpp,python,rust} \
-            -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/research/rust-gonol" README.md evidence/native-program.json
+            -C "$GITHUB_WORKSPACE" LICENSE -C "$GITHUB_WORKSPACE/research/rust-gonol" README.md evidence/native-program-a12.json
       - name: Retain standalone native programs, sources and verified graphs
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:

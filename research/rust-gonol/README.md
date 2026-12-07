@@ -134,7 +134,7 @@ process receives the same decimal arguments, with `0` or `1` for a boolean.
 
 ```sh
 python research/rust-gonol/qualify_native.py --build-dir "$out/build" > "$out/observed.json"
-cmp "$out/observed.json" research/rust-gonol/evidence/native-program.json
+cmp "$out/observed.json" research/rust-gonol/evidence/native-program-a12.json
 "$out/build/record/rust/solve" 3 5 1 5          # 0 (upper limit excluded)
 "$out/build/ordered/cpp/solve" 3 1 6 1 3 6 2 4  # [6,3,6,4]
 ```
@@ -144,7 +144,9 @@ Extract the archive and run `record/rust/solve 3 5 1 3` for an inclusive lower
 bound witness, or `python3 -I ordered/python/solve.py 3 1 6 1 3 6 2 4`.
 The archive includes compiler input for each executable and both saved graphs.
 
-The [receipt](evidence/native-program.json) covers 79 valid and 10 invalid
+The [earlier receipt](evidence/native-program.json) records the ordinal-halving input at `1033b382`. The a12 replay changes the UCHC commit and relation in `dependencies[1]`. Its programs, generated sources, process observations and seeded faults reproduce the earlier values.
+
+The [a12 receipt](evidence/native-program-a12.json) covers 79 valid and 10 invalid
 argument vectors for a C-authored record predicate on all four languages. It
 also covers 29 valid and nine invalid vectors for a C++-authored filter on
 C++, Python, and Rust. Each corpus includes the independent native original.
