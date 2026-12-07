@@ -9,11 +9,13 @@ Source URLs and both SHA-256 digests are constants below.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-from english_gonol.punctuation import parse_punctuation, replay_punctuation
+from english_gonol.punctuation import construct_punctuation, parse_punctuation, replay_punctuation
+from uchc_halving import replay_closed
 
 
 NOVEL_URL = (
@@ -62,10 +64,35 @@ def checked_events(text):
     return record["events"]
 
 
+def native_quotes(text):
+    """Locate actual quote interiors on replay. No parser events supply these bounds."""
+    options = {"ucns_source_root": os.environ.get("ENGLISH_PUNCTUATION_UCNS_ROOT")}
+    record = construct_punctuation(text, **options)
+    root = replay_closed(record["geometry"]["closed"], **options)
+    if "".join(root.recover()) != text:
+        raise ValueError("Source changed during native replay")
+    quotes = set()
+    cursor = 0
+    def visit(node):
+        nonlocal cursor
+        left = cursor
+        parts = node.participants
+        if hasattr(parts[0], "interior"):
+            for part in parts:
+                visit(part.interior)
+            if (len(parts) >= 2 and parts[0].interior.recover() == ("“",)
+                    and parts[-1].interior.recover() == ("”",)):
+                quotes.add((left + 1, cursor - 1))
+        else:
+            cursor += len(parts)
+    visit(root)
+    return quotes
+
+
 def novel_result(raw, heading, annotation, cued):
     match, = re.finditer(r"(?m)^ *" + re.escape(heading) + r" *\r?$(?:\n\r?)+", raw)
     paragraphs = re.split(r"(?:\r?\n){2,}", raw[match.end():])
-    result = {"speech_spans": 0, "quote_spans_matching": 0, "quote_spans_extra": 0,
+    result = {"speech_spans": 0, "native_quote_spans": 0, "quote_spans_matching": 0, "quote_spans_extra": 0,
               "explicit_speech_matching": 0, "explicit_speech_extra": 0,
               "unscorable_paragraphs": [], "scored_paragraphs": 0}
     for index, gold in annotation.items():
@@ -77,6 +104,11 @@ def novel_result(raw, heading, annotation, cued):
         result["scored_paragraphs"] += 1
         result["speech_spans"] += len(gold)
         tokens = list(WORD.finditer(source))
+        for start, end in native_quotes(source):
+            indices = [i for i, token in enumerate(tokens) if start <= token.start() and token.end() <= end]
+            if not indices or (indices[0], indices[-1] + 1) not in gold:
+                raise ValueError(f"Native quote outside annotation in {heading}, paragraph {index}")
+            result["native_quote_spans"] += 1
         attributed = set()
         for event in events:
             if event["rule"] != "quote.span":
@@ -95,7 +127,7 @@ def novel_result(raw, heading, annotation, cued):
         ablated = source.replace("“", "").replace("”", "")
         if WORD.findall(ablated) != WORD.findall(source):
             raise ValueError(f"Word drift in quote removal for paragraph {index}")
-        if any(e["rule"] == "quote.span" for e in checked_events(ablated)):
+        if native_quotes(ablated) or any(e["rule"] == "quote.span" for e in checked_events(ablated)):
             raise ValueError(f"Unexpected quote after removing double quotes in paragraph {index}")
     return result
 
@@ -123,6 +155,8 @@ def main():
     april = novel_result(novel, "APRIL SEVENTH, 1928", APRIL, APRIL_CUED)
     june = novel_result(novel, "JUNE SECOND, 1910", JUNE, JUNE_CUED)
     for result, expected in [(april, 12), (june, 7)]:
+        if result["native_quote_spans"] != expected:
+            raise ValueError(f"Native grouping lost marked speech: {result}")
         if result["quote_spans_matching"] != expected or result["quote_spans_extra"]:
             raise ValueError(f"Unexpected exact quote boundaries: {result}")
         if result["explicit_speech_extra"]:
