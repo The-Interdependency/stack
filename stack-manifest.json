@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "5a006b212c74d9a3e64957cddb9e6c7d91cf7b29513d51ec1d4c5d47b8cd3d48",
+  "work_graph_sha256": "df943cd1d63b59cd842de287b93232f02bd2c7aa4456eef129f5700775451a9e",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -1223,7 +1223,7 @@
       "participant_id": "typescript-language-inventory",
       "repository": "The-Interdependency/stack",
       "commit": "932e05e548c20ebd85bd0d7d1f8e1212c801c4cd",
-      "relation": "Qualified TypeScript language-specific void, glyphs and grammar occurrences",
+      "relation": "Historical TypeScript grammar and source-binding qualification",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -1242,6 +1242,15 @@
       "repository": "The-Interdependency/uchc",
       "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
       "relation": "Ordered tree construction for the native C++ value and byte-operation profiles",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/typescript-gonol/",
+      "participant_id": "typescript-public-construction",
+      "repository": "The-Interdependency/uchc",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "Physical language slots, spellings and ordered trees for TypeScript byte operations and source bindings",
       "canonical_release": false,
       "authority_transfer": false
     },

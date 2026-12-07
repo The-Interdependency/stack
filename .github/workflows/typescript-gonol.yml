@@ -2,10 +2,10 @@ name: TypeScript UCHC byte-stream source
 
 on:
   pull_request:
-    paths: ['research/typescript-gonol/**', '.github/workflows/typescript-gonol.yml']
+    paths: ['research/rust-gonol/rust_gonol/ordered_ir.py', 'integration/uchc/construction-requirements.txt', 'research/typescript-gonol/**', '.github/workflows/typescript-gonol.yml']
   push:
     branches: [main]
-    paths: ['research/typescript-gonol/**', '.github/workflows/typescript-gonol.yml']
+    paths: ['research/rust-gonol/rust_gonol/ordered_ir.py', 'integration/uchc/construction-requirements.txt', 'research/typescript-gonol/**', '.github/workflows/typescript-gonol.yml']
 
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12.16'
+      - name: Install UCHC construction
+        run: python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
       - name: Compile and execute original, emitted, and seeded byte filters
         working-directory: research/typescript-gonol
         run: |

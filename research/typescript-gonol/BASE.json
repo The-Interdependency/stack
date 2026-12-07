@@ -11,12 +11,17 @@
     {
       "repository": "The-Interdependency/stack",
       "commit": "932e05e548c20ebd85bd0d7d1f8e1212c801c4cd",
-      "relation": "Qualified TypeScript language-specific void, glyphs and grammar occurrences"
+      "relation": "Historical TypeScript grammar and source-binding qualification"
     },
     {
       "repository": "microsoft/TypeScript",
       "commit": "c63de15a992d37f0d6cec03ac7631872838602cb",
       "relation": "TypeScript 5.9.3 strict compiler witness"
+    },
+    {
+      "repository": "The-Interdependency/uchc",
+      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "relation": "Physical language slots, spellings and ordered trees for TypeScript byte operations and source bindings"
     }
   ],
   "authority_transfer": false
