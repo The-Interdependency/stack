@@ -73,7 +73,7 @@ def parse_args():
     scalar.add_argument("--codepoint", type=codepoint, help="Unicode scalar, such as U+0000")
     page = language_command("page", "record an ordered sequence of keystrokes")
     page.add_argument("text")
-    export = commands.add_parser("export", help="export the complete seven-language index as gzipped JSON Lines")
+    export = commands.add_parser("export", help="export the complete pinned-language index as gzipped JSON Lines")
     export.add_argument("output", type=Path)
     return parser.parse_args()
 

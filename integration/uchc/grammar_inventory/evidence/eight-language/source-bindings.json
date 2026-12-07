@@ -1,0 +1,308 @@
+{
+  "examples": [
+    {
+      "language": "python",
+      "source": "def \u03c0():\n    return \"def\"\n",
+      "span": [
+        0,
+        3
+      ],
+      "spelling": "def",
+      "node": "def",
+      "parent_rule": "function_definition",
+      "field": null,
+      "parent_local_candidates": [
+        "python/rules/function_definition/members/1"
+      ],
+      "grammar_entries": [
+        "python/rules/function_definition",
+        "python/rules/function_definition/members/1"
+      ],
+      "root": "93cb9d6f335ba6829aae2ec505e44f4f84d6154feeeb389915c53838104e8856"
+    },
+    {
+      "language": "python",
+      "source": "def \u03c0():\n    return \"def\"\n",
+      "span": [
+        22,
+        25
+      ],
+      "spelling": "def",
+      "node": "string_content",
+      "parent_rule": "string",
+      "field": null,
+      "parent_local_candidates": [
+        "python/rules/string/members/1/content/members/1"
+      ],
+      "grammar_entries": [
+        "python/rules/string_content",
+        "python/rules/string",
+        "python/rules/string/members/1/content/members/1"
+      ],
+      "root": "2736e5da7d620167abb18c0172cbb7bc2705fd55f2ec57c50feae87e855d8762"
+    },
+    {
+      "language": "rust",
+      "source": "fn \u03c0(def: u8) -> u8 { def + 2 }",
+      "span": [
+        6,
+        9
+      ],
+      "spelling": "def",
+      "node": "identifier",
+      "parent_rule": "parameter",
+      "field": "pattern",
+      "parent_local_candidates": [],
+      "grammar_entries": [
+        "rust/rules/identifier",
+        "rust/rules/parameter"
+      ],
+      "root": "63dd09393fc90b7735f5cefff4cff950781de2e83f7d8870b9fa2ef15c6662be"
+    },
+    {
+      "language": "c",
+      "source": "int value = 7;",
+      "span": [
+        12,
+        13
+      ],
+      "spelling": "7",
+      "node": "number_literal",
+      "parent_rule": "init_declarator",
+      "field": "value",
+      "parent_local_candidates": [],
+      "grammar_entries": [
+        "c/rules/number_literal",
+        "c/rules/init_declarator"
+      ],
+      "root": "ce976ba4e3f42cc12ed00f1c7c47caf784f791c80708397cb023812dee40b281"
+    },
+    {
+      "language": "c",
+      "source": "int step(int i) { ++i; i++; return i; }",
+      "span": [
+        18,
+        20
+      ],
+      "spelling": "++",
+      "node": "++",
+      "parent_rule": "update_expression",
+      "field": "operator",
+      "parent_local_candidates": [
+        "c/rules/update_expression/content/members/0/members/0/content/members/1"
+      ],
+      "grammar_entries": [
+        "c/rules/update_expression",
+        "c/rules/update_expression/content/members/0/members/0/content/members/1"
+      ],
+      "root": "087a2c94849f3bce2128f9b9422864795a4d41eb18a9d058f0566749d5f6622a"
+    },
+    {
+      "language": "c",
+      "source": "int step(int i) { ++i; i++; return i; }",
+      "span": [
+        24,
+        26
+      ],
+      "spelling": "++",
+      "node": "++",
+      "parent_rule": "update_expression",
+      "field": "operator",
+      "parent_local_candidates": [
+        "c/rules/update_expression/content/members/1/members/1/content/members/1"
+      ],
+      "grammar_entries": [
+        "c/rules/update_expression",
+        "c/rules/update_expression/content/members/1/members/1/content/members/1"
+      ],
+      "root": "a1da5743d990c1cd8da01731e43a188d2f4c805c8a91b5b0df9896099a16e3b6"
+    },
+    {
+      "language": "cpp",
+      "source": "int length() { return 8; }",
+      "span": [
+        15,
+        21
+      ],
+      "spelling": "return",
+      "node": "return",
+      "parent_rule": "return_statement",
+      "field": null,
+      "parent_local_candidates": [
+        "cpp/rules/return_statement/members/0/members/0/members/0",
+        "cpp/rules/return_statement/members/0/members/1/members/0"
+      ],
+      "grammar_entries": [
+        "cpp/rules/return_statement",
+        "cpp/rules/return_statement/members/0/members/0/members/0",
+        "cpp/rules/return_statement/members/0/members/1/members/0"
+      ],
+      "root": "e86db24c3d82cca81348ab79a52445e60a108f6bcda56d19b419d708473dfdc1"
+    },
+    {
+      "language": "java",
+      "source": "class Result { int size() { return 9; } }",
+      "span": [
+        28,
+        34
+      ],
+      "spelling": "return",
+      "node": "return",
+      "parent_rule": "return_statement",
+      "field": null,
+      "parent_local_candidates": [
+        "java/rules/return_statement/members/0"
+      ],
+      "grammar_entries": [
+        "java/rules/return_statement",
+        "java/rules/return_statement/members/0"
+      ],
+      "root": "53747ec59f137674e74a332b887203e8776189cfd77c1dde029d5843c3021c01"
+    },
+    {
+      "language": "ruby",
+      "source": "pattern = //",
+      "span": [
+        10,
+        12
+      ],
+      "spelling": "//",
+      "node": "regex",
+      "parent_rule": "assignment",
+      "field": "right",
+      "parent_local_candidates": [],
+      "grammar_entries": [
+        "ruby/rules/regex",
+        "ruby/rules/assignment"
+      ],
+      "root": "a1e58a24b827b4e6177a529bd0c397ba81aba8b2bdd1729f6fc319316a5790a2"
+    },
+    {
+      "language": "ruby",
+      "source": "pattern = //",
+      "span": [
+        10,
+        11
+      ],
+      "spelling": "/",
+      "node": "/",
+      "parent_rule": "regex",
+      "field": null,
+      "parent_local_candidates": [
+        "ruby/rules/regex/members/0",
+        "ruby/rules/regex/members/2"
+      ],
+      "grammar_entries": [
+        "ruby/rules/regex",
+        "ruby/rules/regex/members/0",
+        "ruby/rules/regex/members/2"
+      ],
+      "root": "86ed7ae165a07186de5da0c997826a6ded356b7fcc9d81ba433382716c0b9c36"
+    },
+    {
+      "language": "typescript",
+      "source": "type Marker = \"type\";",
+      "span": [
+        0,
+        4
+      ],
+      "spelling": "type",
+      "node": "type",
+      "parent_rule": "type_alias_declaration",
+      "field": null,
+      "parent_local_candidates": [
+        "typescript/rules/type_alias_declaration/members/0"
+      ],
+      "grammar_entries": [
+        "typescript/rules/type_alias_declaration",
+        "typescript/rules/type_alias_declaration/members/0"
+      ],
+      "root": "8e359abb6541d0020ea54eabf96f8e67fed88f7e0947bd05c9ea85f5dc2b42ea"
+    },
+    {
+      "language": "typescript",
+      "source": "type Marker = \"type\";",
+      "span": [
+        15,
+        19
+      ],
+      "spelling": "type",
+      "node": "string_fragment",
+      "parent_rule": "string",
+      "field": null,
+      "parent_local_candidates": [
+        "typescript/rules/string/members/0/members/1/content/members/0",
+        "typescript/rules/string/members/1/members/1/content/members/0"
+      ],
+      "grammar_entries": [
+        "typescript/rules/string",
+        "typescript/rules/string/members/0/members/1/content/members/0",
+        "typescript/rules/string/members/1/members/1/content/members/0"
+      ],
+      "root": "0a5d64393ee3a3238236005513626e98382196b8b3509e5d82a6b1bab6450b6f"
+    },
+    {
+      "language": "typescript",
+      "source": "const bytes: Uint8Array = new Uint8Array();",
+      "span": [
+        13,
+        23
+      ],
+      "spelling": "Uint8Array",
+      "node": "type_identifier",
+      "parent_rule": "type_annotation",
+      "field": null,
+      "parent_local_candidates": [],
+      "grammar_entries": [
+        "typescript/rules/identifier",
+        "typescript/rules/type_annotation"
+      ],
+      "root": "ee7622b9c8e7a81a933108706a301abdeb35644778fc8fdfba60b5e9bfe87587"
+    },
+    {
+      "language": "typescript",
+      "source": "const bytes: Uint8Array = new Uint8Array();",
+      "span": [
+        30,
+        40
+      ],
+      "spelling": "Uint8Array",
+      "node": "identifier",
+      "parent_rule": "new_expression",
+      "field": "constructor",
+      "parent_local_candidates": [],
+      "grammar_entries": [
+        "typescript/rules/identifier",
+        "typescript/rules/new_expression"
+      ],
+      "root": "4492834efd45ea79fbf6c2d922b6fdbf96171f6fa0213ceff3fb46476e98c782"
+    },
+    {
+      "language": "fortran",
+      "source": "PROGRAM p\nprint *, 7\nend program p\n",
+      "span": [
+        0,
+        7
+      ],
+      "spelling": "PROGRAM",
+      "node": "program",
+      "parent_rule": "program_statement",
+      "field": null,
+      "parent_local_candidates": [
+        "fortran/rules/program_statement/members/0"
+      ],
+      "grammar_entries": [
+        "fortran/rules/program_statement",
+        "fortran/rules/program_statement/members/0"
+      ],
+      "root": "2abc76c6b42384c75ffcd660050e7156ccaeed2e91147b96a0cead9cb8c2bc92"
+    }
+  ],
+  "refusals": {
+    "other_source": "supplied source differs from bound input",
+    "different_language": "GRAMMAR_GEOMETRY: source binding language mismatch",
+    "partial_token": "span must cover an exact concrete syntax node",
+    "trivia_only": "span must cover an exact concrete syntax node",
+    "prefix_bound_to_postfix": "bound reading disagrees with pinned parser or grammar occurrences"
+  }
+}

@@ -1,4 +1,4 @@
-# ratios: loc_comments=271:14 imports_exports=13:7 calls_definitions=106:13
+# ratios: loc_comments=289:14 imports_exports=13:7 calls_definitions=116:13
 """Observe fixed source contexts with the independently compiled, pinned parsers."""
 
 import ctypes
@@ -58,7 +58,8 @@ def _native_language(language, cache_dir, offline):
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(load_artifact(language, cache_dir, name, offline=offline))
         output = build / "reader.so"
-        command = ["cc", "-std=c11", "-shared", "-fPIC", "-O0", "-Isrc",
+        include_dir = Path(pin["parser"]["path"]).parent
+        command = ["cc", "-std=c11", "-shared", "-fPIC", "-O0", f"-I{include_dir}",
                    *(part["path"] for part in modules), "-o", str(output)]
         try:
             subprocess.run(command, cwd=build, check=True, capture_output=True)
@@ -120,6 +121,7 @@ SOURCES = {
     "c": 'const char *s = "//"; // note\n',
     "cpp": 'const char *s = "//"; // note\n',
     "java": 'class A { String s = "//"; } // note\n',
+    "typescript": "interface Pixel { width: number }\nconst label = `interface`; const slash = `//`; // note\n",
     "ruby": 'def example\n  ["//", //]\nend\n',
     "fortran": 'program p\nprint *, "a" // "//"\nend program p\n',
 }
@@ -129,6 +131,7 @@ SYNTAX_ERRORS = {
     "c": "int f( {",
     "cpp": "int f( {",
     "java": "class A {",
+    "typescript": "interface Pixel { width: }",
     "ruby": "def f\n [",
     "fortran": 'program p\nprint *, "a" //\nend program p\n',
 }
@@ -144,6 +147,17 @@ C_ROLES = (
          (Anchor("string_literal", "ALIAS", "string_content"),)),
 )
 ROLES = {
+    "typescript": (
+        Role("interface introducer", "interface", 0, "interface", "interface_declaration",
+             (Anchor("interface_declaration", "STRING", "interface"),)),
+        Role("template text", "interface", 1, "string_fragment", "template_string",
+             (Anchor("template_string", "ALIAS", "string_fragment"),)),
+        Role("type annotation introducer", ":", 0, ":", "type_annotation",
+             (Anchor("type_annotation", "STRING", ":"),)),
+        Role("comment opener", "//", 1, "comment", "program", _comment("comment"), span="prefix"),
+        Role("template text", "//", 0, "string_fragment", "template_string",
+             (Anchor("template_string", "ALIAS", "string_fragment"),)),
+    ),
     "c": C_ROLES,
     "cpp": C_ROLES,
     "java": (
@@ -249,6 +263,10 @@ def _observe(tree, source, role, rows):
 # Every substitute addresses an existing rule in the authenticated grammar.
 # These controls change only the anchor; the source bytes and CST remain fixed.
 WRONG_SITES = {
+    "typescript": [
+        (0, "introducer_bound_to_template_fragment", ROLES["typescript"][1].anchors),
+        (1, "template_fragment_bound_to_declaration", ROLES["typescript"][0].anchors),
+    ],
     "python": [
         (2, "unrelated_return_in_same_function", (Anchor("return_statement", "STRING", "return"),)),
         (3, "same_identifier_under_parameter", (Anchor("parameter", "SYMBOL", "identifier"),)),
@@ -289,7 +307,7 @@ def _wrong_site_controls(language, source, tree, rows, cache_dir, offline):
 
 
 def qualify_witnesses(cache_dir, *, offline=False):
-    """Replay seven native positive/contrast fixtures and falsify one misbinding each."""
+    """Replay native positive/contrast fixtures and falsify one misbinding each."""
     evidence = {}
     for language, source_text in SOURCES.items():
         source = source_text.encode()
@@ -320,4 +338,4 @@ def qualify_witnesses(cache_dir, *, offline=False):
             "misaligned_grammar_sites": _wrong_site_controls(language, source, tree, rows, cache_dir, offline),
         }
     return {"tree_sitter_runtime": READER_VERSION, "languages": evidence}
-# ratios: loc_comments=271:14 imports_exports=13:7 calls_definitions=106:13
+# ratios: loc_comments=289:14 imports_exports=13:7 calls_definitions=116:13

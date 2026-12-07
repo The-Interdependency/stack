@@ -1,5 +1,5 @@
-# ratios: loc_comments=202:7 imports_exports=11:10 calls_definitions=77:10
-"""Replay and independently census the seven pinned grammars."""
+# ratios: loc_comments=203:7 imports_exports=11:10 calls_definitions=77:10
+"""Replay and independently census the pinned grammars."""
 
 import argparse
 from collections import Counter
@@ -19,6 +19,7 @@ PRODUCTIONS = {
     "c": "return_statement",
     "cpp": "return_statement",
     "java": "return_statement",
+    "typescript": "interface_declaration",
     "ruby": "method",
     "fortran": "function_statement",
 }
@@ -237,4 +238,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-# ratios: loc_comments=202:7 imports_exports=11:10 calls_definitions=77:10
+# ratios: loc_comments=203:7 imports_exports=11:10 calls_definitions=77:10

@@ -1,5 +1,5 @@
-# ratios: loc_comments=113:4 imports_exports=7:2 calls_definitions=46:6
-"""Offline span checks and a separately runnable native, seven-language source probe."""
+# ratios: loc_comments=119:4 imports_exports=7:2 calls_definitions=48:6
+"""Offline span checks and a separately runnable native source probe."""
 import argparse
 import json
 import unittest
@@ -59,6 +59,12 @@ _NATIVE = (
     ("java", "class Result { int size() { return 9; } }", "return", False, "return", "return_statement"),
     ("ruby", "pattern = //", "//", False, "regex", "assignment"),
     ("ruby", "pattern = //", "/", False, "/", "regex"),
+    ("typescript", 'type Marker = "type";', "type", False, "type", "type_alias_declaration"),
+    ("typescript", 'type Marker = "type";', "type", True, "string_fragment", "string"),
+    ("typescript", "const bytes: Uint8Array = new Uint8Array();", "Uint8Array", False,
+     "type_identifier", "type_annotation"),
+    ("typescript", "const bytes: Uint8Array = new Uint8Array();", "Uint8Array", True,
+     "identifier", "new_expression"),
     ("fortran", "PROGRAM p\nprint *, 7\nend program p\n", "PROGRAM", False, "program", "program_statement"),
 )
 
@@ -126,9 +132,9 @@ def qualify_sources(cache_dir, *, offline=False, ucns_source_root=None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Run fresh source binding and replay on seven pinned readers")
+    parser = argparse.ArgumentParser(description="Run fresh source binding and replay on all pinned readers")
     parser.add_argument("--cache-dir", required=True)
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--ucns-source-root")
     print(json.dumps(qualify_sources(**vars(parser.parse_args())), indent=2))
-# ratios: loc_comments=113:4 imports_exports=7:2 calls_definitions=46:6
+# ratios: loc_comments=119:4 imports_exports=7:2 calls_definitions=48:6

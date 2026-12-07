@@ -1,4 +1,4 @@
-# ratios: loc_comments=69:1 imports_exports=9:1 calls_definitions=30:8
+# ratios: loc_comments=80:1 imports_exports=9:1 calls_definitions=36:9
 """Regression tests for source integrity and the qualification comparator."""
 
 from copy import deepcopy
@@ -75,6 +75,18 @@ class InventoryTests(unittest.TestCase):
                     load_grammar("java", temp)
                 fetch.assert_not_called()
 
+    def test_typescript_nested_reader_sources_are_digest_checked(self):
+        pin = PINS["typescript"]
+        with TemporaryDirectory() as temp:
+            snapshot = Path(temp) / f"typescript-{pin['commit']}"
+            for relative in ("typescript/src/parser.c", "typescript/src/scanner.c",
+                             "common/scanner.h", "typescript/src/tree_sitter/parser.h"):
+                cached = snapshot / relative
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                cached.write_bytes(b"modified source")
+                with self.subTest(path=relative), self.assertRaisesRegex(SourceError, "SHA-256"):
+                    sources.load_artifact("typescript", temp, relative, offline=True)
+
     def test_missing_offline_source_cannot_qualify(self):
         with TemporaryDirectory() as temp:
             with self.assertRaisesRegex(SourceError, "missing offline"):
@@ -83,4 +95,4 @@ class InventoryTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-# ratios: loc_comments=69:1 imports_exports=9:1 calls_definitions=30:8
+# ratios: loc_comments=80:1 imports_exports=9:1 calls_definitions=36:9

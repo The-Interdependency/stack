@@ -1,4 +1,4 @@
-# ratios: loc_comments=115:1 imports_exports=5:1 calls_definitions=79:9
+# ratios: loc_comments=129:1 imports_exports=5:1 calls_definitions=89:10
 """Compare the language-scoped pre-input placement and entered ordinal occurrences."""
 import unittest
 from fractions import Fraction
@@ -70,6 +70,21 @@ class VoidTests(unittest.TestCase):
                 self.assertEqual(page.word_start, start)
                 self.assertEqual(void.replay(page.record()).text, text)
 
+    def test_java_and_typescript_interface_spelling_uses_each_void(self):
+        roots = []
+        for language in ("java", "typescript"):
+            void = LanguageVoid(language)
+            spelling = spelling_slots(language, "interface")
+            self.assertEqual(len(void), 1_112_064)
+            self.assertIsNone(void.page().graph)
+            self.assertEqual([part.interior.receipt for part in spelling.participants],
+                             [void[char].identity.receipt for char in "interface"])
+            self.assertEqual(recover_spelling_slots(language, replay_closed(closed_record(spelling))), "interface")
+            roots.append(spelling.receipt)
+        self.assertNotEqual(*roots)
+        with self.assertRaisesRegex(ValueError, "FOREIGN_LANGUAGE_SLOT"):
+            recover_spelling_slots("java", spelling)
+
     def test_language_substitution_refused(self):
         record = LanguageVoid("python").page("a").record()
         with self.assertRaisesRegex(ValueError, "PAGE_LANGUAGE_OR_FORMAT_MISMATCH"):
@@ -126,4 +141,4 @@ class VoidTests(unittest.TestCase):
                                             bearing="exit-heading-v1")
         with self.assertRaisesRegex(ValueError, "LANGUAGE_SPELLING_SLOT_FRAME_MISMATCH"):
             recover_spelling_slots("python", replay_closed(closed_record(wrongly_placed)))
-# ratios: loc_comments=115:1 imports_exports=5:1 calls_definitions=79:9
+# ratios: loc_comments=129:1 imports_exports=5:1 calls_definitions=89:10
