@@ -18,7 +18,7 @@ Description dated 2026-10-14; published 2026-10-18. This is a research descripti
 
 The implemented cycle normalizes message length using actual corpus bits, identifies repeated multi-byte sequences, attaches those sequences to an eighth whole/origin circle, and records their ordered occurrences across seven companion-circle streams. Exact length-bearing numeral references preserve reconstructable values, while executed prime routes determine bit partitions. Sequence construction and first/last interleaving repeat across successive rounds. Recovery reverses the resulting record using the declared corpus, profile, and source dependencies, without requiring the original plaintext or an undisclosed encoder trace.
 
-The merged cycle’s published validation reports **176 passing tests** and exact reconstruction. Its recorded demonstration expands 784 input bytes to 6,735 encoded bytes; compact references therefore do not establish net compression or a fixed expansion ratio. A separate public/private polynomial candidate supports public-only encoding and private inversion, but its published coefficients also permit an equivalent public inverse. This result falsifies that candidate’s requirement for private state, not the broader intended architecture.
+The merged cycle’s published validation reports **176 passing tests** and exact reconstruction. Its recorded demonstration expands 784 input bytes to 6,735 encoded bytes; compact references therefore do not establish net compression or a fixed expansion ratio.
 
 Weave’s present contribution is an executable reversible construction and a falsification program that distinguishes reconstruction correctness from confidentiality. The central research question is whether the combined private-gonol, stream, and corpus relations impose an independently necessary recovery constraint that remains unavailable from public information.
 
@@ -41,15 +41,6 @@ and exact source dependencies without the original input or encoder trace.
 accounting, budgets and exact source lock. These choices are not universal laws.
 [The numeral layer](NUMERAL_CONSTRUCTION.md) separately records length-bearing
 integers, Unicode references and exact prime recipes.
-
-[The private/public candidate](PRIVATE_PUBLIC.md) derives an expanded public
-polynomial from private native circle displacements. A public-only sender evaluates
-it over the real cycle record; the recipient reverses exact square roots using
-private native state. A public coefficient-decomposition attack also recovers
-exactly, falsifying this candidate's private necessity. Run
-`python private_public.py --sources /checkouts --require-distinction` to reproduce
-the attack and failing acceptance gate. The earlier input-partition-only probe
-has been replaced; no candidate failure transfers to all intended Weave relations.
 
 `native_binary.py` is the Stack-owned binary-origin/sequence candidate, consuming
 actual source-verified UCNS `AxisCirclePosition` and `NativeMobiusState` objects.
