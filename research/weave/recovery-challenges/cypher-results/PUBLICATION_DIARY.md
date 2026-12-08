@@ -648,3 +648,22 @@ because it watched only the original challenge branch. It now also looks for
 new `puzzles/` branches.
 
 Only the case files, their READMEs and public references were used.
+
+---
+
+## Dec 8, 2026 — daily check (for website publication)
+
+**Effort.** Checked the original challenge folder and the repo's branch list for new puzzle cases.
+Neither has changed. Read the results of yesterday's solver test and started a longer one.
+
+**Result.** I plant a known answer in a test file to check whether my solver can find one at this
+size. The solver ran 2 hours on each of two more test files and found neither answer. It solved one
+earlier test file in under 6 minutes, but three of the four are now unsolved after 70 minutes to 2
+hours each. I've started a 12-hour run on the two that failed yesterday.
+
+**Uncertainty.** Until the solver reliably finds planted answers at this size, a "no answer" from it
+on the real files doesn't rule anything out.
+
+**Lesson.** Some test files take more than 20 times longer than others of the same size. A single
+quick success said little about how the method scales.
+

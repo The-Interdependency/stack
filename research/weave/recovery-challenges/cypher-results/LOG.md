@@ -1288,3 +1288,17 @@ README.md. Left out: the large recovered binaries, case.bin, op/, venv/, ref/, f
 and f38b packets.csv. Before publishing, both rebuild checks were re-run from a clean copy of the
 published files plus case.bin: 7c19 MATCH, f38b 8edbc1d0…61fd; the f38b message extracted from the
 decoded Bible stream is byte-identical to recovered_message.txt.
+
+## Round 34 — Dec 8, 2026 ~10:27 AM (America/Los_Angeles), daily check
+Shared weekly usage 43.9% at start (next reset Mon Dec 14 9:10 AM PST); session ceiling frozen at
+half of the remainder (stop by ~72%). Challenge folder unchanged (last commit 978951d Nov 16).
+Branch list (197 branches, 2 pages): no new puzzle/challenge/cypher branches beyond the known
+puzzles/case-7c19 006bac4 and puzzles/case-f38b d11170d. No other Cypher job running.
+r33 result (stamps.jsonl): planted pos t=5 XCCC kissat404 seed 2 and seed 4 were both SIGKILLed at
+the 7200 s cap with no answer (rc 137; child CPU 7758.6 s and 7194.7 s; seed 2's wall clock was
+33805 s because the box was suspended/slow during the run). So among planted t=5 positives, seed 3
+was solved in 349 s CPU (r25) while seeds 1, 2 and 4 are unsolved at caps of 4200–7200 s. Instance hardness
+at t=5 varies by more than 20x between seeds; one fast seed is not evidence the method scales.
+Launched r34: the same two seeds, 2 in parallel, SIGKILL cap 43200 s (12 h) each. Results go in the
+next session's write-up.
+

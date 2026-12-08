@@ -1,1 +1,4 @@
 {"stamp": "pos 5 2 XCCC kissat404", "event": "start", "start": 1796668677}
+{"stamp": "pos 5 2 XCCC kissat404", "event": "end", "rc": 137, "cap": 7200, "start": 1796668677, "end": 1796702482, "wall": 33805.2, "mono": 7771.2, "child_cpu": 7758.6}
+{"stamp": "pos 5 4 XCCC kissat404", "event": "start", "start": 1796702482}
+{"stamp": "pos 5 4 XCCC kissat404", "event": "end", "rc": 137, "cap": 7200, "start": 1796702482, "end": 1796721346, "wall": 18863.7, "mono": 7200.1, "child_cpu": 7194.7}
