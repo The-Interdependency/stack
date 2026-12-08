@@ -1,0 +1,22 @@
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #4 Mon Dec 7 00:00:00 UTC 2026
+[    0.046934] Kernel command line: console=ttyS0,115200 rdinit=/init panic=-1 nokaslr loglevel=6
+[    0.047911] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.048776] random: crng init done
+[    0.374837] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.424041] ACPI: Failed to create genetlink family for ACPI event
+[    0.462393] Warning: Processor Platform Limit event detected, but not handled.
+[    0.462522] Consider compiling CPUfreq support into your kernel.
+[    0.536012] virtio_blk virtio0: [vda] 23938 512-byte logical blocks (12.3 MB/11.7 MiB)
+[    0.563570] virtio_blk virtio1: [vdb] 42701 512-byte logical blocks (21.9 MB/20.8 MiB)
+[    0.577022] UCHC active scheduler text 488b470848893e4889460848893048897708c3cccccccccccccccccccccccccc
+HARNESS {"arch": "x86_64", "boot_id": "38769866-befb-44bc-afc4-fe639b44f17d", "cores": 1, "event": "boot", "generation": 0, "pid": 1, "release": "6.12.12-uchc", "rule": "newest", "sha256": "c09bad3da6c899ff1f0340820e75b97f019141e27a456f29699930a2edda6436"}
+HARNESS {"event": "dispatch", "generation": 0, "pairs": [["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"]]}
+Traceback (most recent call last):
+  File "/init", line 149, in <module>
+    try: boot()
+         ~~~~^^
+  File "/init", line 117, in boot
+    raise RuntimeError('observed dispatch disagrees with requested policy')
+RuntimeError: observed dispatch disagrees with requested policy
+HARNESS_FAILURE
+[    7.418480] reboot: Power down

@@ -1,0 +1,34 @@
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #4 Mon Dec 7 00:00:00 UTC 2026
+[    0.049848] Kernel command line: console=ttyS0,115200 rdinit=/init panic=-1 nokaslr loglevel=6
+[    0.051217] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.052000] random: crng init done
+[    0.385623] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.433768] ACPI: Failed to create genetlink family for ACPI event
+[    0.478255] Warning: Processor Platform Limit event detected, but not handled.
+[    0.478405] Consider compiling CPUfreq support into your kernel.
+[    0.570342] virtio_blk virtio0: [vda] 23938 512-byte logical blocks (12.3 MB/11.7 MiB)
+[    0.613494] virtio_blk virtio1: [vdb] 42701 512-byte logical blocks (21.9 MB/20.8 MiB)
+[    0.626684] UCHC active scheduler text 488b470848893e4889460848893048897708c3cccccccccccccccccccccccccc
+HARNESS {"arch": "x86_64", "boot_id": "3cd76d4e-cbce-4922-9b2f-c99459d700e0", "cores": 1, "event": "boot", "generation": 0, "pid": 1, "release": "6.12.12-uchc", "rule": "oldest", "sha256": "c09bad3da6c899ff1f0340820e75b97f019141e27a456f29699930a2edda6436"}
+HARNESS {"event": "dispatch", "generation": 0, "pairs": [["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"]]}
+HARNESS {"event": "isolation", "generation": 0, "observed": "child SIGSEGV, parent byte 0x51"}
+HARNESS {"arch": "x86_64", "assembly": ".text\n.globl queue_wakeup\nqueue_wakeup:\nmovq 0(%rdi), %rax\nmovq %rax, 0(%rsi)\nmovq %rdi, 8(%rsi)\nmovq %rsi, 8(%rax)\nmovq %rsi, 0(%rdi)\nret\n", "core": "600f360cf4f4ee0cef2d67cbcfc320a81c164759349337fb5262ca9946afdb78", "donor": "sys_dlist_prepend", "event": "rebuilt", "input_sha256": "c09bad3da6c899ff1f0340820e75b97f019141e27a456f29699930a2edda6436", "native_bytes": "488b0748890648897e0848897008488937c3", "operation_record": "2c466b92d4aab42f48368bcad9119ec4e1bf7d184f3fbf50e35eea9d73b20843", "output_sha256": "7479f4baa2e5ab18303543a09436257a4fbcb1cdc618175c73d93ced28c09e76", "pid": 1, "policy_record": "d86dc836ad31bd7bea9c48a6b36a65b4f44b30e45062d2cfd96f9a1fc52a5313", "rule": "newest"}
+HARNESS {"event": "reboot", "image": "7479f4baa2e5ab18303543a09436257a4fbcb1cdc618175c73d93ced28c09e76", "initramfs": "38d7e89ea3a35e893259a804f4a4a227443bbd791d11abd9065024bb647416d7", "method": "kexec"}
+[   12.221105] kexec_core: Starting new kernel
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #4 Mon Dec 7 00:00:00 UTC 2026
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyS0,115200 rdinit=/init panic=-1 nokaslr loglevel=6
+[    0.000000] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.044000] tsc: Unable to calibrate against PIT
+[    1.067316] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    1.258618] ACPI: Failed to create genetlink family for ACPI event
+[    1.557760] Warning: Processor Platform Limit event detected, but not handled.
+[    1.557917] Consider compiling CPUfreq support into your kernel.
+[    2.254693] virtio_blk virtio0: [vda] 23938 512-byte logical blocks (12.3 MB/11.7 MiB)
+[    2.358385] virtio_blk virtio1: [vdb] 42701 512-byte logical blocks (21.9 MB/20.8 MiB)
+[    2.400056] UCHC active scheduler text 488b0748890648897e0848897008488937c3cccccccccccccccccccccccccccc
+HARNESS {"arch": "x86_64", "boot_id": "83e17801-3adc-4f44-91e1-9c54f59edeb9", "cores": 1, "event": "boot", "generation": 1, "pid": 1, "release": "6.12.12-uchc", "rule": "newest", "sha256": "7479f4baa2e5ab18303543a09436257a4fbcb1cdc618175c73d93ced28c09e76"}
+HARNESS {"event": "dispatch", "generation": 1, "pairs": [["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"], ["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"], ["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"]]}
+HARNESS {"event": "isolation", "generation": 1, "observed": "child SIGSEGV, parent byte 0x51"}
+HARNESS {"birth": "3cd76d4e-cbce-4922-9b2f-c99459d700e0", "event": "completed", "successor": "83e17801-3adc-4f44-91e1-9c54f59edeb9"}
+[   12.544839] reboot: Power down

@@ -1,0 +1,54 @@
+{
+  "arch": "aarch64",
+  "first_sha256": "7bb29e415b3035e4c6d5ea2959c4a7c6877f2e79043a3e348deda23006cc703b",
+  "successor_sha256": "a3754768e24b5885c6d6090b90494ee3c74bfe069660531df535dba44e376a88",
+  "boot_ids": [
+    "b8a14b8e-3eb0-4a18-a557-a826bf0bb100",
+    "84869604-df2a-41d0-b1d8-83c70b8c9b60"
+  ],
+  "first_donor": "sys_dlist_append",
+  "successor_donor": "sys_dlist_prepend",
+  "trials_per_generation": 18,
+  "examples": [
+    {
+      "wake": "ABC",
+      "before": "ABC",
+      "after": "CBA"
+    },
+    {
+      "wake": "ACB",
+      "before": "ACB",
+      "after": "BCA"
+    },
+    {
+      "wake": "BAC",
+      "before": "BAC",
+      "after": "CAB"
+    },
+    {
+      "wake": "BCA",
+      "before": "BCA",
+      "after": "ACB"
+    },
+    {
+      "wake": "CAB",
+      "before": "CAB",
+      "after": "BAC"
+    },
+    {
+      "wake": "CBA",
+      "before": "CBA",
+      "after": "ABC"
+    }
+  ],
+  "boot_method": "guest kexec in one QEMU process",
+  "running_text_hex": [
+    "020440f9200000f9220400f9410000f9010400f9c0035fd6cccccccccccccccc",
+    "020040f9220000f9200400f9410400f9010000f9c0035fd6cccccccccccccccc"
+  ],
+  "initramfs_sha256": "8d208808fc2911e834313095956ca66996b4323e271ad960260032efafde7ebb",
+  "memory_isolation": [
+    "child SIGSEGV, parent byte 0x51",
+    "child SIGSEGV, parent byte 0x51"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "arch": "aarch64",
+    "offset": 315600,
+    "generation": 0,
+    "rule": "oldest",
+    "length": 4321288,
+    "initrd_sha256": "8d208808fc2911e834313095956ca66996b4323e271ad960260032efafde7ebb",
+    "initrd_length": 17018367,
+    "core_sha256": "202b69c96d4ef34ac72cb190256033b3733d5e3efd4d7b3f54ef7d9b356703a7",
+    "sha256": "7bb29e415b3035e4c6d5ea2959c4a7c6877f2e79043a3e348deda23006cc703b"
+  },
+  "compiler": {
+    "rule": "oldest",
+    "donor": "sys_dlist_append",
+    "operation_record": "8e9f76b4bbad0f6461dd3f7bb91c59f4c80fe66c70ee0a92964de98301b2b7ef",
+    "policy_record": "78d1f8e2542c1b0114b5642896d7519f92d8f5152818dd9f4cca69b6ec240a94",
+    "native_bytes": "020440f9200000f9220400f9410000f9010400f9c0035fd6",
+    "assembly": ".text\n.globl queue_wakeup\nqueue_wakeup:\nldr x2, [x0, #8]\nstr x0, [x1, #0]\nstr x2, [x1, #8]\nstr x1, [x2, #0]\nstr x1, [x0, #8]\nret\n"
+  }
+}

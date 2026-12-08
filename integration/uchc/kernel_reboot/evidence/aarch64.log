@@ -1,0 +1,27 @@
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #3 SMP Mon Dec 7 00:00:00 UTC 2026
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0,115200 rdinit=/init panic=-1 nokaslr loglevel=6
+[    0.000000] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.023968] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.201621] virtio_blk virtio0: [vda] 33239 512-byte logical blocks (17.0 MB/16.2 MiB)
+[    0.229580] virtio_blk virtio1: [vdb] 8449 512-byte logical blocks (4.33 MB/4.13 MiB)
+[    0.242461] UCHC active scheduler text 020440f9200000f9220400f9410000f9010400f9c0035fd6cccccccccccccccc
+HARNESS {"arch": "aarch64", "boot_id": "b8a14b8e-3eb0-4a18-a557-a826bf0bb100", "cores": 1, "event": "boot", "generation": 0, "pid": 1, "release": "6.12.12-uchc", "rule": "oldest", "sha256": "7bb29e415b3035e4c6d5ea2959c4a7c6877f2e79043a3e348deda23006cc703b"}
+HARNESS {"event": "dispatch", "generation": 0, "pairs": [["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"]]}
+HARNESS {"event": "isolation", "generation": 0, "observed": "child SIGSEGV, parent byte 0x51"}
+HARNESS {"arch": "aarch64", "assembly": ".text\n.globl queue_wakeup\nqueue_wakeup:\nldr x2, [x0, #0]\nstr x2, [x1, #0]\nstr x0, [x1, #8]\nstr x1, [x2, #8]\nstr x1, [x0, #0]\nret\n", "core": "202b69c96d4ef34ac72cb190256033b3733d5e3efd4d7b3f54ef7d9b356703a7", "donor": "sys_dlist_prepend", "event": "rebuilt", "input_sha256": "7bb29e415b3035e4c6d5ea2959c4a7c6877f2e79043a3e348deda23006cc703b", "native_bytes": "020040f9220000f9200400f9410400f9010000f9c0035fd6", "operation_record": "2c466b92d4aab42f48368bcad9119ec4e1bf7d184f3fbf50e35eea9d73b20843", "output_sha256": "a3754768e24b5885c6d6090b90494ee3c74bfe069660531df535dba44e376a88", "pid": 1, "policy_record": "d86dc836ad31bd7bea9c48a6b36a65b4f44b30e45062d2cfd96f9a1fc52a5313", "rule": "newest"}
+HARNESS {"event": "reboot", "image": "a3754768e24b5885c6d6090b90494ee3c74bfe069660531df535dba44e376a88", "initramfs": "8d208808fc2911e834313095956ca66996b4323e271ad960260032efafde7ebb", "method": "kexec"}
+[    8.890923] kexec_core: Starting new kernel
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #3 SMP Mon Dec 7 00:00:00 UTC 2026
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0,115200 rdinit=/init panic=-1 nokaslr loglevel=6
+[    0.000000] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.028313] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.310279] virtio_blk virtio0: [vda] 33239 512-byte logical blocks (17.0 MB/16.2 MiB)
+[    0.395801] virtio_blk virtio1: [vdb] 8449 512-byte logical blocks (4.33 MB/4.13 MiB)
+[    0.413557] UCHC active scheduler text 020040f9220000f9200400f9410400f9010000f9c0035fd6cccccccccccccccc
+HARNESS {"arch": "aarch64", "boot_id": "84869604-df2a-41d0-b1d8-83c70b8c9b60", "cores": 1, "event": "boot", "generation": 1, "pid": 1, "release": "6.12.12-uchc", "rule": "newest", "sha256": "a3754768e24b5885c6d6090b90494ee3c74bfe069660531df535dba44e376a88"}
+HARNESS {"event": "dispatch", "generation": 1, "pairs": [["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"], ["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"], ["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"]]}
+HARNESS {"event": "isolation", "generation": 1, "observed": "child SIGSEGV, parent byte 0x51"}
+HARNESS {"birth": "b8a14b8e-3eb0-4a18-a557-a826bf0bb100", "event": "completed", "successor": "84869604-df2a-41d0-b1d8-83c70b8c9b60"}
+[    6.885768] reboot: Power down
