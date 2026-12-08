@@ -1,5 +1,7 @@
 # stack
 
+> This repository is being rebuilt from spec; the prior contents are in `archive/`.
+
 "This is how it comes together."
 
 **Delivery focus:** Stack first; UCNS → UCHC → EDCM → Weave. Work one research
