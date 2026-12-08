@@ -29,6 +29,16 @@ failure condition / blocker / next action`; finish it with the actual result and
 the replay command. A screenshot, passing metadata gate or repository count does
 not establish a useful construction, valid measurement or secure cipher.
 
+## Construction-performance invariant
+
+Every claimed function of a construct must be performed by its declared construction.
+Intermediate geometric or structural objects must carry the transformation.
+External mechanisms (tokenizers, statistical comparators, parsers, graph retrievers,
+conventional interpreters, measurement proxies, adapters, witnesses) may observe or
+verify but cannot inherit credit for the function. Passing output tests do not
+establish the construct when the locus of computation is external. Unresolved steps
+remain `hmmm`. See skill-lib `CONSTRUCTION_PERFORMANCE_INVARIANT.md`.
+
 ## Authority and topology
 
 - `libs/<repo>/` is the manifest-pinned canonical repository view. Treat it as read-only
