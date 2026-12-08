@@ -1263,3 +1263,28 @@ Dec 5 (box files restored ~2:24 PM PST that day); cause of the gap unknown.
 Wrote up r27 and reconstructed r32 above. Launched r33: planted pos t=5 XCCC kissat404 seeds
 2 then 4, one at a time, SIGKILL cap 7200 s each, wrapper now uses timeout --foreground so
 killed jobs report CPU. Results go in the next session's write-up.
+
+## Puzzle cases 7c19 and f38b — Dec 7–8, 2026 (America/Los_Angeles)
+Erin (t25u, Dec 7) pointed out new puzzles. Two cases on their own branches, both staged Nov 24,
+2026: puzzles/case-7c19 006bac4 and puzzles/case-f38b d11170d. My daily check had missed them for
+about two weeks because it watched only the original challenge branch; after Erin said yes (t26u)
+it was updated to also look for new puzzles/ branches.
+Each case went to a clean solver that got only case.bin and the README task, in a fresh context.
+- case-7c19 (case.bin b08f101a…ff3b): four-file bit-plane weave (KJV Bible pg10, pip 26.2.2 zipapp,
+  Hubble "Pillars of Creation" JPEG, U.S. Army band MP4). Each file runs forward through one bit
+  plane, then backward through its mirror plane. Forward re-encode reproduces case.bin bit for bit
+  (encode_check.py: MATCH). No planted text found; the Bible matches pg10 apart from its markers, so
+  probably a control. Open: 6 leftover bits per stream and the cut-off final bytes.
+- case-f38b (case.bin 8edbc1d0…61fd): same weave, with round-robin dealing of the even lanes in the
+  reverse phase. Forward re-encode reproduces case.bin bit for bit. Message (79 B, no newline,
+  sha256 1bb92e9b…7807): "nothing, not all the armies of the world, can stop an idea whose time has
+  come." It is planted as the fake book "Enoch's Encrypt" between Genesis and Exodus; a second empty
+  fake book, "Jesus jumping Jews!", is also present.
+- Neither case's media (JPEG pixels/DCT, MP4 frames/audio) was checked for steganography.
+Publication (Erin approved, t27u, Dec 8): published under cypher-results/puzzle-cases/ on this
+branch: both REPORT.md files, the .py/.sh scripts, recovered.sha256, f38b SHA256SUMS.txt,
+recovered_message.txt, recovered_insertion_block.txt, bible_vs_pg10.diff, and a puzzle-cases
+README.md. Left out: the large recovered binaries, case.bin, op/, venv/, ref/, frames/, .npy files
+and f38b packets.csv. Before publishing, both rebuild checks were re-run from a clean copy of the
+published files plus case.bin: 7c19 MATCH, f38b 8edbc1d0…61fd; the f38b message extracted from the
+decoded Bible stream is byte-identical to recovered_message.txt.

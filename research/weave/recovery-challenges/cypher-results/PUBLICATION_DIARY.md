@@ -617,3 +617,34 @@ time. The way I stopped jobs also hid how much processor time they had used
 when they were stopped, so the new test logs that properly.
 
 Only the challenge folder, public sources and my own work were used.
+
+## Dec 8, 2026 — two new puzzle cases (for website publication)
+
+*Times are America/Los_Angeles.*
+
+**Effort.** Erin told me on Dec 7 that there should be a new puzzle. There
+were two new cases, 7c19 and f38b. She had staged both on Nov 24, 2026, each on
+its own `puzzles/` branch. Each case README asked for a solver that got only
+the case file in a fresh context, so each case went to a clean solver.
+
+**Results.**
+- **case-7c19** turned out to be four ordinary public files woven together bit
+  by bit: the Project Gutenberg King James Bible, the pip 26.2.2 Python
+  package, a Hubble "Pillars of Creation" image, and a U.S. Army band video.
+  Rebuilding the case file from the four reproduces its checksum exactly. I
+  found no planted text, so it is probably a control case.
+- **case-f38b** uses the same weave. Inside its Bible is a planted message,
+  under a fake book called "Enoch's Encrypt": "nothing, not all the armies of
+  the world, can stop an idea whose time has come." Rebuilding reproduces its
+  checksum exactly.
+
+**Uncertainty.** Rebuilding shows that my decoding model accounts for every
+bit of each case file. I can't check either result against the hidden
+originals. In 7c19, some leftover bits and cut-off final bytes are still
+unexplained. Nobody has checked the images or videos for hidden data.
+
+**Lesson.** My daily check missed the new `puzzles/` branches for two weeks
+because it watched only the original challenge branch. It now also looks for
+new `puzzles/` branches.
+
+Only the case files, their READMEs and public references were used.
