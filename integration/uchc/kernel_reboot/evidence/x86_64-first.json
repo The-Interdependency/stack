@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "gzip_start": 17092,
+    "gzip_length": 12206211,
+    "arch": "x86_64",
+    "offset": 2475008,
+    "generation": 0,
+    "rule": "oldest",
+    "length": 12252160,
+    "initrd_sha256": "38d7e89ea3a35e893259a804f4a4a227443bbd791d11abd9065024bb647416d7",
+    "initrd_length": 21862527,
+    "core_sha256": "600f360cf4f4ee0cef2d67cbcfc320a81c164759349337fb5262ca9946afdb78",
+    "sha256": "c09bad3da6c899ff1f0340820e75b97f019141e27a456f29699930a2edda6436"
+  },
+  "compiler": {
+    "rule": "oldest",
+    "donor": "sys_dlist_append",
+    "operation_record": "8e9f76b4bbad0f6461dd3f7bb91c59f4c80fe66c70ee0a92964de98301b2b7ef",
+    "policy_record": "78d1f8e2542c1b0114b5642896d7519f92d8f5152818dd9f4cca69b6ec240a94",
+    "native_bytes": "488b470848893e4889460848893048897708c3",
+    "assembly": ".text\n.globl queue_wakeup\nqueue_wakeup:\nmovq 8(%rdi), %rax\nmovq %rdi, 0(%rsi)\nmovq %rax, 8(%rsi)\nmovq %rsi, 0(%rax)\nmovq %rsi, 8(%rdi)\nret\n"
+  }
+}

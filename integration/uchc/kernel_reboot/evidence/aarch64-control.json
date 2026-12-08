@@ -1,0 +1,5 @@
+{
+  "arch": "aarch64",
+  "control": "oldest executable with newest label",
+  "observed": "all 18 remained oldest; mismatch rejected"
+}

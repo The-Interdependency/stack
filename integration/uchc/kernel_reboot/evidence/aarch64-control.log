@@ -1,0 +1,19 @@
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #3 SMP Mon Dec 7 00:00:00 UTC 2026
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0,115200 rdinit=/init panic=-1 nokaslr loglevel=6
+[    0.000000] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.022689] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.187757] virtio_blk virtio0: [vda] 33239 512-byte logical blocks (17.0 MB/16.2 MiB)
+[    0.221726] virtio_blk virtio1: [vdb] 8449 512-byte logical blocks (4.33 MB/4.13 MiB)
+[    0.235186] UCHC active scheduler text 020440f9200000f9220400f9410000f9010400f9c0035fd6cccccccccccccccc
+HARNESS {"arch": "aarch64", "boot_id": "9973a9d5-5f02-40b2-b827-958b190f75bd", "cores": 1, "event": "boot", "generation": 0, "pid": 1, "release": "6.12.12-uchc", "rule": "newest", "sha256": "7bb29e415b3035e4c6d5ea2959c4a7c6877f2e79043a3e348deda23006cc703b"}
+HARNESS {"event": "dispatch", "generation": 0, "pairs": [["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"]]}
+Traceback (most recent call last):
+  File "/init", line 149, in <module>
+    try: boot()
+         ~~~~^^
+  File "/init", line 117, in boot
+    raise RuntimeError('observed dispatch disagrees with requested policy')
+RuntimeError: observed dispatch disagrees with requested policy
+HARNESS_FAILURE
+[    6.632772] reboot: Power down

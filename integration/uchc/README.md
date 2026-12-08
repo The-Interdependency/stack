@@ -179,3 +179,10 @@ python -I -m python_gonol --verify construct --ucns-source-root /path/to/pinned/
 
 The [qualification record](../../docs/python-gonol-qualification.md) identifies the
 UCNS producer, the CPython source inventory and the independent source and installed runs.
+
+## Kernel scheduler composition
+
+The [two-architecture kernel experiment](kernel_reboot/README.md) uses UCHC to
+select a queue operation from Zephyr and assemble it into the Linux real-time
+scheduler. The running guest builds its successor and measures process wake order
+on each side of the reboot. Its producer revisions are pinned in the experiment.
