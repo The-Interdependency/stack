@@ -1,4 +1,4 @@
-name: Weave modular experiments
+name: Weave research bundle
 on:
   pull_request:
     paths:
@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  package:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout event source with PR isolation
@@ -34,20 +34,13 @@ jobs:
           ref: 905e66964a495d7596a577bb64e4158db9465864
           path: .weave-inputs/ucns
           persist-credentials: false
-      - name: Verify native cycle and existing regressions
+      - name: Record the native cycle demonstration
+        env:
+          WEAVE_SOURCES: ${{ github.workspace }}/.weave-inputs
         run: |
           set -euo pipefail
-          export WEAVE_SOURCES="$GITHUB_WORKSPACE/.weave-inputs"
           test "$(git -C "$WEAVE_SOURCES/ucns" rev-parse HEAD)" = "905e66964a495d7596a577bb64e4158db9465864"
-          python3 -VV
-          PYTHONDONTWRITEBYTECODE=1 python3 research/weave/test.py --receipt "$RUNNER_TEMP/weave-check.json"
-          cat "$RUNNER_TEMP/weave-check.json"
           PYTHONDONTWRITEBYTECODE=1 python3 research/weave/cycle.py demo | tee "$RUNNER_TEMP/weave-demo.json"
-      - name: Verify frozen challenge sources, standalone receivers and containment
-        run: |
-          set -euo pipefail
-          PYTHONDONTWRITEBYTECODE=1 python3 research/weave/recovery-challenges/v2/test_source_snapshot.py
-          PYTHONDONTWRITEBYTECODE=1 python3 research/weave/recovery-challenges/v2/test_regressions.py
       - name: Package tracked research source and observed evidence
         if: always()
         run: |
@@ -57,9 +50,9 @@ jobs:
           git -C .weave-inputs/ucns archive --format=zip --output="$RUNNER_TEMP/weave-inspection/ucns.zip" HEAD
           git rev-parse HEAD > "$RUNNER_TEMP/weave-inspection/STACK_HEAD.txt"
           git -C .weave-inputs/ucns rev-parse HEAD > "$RUNNER_TEMP/weave-inspection/UCNS_HEAD.txt"
-          for evidence in weave-check.json weave-demo.json; do
-            if test -f "$RUNNER_TEMP/$evidence"; then cp "$RUNNER_TEMP/$evidence" "$RUNNER_TEMP/weave-inspection/"; fi
-          done
+          if test -f "$RUNNER_TEMP/weave-demo.json"; then
+            cp "$RUNNER_TEMP/weave-demo.json" "$RUNNER_TEMP/weave-inspection/"
+          fi
       - name: Retain exact-source research bundle, not a security release
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1, Node 24

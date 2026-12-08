@@ -10,7 +10,6 @@
 #   storage_boundary: read
 #   network_boundary: none
 #   user_data_boundary: none
-#   tests: tests/test_cycle.py, tests/test_cycle_repairs.py
 #   rollout: research only; no UCHC package, graduation, or geometry replacement
 #   rollback: remove with the native binary cycle
 # === END MODULE_BUILD ===

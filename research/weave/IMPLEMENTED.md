@@ -41,11 +41,10 @@ observed. From `research/weave/` or the extracted bundle:
 
 ```sh
 python run.py demo
-python test.py --receipt /tmp/weave-check.json
 python run.py
 ```
 
-The first runs a nonsecret demonstration. The second runs all local tests. The third
+The first runs a nonsecret demonstration. The second
 shows the full native profile's unresolved laws and returns exit status 2.
 
 For actual file experiments, supply each selected material explicitly:
@@ -82,13 +81,13 @@ All transport operators carry `scope='transport'`. Even if combined with additio
 operators, their result cannot be classified as a full-native profile experiment.
 Wiring fixtures remain separately labelled and disabled unless explicitly permitted.
 
-## Verification
+## Historical verification
 
-The source-bound receipt is `evidence/transport-v1.json`. Tests include original assembly
+The source-bound receipt is `evidence/transport-v1.json`. Its tests included the original assembly
 regressions, 512 assembly switch combinations, all 32 transport switch combinations
 (28 executable; four incompatible), all 8,191 binary inputs of lengths 0–12, unequal and
 empty sections, exact byte recovery at 64 KiB, and independent-process recovery after
-deleting the original input file. There are no skipped tests.
+deleting the original input file. The run recorded zero skips.
 
 The corpus-content witness demonstrates a real effect: changing actual material changes
 a declared case's output, while renaming identical material does not. Disabling corpus
@@ -96,7 +95,7 @@ removes that influence. This does not imply every material is distinct or adds e
 all-zero material selects left-to-right traversal, all-one selects reverse traversal,
 and unused material bits have no effect. Equivalent traversals remain possible.
 
-The test suite also records **limitations**, not hidden successes: fixed-map recovery
+The receipt also records the observed limitations: fixed-map recovery
 succeeds against this complete transport candidate at 137 bits in eight selected-input
 queries; wrong material can return incorrect bytes without an integrity error. These
 are observations about the explicitly chosen transport variant, not the unimplemented
@@ -156,11 +155,7 @@ The current source adds key-law/relation provenance, per-stage inverse-plan chec
 complete source verification and mandatory corpus dependence for complete profiles.
 All original layers and independent switches remain. Native asymmetric derivation
 is still unresolved. Prior `evidence/transport-v1.json` is historical evidence for
-its exact source, not evidence for this repair. Reproduce current coverage with:
-
-```bash
-python research/weave/test.py --receipt /tmp/weave-review-repair.json
-```
+its exact source, not evidence for this repair.
 
 See `ASSEMBLY.md` for the required key-side exports, independently derived inverse
 plans and replacement v2 lab-record usage. No native cipher security is established.

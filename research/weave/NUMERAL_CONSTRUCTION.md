@@ -86,19 +86,12 @@ python numeral.py demo
 python numeral.py bind input.bin block.wnc --origin message-1 --angle 1/7 --circle 3
 python numeral.py recover block.wnc recovered.bin
 python numeral.py inspect block.wnc
-python -m unittest discover -s tests -p 'test_numeral*.py' -v
 ```
 
 `bind` selects the entire supplied file as one block; automatic repeated-sequence
 selection belongs to `affixiation.py`. `recover` reports the exact output bit length;
 a partial final byte is right-padded with zeros. Existing output files are never
 overwritten. Invalid CLI angles such as1/0 now produce concise status2 refusal.
-
-The original15 tests cover exhaustive8191 short blocks, large integers, partial-byte
-concatenation, all private-use boundaries, exact prime paths, all seven circles,
-malformed input, resource limits and source-deleted new-process recovery. Three
-review regressions cover aggregate decode work and error classifications. The full
-cycle suite retains all18 alongside its native composition tests.
 
 ## hmmm
 
@@ -145,11 +138,6 @@ accounting or restoration. Trusted class dispatch is preserved for structural ch
 Separate operations in one CLI call still share their actual total work allowance:
 for the five-unit example, inspect uses ten units and recover uses fifteen.
 
-Run `python -m unittest discover -s tests -p test_numeral_replay.py -v` for four
-focused witnesses. The binary wire format, recipe algebra and native dependencies
-are unchanged. Successful reconstruction is not cryptographic decryption.
-
-
 ## Cheap admission before recipe work
 
 The decoder first parses deferred recipe definitions and literal blocks and
@@ -162,5 +150,3 @@ its configured prime budget is small. Mathematical validity that depends on a
 computed prime path still requires actual evaluation.
 
 The existing same-budget replay guarantee and post-decode mutation checks remain.
-See `tests/test_admission_order.py` for early/late malformed input and unchanged
-valid reconstruction witnesses. No wire format or native-source dependency changes.

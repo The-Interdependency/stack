@@ -1,4 +1,4 @@
-# ratios: loc_comments=115:33 imports_exports=4:8 calls_definitions=40:8
+# ratios: loc_comments=115:32 imports_exports=4:8 calls_definitions=40:8
 """Finite coverage census and predictions made before any generated attack attempt.
 
 The matrix is exhaustive for two-symbol counts <= 3; higher-order coverage is
@@ -13,7 +13,6 @@ not keys derived by the missing native asymmetric relation.
 #   owner: Erin Spencer
 #   public_surface: schedules, parameters, message
 #   internal_surface: pair words and independent synthetic choices
-#   tests: test_harness.py
 #   rollout: research v2
 #   rollback: remove v2
 #   auth_boundary: none
@@ -165,4 +164,4 @@ def message(row):
         while len((first + '\n' + LINE + '\n').encode()) % 3:
             first += ' '
     return (first + '\n' + LINE + '\n').encode()
-# ratios: loc_comments=115:33 imports_exports=4:8 calls_definitions=40:8
+# ratios: loc_comments=115:32 imports_exports=4:8 calls_definitions=40:8

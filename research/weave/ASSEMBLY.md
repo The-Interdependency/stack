@@ -91,7 +91,6 @@ From `research/weave/`:
 python run.py                         # full proposed profile: explicit BLOCKED list
 python run.py --off corpus            # one-stage ablation; no cascading skips
 python run.py --on auth               # also requires a real authentication law
-python -m unittest discover -s tests -p 'test_assembly.py'
 ```
 
 `assembly.Pipeline` accepts explicitly supplied `Operator` bindings. Nothing is loaded
@@ -102,14 +101,14 @@ KeyGen is explicitly supplied through `stages/key.py`, not invented by the runne
 
 ## Verification and remaining work
 
-Tests cover assembly control flow, inverse order, independent switches, missing-law
+The historical assembly suite covered control flow, inverse order, independent switches, missing-law
 refusal, public/private API separation, and the two existing literal bit operations.
 They do not simulate missing native operators and call that encryption. Test-marker
 operators are labelled wiring fixtures and cannot run as full-profile evidence.
 A valid decryption API returning original data is not by itself security evidence.
 
 Deployment: manual local research only; no service, scheduled work or network calls.
-Rollback: remove this new assembly and its tests; preserve the original source/spec
+Rollback: remove this assembly; preserve the original source/spec
 and sealed interleave evidence. No imported `libs/`, upstream producer or lifecycle
 standing changes in this transaction.
 

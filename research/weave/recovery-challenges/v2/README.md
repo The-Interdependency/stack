@@ -122,8 +122,7 @@ Passing tests of refusal do not count as exercising their encryption.
 
 Consequently, **the user's complete “every part of Weave” requirement remains unmet
 for those mechanisms**. No substitute cipher, identity function, conventional
-encryption wrapper or invented key law is used to turn that gap green. The explicit
-`--require-full-weave` gate exits 2 even when the executable harness tests pass.
+encryption wrapper or invented key law is used to turn that gap green.
 
 ## Reproduce and record results
 
@@ -131,17 +130,11 @@ Python 3.12 and standard library suffice. SOURCE.json pins the original Stack an
 UCNS files individually. The current adapters read their exact bytes from the
 checked-in `frozen-sources.zip`, independently of current checkout documentation
 and manifests. SOURCE_BUNDLE.json binds that bundle to the unchanged source lock.
-All members are checked before extraction or source execution. Fresh receiver processes get ciphertext and selected
+The receiver bundle contains 48 locked files and two licenses. The original source inventory is preserved in SOURCE.json. The 13 historical test and runner files are omitted from current bundles and exports. Each included member is checked before extraction or source execution. Fresh receiver processes get ciphertext and selected
 parameters only, with no original bytes, prediction salt or encoder trace. This is
 data-flow separation, not an OS sandbox or independent cryptanalytic implementation.
 
-```sh
-python3 source/research/weave/recovery-challenges/v2/test_harness.py \
-  --private operator --receipt harness-replay.json --require-full-weave
-```
-
-Expected complete-system gate: exit 2 with passing executable harness and explicit
-unimplemented obligations. See RESULTS.json and CHECKS.json for measured validation.
+RESULTS.json and CHECKS.json record the historical validation for the original release.
 Generation used four workers, unchanged native budgets, and completed naturally.
 No budget refusal or omitted case occurred. New runs use fresh messages/material:
 
@@ -196,21 +189,11 @@ accessed or migrated in this repair. [Checkpoint repair evidence](CHECKPOINT_REP
 and the grader to the verified case and exact checked ciphertext buffer.
 
 Private roots and their artifact paths are resolved before use, including `..`
-and symlinks. Private children must remain within the admitted archive. All staged
-exports and harness receipts must also remain outside the public checkout; exports
-must be outside the private archive. Use operator-owned directories: these path
+and symlinks. Private children must remain within the admitted archive. Staged exports must be outside both the public checkout and the private archive. Use operator-owned directories: these path
 checks are not an OS sandbox against a process concurrently replacing filesystem
 ancestors. Do not put the private archive inside the packaged `source/` checkout.
 
-Run the synthetic integrity regressions without private challenge answers:
-
-```sh
-python3 research/weave/recovery-challenges/v2/test_regressions.py
-python3 research/weave/recovery-challenges/v2/test_source_snapshot.py
-```
-
-Run these challenge regressions from the repository root; they need no Git or
-separate native checkout. Level-two and later exports carry their frozen source
+Level-two and later exports carry their frozen source
 bundle and source loader. Level-six exports include the executable receiver and
 selected material. To use these repaired adapters with an existing external
 operator archive, run this checkout's `research/weave/recovery-challenges/v2/`
@@ -225,8 +208,7 @@ python3 research/weave/recovery-challenges/v2/build_source_bundle.py \
 ```
 
 Use `--out /new/directory` instead of `--check` to produce a reviewable candidate.
-There is no Git/network fallback during challenge execution. The separate current
-Weave suite still uses its declared native checkout. [REVIEW_REPAIR.md](REVIEW_REPAIR.md)
+There is no Git/network fallback during challenge execution. The native cycle uses its declared UCNS checkout. [REVIEW_REPAIR.md](REVIEW_REPAIR.md)
 records the earlier containment repair and original-corpus replay;
 [SOURCE_REPAIR_20261116.md](SOURCE_REPAIR_20261116.md) records this startup repair.
 Historical RESULTS.json, CHECKS.json and REVIEW_REPAIR records retain their original
