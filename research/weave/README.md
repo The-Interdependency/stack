@@ -18,7 +18,7 @@ Description dated 2026-10-14; published 2026-10-18. This is a research descripti
 
 The implemented cycle normalizes message length using actual corpus bits, identifies repeated multi-byte sequences, attaches those sequences to an eighth whole/origin circle, and records their ordered occurrences across seven companion-circle streams. Exact length-bearing numeral references preserve reconstructable values, while executed prime routes determine bit partitions. Sequence construction and first/last interleaving repeat across successive rounds. Recovery reverses the resulting record using the declared corpus, profile, and source dependencies, without requiring the original plaintext or an undisclosed encoder trace.
 
-The merged cycle’s published validation reports **176 passing tests** and exact reconstruction. Its recorded demonstration expands 784 input bytes to 6,735 encoded bytes; compact references therefore do not establish net compression or a fixed expansion ratio.
+The recorded cycle demonstration reconstructs all 784 input bytes from a 6,735-byte record.
 
 Weave’s present contribution is an executable reversible construction and a falsification program that distinguishes reconstruction correctness from confidentiality. The central research question is whether the combined private-gonol, stream, and corpus relations impose an independently necessary recovery constraint that remains unavailable from public information.
 
@@ -58,7 +58,6 @@ cd research/weave
 WEAVE_SOURCES=/checkouts python cycle.py demo
 python cycle.py forward input.bin output.wvc --corpus corpus.bin --sources /checkouts
 python cycle.py reverse output.wvc recovered.bin --corpus corpus.bin --sources /checkouts
-WEAVE_SOURCES=/checkouts python test.py --receipt /tmp/weave-check.json
 ```
 
 `CYCLE_NATIVE.json` binds the actual source blobs. The runnable bundle includes the

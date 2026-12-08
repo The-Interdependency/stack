@@ -11,7 +11,6 @@
 #   network_boundary: none
 #   user_data_boundary: read
 #   admin_only: false
-#   tests: tests/test_numeral.py
 #   rollout: explicit research API and CLI; not installed as Weave encryption
 #   rollback: remove numeral.py, its tests, and its documentation link
 #   unresolved: native gonol attachment and automatic prime-recipe discovery are not supplied by this representation layer
