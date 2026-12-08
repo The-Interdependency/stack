@@ -23,3 +23,5 @@ python3 tools/first_image.py "$arch" "$work/build" as "images/$arch" "images/$ar
 python3 replay.py "$arch" --output results
 python3 replay.py "$arch" --control --output results
 python3 tools/donor_control.py --arch "$arch"
+python3 -m unittest discover -s tools -p 'test_*.py'
+python3 tools/qualify_cold.py "$arch" --images images --output results/cold
