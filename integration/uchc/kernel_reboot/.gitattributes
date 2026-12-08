@@ -1,2 +1,4 @@
 # Preserve serial bytes captured from the virtual consoles.
 evidence/*.log -text whitespace=cr-at-eol
+evidence/cold-boot/**/*.log -text -whitespace
+evidence/cold-boot/**/*.qmp.jsonl -text whitespace=cr-at-eol

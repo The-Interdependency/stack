@@ -185,4 +185,6 @@ UCNS producer, the CPython source inventory and the independent source and insta
 The [two-architecture kernel experiment](kernel_reboot/README.md) uses UCHC to
 select a queue operation from Zephyr and assemble it into the Linux real-time
 scheduler. The running guest builds its successor and measures process wake order
-on each side of the reboot. Its producer revisions are pinned in the experiment.
+on each side of the reboot. A host operator can promote a verified image to the
+cold-boot default. A denied kernel handoff leaves PID 1 alive and reporting in
+the running guest. The experiment pins its producer revisions.

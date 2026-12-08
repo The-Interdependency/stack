@@ -1,6 +1,7 @@
 """Run on a machine with QEMU system emulation installed. Only a fresh temporary disk is written."""
 import argparse
 import json
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -43,6 +44,8 @@ def replay(arch,control,output=None):
             with disk.open('rb') as stream:
                 _, successor = read_disk(stream)
             (output / f'{arch}-successor.kernel').write_bytes(successor)
+            # The host promoter reopens the guest's header and kernel together.
+            shutil.copyfile(disk, output / f'{arch}-guest.disk')
         return result,log.read_text()
 
 if __name__=='__main__':

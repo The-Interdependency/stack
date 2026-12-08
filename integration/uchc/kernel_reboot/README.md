@@ -16,6 +16,76 @@ The kernel printed 32 bytes from its executing scheduler function on each boot. 
 
 In separate cold boots, changing only the policy label told each guest to expect newest-first. All 18 observations on each architecture remained oldest-first and the harness reported the mismatch. A source control renamed the Zephyr function and recovered exactly the same machine code. Replacing its implementation with the opposite operation made the compiler refuse the newest-first request.
 
+## Promote a guest-built kernel for cold boot
+
+The host provisions a boot disk with the original kernel as its default. The
+guest writes its candidate to a separate scratch disk. After the builder exits,
+the host can independently replay its verification and promote the exact image
+authorized by the operator. The resulting Syslinux (x86-64) or U-Boot extlinux
+(ARM64) configuration makes the successor the default on subsequent cold boots
+and retains the original as a selectable entry.
+
+Run these commands from this directory on the trusted Linux host using the
+images produced by `tools/qualify.sh`. Use a host-owned directory for the boot
+volume, original inputs, captured serial log and operator authorization. The
+guest receives read-only access to the boot volume. The operator invoking the
+CLI supplies authorization through the host's file permissions. The grant is
+ordinary JSON in a regular file owned by the operator or root, with group and
+other write permission disabled. Its digests bind the decision to specific bytes.
+
+```sh
+arch=x86_64  # or aarch64
+first=images/$arch/first.kernel
+initial=images/$arch/first.json
+rd=images/$arch.cpio.gz
+volume=images/$arch/boot.disk
+python3 tools/boot_volume.py provision --arch "$arch" --volume "$volume" \
+  --first "$first" --initial "$initial" --initrd "$rd"
+python3 replay.py "$arch" --output results
+```
+
+The provision receipt gives the current `volume_sha256`. Verify the candidate
+in `results/$arch.json`, then place the approved values in a host-controlled
+`grant.json`. The three fields are `arch`, `volume_sha256` (the installed boot
+disk), and `candidate_sha256` (the approved successor kernel). Apply it with:
+
+```sh
+python3 tools/boot_volume.py promote --arch "$arch" --volume "$volume" \
+  --first "$first" --initial "$initial" --initrd "$rd" \
+  --guest-disk "results/$arch-guest.disk" --warm-log "results/$arch.log" \
+  --grant grant.json
+```
+
+Promotion verifies private snapshots of the guest output and boot log, checks
+the executing scheduler bytes and all worker orders, and reads the kernel,
+initramfs and configuration back from the staged boot filesystem. It atomically
+replaces the active volume and returns its new digest. A missing or stale grant,
+wrong candidate or failed verification preserves the current default. A reused
+grant is rejected as stale. Keep the boot disk attached
+read-only as the firmware's boot device. A normal cold start supplies no QEMU
+`-kernel`, `-initrd` or `-append` override. Run
+`python3 tools/qualify_cold.py "$arch" --images images --output results/cold`
+to exercise the complete workflow on a disposable volume.
+
+## Observe a denied reboot
+
+When Linux denies kernel loading, entry into a staged kernel, or poweroff, PID 1
+records the operation, errno, boot ID, capability masks and whether a kernel is
+staged. It stays in the running guest, sleeping between signals, reaping children
+and periodically emitting a liveness record. The authorized host can stop that
+guest through QEMU. The qualification removes the actual boot capability before
+load and again in a separate guest after staging, before entry. In each case a
+child witnesses the reaper and the host records its own termination request.
+
+The CI artifacts include the firmware/serial output, QMP events, launch arguments,
+process exit records and an architecture-specific summary in `results/cold/`.
+The loader filename, live scheduler instructions and worker observations provide
+three checks of what a cold boot actually ran. The [captured two-machine
+run](evidence/cold-boot/) includes the observed process orders and privilege
+denials. Each architecture kept oldest-first for 18 original and 18 post-refusal
+trials, then ran newest-first in all 18 post-promotion trials. Both denied
+operations on each machine ended with a host-observed live PID 1.
+
 ## What the harness builds
 
 Linux supplies the boot and memory-management code, processes, drivers, context switching and real-time priority queues. A small kernel change in `tools/prepare_linux.py` connects a reserved native function to the real run queue in `__enqueue_rt_entity`. Linux's explicit head-placement cases retain their existing path. Zephyr supplies the bodies of the doubly linked list operations. The Linux and Zephyr node layouts are checked for this 64-bit binding. The Linux caller holds the queue lock.

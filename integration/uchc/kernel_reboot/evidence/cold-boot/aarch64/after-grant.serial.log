@@ -1,0 +1,61 @@
+
+
+U-Boot 2025.01-3+deb13u1 (Jun 24 2026 - 09:07:15 +0000)
+
+DRAM:  768 MiB
+Core:  51 devices, 14 uclasses, devicetree: board
+Flash: 64 MiB
+Loading Environment from Flash... *** Warning - bad CRC, using default environment
+
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+No USB controllers found
+Net:   No ethernet found.
+[?25h
+starting USB...
+No USB controllers found
+Hit any key to stop autoboot:  2  1  0 
+Scanning for bootflows in all bootdevs
+Seq  Method       State   Uclass    Part  Name                      Filename
+---  -----------  ------  --------  ----  ------------------------  ----------------
+Scanning global bootmeth 'efi_mgr':
+7[r[999;999H[6n8Cannot persist EFI variables without system partition
+Missing TPMv2 device for EFI_TCG_PROTOCOL
+Missing RNG device for EFI_RNG_PROTOCOL
+  0  efi_mgr      ready   (none)       0  <NULL>                    
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'virtio 0' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Scanning bootdev 'fw-cfg@9020000.bootdev':
+fatal: no kernel available
+No USB controllers found
+scanning bus for devices...
+Scanning bootdev 'virtio-blk#32.bootdev':
+  1  extlinux     ready   virtio       1  virtio-blk#32.bootdev.par /extlinux/extlinux.conf
+** Booting bootflow 'virtio-blk#32.bootdev.part_1' with extlinux
+1:	newest
+Retrieving file: /NEXT.KRN
+Retrieving file: /INITRD.GZ
+append: console=ttyAMA0,115200 rdinit=/init panic=-1 nokaslr loglevel=6 uchc.cold=newest
+## Flattened Device Tree blob at 40000000
+   Booting using the fdt blob at 0x40000000
+Working FDT set to 40000000
+   Loading Ramdisk to 6c488000, end 6d54977b ... OK
+   Loading Device Tree to 000000006c385000, end 000000006c487fff ... OK
+Working FDT set to 6c385000
+
+Starting kernel ...
+
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #3 SMP Mon Dec 7 00:00:00 UTC 2026
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0,115200 rdinit=/init panic=-1 nokaslr loglevel=6 uchc.cold=newest
+[    0.000000] Unknown kernel command line parameters "nokaslr", will be passed to user space.
+[    0.026279] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.244404] UCHC active scheduler text 020040f9220000f9200400f9410400f9010000f9c0035fd6cccccccccccccccc
+HARNESS {"arch": "aarch64", "boot_id": "6cc086c5-d10b-466a-b3e8-606cdf567358", "cores": 1, "event": "cold_boot", "pid": 1, "release": "6.12.12-uchc", "rule": "newest"}
+HARNESS {"boot_id": "6cc086c5-d10b-466a-b3e8-606cdf567358", "event": "dispatch", "pairs": [["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"], ["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"], ["ABC", "CBA"], ["ACB", "BCA"], ["BAC", "CAB"], ["BCA", "ACB"], ["CAB", "BAC"], ["CBA", "ABC"]], "rule": "newest"}
+HARNESS {"boot_id": "6cc086c5-d10b-466a-b3e8-606cdf567358", "event": "isolation", "observed": "child SIGSEGV, parent byte 0x51"}
+HARNESS {"boot_id": "6cc086c5-d10b-466a-b3e8-606cdf567358", "event": "cold_completed", "rule": "newest"}
+[    6.907852] reboot: Power down

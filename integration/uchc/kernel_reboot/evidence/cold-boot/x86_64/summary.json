@@ -1,0 +1,125 @@
+{
+  "arch": "x86_64",
+  "warm_verification": {
+    "arch": "x86_64",
+    "first_sha256": "c09bad3da6c899ff1f0340820e75b97f019141e27a456f29699930a2edda6436",
+    "successor_sha256": "7479f4baa2e5ab18303543a09436257a4fbcb1cdc618175c73d93ced28c09e76",
+    "boot_ids": [
+      "9295fc6d-051f-4a9d-a461-3e89977c1512",
+      "723fa748-a0e1-4ce0-9953-03a588ffda4b"
+    ],
+    "first_donor": "sys_dlist_append",
+    "successor_donor": "sys_dlist_prepend",
+    "trials_per_generation": 18,
+    "examples": [
+      {
+        "wake": "ABC",
+        "before": "ABC",
+        "after": "CBA"
+      },
+      {
+        "wake": "ACB",
+        "before": "ACB",
+        "after": "BCA"
+      },
+      {
+        "wake": "BAC",
+        "before": "BAC",
+        "after": "CAB"
+      },
+      {
+        "wake": "BCA",
+        "before": "BCA",
+        "after": "ACB"
+      },
+      {
+        "wake": "CAB",
+        "before": "CAB",
+        "after": "BAC"
+      },
+      {
+        "wake": "CBA",
+        "before": "CBA",
+        "after": "ABC"
+      }
+    ],
+    "boot_method": "guest kexec in one QEMU process",
+    "running_text_hex": [
+      "488b470848893e4889460848893048897708c3cccccccccccccccccccccccccc",
+      "488b0748890648897e0848897008488937c3cccccccccccccccccccccccccccc"
+    ],
+    "initramfs_sha256": "10bcd312ba6b9987fb07c4e56a63baedf3da781032c5e2223be0c01b1ea59b89",
+    "memory_isolation": [
+      "child SIGSEGV, parent byte 0x51",
+      "child SIGSEGV, parent byte 0x51"
+    ]
+  },
+  "original_volume": {
+    "arch": "x86_64",
+    "default": "oldest",
+    "kernel_sha256": "c09bad3da6c899ff1f0340820e75b97f019141e27a456f29699930a2edda6436",
+    "volume_sha256": "c0c627ef31051bb0ac3753aad8d9e55493b508b44fe0a8effd32186c6fda2a36",
+    "status": "provisioned"
+  },
+  "refusals": {
+    "missing_grant": "host authorization missing or wrong architecture",
+    "wrong_kernel": "verified guest kernel differs from host authorization",
+    "false_dispatch": "observed task order"
+  },
+  "fixture_grant": {
+    "arch": "x86_64",
+    "candidate_sha256": "7479f4baa2e5ab18303543a09436257a4fbcb1cdc618175c73d93ced28c09e76",
+    "volume_sha256": "c0c627ef31051bb0ac3753aad8d9e55493b508b44fe0a8effd32186c6fda2a36"
+  },
+  "promotion": {
+    "arch": "x86_64",
+    "default": "newest",
+    "kernel_sha256": "7479f4baa2e5ab18303543a09436257a4fbcb1cdc618175c73d93ced28c09e76",
+    "volume_sha256": "0f530a7e3c4f9e2f8498a7500a1094afa3b86b8caab5056b37a4cd28f95a25d7",
+    "status": "promoted"
+  },
+  "cold_boots": {
+    "before-grant": {
+      "rule": "oldest",
+      "file": "/FIRST.KRN",
+      "boot_id": "fdd7c12e-184c-47bf-b023-6a4e86daa6a9",
+      "running_text_hex": "488b470848893e4889460848893048897708c3cccccccccccccccccccccccccc",
+      "matched_trials": 18,
+      "wake_CAB": "CAB"
+    },
+    "after-denial": {
+      "rule": "oldest",
+      "file": "/FIRST.KRN",
+      "boot_id": "39833c8c-4a44-49d8-a1dd-17ba0bb14e8d",
+      "running_text_hex": "488b470848893e4889460848893048897708c3cccccccccccccccccccccccccc",
+      "matched_trials": 18,
+      "wake_CAB": "CAB"
+    },
+    "after-grant": {
+      "rule": "newest",
+      "file": "/NEXT.KRN",
+      "boot_id": "4f338d91-b10a-460f-afc2-ee2658ff14fe",
+      "running_text_hex": "488b0748890648897e0848897008488937c3cccccccccccccccccccccccccccc",
+      "matched_trials": 18,
+      "wake_CAB": "BAC"
+    }
+  },
+  "privilege_denials": [
+    {
+      "stage": "kexec_file_load",
+      "boot_id": "36d1e0f6-4a3f-4b7c-a89f-4e78f666f2da",
+      "errno": "EPERM",
+      "staged": "0",
+      "reaped_child": 77,
+      "qmp_shutdown": "host-qmp-quit"
+    },
+    {
+      "stage": "reboot",
+      "boot_id": "8debd532-390a-4fad-9039-c2253a1d55c6",
+      "errno": "EPERM",
+      "staged": "1",
+      "reaped_child": 77,
+      "qmp_shutdown": "host-qmp-quit"
+    }
+  ]
+}
