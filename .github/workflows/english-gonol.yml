@@ -9,6 +9,7 @@ on:
       - "tools/qualify_english_gonols.py"
       - "tools/tests/test_english_qualification.py"
       - "requirements-language-tests.txt"
+      - "integration/uchc/halving-requirements.txt"
   pull_request:
     paths:
       - "research/english-gonol/**"
@@ -17,6 +18,7 @@ on:
       - "tools/qualify_english_gonols.py"
       - "tools/tests/test_english_qualification.py"
       - "requirements-language-tests.txt"
+      - "integration/uchc/halving-requirements.txt"
 
 permissions:
   contents: read
@@ -26,6 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       UCNS_SOURCE_ROOT: ${{ github.workspace }}/_deps/ucns-carrier-tests
+      ENGLISH_PUNCTUATION_UCNS_ROOT: ${{ github.workspace }}/_deps/ucns-punctuation
       ENGLISH_GONOL_UCNS_ROOT: ${{ github.workspace }}/_deps/ucns-relational
       OEWN_SOURCE_ROOT: ${{ github.workspace }}/_deps/oewn/src/yaml
       EDCM_METRIC_ORIGIN_ROOT: ${{ github.workspace }}/_deps/edcm-metric-origin
@@ -87,14 +90,21 @@ jobs:
       - name: Install construction prerequisites
         run: python -m pip install --require-hashes -r requirements-language-tests.txt
 
+      - name: Install pinned UCHC ordinal construction
+        run: |
+          python -m pip install --no-deps --require-hashes --target "$RUNNER_TEMP/uchc-halving" -r integration/uchc/halving-requirements.txt
+          git -C _deps/ucns-carrier-tests worktree add --detach "$ENGLISH_PUNCTUATION_UCNS_ROOT" 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+
       - name: Qualify punctuation against the two pinned Faulkner editions
         working-directory: research/english-gonol
+        env:
+          PYTHONPATH: .:${{ runner.temp }}/uchc-halving
         run: |
           novel_url="$(python -c 'from tools.qualify_punctuation import NOVEL_URL; print(NOVEL_URL)')"
           story_url="$(python -c 'from tools.qualify_punctuation import STORY_URL; print(STORY_URL)')"
           curl -fsSL --retry 3 "$novel_url" -o "$RUNNER_TEMP/faulkner-novel.txt"
           curl -fsSL --retry 3 "$story_url" -o "$RUNNER_TEMP/faulkner-story.xml"
-          PYTHONPATH=. python tools/qualify_punctuation.py "$RUNNER_TEMP/faulkner-novel.txt" "$RUNNER_TEMP/faulkner-story.xml"
+          python tools/qualify_punctuation.py "$RUNNER_TEMP/faulkner-novel.txt" "$RUNNER_TEMP/faulkner-story.xml"
 
       - name: Verify all pinned source identities
         run: |
@@ -122,6 +132,8 @@ jobs:
 
       - name: English Gonol construction tests
         working-directory: research/english-gonol
+        env:
+          PYTHONPATH: .:${{ runner.temp }}/uchc-halving
         run: python -m pytest -q tests ../../tools/tests/test_english_qualification.py --junitxml="$RUNNER_TEMP/english-gonol.xml"
 
       - name: Require every test to pass
