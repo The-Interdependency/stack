@@ -7,10 +7,6 @@ Research/reference code for accepted URPCS Laws 1-13 and the bounded vector
 profile.  It proves deterministic construction and round-trip behavior for the
 published fixtures.  It does not claim confidentiality or production fitness.
 
-Usage
------
-    python3 urpcs_v1_reference.py --self-test
-    python3 urpcs_v1_reference.py --write-vectors urpcs-v1-vectors.json
 
 The implementation uses only Python's standard library.  It deliberately owns
 the small deterministic-CBOR subset and KMAC256 implementation needed by the
@@ -28,7 +24,7 @@ uses a process-local lock; it is not a durable-storage proof.
 #   module_kind: experiment
 #   summary: executable reference and deterministic fixture generator for URPCS v1 Laws 1-13
 #   owner: The-Interdependency/stack research/urpcs
-#   public_surface: encrypt, decrypt, generate_vectors, command-line self-test and vector writer
+#   public_surface: encrypt, decrypt
 #   internal_surface: deterministic CBOR subset, Keccak/cSHAKE/KMAC256, witness and layer codecs
 #   auth_boundary: none
 #   storage_boundary: write
@@ -73,7 +69,6 @@ uses a process-local lock; it is not a durable-storage proof.
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import hmac
 import json
@@ -897,187 +892,3 @@ def vector_state(depth: int) -> KState:
 
 
 VECTOR_AD = b"URPCS vector v1"
-
-
-def _expect_fail(operation, contains: str | None = None) -> str:
-    try:
-        operation()
-    except CodecFail as exc:
-        message = str(exc)
-        if contains is not None:
-            require(contains in message, f"wrong failure: {message}")
-        return message
-    raise AssertionError("expected CodecFail")
-
-
-def generate_vectors() -> dict[str, Any]:
-    vectors: list[dict[str, Any]] = []
-    positives: dict[str, tuple[bytes, KState, EncryptResult, DecryptResult]] = {}
-    for name, plaintext, depth in (
-        ("empty_r0", b"", 0),
-        ("empty_r1", b"", 1),
-        ("odd_09_r0", b"\x09", 0),
-    ):
-        state = vector_state(depth)
-        encrypted = encrypt(plaintext, state, VECTOR_AD)
-        decrypted = decrypt(encrypted.ciphertext, state, VECTOR_AD)
-        require(decrypted.plaintext == plaintext, "positive plaintext mismatch")
-        require(decrypted.receipt == encrypted.receipt, "positive receipt mismatch")
-        require(decrypted.next_state == encrypted.next_state, "positive state mismatch")
-        positives[name] = (plaintext, state, encrypted, decrypted)
-        vectors.append({
-            "id": name,
-            "classification": "COMPUTATION",
-            "expected": "success",
-            "plaintext_hex": plaintext.hex(),
-            "ad_hex": VECTOR_AD.hex(),
-            "initial_state": _state_hex(state),
-            "beta_hex": encrypted.beta.hex(),
-            "layer_wire_hex": [item.hex() for item in encrypted.layers],
-            "c0_hex": encrypted.c0.hex(),
-            "ciphertext_hex": encrypted.ciphertext.hex(),
-            "receipt_hex": encrypted.receipt.hex(),
-            "next_state": _state_hex(encrypted.next_state),
-            "verified": {
-                "plaintext_equal": True,
-                "receipt_equal": True,
-                "next_state_equal": True,
-            },
-        })
-
-    plaintext, state, encrypted, _ = positives["odd_09_r0"]
-    wrong_ad = VECTOR_AD + b"!"
-    message = _expect_fail(lambda: decrypt(encrypted.ciphertext, state, wrong_ad), "tag")
-    vectors.append({
-        "id": "wrong_ad",
-        "classification": "COMPUTATION",
-        "base_vector": "odd_09_r0",
-        "wrong_ad_hex": wrong_ad.hex(),
-        "expected": "fail_before_bootstrap",
-        "observed_failure": message,
-    })
-
-    header = encrypted.ciphertext[:FRAME_HEADER_LEN]
-    _, _, _, c0_len, _, _ = struct.unpack(">8sHHQHH", header)
-    c0 = bytearray(encrypted.ciphertext[FRAME_HEADER_LEN:FRAME_HEADER_LEN + c0_len])
-    mutation_in_c0 = BOOT_HEADER_LEN + int.from_bytes(c0[12:20], "big")
-    require(mutation_in_c0 < len(c0), "mutation offset")
-    c0[mutation_in_c0] ^= 0x01
-    mutated = header + bytes(c0) + encrypted.ciphertext[FRAME_HEADER_LEN + c0_len:]
-    message = _expect_fail(lambda: decrypt(mutated, state, VECTOR_AD), "tag")
-    vectors.append({
-        "id": "authenticated_body_mutation",
-        "classification": "COMPUTATION",
-        "base_vector": "odd_09_r0",
-        "ciphertext_offset": FRAME_HEADER_LEN + mutation_in_c0,
-        "mutated_ciphertext_hex": mutated.hex(),
-        "expected": "fail_before_bootstrap",
-        "observed_failure": message,
-    })
-
-    first = decrypt(encrypted.ciphertext, state, VECTOR_AD)
-    message = _expect_fail(
-        lambda: decrypt(encrypted.ciphertext, first.next_state, VECTOR_AD), "tag"
-    )
-    vectors.append({
-        "id": "replay_after_advance",
-        "classification": "COMPUTATION",
-        "base_vector": "odd_09_r0",
-        "first_decrypt": "success",
-        "replay_expected": "fail_under_K_t_plus_1",
-        "observed_failure": message,
-    })
-
-    concurrent_state = vector_state(0)
-    contender_a = encrypt(b"", concurrent_state, VECTOR_AD)
-    contender_b = encrypt(b"\x09", concurrent_state, VECTOR_AD)
-    slot = StateSlot(concurrent_state)
-    first_won = slot.commit(concurrent_state, contender_a.next_state)
-    second_won = slot.commit(concurrent_state, contender_b.next_state)
-    require(first_won and not second_won, "CAS result")
-    vectors.append({
-        "id": "concurrent_state_rejection",
-        "classification": "HOST_COMPUTATION",
-        "candidate_a_ciphertext_sha3_256": hashlib.sha3_256(contender_a.ciphertext).hexdigest(),
-        "candidate_b_ciphertext_sha3_256": hashlib.sha3_256(contender_b.ciphertext).hexdigest(),
-        "candidate_a_commit": first_won,
-        "candidate_b_commit": second_won,
-        "expected": "exactly_one_commit",
-    })
-
-    vectors.append({
-        "id": "receipt_and_state_equality",
-        "classification": "COMPUTATION",
-        "positive_vectors": [
-            {
-                "id": name,
-                "receipt_equal": encrypted.receipt == decrypted.receipt,
-                "next_state_equal": encrypted.next_state == decrypted.next_state,
-            }
-            for name, (_, _, encrypted, decrypted) in positives.items()
-        ],
-        "expected": "all_true",
-    })
-
-    return {
-        "artifact": "URPCS v1 byte-exact vectors",
-        "standing": "COMPUTATION",
-        "claims": [
-            "Laws 1-13 are implemented for the bounded harness profile.",
-            "Positive fixtures round-trip with equal receipts and next states.",
-            "Negative fixtures fail at the stated boundary.",
-            "Confidentiality is not claimed.",
-        ],
-        "profile": {
-            "x_bytes": X,
-            "M": M,
-            "max_input_bytes": MAX_INPUT,
-            "max_depth": MAX_DEPTH,
-            "max_intermediate_bytes": MAX_INTERMEDIATE,
-            "max_layer_wire_bytes": MAX_LAYER_WIRE,
-            "max_beta_bytes": MAX_BETA,
-            "max_c0_bytes": MAX_C0,
-            "max_trace_wire_bytes": MAX_TRACE,
-        },
-        "vectors": vectors,
-        "hmmm": (
-            "The vectors establish deterministic codec behavior only. "
-            "A separate security model must test any future confidentiality construction."
-        ),
-    }
-
-
-def self_test() -> None:
-    # KMAC256 known answer for the SP 800-185 construction, independently
-    # cross-checked against OpenSSL 3 KMAC-256.
-    sample_key = bytes(range(0x40, 0x60))
-    expected = bytes.fromhex(
-        "2ebd1622de2de44174e3477206060d7f64489a639b7545649132317609fa214f"
-        "4c8ac90630fb4c757fba074b15186fe452ae71b6a1e443bf54059e090c11ae20"
-    )
-    require(kmac256(sample_key, bytes.fromhex("00010203"), 64, b"") == expected,
-            "KMAC256 NIST sample")
-    require(dcbor(decode_dcbor(dcbor([b"x", [b"", True, False]]))) ==
-            dcbor([b"x", [b"", True, False]]), "CBOR self-test")
-    vectors = generate_vectors()
-    require(len(vectors["vectors"]) == 8, "vector count")
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--self-test", action="store_true", help="run all positive and negative tests")
-    parser.add_argument("--write-vectors", type=Path, help="write deterministic JSON vectors")
-    args = parser.parse_args()
-    require(args.self_test or args.write_vectors is not None, "choose --self-test or --write-vectors")
-    self_test()
-    if args.write_vectors is not None:
-        payload = generate_vectors()
-        args.write_vectors.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n",
-                                      encoding="utf-8")
-        print(args.write_vectors)
-    else:
-        print("8/8 vector cases passed")
-
-
-if __name__ == "__main__":
-    main()

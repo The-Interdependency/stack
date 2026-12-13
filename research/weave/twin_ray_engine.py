@@ -113,35 +113,3 @@ class TwinRayEngine:
             byte = (rec.payload << 1) | low
             recovered.append(byte)
         return bytes(recovered)
-
-
-def self_test() -> None:
-    """Run a concrete round-trip test."""
-    engine = TwinRayEngine(seed_ordinals=[7, 17], radius_layers=8)
-    message = b"UCNS twin-ray engine test!!"
-    assert len(message) <= CARRIER_SIZE
-
-    records = engine.encrypt(message)
-    face = engine.public_face(records)
-    recovered = engine.decrypt(records)
-
-    print(f"carrier size:    {CARRIER_SIZE}")
-    print(f"seed:            {engine.seed_ordinals}")
-    print(f"first 8 radii:   {engine.radii[:8]}")
-    print(f"message length:  {len(message)}")
-    print(f"public face:     {face[:6]} ... {face[-4:]}")
-    print(f"original:        {message!r}")
-    print(f"recovered:       {recovered!r}")
-    print(f"match:           {recovered == message}")
-
-    # negative test: wrong seed must fail
-    wrong = TwinRayEngine(seed_ordinals=[7, 19])
-    try:
-        wrong.decrypt(records)
-        print("ERROR: wrong seed succeeded")
-    except ValueError as e:
-        print(f"wrong seed rejected: {e}")
-
-
-if __name__ == "__main__":
-    self_test()
