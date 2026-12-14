@@ -1,2 +1,0 @@
-# Preserve serial bytes captured from the virtual consoles.
-evidence/*.log -text whitespace=cr-at-eol

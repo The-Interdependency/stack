@@ -1,8 +1,0 @@
-{
-  "name": "uchc-typescript-stream-qualification",
-  "private": true,
-  "type": "commonjs",
-  "devDependencies": {
-    "typescript": "5.9.3"
-  }
-}
