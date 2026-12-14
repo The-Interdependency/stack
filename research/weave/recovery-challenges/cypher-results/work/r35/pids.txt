@@ -1,0 +1,4 @@
+50388 pos 5 4 XCCC kissat404
+50390 near1 5 2 XCCC kissat404
+50389 rand 5 2 XCCC kissat404
+51431 pos 5 1 XCCC kissat404

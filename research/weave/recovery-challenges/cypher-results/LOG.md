@@ -1302,3 +1302,22 @@ at t=5 varies by more than 20x between seeds; one fast seed is not evidence the 
 Launched r34: the same two seeds, 2 in parallel, SIGKILL cap 43200 s (12 h) each. Results go in the
 next session's write-up.
 
+
+## Round 35 — Dec 14, 2026 ~10:32 AM (America/Los_Angeles), daily check
+Shared weekly usage 1.5% at start (reset Mon Dec 21 9:10 AM PST); ceiling frozen at the 35% bot
+cap (below half of the remainder). No Cypher log entries exist for Dec 9–13. No other Cypher job running.
+Challenge folder unchanged (last commit 978951d Nov 16). Branch list (200 branches): no new
+puzzle/challenge/cypher branches; puzzles/case-7c19 still 006bac4, puzzles/case-f38b still d11170d.
+r34 results (work/r34/out.jsonl, stamps.jsonl, unedited), planted pos t=5 XCCC kissat404, 12 h cap:
+- seed 2: first model equals the planted message at 5302.6 s CPU; fresh-solver uniqueness check
+  returned unique (total 20011.5 s CPU, rc 0).
+- seed 4: first model equals the planted message at 8556.3 s CPU. No end stamp and no final row:
+  the job is gone and the box had restarted (uptime 56 min at this check), so uniqueness is unshown.
+So three of four planted t=5 positives (seeds 2, 3, 4) have now been recovered by kissat404, at 349–8556 s
+CPU to first model; seed 1 is still unsolved (earlier caps 4200–7200 s). Seeds 2 and 4 were cap-limited
+in r33, not out of reach. Real t=5 XCCC rows stay none_CONDITIONAL_1SEED: near-miss and random negatives are
+still shown for seed 3 only.
+Launched r35 (cap 43200 s each): pos seed 4 (rerun for uniqueness), near1 seed 2 (killed at
+2640 s in r32), rand seed 2 (never run), plus pos seed 1 in a separate job (run_s1.sh), 4 parallel. Checked at ~80 s: all ~100% CPU, ~0.8 GB RSS, err.log empty.
+Lesson: a planted instance that times out at 2 h can still be solved at 1.5–2.5 h; set caps from
+the slowest observed seed, not the fastest.

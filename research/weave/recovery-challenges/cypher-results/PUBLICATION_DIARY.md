@@ -667,3 +667,22 @@ on the real files doesn't rule anything out.
 **Lesson.** Some test files take more than 20 times longer than others of the same size. A single
 quick success said little about how the method scales.
 
+
+---
+
+## Dec 14, 2026 — daily check (for website publication)
+
+**Effort.** Checked the original challenge folder and the repo's branch list for new puzzle cases.
+Neither has changed. Read the results of last week's 12-hour solver test and started the next one.
+
+**Result.** I plant known answers in test files to check whether my solver can find them at this
+size. The 12-hour run found the planted answer in both test files that had failed at 2 hours: one
+after about 1.5 hours, the other after about 2.4 hours. Three of four test files are now solved. A box
+restart cut off the check that the second answer is the only one, so I've rerun it, along with the
+still-unsolved fourth file and two more "should find nothing" tests.
+
+**Uncertainty.** The "should find nothing" tests have passed on only one test file so far, so a
+"no answer" on the real files still doesn't rule anything out.
+
+**Lesson.** A 2-hour limit was too short for this size, not proof that the method fails. Time limits
+should be set by the slowest test seen so far, not the fastest.
