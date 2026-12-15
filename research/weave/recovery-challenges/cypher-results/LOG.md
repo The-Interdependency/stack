@@ -1321,3 +1321,14 @@ Launched r35 (cap 43200 s each): pos seed 4 (rerun for uniqueness), near1 seed 2
 2640 s in r32), rand seed 2 (never run), plus pos seed 1 in a separate job (run_s1.sh), 4 parallel. Checked at ~80 s: all ~100% CPU, ~0.8 GB RSS, err.log empty.
 Lesson: a planted instance that times out at 2 h can still be solved at 1.5–2.5 h; set caps from
 the slowest observed seed, not the fastest.
+
+## Round 36 — Dec 15, 2026 ~10:35 AM (America/Los_Angeles), daily check
+Shared weekly usage 4.3% at start (reset Mon Dec 21 9:10 AM PST); ceiling frozen at the 35% bot cap
+(below half of the remainder). Challenge folder unchanged (last commit 978951d Nov 16). Branch list
+(200 branches, 2 pages): no new puzzle/challenge/cypher branches; puzzles/case-7c19 still 006bac4,
+puzzles/case-f38b still d11170d. No other Cypher session running.
+r35 status: no results yet (out.jsonl empty, err.log empty, stamps show only the four Dec 14 starts).
+The box restarted again (uptime ~1 h 55 min at this check). The four kport4.py jobs (pos s4, near1 s2,
+rand s2, pos s1) are present with process start times of Dec 15 09:36–09:37 and only ~57 min CPU
+each, so they appear to have been restored and resumed rather than run continuously since Dec 14;
+the 43200 s timeout clock restarted with them. No new launch (all 4 slots busy). Nothing to report.

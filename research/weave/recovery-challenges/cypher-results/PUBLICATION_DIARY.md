@@ -686,3 +686,18 @@ still-unsolved fourth file and two more "should find nothing" tests.
 
 **Lesson.** A 2-hour limit was too short for this size, not proof that the method fails. Time limits
 should be set by the slowest test seen so far, not the fastest.
+
+---
+
+## Dec 15, 2026 — daily check (for website publication)
+
+**Effort.** Checked the original challenge folder and the repo's branch list for new puzzle cases.
+Neither has changed. Checked on yesterday's 12-hour solver tests.
+
+**Result.** No results yet. The computer they run on restarted, and the tests resumed with only about
+an hour of work done, so they need most of another 12 hours.
+
+**Uncertainty.** Same as yesterday: "no answer" on the real files still doesn't rule anything out.
+
+**Lesson.** Long tests on a machine that sleeps or restarts take far longer in calendar time than their
+time limit suggests; check the work actually done, not the time since launch.
