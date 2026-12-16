@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `de1bc6431078e262971692b19cadf01f7f50cd54db0fe7098b6e36797d102946`
+Work-graph SHA-256: `466aab0f89ccf24b1c2cfcf58f37d76ded93f36587820e469ad7bd7070e66ad2`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -46,9 +46,9 @@ meaning used by that repository.
 | Repository | Exact source commit | Source branch | Authority | Stack relation |
 |---|---|---|---|---|
 | `The-Interdependency/skill-lib` | `e74ce1ee8a2cea50b0a6acce7697a6d3d9b2e128` | main | organization-wide build and evidence doctrine | operational snapshot at `skill-lib/` |
-| `The-Interdependency/metapat` | `34d954aa1e2092e615b03a180500f6b6977f501e` | main | semantic authority (Meta Energy Theory) | canon view `libs/metapat/`; research `research/metapat/` |
+| `The-Interdependency/metapat` | `548420b2e9f0b3df4dacd99b65390b1c6910f7c0` | main | semantic authority (Meta Energy Theory) | canon view `libs/metapat/`; research `research/metapat/` |
 | `The-Interdependency/ucns` | `828c0b8bbcfc267efb5701da714191c1f73a81ff` | main | geometry and mathematical representation | canon view `libs/ucns/`; research `research/ucns/` |
-| `The-Interdependency/edcm` | `7951ca32ba0f2494dc68ff9b7f6a80151918a56d` | main | measurement and evaluation of text-domain outputs | canon view `libs/edcm/`; measurement research `research/edcm/`; English Gonol construction is separate at `research/english-gonol/` |
+| `The-Interdependency/edcm` | `c13e0595b6175ae1e8ab867365516e0e55476737` | main | measurement and evaluation of text-domain outputs | canon view `libs/edcm/`; measurement research `research/edcm/`; English Gonol construction is separate at `research/english-gonol/` |
 | `The-Interdependency/pcea` | `91ffa8c7249dfb810ca64a0bbc500481c0bd12a9` | main | prime circle encryption algorithm | canon view `libs/pcea/`; research `research/pcea/` |
 | `The-Interdependency/ptcna` | `97abdd1bbda61a68e0aac8595a32a3cb0ce73487` | main | prime tensor circled neural architecture | canon view `libs/ptcna/`; research `research/ptcna/` |
 | `The-Interdependency/epac` | `949cb1cb304927942966c9fb396caf6227120e7f` | v0.1.0 | independent implementation and public-contract authority for EPAC | immutable release artifact consumer at integration/epac/; historical forge evidence at research/epac/; libs/epac/ remains unpopulated |
@@ -71,6 +71,7 @@ release identity.
 | `research/pi-radix/` | `The-Interdependency/metapat` | `34d954aa1e2092e615b03a180500f6b6977f501e` | domain-restraint consultation for representation versus invariant; root impact none and no status transfer | no |
 | `research/pi-radix/` | `The-Interdependency/skill-lib` | `fb3b53a7629f7f03ecf255167d52c13abef1a979` | pinned build, evidence and structural-update doctrine; no authority transfer | no |
 | `research/english-gonol/` | `The-Interdependency/stack` | `99b3598b02a6e683b3c84184d8ea443b12fc0e1a` | stack-local English lexical/gonol construction separated from EDCM; full pinned-corpus v2 build/replay survived; consumes UCNS geometry; EDCM may evaluate outputs but does not define construction | no |
+| `research/english-gonol/` | `The-Interdependency/edcm` | `7951ca32ba0f2494dc68ff9b7f6a80151918a56d` | historical English extraction base preserved independently of the current EDCM snapshot | no |
 | `research/english-gonol/` | `The-Interdependency/edcm` | `0873c105799681ea1f7ccb3e619d1f7aebbd85e0` | exact repaired EDCM semantic metric-origin producer; preserves canonical O/L identities and proxy-alignment metadata without refreshing `libs/edcm` or transferring measurement authority | no |
 | `research/python-gonol/` | `The-Interdependency/stack` | `3dd568e4b40561c11146df789db972a4e789582e` | Python 3.12 source construction with native Unicode scalar identities and original-byte replay | no |
 | `research/python-gonol/` | `The-Interdependency/ucns` | `ee8addc0af36f02b64b42cb355734cb72a126ea5` | UCNS supplies the native Unicode glyph, SPACE-relative bearing and optional Public Gonol position | no |
@@ -80,7 +81,7 @@ release identity.
 | `research/cpp-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native UTF-32BE glyphs, optional Public Gonol positions and ordinal disc geometry | no |
 | `research/cpp-gonol/` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | 0.2.0a11 ordinal-halving API used by the C++ source forge | no |
 | `research/cpp-gonol/` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | 0.2.0a11 package source for the hash-locked C++ consumer | no |
-| `research/cpp-gonol/` | `The-Interdependency/metapat` | `510e0171f4ecc6d1889e66bb66a8734c49c3b1fa` | Affixiation semantics consulted without root impact | no |
+| `research/cpp-gonol/` | `The-Interdependency/metapat` | `548420b2e9f0b3df4dacd99b65390b1c6910f7c0` | Affixiation semantics consulted without root impact | no |
 | `research/cpp-gonol/` | `cplusplus/draft` | `4e4de1df8ee941255b653b61d0a62050b34cf8c9` | WG21 N4950 language profile for physical translation and declarations | no |
 | `research/cpp-gonol/` | `fmtlib/fmt` | `40626af88bd7df9a5fb80be7b25ac85b122d6c21` | fmt 11.2.0 Git corpus for physical source replay | no |
 | `research/java-gonol/` | `The-Interdependency/stack` | `67951c10a34c1a96ee7a73223186a6b56c9719bd` | Stack development baseline for Java source construction and qualification | no |
@@ -124,7 +125,7 @@ release identity.
 | `research/zfae/` | `The-Interdependency/a0` | `f4faf5c50dd5bc55e377279a0e403e088bcdced8` | producer-state and Zeta evaluation source inspection; no runtime mutation | no |
 | `research/zfae/` | `The-Interdependency/a0-betatest` | `5d51d70a0ae6044d1386d72bd0cada9d48887f77` | exact heuristic parser comparison source; not equivalent to a0 | no |
 | `research/zfae/` | `The-Interdependency/uchc` | `118b48802b20509afa556cf3ce68cee915628af0` | extracted construct and pending release/reconsumption boundary | no |
-| `research/zfae/` | `The-Interdependency/metapat` | `e4165b0cac9eca41daef9c2f941881028ca55d48` | current domain-restraint consultation; root impact none | no |
+| `research/zfae/` | `The-Interdependency/metapat` | `548420b2e9f0b3df4dacd99b65390b1c6910f7c0` | current domain-restraint consultation; root impact none | no |
 | `research/zfae/` | `The-Interdependency/skill-lib` | `abd259b4722901317e4388d774a20d6819d959c2` | current research, source, structural-update and metadata rules; no snapshot refresh | no |
 | `research/zfae/` | `The-Interdependency/ucns` | `4086ab82399c4d142b0eacfbc09e0a69ed151aa5` | exact Public Gonol carrier consumed by the Stack glyph producer for the finite parser profile; no function semantics inferred | no |
 | `research/agent-spawning/` | `The-Interdependency/stack` | `811a5e6644f0a57ba84846ad78c383c7fdb8fc8e` | Starting forge baseline for the incubating research workspace | no |
@@ -146,7 +147,7 @@ release identity.
 | `research/english-gonol/` | `The-Interdependency/stack` | `798b0b419e9fea897d3fadd2d4b9cb91db68687e` | active language construction research forge; starting consumer identity; changed entrypoint is identified by its containing PR commit | no |
 | `research/digital-metrics/` | `The-Interdependency/stack` | `ca190204de25de240662bb438af80c8dc405cea6` | starting identity and owner of the noncanonical digital-metrics research workspace | no |
 | `research/digital-metrics/` | `The-Interdependency/skill-lib` | `fb3b53a7629f7f03ecf255167d52c13abef1a979` | manifest-pinned Stack operational doctrine; supplies no metric result | no |
-| `research/digital-metrics/` | `The-Interdependency/metapat` | `e4165b0cac9eca41daef9c2f941881028ca55d48` | exact affixiation-harmonics semantic constraint; supplies no calculated metric value | no |
+| `research/digital-metrics/` | `The-Interdependency/metapat` | `548420b2e9f0b3df4dacd99b65390b1c6910f7c0` | exact affixiation-harmonics semantic constraint; supplies no calculated metric value | no |
 | `research/digital-metrics/` | `The-Interdependency/ucns` | `1cf10c2df2541a332a77f2ed3feda0c6bef4abcc` | exact geometric producer for one-turn and two-turn structural observations | no |
 | `research/digital-metrics/` | `The-Interdependency/edcm` | `211ce860446d3576ae2930a101eefdd07d3e3dcc` | merged fail-closed missing-metric decoder prerequisite; no EDCM measurement is invoked by the v0 structural receipt | no |
 

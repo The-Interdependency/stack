@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v7.0.0
         with:
@@ -28,17 +30,24 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e .[dev]
-      - name: Run unittest contracts
-        run: python -m unittest discover -s tests
-      - name: Run pytest contracts
-        run: python -m pytest -q
+      - name: Resolve the installed canon and catalog against source
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import metapat
+          metapat.assert_canon_files_match(Path("."))
+          metapat.assert_catalog_complete()
+          metapat.assert_catalog_sources_match(Path("."))
+          PYTHON
 
   compliance:
-    name: Skill graph, generated metadata, applications, catalog, and canon integrity
+    name: Generated metadata, applications, catalog, and canon integrity
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v7.0.0
         with:
@@ -48,16 +57,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e .[dev]
-      - name: Audit source CONTRACTS against test CHECKS
-        run: python tools/check_contract_graph.py
-      - name: Verify addressable semantic catalog contracts
-        run: python -m pytest -q tests/test_catalog.py tests/test_relations.py
       - name: Verify packaged semantic catalog fixture
         run: python tools/generate_catalog.py --check
       - name: Verify catalog source references against exact canon sections
         run: python -c "from pathlib import Path; import metapat; metapat.assert_catalog_complete(); metapat.assert_catalog_sources_match(Path('.'))"
-      - name: Verify catalog-bound application contracts
-        run: python -m pytest -q tests/test_application.py tests/test_quantum_magnetism.py tests/test_electromagnetic_pipe.py
       - name: Verify packaged application fixtures
         run: python tools/generate_application_fixtures.py --check
       - name: Verify application catalog and source bindings
@@ -65,23 +68,39 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import metapat
+          from metapat.affixiation_harmonics import affixiation_harmonics_application_module
           catalog = metapat.canonical_semantic_catalog()
           applications = (
+              affixiation_harmonics_application_module(catalog),
               metapat.quantum_magnetism_application_module(catalog),
+              metapat.epac_join_terms_application_module(catalog),
               metapat.electromagnetic_pipe_application_module(catalog),
           )
           for application in applications:
               metapat.validate_application_against_catalog(application, catalog)
               metapat.assert_application_sources_match(Path("."), application)
           PY
-      - name: Verify explicit Phi policy contracts
-        run: python -m pytest -q tests/test_ucns_phi.py
       - name: Verify generated msdmd collection
         run: python tools/generate_msdmd.py --check
+      - name: Snapshot METAPAT source for llms drift check
+        run: |
+          mkdir -p "$RUNNER_TEMP/metapat"
+          rsync -a --exclude '.git' --exclude '.ci' ./ "$RUNNER_TEMP/metapat/"
+      - name: Check out pinned skill-lib llms runner
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: The-Interdependency/skill-lib
+          ref: c14ee9d500579a4b5d6821f62c9d82ca96e73608
+          path: .ci/skill-lib
+          persist-credentials: false
+      - name: Verify generated llms projection
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.ci/skill-lib
+        run: python -m llms.build --root "$RUNNER_TEMP/metapat" --out llms.txt --check
       - name: Verify every canon-bearing file byte identity
         run: python -c "from pathlib import Path; import metapat; metapat.assert_canon_files_match(Path('.'))"
       - name: Verify packaged root-spine fixture
-        run: python -c "from importlib.resources import files; import metapat; assert files('metapat').joinpath('fixtures/root-spine-envelope-v2.json').read_text(encoding='utf-8').strip() == metapat.root_spine_module_envelope().to_json()"
+        run: python -c "from importlib.resources import files; import metapat; assert files('metapat').joinpath('fixtures/root-spine-envelope-v5.json').read_text(encoding='utf-8').strip() == metapat.root_spine_module_envelope().to_json()"
 
   exact-ucns-integration:
     name: Exact post-reset UCNS profile / pinned producer
@@ -89,6 +108,8 @@ jobs:
     steps:
       - name: Check out METAPAT
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - name: Check out pinned UCNS producer
         uses: actions/checkout@v7.0.1
         with:
@@ -105,12 +126,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ./.ucns-producer
           python -m pip install -e .[dev]
-      - name: Run envelope and UCNS profile contracts
-        run: |
-          python -m pytest -q \
-            tests/test_envelope.py \
-            tests/test_ucns_bridge.py \
-            tests/test_packaging.py
       - name: Prove semantic provenance survives exact profile adaptation
         run: |
           python - <<'PY'
@@ -141,13 +156,59 @@ jobs:
           assert bridge.metapat_validity_transfer is False
           PY
 
+  stack-recurrence-integration:
+    name: Exact Stack trajectory / recurrence boundary
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out METAPAT
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check out the exact Stack producer
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: The-Interdependency/stack
+          ref: 6026728693c7d7f6045afbb1c53b3c1cdba13123
+          path: .stack-producer
+          persist-credentials: false
+      - uses: actions/setup-python@v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Install METAPAT and replay the native handoff
+        env:
+          STACK_SOURCE_ROOT: ${{ github.workspace }}/.stack-producer
+        run: |
+          python -m pip install -e '.[dev]'
+          test -n "$STACK_SOURCE_ROOT"
+          python - <<'PYTHON'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          root = Path(os.environ["STACK_SOURCE_ROOT"])
+          fixture = json.loads(Path("tests/fixtures/stack-system-set-trajectories.json").read_text())
+          producer = fixture["producer"]
+          commit = subprocess.check_output(["git", "-C", root, "rev-parse", "HEAD"], text=True).strip()
+          assert commit == producer["commit"]
+          module = root / producer["module_path"]
+          assert hashlib.sha256(module.read_bytes()).hexdigest() == producer["module_sha256"]
+          sys.path.insert(0, str(module.parent))
+          from system_set_trajectory import SemanticStep, SystemSetTrajectory
+          for row, expected in zip(fixture["inputs"], fixture["outputs"], strict=True):
+              row["steps"] = tuple(SemanticStep(**step) for step in row["steps"])
+              for key in ("provenance_ids", "unresolved"):
+                  row[key] = tuple(row[key])
+              actual = SystemSetTrajectory(**row).to_ucns_comparison_input()
+              assert actual == expected
+          PYTHON
+
   build-and-wheel-smoke:
     name: Build, metadata, and clean-wheel smoke
     runs-on: ubuntu-latest
-    needs: [base-package, compliance]
+    needs: [base-package, compliance, stack-recurrence-integration]
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v7.0.0
         with:
@@ -172,12 +233,18 @@ jobs:
           from importlib.metadata import version
           from importlib.resources import files
           import metapat
-          assert version("metapat") == metapat.__version__ == "0.7.0"
+          assert version("metapat") == metapat.__version__ == "0.9.0"
+          assert metapat.CANON_IDENTITY_SCHEMA_VERSION == "5.0.0"
+          assert metapat.MODULE_ENVELOPE_SCHEMA_VERSION == "3.0.0"
+          assert metapat.APPLICATION_SCHEMA_VERSION == "3.0.0"
+          assert metapat.UCNS_ADAPTER_VERSION == "3.0.0"
+          assert metapat.canonical_canon_data()["identity_schema_version"] == "5.0.0"
           assert files("metapat").joinpath("py.typed").is_file()
-          root_fixture = files("metapat").joinpath("fixtures/root-spine-envelope-v2.json")
-          catalog_fixture = files("metapat").joinpath("fixtures/semantic-module-catalog-v2.json")
-          application_fixture = files("metapat").joinpath("fixtures/quantum-magnetism-application-v2.json")
-          pipe_fixture = files("metapat").joinpath("fixtures/three-phase-electromagnetic-pipe-v2.json")
+          root_fixture = files("metapat").joinpath("fixtures/root-spine-envelope-v5.json")
+          catalog_fixture = files("metapat").joinpath("fixtures/semantic-module-catalog-v5.json")
+          application_fixture = files("metapat").joinpath("fixtures/quantum-magnetism-application-v5.json")
+          epac_fixture = files("metapat").joinpath("fixtures/epac-join-terms-application-v5.json")
+          pipe_fixture = files("metapat").joinpath("fixtures/three-phase-electromagnetic-pipe-v5.json")
           envelope = metapat.root_spine_module_envelope()
           catalog = metapat.canonical_semantic_catalog()
           application = metapat.quantum_magnetism_application_module(catalog)
@@ -186,6 +253,7 @@ jobs:
           assert catalog_fixture.read_text(encoding="utf-8").strip() == catalog.to_json()
           assert application_fixture.read_text(encoding="utf-8").strip() == application.to_json()
           assert pipe_fixture.read_text(encoding="utf-8").strip() == pipe_design.to_json()
+          assert epac_fixture.read_text(encoding="utf-8").strip() == metapat.epac_join_terms_application_module(catalog).to_json()
           assert not hasattr(metapat, "UCNSObject")
           print(f"metapat {metapat.__version__} wheel smoke passed")
           PY

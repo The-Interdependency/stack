@@ -25,7 +25,7 @@ selects canon or mutates the immutable v0.1 result.
 #   network_boundary: none; exact UCNS checkout and installed package are verified locally
 #   user_data_boundary: fixed synthetic development and holdout transcripts only
 #   admin_only: false
-#   tests: tests/test_ucns_edcm_experiments_v2.py
+#   tests: .github/workflows/ucns-edcm-experiments.yml
 #   rollout: explicit versioned research program; v0.1 evidence remains immutable and no canon selection is made
 #   rollback: remove v0.2 module, workflow calls, and result; v0.1 and frozen baseline remain unchanged
 #   requires: edcm_ucns_edcm_experiments, edcmbone_parser_turns_rounds, edcmbone_metrics_compute
@@ -685,7 +685,7 @@ def _candidate_values_for_case(
                 case.case_id,
                 tuple((f"{prefix}.{key}", value) for key, value in sorted(values.items())),
                 (
-                    "The-Interdependency/edcm:edcm/measurement@0.1.0"
+                    "The-Interdependency/edcm:edcm/measurement@0.2.0"
                     if candidate_id == BASELINE_CANDIDATE_ID
                     else "The-Interdependency/edcm:edcm.ucns_edcm_experiments_v2"
                 ),
@@ -928,7 +928,7 @@ def run_v2_experiments(
         True,
         cases,
         (
-            (BASELINE_CANDIDATE_ID, "The-Interdependency/edcm:edcm/measurement@0.1.0"),
+            (BASELINE_CANDIDATE_ID, "The-Interdependency/edcm:edcm/measurement@0.2.0"),
             (
                 OCCURRENCE_CANDIDATE_ID,
                 "The-Interdependency/edcm:edcm.ucns_edcm_experiments_v2",

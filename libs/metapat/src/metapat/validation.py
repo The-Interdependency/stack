@@ -1,18 +1,12 @@
-"""Deterministic METAPAT canon contract checks.
-
-These helpers test encoded conditions associated with current METAPAT
-statements. A ``True`` result means only that the supplied Python values satisfy
-the named deterministic condition. It does not empirically validate Meta
-Energy Theory, formally prove the ontology, or transfer UCNS theorem status.
-"""
+"""Executable internal reductions for the current METAPAT canon."""
 
 # === MODULE_BUILD ===
-# id: metapat_canon_contract_checks
+# id: metapat_validation_contracts
 #   module_name: metapat.validation
 #   module_kind: service
-#   summary: deterministic canon contract checks retained at the compatibility module path; not theorem verification or empirical validation
+#   summary: executable internal reductions for current root, action, measurement, sequence, and domain-qualification contracts
 #   owner: The Interdependency
-#   public_surface: boundary_earns_its_keep, tensor_precedes_time, registration_is_not_time, observer_role_by_registration, consciousness_is_optional
+#   public_surface: boundary_requires_multiplicity, simplex_closes, tensor_emerges, recursive_closure, scalar_change_observed, transformation_produces_time, domain_term_is_qualified
 #   internal_surface: none
 #   auth_boundary: none
 #   storage_boundary: none
@@ -21,128 +15,97 @@ Energy Theory, formally prove the ontology, or transfer UCNS theorem status.
 #   admin_only: false
 #   tests: tests.test_contracts
 #   rollout: importable_package
-#   rollback: restore prior metadata wording without changing function behavior
-#   requires: none
-#   since: 2026-07-12
-#   unresolved: whether a future major version moves these helpers to metapat.contracts
+#   rollback: restore prior canon-bound validation helpers
+#   requires: metapat_canon_core
+#   since: 2026-09-14
+#   unresolved: external empirical and formal validity remain outside these internal contract predicates
 # === END MODULE_BUILD ===
 
-# === DOCS ===
-# id: metapat_canon_contract_docs
-#   summary: documents deterministic encoded conditions and their non-validation boundary
-#   audience: developer
-#   source: THEOREMS.md, docs/claims-ledger.md
-#   covers: boundary_earns_its_keep, tensor_precedes_time, registration_is_not_time, observer_role_by_registration, consciousness_is_optional
-#   status: current
-# === END DOCS ===
-
-# === CAPABILITIES ===
-# id: metapat_canon_contract_checks
-#   summary: checks deterministic Python conditions associated with METAPAT statements without claiming proof or empirical validation
-#   exposes: metapat.validation.boundary_earns_its_keep, metapat.validation.tensor_precedes_time, metapat.validation.registration_is_not_time, metapat.validation.observer_role_by_registration, metapat.validation.consciousness_is_optional
-#   inputs: source_state, target_state, boundary_state, outcome, tensor_state, sequence, registration, story
-#   outputs: bool
-#   boundaries: auth:none, storage:none, network:none, user_data:none
-# === END CAPABILITIES ===
-
-# === OWNERS ===
-# id: metapat_contract_owner
-#   owner: The Interdependency
-#   steward: Erin Spencer
-#   review_required_for: public_api, tests, canon
-#   escalation: hmmm
-# === END OWNERS ===
-
-# === BOUNDARIES ===
-# id: metapat_contract_boundaries
-#   summary: pure deterministic conditions; no external effects, theorem verification, or empirical validity claim
-#   auth_boundary: none
-#   storage_boundary: none
-#   network_boundary: none
-#   user_data_boundary: none
-#   admin_only: false
-# === END BOUNDARIES ===
-
 # === CONTRACTS ===
-# id: boundary_change_changes_outcome
-#   given: source and target are fixed while boundary state changes
-#   then: encoded boundary condition passes only when outcome changes
+# id: boundary_requires_multiple_things
+#   given: candidate things participating in a boundary
+#   then: at least two distinct thing instances are required
 #   class: canon_contract
 #
-# id: tensor_before_time
-#   given: one tensor state and then an ordered pair of tensor states
-#   then: encoded tensor-before-sequence condition passes
+# id: simplex_closes_from_thing_boundary_state
+#   given: thing, boundary, and state candidates
+#   then: simplex closure requires all three to be present
 #   class: canon_contract
 #
-# id: registration_not_time
-#   given: a tensor alteration sequence and an optional registration
-#   then: encoded condition allows sequence without registration and checks exact preservation when present
+# id: tensor_emerges_from_related_simplexes
+#   given: multiple simplex candidates and a declared relation
+#   then: encoded tensor emergence requires multiplicity and relation
 #   class: canon_contract
 #
-# id: observer_role_requires_registration
-#   given: a simplex and a tensor alteration sequence
-#   then: encoded observer-role condition passes only when the sequence is registered
+# id: recursive_tensor_closure
+#   given: a tensor candidate with boundary and state
+#   then: the encoded simplex closure condition is reused
 #   class: canon_contract
 #
-# id: consciousness_optional_observer_mode
-#   given: non-conscious registration with or without a separate conscious story
-#   then: encoded condition requires registration but does not require conscious narrative
+# id: scalar_change_evidence
+#   given: two present scalar observations
+#   then: report a measured difference only when both readings are present, without identifying an action
+#   class: canon_contract
+#
+# id: sequential_transformation_produces_time
+#   given: transformations are supplied in sequence
+#   then: encoded time condition requires at least two ordered transformations
+#   class: canon_contract
+#
+# id: domain_term_requires_domain_license
+#   given: structural similarity and an explicit domain-license flag are supplied
+#   then: the domain term is qualified only when the applicable domain independently licenses it; structural similarity alone is insufficient
 #   class: canon_contract
 # === END CONTRACTS ===
 
 
-def boundary_earns_its_keep(
-    source_state: object,
-    target_state: object,
-    boundary_state_a: object,
-    boundary_state_b: object,
-    outcome_a: object,
-    outcome_b: object,
-) -> bool:
-    if source_state is None or target_state is None:
-        return False
-    if boundary_state_a == boundary_state_b:
-        return False
-    return outcome_a != outcome_b
+def boundary_requires_multiplicity(things: tuple[object, ...]) -> bool:
+    """Mutual boundary eligibility requires distinct participants."""
+    return len({id(thing) for thing in things if thing is not None}) >= 2
 
 
-def tensor_precedes_time(tensor_state: object, sequenced_tensor_states: tuple[object, ...]) -> bool:
-    if tensor_state is None:
-        return False
-    return len(sequenced_tensor_states) >= 2
+def simplex_closes(thing: object, boundary: object, state: object) -> bool:
+    return thing is not None and boundary is not None and state is not None
 
 
-def registration_is_not_time(sequence: tuple[object, ...], registration: object | None) -> bool:
-    time_exists = len(sequence) >= 2
-    if not time_exists:
-        return False
-    if registration is None:
-        return True
-    return tuple(registration) == tuple(sequence) if isinstance(registration, (tuple, list)) else False
+def tensor_emerges(simplexes: tuple[object, ...], related: bool) -> bool:
+    return boundary_requires_multiplicity(simplexes) and related is True
 
 
-def observer_role_by_registration(simplex: dict[str, object], sequence: tuple[object, ...]) -> bool:
-    if len(sequence) < 2:
-        return False
-    registered = simplex.get("registered")
-    if registered is None:
-        return False
-    return tuple(registered) == tuple(sequence) if isinstance(registered, (tuple, list)) else False
+def recursive_closure(tensor: object, boundary: object, state: object) -> bool:
+    return simplex_closes(tensor, boundary, state)
 
 
-def consciousness_is_optional(
-    nonconscious_registration: object,
-    conscious_story: object | None = None,
-) -> bool:
-    if nonconscious_registration is None:
-        return False
-    return conscious_story is None or isinstance(conscious_story, str)
+def scalar_change_observed(scalar_before: object, scalar_after: object) -> bool:
+    """A difference in readings alone cannot identify the altering action."""
+    return (
+        scalar_before is not None
+        and scalar_after is not None
+        and scalar_before != scalar_after
+    )
+
+
+def transformation_produces_time(transformations: tuple[object, ...]) -> bool:
+    return len(transformations) >= 2
+
+
+def domain_term_is_qualified(*, domain_licenses_term: bool, structurally_similar: bool = False) -> bool:
+    """Return whether a source-domain term may be applied in the target domain.
+
+    ``structurally_similar`` is accepted explicitly so callers cannot mistake
+    similarity for authorization; it never substitutes for domain license.
+    """
+
+    _ = structurally_similar
+    return domain_licenses_term is True
 
 
 __all__ = [
-    "boundary_earns_its_keep",
-    "consciousness_is_optional",
-    "observer_role_by_registration",
-    "registration_is_not_time",
-    "tensor_precedes_time",
+    "boundary_requires_multiplicity",
+    "domain_term_is_qualified",
+    "recursive_closure",
+    "simplex_closes",
+    "tensor_emerges",
+    "transformation_produces_time",
+    "scalar_change_observed",
 ]

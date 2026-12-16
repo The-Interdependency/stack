@@ -1,109 +1,117 @@
 # Glossary
 
-## archetype simplex
+## being
 
-A cognitive or symbolic simplex that holds deep form-pattern possibility. Application-layer term, not root.
+The action of self-referential creation.
 
 ## boundary
 
-A distinction-defined simplex role. Boundary is simplex of distinction.
-
-## boundary-simplex
-
-A simplex whose state modifies passage, relation, gradient dynamics, vector direction, or transformation outcome.
-
-## concept simplex
-
-A cognitive or symbolic simplex that holds stable category. Application-layer term, not root.
+A boundary simultaneously separates and connects its participants.
 
 ## consciousness
 
-One possible observer-mode. Consciousness is not required for time, registration, object-instantiation, legibility, readability, or Energy Theory root operation.
+One possible registration mode. Consciousness is not required for boundary, state, transformation, time, or registration.
 
 ## distinction
 
-Legible difference.
+The registration of a boundary.
 
 ## domain
 
-A field of application or explication, such as physics, mathematics, linguistics, thermodynamics, chemistry, literature, psychology, computation, or social systems. Domains may provide tools; domains may not define root.
+A field of application or explication. Different domains may independently expose common structures and actions without sharing names, mechanisms, evidence standards, or laws.
 
-## energy-state
+## domain qualification
 
-Energy in a state of being.
+The rule that structural recurrence does not transfer a domain-specific term. A domain term applies only where that domain independently licenses it.
+
+## emerge
+
+The constitution of unity through relational multiplicity.
+
+## energy
+
+A domain-qualified term. METAPAT may compare structures involving state, vector, transformation, and time with energetic structures where the applicable domain independently licenses energy; it does not call every such structure energy.
 
 ## explicationary tool
 
-A borrowed or domain-shaped term that clarifies Energy Theory without owning or altering the root.
+A domain term or formalism used to clarify METAPAT without redefining the root.
 
-## gestalt simplex
+## interdependence
 
-Cognitive registration of integrated object-whole. Gestalt simplex is not the source of physical object existence.
+Reciprocal dependence of participants for their roles in a shared relation.
 
-## gradient
+## memory
 
-Readable difference within relation.
+The persistence of consequences of registration.
 
-## gradient dynamics
+## multiplicity
 
-Directional behavior of readable differences. Gradient dynamics are how vectors select direction through tensor arrangement, simplex relations, and boundary-simplex states.
+Internal differentiation of unity.
 
-## idea simplex
+## observation
 
-A cognitive or symbolic simplex that holds active transformable thought. Application-layer term, not root.
-
-## integration simplex
-
-A simplex or role by which a tensor configuration is instantiated as object-whole at a native scale.
-
-## legible
-
-Structurally registrable. Legible does not require consciousness.
+Registration through sequential transformative emergence.
 
 ## observer
 
-A simplex performing registration. Observer does not necessarily mean mind.
+A simplex performing registration.
+
+## perspective
+
+Historically constituted state.
 
 ## question
 
-A bounded unresolved energy-state.
+A bounded unresolved state or relation available to transformation.
 
-## readable
+## record
 
-Structurally available to registration. Readable does not require understanding.
+A persistent state alteration that preserves the consequence of interaction beyond the interaction itself.
 
 ## registration
 
-The capacity of a simplex to preserve, express, or transmit sequential tensor alteration.
+Preserving, expressing or transmitting transformation.
+
+## relate
+
+This to that.
 
 ## relation
 
-Readable configuration within tensor.
+The result or structure of relating. Every existing relation is itself a thing with state.
 
 ## scalar
 
-Held energy-state.
+A state metric.
 
 ## simplex
 
-A bounded state-bearing object. A simplex holds or modifies energy in a state of being.
+A simplex is a thing with boundary and state. A simplex is primitive where it participates as a whole.
 
-## story
+## state
 
-Conscious registration of time.
+The configuration of a thing’s constitutive relations.
 
 ## tensor
 
-Primitive simultaneous arrangement of energy-states. Primitive names the priority of simultaneous arrangement, not atomicity or indivisibility. Tensor organization may be nested or recursive across scales. Scalar, vector, matrix, and higher-order forms may become legible within tensor structure or may be used as domain-specific representations of it; such domain formalizations do not redefine the METAPAT root.
+A thing constituted through relations among simplexes.
+
+## thing
+
+That which is.
 
 ## time
 
-Sequential tensor alteration.
+Sequential transformation.
 
 ## transformation
 
-Vector-compelled alteration of energy-state.
+The resulting reconfiguration of constitutive relations.
+
+## unity
+
+The common boundary of differentiated constituents.
 
 ## vector
 
-Motioned energy-state. Energy-state vectors alter energy-state scalars.
+An action that alters state.

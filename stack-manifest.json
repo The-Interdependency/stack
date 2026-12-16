@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "de1bc6431078e262971692b19cadf01f7f50cd54db0fe7098b6e36797d102946",
+  "work_graph_sha256": "466aab0f89ccf24b1c2cfcf58f37d76ded93f36587820e469ad7bd7070e66ad2",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -11,7 +11,7 @@
     },
     {
       "repository": "The-Interdependency/metapat",
-      "commit": "34d954aa1e2092e615b03a180500f6b6977f501e",
+      "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
       "authority": "semantic authority (Meta Energy Theory)",
       "relation": "pinned canonical repository view at libs/metapat/; stack-local work at research/metapat/"
     },
@@ -23,7 +23,7 @@
     },
     {
       "repository": "The-Interdependency/edcm",
-      "commit": "7951ca32ba0f2494dc68ff9b7f6a80151918a56d",
+      "commit": "c13e0595b6175ae1e8ab867365516e0e55476737",
       "authority": "measurement and evaluation of text-domain outputs",
       "relation": "pinned canonical repository view at libs/edcm/; stack-local measurement research at research/edcm/; English Gonol construction is separate at research/english-gonol/"
     },
@@ -216,7 +216,7 @@
       "workspace": "research/cpp-gonol/",
       "participant_id": "cpp-affixiation",
       "repository": "The-Interdependency/metapat",
-      "commit": "510e0171f4ecc6d1889e66bb66a8734c49c3b1fa",
+      "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
       "relation": "Affixiation semantics consulted without root impact",
       "canonical_release": false,
       "authority_transfer": false
@@ -536,7 +536,7 @@
       "workspace": "research/zfae/",
       "participant_id": "metapat",
       "repository": "The-Interdependency/metapat",
-      "commit": "e4165b0cac9eca41daef9c2f941881028ca55d48",
+      "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
       "authority": "semantic authority for its own domain",
       "relation": "current domain-restraint consultation; root impact none",
       "canonical_release": false,
@@ -570,6 +570,16 @@
       "authority": "published UCHC English corpus readers and their public contracts",
       "relation": "a11 source for English input and structural readers; acceptance is enforced by the installed complete-corpus workflows",
       "canonical_release": true,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/english-gonol/",
+      "participant_id": "english-edcm-extraction",
+      "repository": "The-Interdependency/edcm",
+      "commit": "7951ca32ba0f2494dc68ff9b7f6a80151918a56d",
+      "authority": "EDCM English extraction source",
+      "relation": "historical English extraction base preserved independently of the current EDCM snapshot",
+      "canonical_release": false,
       "authority_transfer": false
     },
     {
@@ -1046,7 +1056,7 @@
       "authority_transfer": false,
       "authority": "semantic definitions, question forms, interpretation constraints, and claim status",
       "canonical_release": false,
-      "commit": "e4165b0cac9eca41daef9c2f941881028ca55d48",
+      "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
       "participant_id": "metapat",
       "relation": "exact affixiation-harmonics semantic constraint; supplies no calculated metric value",
       "repository": "The-Interdependency/metapat",

@@ -1,94 +1,89 @@
 # METAPAT compliance surface
 
-Date: 2026-07-21
+Date: 2026-09-15
 
 ## Authority
 
 - Meta Energy Theory doctrine: `The-Interdependency/metapat`.
-- Reusable build and evidence doctrine: `The-Interdependency/skill-lib`.
-- Repo-local skill pin: `The-Interdependency/skill-lib@6f36340`, used by `tools/generate_msdmd.py` and declared by `.agents/skills/README.md`.
-- `meta-module-build/SKILL.md` is byte-identical to the canonical file at the pinned lineage; its Git blob identity is `e9ca23f03a124a44d39b4ea79b60833677816711`.
+- Reusable build/evidence doctrine: `The-Interdependency/skill-lib`.
+- Canon source: `CHAPTER_ZERO.md`, `AXIOMS.md`, `POSTULATES.md`, `THEOREMS.md`, `THEORIES.md`, `GLOSSARY.md`, and `DOMAIN_RESTRAINT.md`.
 
-If a repo-local skill conflicts with upstream `skill-lib`, upstream governs the skill contract. METAPAT governs only Meta Energy Theory doctrine.
+If a repo-local skill conflicts with upstream `skill-lib`, upstream governs the skill contract. METAPAT governs Meta Energy Theory doctrine.
 
 ## Standing gates
 
 | Surface | Command | Required result |
 |---|---|---|
-| Source obligations / test evidence | `python tools/check_contract_graph.py` | graph closes with no orphan contract, phantom target, unresolved call, or undeclared top-level test |
-| Generated metadata | `python tools/generate_msdmd.py --check` | committed `metapat_msdmd.ts` is byte-current across bounded `src/`, `tests/`, and `tools/` surfaces |
-| Complete canon bytes | `python -c "from pathlib import Path; import metapat; metapat.assert_canon_files_match(Path('.'))"` | every declared canon file matches its exact Git blob identity |
-| Semantic catalog tests | `python -m pytest -q tests/test_catalog.py tests/test_relations.py` | 40 modules, 52 declared relations, strict identity, bounded status, exact source resolution, and no inferred constitutive meaning pass |
-| Canon-bound semantic fixtures | `python tools/generate_catalog.py --check` | packaged `root-spine-envelope-v2.json` and `semantic-module-catalog-v2.json` are byte-current with their live constructors |
-| Catalog source integrity | `python -c "from pathlib import Path; import metapat; metapat.assert_catalog_complete(); metapat.assert_catalog_sources_match(Path('.'))"` | every module and relation resolves to an exact statement in its declared canon section |
-| Application-module tests | `python -m pytest -q tests/test_application.py tests/test_quantum_magnetism.py tests/test_electromagnetic_pipe.py` | strict catalog bindings, roundtrip, source integrity, scale separation, evidence firewall, pipe design identity, and fixture identity pass |
-| Application fixtures | `python tools/generate_application_fixtures.py --check` | packaged quantum-magnetism and three-phase electromagnetic-pipe application fixtures are byte-current with their constructors |
-| Application binding integrity | construct the catalog and application, then run `validate_application_against_catalog()` and `assert_application_sources_match()` | exact catalog version, catalog digest, twelve module identities/digests/statuses, and 45 source statements match |
-| Canon contracts | `python -m unittest discover -s tests` | pass |
-| Full base suite | `python -m pytest -q` | pass; actual-UCNS tests may skip only when the optional dependency is absent |
-| Explicit Phi policy | `python -m pytest -q tests/test_ucns_phi.py` | default external provenance, explicit-only constitutive authorization, exact order/canon binding, prohibited relation rejection, strict roundtrip, and no status transfer pass |
-| Actual UCNS integration | `python -m pip install -e .[dev,ucns]` then targeted pytest | actual object, complete provenance, strict record roundtrip, and no theorem transfer pass |
+| Generated metadata | `python tools/generate_msdmd.py --check` | committed `metapat_msdmd.ts` is byte-current |
+| Complete canon bytes | `python -c "from pathlib import Path; import metapat; metapat.assert_canon_files_match(Path('.'))"` | every canon-bearing file matches its declared Git blob identity |
+| Canon semantic fixtures | `python tools/generate_catalog.py --check` | `root-spine-envelope-v5.json` and `semantic-module-catalog-v5.json` are current |
+| Catalog source integrity | `python -c "from pathlib import Path; import metapat; metapat.assert_catalog_complete(); metapat.assert_catalog_sources_match(Path('.'))"` | every module and relation resolves to exact canon text |
+| Application fixtures | `python tools/generate_application_fixtures.py --check` | packaged v5 application fixtures are current |
+| Application source integrity | CI application catalog/source step, including `epac_join_terms_application_module` | every application resolves to its exact catalog identities and source statements |
+| Actual UCNS integration | CI pinned-producer job | actual UCNS object, exact provenance, strict roundtrip, no theorem/validity transfer |
 | Distribution | `python -m build && python -m twine check dist/*` | source and wheel artifacts valid |
-| Clean wheel | install `dist/*.whl` into a new virtual environment | version, typing marker, all four packaged fixtures, catalog and application identity, and dependency-free base import pass |
+| Clean wheel | install `dist/*.whl` in a clean environment | version, typing marker, v5 fixtures, identity, and dependency-free base import pass |
 
 GitHub Actions is the standing execution evidence. A local run is supporting evidence only and does not supersede a later failing run of the same command.
 
-## CONTRACTS / CHECKS status
-
-Source modules contain obligations only. Test modules contain executable `CHECKS` entries using `proves:` and `self::function` resolution. Source `call:` fields are forbidden.
-
-The audit performs no imports. It is negative-tested by planting:
-
-- an orphan contract;
-- a check claiming an unknown contract;
-- an unresolvable call;
-- an executable top-level test without a declaration.
-
-The graph is `[test-backed]` only after the ordinary suite passes and the audit closes. Mutation-level verification remains a higher, currently unclaimed rung.
-
 ## Canon identity status
 
-The current canon epoch is `metapat-canon-v2`. Identity schema `2.0.0` binds:
+The current canon epoch is `metapat-canon-v5`. Identity schema `5.0.0` binds the exact v5 importable shape and exact bytes of every canon-bearing Markdown file. Earlier consumers, including v4 schema `4.0.0`, reject this identity until explicitly migrated.
 
-- importable canon constants and definitions;
-- exact byte identities for `CHAPTER_ZERO.md`, `AXIOMS.md`, `POSTULATES.md`, `THEOREMS.md`, `THEORIES.md`, `GLOSSARY.md`, and `DOMAIN_RESTRAINT.md`.
+The root is:
 
-The `CHAPTER_ZERO.md` Git blob identity is `2af21ec8286238e14456e94bb906799fdf0b6b67`. The `GLOSSARY.md` Git blob identity is `0fcc30c6400dde78aa85a34c3082741790273716`. The `POSTULATES.md` Git blob identity is `a0d8e6aa5069e366562ef09796424f9812a231f3`. The aggregate canon identity is `fd177e4f3d545005048d6352fbf6753a2f06e471231edd5fa8030b8bd1a1b14a`.
+```text
+Thing is that which is.
+A boundary simultaneously separates and connects its participants.
+State is the configuration of a thing’s constitutive relations.
+A simplex is a thing with boundary and state.
+A tensor is a thing constituted through relations among simplexes.
+```
 
-The Fourth Axiom root statement remains exactly `Tensor is primitive.` The explanatory tensor clarification remains subordinate to the root and preserves domain-tool separation. Consumers pinned to v1 must reject this epoch until migrated; each downstream repository owns its consumer-local epoch name and must bind it to the exact v2 identities below.
+The extension is:
+
+```text
+Relate is this to that.
+The constitution of unity through relational multiplicity.
+A vector is an action that alters state.
+Scalar measurements constrain inference about vectors. Different vectors can produce the same measured change.
+Scalar is a state metric.
+Transformation is the resulting reconfiguration of constitutive relations.
+Time is sequential transformation.
+Structural recurrence does not transfer a domain term.
+```
+
+Tensor is not primitive before simplex in v5. Scalar is not state. Energy-state is not a root primitive. Energy is domain-qualified rather than a universal name for state transformation.
 
 ## Semantic catalog status
 
-Catalog schema `1.0.0`, version `metapat-semantic-catalog-v2`, materializes one root, twelve axioms, seven postulates, eight theorems, twelve theories, and fifty-two exact `derived-from` edges. The catalog digest is:
+Catalog schema `1.0.0`, version `metapat-semantic-catalog-v5`, materializes:
 
 ```text
-e2030c2758e56854736e606b81c6a7c8cc98c46dca081ffc1fdbaef2e10e4a37
+1 root
+12 axioms
+7 postulates
+8 theorems
+12 theories
+40 modules
+50 exact derived-from relations
 ```
 
-Every module and relation carries exact source provenance, bounded status, unresolved constraints, and deterministic identity. `WORKING-POSTULATE` preserves revisability. Theory 10 remains `CROSS-DOMAIN-HYPOTHESIS`. Ordinary catalog ancestry is not formal proof or constitutive payload containment.
+Every module and relation carries exact source provenance, bounded status, unresolved constraints where present, and deterministic identity. Catalog ancestry is not formal proof or constitutive payload containment.
 
-## Application-module status
+## Application status
 
-Application schema `1.0.0` binds domain applications to exact catalog identities without changing the catalog or canon. The first application is:
+Application-module wire schema `3.0.0` binds domain applications to exact v5 catalog identities without changing canon and rejects the earlier `2.0.0` parser epoch.
 
-```text
-application id: metapat.application.quantum_magnetism
-version: quantum-magnetism-application-v2
-claim status: CROSS-DOMAIN-HYPOTHESIS
-root impact: none
-catalog bindings: 12
-application digest: 70e77845f613d348202b6f3f62e845af1b6ce6d7e5fea9e8967b1457a5c013cc
-```
+Quantum magnetism remains `CROSS-DOMAIN-HYPOTHESIS`; the electromagnetic-pipe application remains `EMPIRICAL-FRONTIER`. Their evidence remains answerable to their physical domains.
 
-The packaged fixture is:
+EPAC join terms remain `CROSS-DOMAIN-HYPOTHESIS`. Their twelve bindings keep
+origin properties separate from scalar readouts, omit Vector for static bearing,
+and require resulting property change and actual sequential occurrence before
+licensing Transformation and Time. These are consumer evidence obligations;
+declaration/source checks do not establish downstream execution.
 
-```text
-metapat/fixtures/quantum-magnetism-application-v2.json
-```
-
-Each binding fixes catalog module ID, module digest, module claim status, application role, application statement, and binding digest. Theory 10 is deliberately absent. Nuclear, atomic, crystalline, and magnetic-domain scales remain separate. Physics remains the governing evidence domain.
-
-The application record requires all of these fields to remain false:
+Application records keep these validity/transfer fields false unless independently established:
 
 ```text
 metapat_validity_claim
@@ -98,20 +93,24 @@ ucns_theorem_status_transfer
 ucns_topology_claim
 ```
 
-Catalog binding therefore establishes application provenance, not physics validation, proof, measurement validity, or UCNS topology.
+Catalog binding establishes provenance, not domain validation, proof, measurement validity, or UCNS topology.
 
 ## Envelope, UCNS, and Phi status
 
-`MetapatModuleEnvelope` schema `1.2.0` rejects unknown, missing, or incorrectly typed fields. The actual-UCNS adapter retains exact semantic provenance while keeping unit payloads and default `external-provenance` mapping.
+`MetapatModuleEnvelope` schema `3.0.0` rejects unknown, missing, or incorrectly typed fields. The v5 envelope wire epoch is intentionally incompatible with the prior `2.0.0` epoch: neither parser epoch may silently accept the other, and migration requires an explicit rebind to the v5 canon and provenance identities. `UCNSAdaptationRecord` wire `3.0.0` also rejects its prior `2.0.0` epoch and validates the embedded envelope schema, provenance digest, and exact v5 canon identity, so the outer cross-repository record cannot bypass that boundary. The actual-UCNS adapter retains exact semantic provenance while keeping representation authority in UCNS and default `external-provenance` mapping.
 
-`UCNSPhiPolicy` schema `1.0.0` permits only explicit `constitutive-simultaneous` authorization. Application bindings, catalog ancestry, temporal succession, adjacency, provenance, alternatives, fiq connectivity, external symmetry action, and arbitrary association remain prohibited as containment meanings.
+`UCNSPhiPolicy` permits only explicit `constitutive-simultaneous` authorization. Application bindings, catalog ancestry, temporal succession, adjacency, provenance, alternatives, external symmetry action, and arbitrary association remain insufficient to establish containment.
 
-## Explicit exclusion
+## Cross-domain falsification
 
-This application change does not modify `The-Interdependency/ucns` or `The-Interdependency/edcm`. It performs no Hamiltonian derivation, simulation, measurement, or experimental comparison. The downstream topology-binding record, EDCM semantic consumer, and full shared-stack fixture remain separate changes.
+Different domains may independently expose common structures and actions. A candidate survives only while independent domain comparisons fail to add, split, refine, or falsify it. Similarity alone is insufficient; domain-specific implementation and vocabulary must be removed before structural transfer is claimed, and domain terms require independent target-domain license.
 
-No UCNS-A theorem/proof status is transferred to METAPAT, its catalog, the application, EDCM, edcmbone, or UCNS-G.
+## Explicit exclusions
+
+METAPAT does not replace UCNS geometry, EDCM measurement, physics evidence, formal proof, or application-domain validation.
+
+No UCNS theorem/proof status transfers to METAPAT, its catalog, an application, EDCM, or another consumer merely through binding or adaptation.
 
 ## hmmm
 
-The quantum-magnetism mapping remains a cross-domain hypothesis until it defines each physical scale and boundary precisely, maps physical variables explicitly, produces distinguishing predictions, and compares them with experimental or computational evidence. “Field-space” remains unresolved among physical field, configuration space, and general potential-state landscape.
+Completeness is never presumed. Physical validation of current applications and downstream consumer-epoch migration remain outside the canon rotation and require their owning evidence/repositories.

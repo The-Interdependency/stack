@@ -77,7 +77,7 @@ from dataclasses import dataclass
 from typing import Any, Iterable, Mapping
 
 RELATION_SCHEMA_ID = "metapat.semantic-relation"
-RELATION_SCHEMA_VERSION = "1.0.0"
+RELATION_SCHEMA_VERSION = "2.0.0"
 RELATION_KINDS = frozenset({
     "defines",
     "derived-from",

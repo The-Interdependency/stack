@@ -2,53 +2,53 @@
 
 Postulates are working commitments that organize application. They may be revised when they fail, but they may not rewrite the root axioms.
 
-## First Postulate: Domain similarity
+## First Postulate: Partial Domains
 
-When different domains show similarly shaped transformations, Energy Theory may compare them.
+Different domains may independently expose common structures and actions.
 
-The comparison does not make the domains identical.
+Cross-domain comparison may recover shared structure without making domains identical.
 
-The comparison reveals shared question-forms.
+Similarity does not transfer domain-specific names, mechanisms, evidence standards, or conservation laws.
 
-## Second Postulate: Explicationary use
+## Second Postulate: Explicationary Use
 
-A domain term may be used as an explicationary tool if it clarifies the root.
+A domain term may clarify the root.
 
-A domain term must be rejected or demoted if it attempts to redefine the root.
+A domain term may not redefine the root.
 
-## Third Postulate: Formed objects
+## Third Postulate: Recursive Closure
 
-A formed object is a tensor of simplexes integrated at a scale.
+Treat every constituent, including each constitutive relation, as a unity in its own right.
 
-Object-instantiation requires integration at its native scale, not consciousness.
+Follow the same construction at every scale. A stopping point chosen for description establishes no indivisible constituent.
 
-A physical object may require physical and spatial simplexes.
+## Fourth Postulate: Registration Plurality
 
-A mental object may require archetype, concept, idea, and gestalt simplexes.
+Registration preserves, expresses, or transmits transformation. An observer is a simplex performing registration.
 
-Gestalt simplex is cognitive registration of integrated object-whole. It is not the source of physical object existence.
+Distinction is the registration of a boundary.
 
-## Fourth Postulate: Integration
+Observation proceeds through sequential transformative emergence. An emergent observer registers emergence through successive reconfigurations of its own relations.
 
-Integration is a tensor configuration becoming object-whole at a native scale.
+Consciousness is one possible mode of registration.
 
-An integration simplex may instantiate object-whole at that scale.
+## Fifth Postulate: Observation Does Not Create Structure
 
-A cognitive gestalt may register that integration when a mind encounters or constructs it.
+An observer can register a structure without creating it. Registration can change the observer while the registered boundary persists.
 
-## Fifth Postulate: Registration plurality
+Memory is the persistence of consequences of registration. Perspective is historically constituted state.
 
-Registration may be performed by any simplex capable of preserving, expressing, or transmitting sequential tensor alteration.
+A retained consequence participates in the configuration from which the observer registers again.
 
-A sedimentary layer, a log file, a sensor stream, a memory trace, a written mark, a downstream code module, a trained model state, or a human mind may all register according to their native structures.
+## Sixth Postulate: Cross-Domain Falsification
 
-Consciousness is one registration mode, not the parent ontology.
+When different domains independently expose the same candidate structure or action, remove the domain-specific implementation and test what remains.
 
-## Sixth Postulate: Validation by boundary change
+A new domain may add, split, refine, or falsify a candidate.
 
-A boundary-simplex earns ontology only if changing its state changes vector direction, propagation, delay, filtering, or transformation outcome while source and target energy-states are held constant.
+Completeness is never presumed.
 
-## Seventh Postulate: Discovery before recovery
+## Seventh Postulate: Discovery Before Recovery
 
 Interest may select what to explore.
 

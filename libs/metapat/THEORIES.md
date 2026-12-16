@@ -4,429 +4,193 @@ Theories are organized derivation families.
 
 A theory is not root.
 
-A theory may combine axioms, postulates, and theorems into a stable application lens.
-
-A theory must remain reducible to Chapter Zero.
-
-A theory must answer:
-
-```text
-What questions does this teach me to ask?
-```
-
-## Theory Layer Rule
-
 A theory may organize use.
 
-A theory may not amend the axioms.
+A theory may not amend the axioms or import a domain as owner.
 
-A theory may not import a domain as owner.
+## Theory 0: Root-Prior Restraint
 
-A theory remains demotable if it fails to clarify, fails to predict useful distinctions, or causes domain capture.
-
-## 0. Theory of Root-Prior Restraint
-
-Derived from: Axiom 0; Postulates 1-2; Fifth Theorem.
+Derived from: root restraint; Postulates 1, 2, and 6; Theorem 8.
 
 ### Claim
 
-Energy Theory can learn from any domain without being owned by that domain.
-
-Domains may supply tools, examples, metaphors, measurements, and question-forms.
-
-Domains may not redefine the root.
+Different domains may independently expose common structures and actions without transferring domain identity, names, mechanisms, evidence standards, or conservation laws.
 
 ### Working question
 
 ```text
-What tool clarifies the relation without making its domain root?
+What transfers after the domain-specific implementation and vocabulary are removed?
 ```
 
-### Validation pressure
+## Theory 1: Thing-Boundary-State Construction
 
-An imported term must state:
-
-1. what transfers;
-2. what does not transfer;
-3. whether root impact is none.
-
-### Failure mode
-
-Physics, mathematics, language, psychology, computation, mysticism, or any other domain becomes the hidden parent ontology.
-
-## 1. Theory of Distinction Formation
-
-Derived from: Axioms 1-3.
+Derived from: Axioms 1-4; Theorems 1-2.
 
 ### Claim
 
-Legible difference generates distinction.
+Every thing has a common boundary and a relational state. Its differentiated constituents participate in the same unity.
 
-Distinction defines boundary.
+### Working question
 
-Boundary defines simplex.
+Which boundary constitutes the whole, and which boundaries differentiate its constituents?
 
-A simplex is therefore not merely an object already sitting in a domain. A simplex is the bounded state-bearing result of legible distinction.
+## Theory 2: Relational Tensor Formation
+
+Derived from: Axioms 2, 5, 6 and 7, and Theorem 3.
+
+### Claim
+
+Coexistence constitutes a whole through a shared boundary. The constituents participate as simplexes in the tensor they constitute.
+
+### Working question
+
+How does the common boundary connect what the mutual boundaries distinguish?
+
+## Theory 3: Recursive Closure
+
+Derived from: Axiom 5; Postulate 3; Theorem 4.
+
+### Claim
+
+The same thing participates as a simplex and is constituted as a tensor. Its relations in turn have relational states.
+
+### Working question
+
+What internal configuration must remain available when a whole participates at another scale?
+
+## Theory 4: State Measurement
+
+Derived from: Axioms 3, 8, and 9; Theorem 5.
+
+### Claim
+
+A scalar can register only what its metric distinguishes. Equal readings can leave different configurations or actions unresolved.
+
+### Working question
+
+Which differences would this metric miss?
+
+## Theory 5: Transformation
+
+Derived from: Axioms 3, 8 and 10, and Theorem 6.
+
+### Claim
+
+A transformation changes constitutive relations. The vector names the altering action and the transformation names its consequence.
+
+### Working question
+
+Which relations changed, and which candidate actions remain consistent with that change?
+
+## Theory 6: Time
+
+Derived from: Axiom 11; Theorem 6.
+
+### Claim
+
+Time is sequential transformation. A record can preserve the order of changes independently of when another observer reads it.
+
+### Working question
+
+What establishes succession among the transformations?
+
+## Theory 7: Domain Qualification
+
+Derived from: Axiom 12; Theorem 7.
+
+### Claim
+
+A recurring structure does not inherit a domain term merely because the structure is similar.
+
+Energy is one domain-qualified realization where the applicable domain independently licenses energy; METAPAT does not call every vector-mediated state transformation energy.
 
 ### Working question
 
 ```text
-What difference is legible enough to define the boundary?
+Which structure recurs, and which names or mechanisms remain owned by the source domain?
 ```
 
-### Validation pressure
+## Theory 8: Emergence
 
-If no boundary can be specified, no simplex has been established.
-
-If a claimed simplex has no bounded state-bearing role, the claim is premature.
-
-### Failure mode
-
-Objecthood is assumed before distinction and boundary are named.
-
-## 2. Theory of Boundary-Mediated Transformation
-
-Derived from: Axioms 2-3, 7-8; Postulate 6; First Theorem.
+Derived from: Axioms 5-7; Theorems 3-4.
 
 ### Claim
 
-Boundary is not passive edge.
+Emergence brings unity and multiplicity into the same account. A simplex participates as a whole while its internal relations constitute it as a tensor.
 
-Boundary is a state-bearing simplex whose configuration may alter passage, relation, gradient dynamics, vector direction, delay, filtering, propagation, or transformation outcome.
+### Working question
+
+What does the whole contribute to the roles of the constituents that constitute it?
+
+## Theory 9: Registration and Observer Roles
+
+Derived from: Axioms 3, 7 and 11, Postulates 4 and 5, and Theorems 4 and 6.
+
+### Claim
+
+An observer is an emergence registering emergence. Retained consequences of registration become part of its state and can condition subsequent registration. This is the connection between memory and perspective.
+
+### Working question
+
+With the presented boundary held fixed, which retained consequences change what the observer distinguishes?
+
+For observer state Sₙ and encounter Xₙ, write Rₙ = Register(Sₙ, Xₙ) and Sₙ₊₁ = T(Sₙ, Rₙ). The first expression describes how perspective conditions registration. The second describes how registration changes the state available to the next encounter. The index orders encounters. It does not measure duration.
+
+For example, a reader who retains the earlier identification of a speaker can resolve a later “I” differently from a reader entering at that sentence. If removing that earlier identification changes nothing, this example supplies no evidence that the retained identification mattered.
+
+## Theory 10: Questions as Unresolved Structure
+
+Derived from: Postulates 5-7.
+
+### Claim
+
+A question is a bounded unresolved state or relation available to transformation.
+
+Energy Theory is a question-finder before it is an answer-machine.
 
 ### Working question
 
 ```text
-What changes when only the boundary changes?
+What unresolved state or relation is actually being asked about?
 ```
 
-### Validation pressure
+## Theory 11: Cross-Domain Reconstruction
 
-Hold source energy-state constant.
-
-Hold target energy-state constant.
-
-Change boundary-simplex state.
-
-If vector direction, propagation, delay, filtering, or transformation outcome changes, the boundary earns ontological force in the model.
-
-### Failure mode
-
-Gradient is reduced to distance or difference alone, while the boundary state that selects direction is ignored.
-
-## 3. Theory of Tensor-First Arrangement
-
-Derived from: Axiom 4; Axiom 9; Second Theorem.
+Derived from: Postulates 1, 2, and 6; Theorem 8.
 
 ### Claim
 
-Tensor is primitive simultaneous arrangement of energy-states.
+Independent domain implementations may expose the same candidate structure or action without making the domains identical.
 
-Time is not the first condition.
+The candidate survives only while later domains fail to falsify, split, or refine it.
 
-Time appears when tensor alteration becomes sequential.
-
-Without sequence, there is not nothingness.
-
-Without sequence, there is tensor.
+A shared structure does not transfer a source-domain name or mechanism into another domain without independent domain evidence.
 
 ### Working question
 
 ```text
-What is arranged before alteration is sequenced?
+Does this domain require a new primitive, split an existing one, refine one, falsify one, or reject a transferred name?
 ```
-
-### Validation pressure
-
-A time claim must be traceable to sequential tensor alteration.
-
-A pre-time claim must not collapse into nothingness merely because no sequence is present.
-
-### Failure mode
-
-Sequence is mistaken for existence itself.
-
-## 4. Theory of Energy-State Motion
-
-Derived from: Axiom 5; Axiom 8.
-
-### Claim
-
-Energy appears as state of being.
-
-Energy-state held is scalar.
-
-Energy-state motioned is vector.
-
-Energy-state vectors alter energy-state scalars.
-
-Transformation is vector-compelled alteration of energy-state.
-
-### Working question
-
-```text
-Is the energy-state held, motioned, or altered?
-```
-
-### Validation pressure
-
-A scalar claim must identify what is held.
-
-A vector claim must identify motion or directionality.
-
-A transformation claim must identify the alteration compelled by vector motion.
-
-### Failure mode
-
-Energy is spoken of as vague intensity without state, hold, motion, or alteration.
-
-## 5. Theory of Relational Gradient Selection
-
-Derived from: Axioms 6-8; First Theorem.
-
-### Claim
-
-Relation is readable configuration within tensor.
-
-Gradient is readable difference within relation.
-
-Gradient dynamics select vector direction through tensor arrangement, simplex relations, and boundary-simplex states.
-
-A vector does not select direction from difference alone.
-
-### Working question
-
-```text
-What relation makes this difference directional?
-```
-
-### Validation pressure
-
-A gradient claim must identify relation.
-
-A direction claim must identify boundary-simplex state or tensor arrangement sufficient to explain selection.
-
-### Failure mode
-
-A difference is treated as direction without explaining how the tensor configures motion.
-
-## 6. Theory of Time as Sequential Tensor Alteration
-
-Derived from: Axiom 4; Axiom 9; Sixth Theorem.
-
-### Claim
-
-Time is sequential tensor alteration.
-
-Registration is not the parent of time.
-
-A sequence can occur without being preserved, narrated, or consciously observed.
-
-### Working question
-
-```text
-What tensor alteration is being sequenced?
-```
-
-### Validation pressure
-
-A time claim must show alteration across ordered tensor states.
-
-A registration claim must not be mistaken for the existence of time itself.
-
-### Failure mode
-
-Recorded time, remembered time, narrated time, and time itself are conflated.
-
-## 7. Theory of Registration and Observer Roles
-
-Derived from: Axiom 10; Theorems 6-8; Postulate 5.
-
-### Claim
-
-Registration is the capacity of a simplex to preserve, express, or transmit sequential tensor alteration.
-
-An observer is a simplex performing registration.
-
-An observer need not be conscious.
-
-Consciousness is one possible observer-mode.
-
-Story is conscious registration of time.
-
-### Working question
-
-```text
-What simplex is preserving, expressing, or transmitting the sequence?
-```
-
-### Validation pressure
-
-A claimed observer must perform registration.
-
-Mere presence in a tensor is not enough.
-
-A conscious story must be distinguished from non-conscious registration.
-
-### Failure mode
-
-Observer is smuggled in as mind, witness, consciousness, or narrative when only registration is required.
-
-## 8. Theory of Questions as Bounded Unresolved Energy-State
-
-Derived from: Axiom 11; Third Theorem.
-
-### Claim
-
-A question is a bounded unresolved energy-state.
-
-Energy Theory is not first an answer-machine.
-
-Energy Theory is a question-finder.
-
-### Working question
-
-```text
-What unresolved energy-state is bounded by this question?
-```
-
-### Validation pressure
-
-A question must show its boundary.
-
-A useful question should reveal relation, gradient, boundary, transformation, registration, or domain restraint.
-
-### Failure mode
-
-The answer is pursued before the unresolved state is correctly bounded.
-
-## 9. Theory of Native-Scale Object Integration
-
-Derived from: Axioms 2-6; Postulates 3-4; Fourth Theorem.
-
-### Claim
-
-A formed object is a tensor of simplexes integrated at a scale.
-
-Object-instantiation requires integration at its native scale, not consciousness.
-
-A physical object may require physical and spatial simplexes.
-
-A mental object may require archetype, concept, idea, and gestalt simplexes.
-
-A cognitive gestalt may register object-whole without creating physical objecthood.
-
-### Working question
-
-```text
-At what scale does this tensor configuration become object-whole?
-```
-
-### Validation pressure
-
-Name the simplexes.
-
-Name the native scale.
-
-Name the integration role.
-
-Distinguish physical integration from cognitive registration.
-
-### Failure mode
-
-Cognition is treated as creator of objecthood rather than one possible registrar of object-whole.
-
-## 10. Theory of Symbolic and Memetic Transfer
-
-Derived from: Axioms 5-6, 8, 10-11; Theory 7; Theory 8.
-
-### Claim
-
-Thought does not transfer thought directly.
-
-Thought emits symbolic form.
-
-Symbolic form perturbs a receiver.
-
-A reconstructed thought appears only if the receiving simplex or tensor can register, relate, and resolve the pattern.
-
-Words, marks, gestures, numerals, operators, spacing, rhythm, and silence may function as symbolic boundary-simplexes.
-
-### Working question
-
-```text
-What symbolic boundary carries the perturbation, and what receiver registration is required for reconstruction?
-```
-
-### Validation pressure
-
-Separate source thought, symbolic emission, transmission medium, receiver perturbation, and reconstructed thought.
-
-Do not treat association as proof.
-
-Do not treat resonance as identity.
-
-Do not conflate glyph zero with space-anchor.
-
-### Failure mode
-
-Symbol is mistaken for thought itself, or successful reconstruction is assumed without testing receiver registration.
-
-## 11. Theory of Cross-Domain Question Forms
-
-Derived from: Axiom 0; Axiom 11; Postulates 1-2; Fifth Theorem.
-
-### Claim
-
-Different domains may show similarly shaped transformations.
-
-Energy Theory may compare those shapes to find shared question-forms.
-
-The comparison does not make the domains identical.
-
-### Working question
-
-```text
-What is the shared question-form, and what remains domain-specific?
-```
-
-### Validation pressure
-
-A cross-domain comparison must preserve difference.
-
-It must state what transfers.
-
-It must state what does not transfer.
-
-It must leave root impact at none.
-
-### Failure mode
-
-Analogy becomes identity, metaphor becomes law, or imported notation becomes ontology.
 
 ## Theory Index
 
 ```text
 0. Root-Prior Restraint
-1. Distinction Formation
-2. Boundary-Mediated Transformation
-3. Tensor-First Arrangement
-4. Energy-State Motion
-5. Relational Gradient Selection
-6. Time as Sequential Tensor Alteration
-7. Registration and Observer Roles
-8. Questions as Bounded Unresolved Energy-State
-9. Native-Scale Object Integration
-10. Symbolic and Memetic Transfer
-11. Cross-Domain Question Forms
+1. Thing-Boundary-State Construction
+2. Relational Tensor Formation
+3. Recursive Closure
+4. State Measurement
+5. Transformation
+6. Time
+7. Domain Qualification
+8. Emergence
+9. Registration and Observer Roles
+10. Questions as Unresolved Structure
+11. Cross-Domain Reconstruction
 ```
 
-## Current hmmm
+## hmmm
 
-The theory layer is organized but not closed.
+The theory layer is intentionally open. Completeness is never presumed.
 
-Theories 0-9 are directly grounded in current axioms, postulates, and theorems.
-
-Theory 10 is the live bridge from memetic energy into METAPAT and should remain application-layer until symbolic vertex tables, receiver registration tests, and UCNS-gonol mappings are specified.
-
-Theory 11 is valid only while domain restraint remains explicit.
+The project name `Meta Energy Theory` remains historical/scope-setting unless and until naming itself is separately ratified; it does not grant `energy` universal semantic authority.

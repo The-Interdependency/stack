@@ -4,6 +4,14 @@ Stack-local research against the pinned canonical METAPAT view in [`../../libs/m
 
 Standing: **research, not canon**. Canonical METAPAT authority remains `The-Interdependency/metapat` at the exact commit recorded in [`BASE.json`](BASE.json) and the root stack manifest.
 
+## METAPAT v5
+
+The current view contains canon 5.0.0, envelope 3.0.0 and the v5 semantic
+catalog. EDCM consumes that envelope. The digital metrics replay binds the v5
+affixiation application as a cross-domain hypothesis. Its status supplies
+neither a measurement nor a geometry proof. Earlier consultation records,
+extraction baselines and preregistered experiments retain their exact sources.
+
 ## Usage guidance
 
 1. Read `BASE.json` before beginning work.

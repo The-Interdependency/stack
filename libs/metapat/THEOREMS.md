@@ -1,73 +1,55 @@
 # Meta Energy Theory Theorems
 
-Theorems are derived statements. They are not root. They must reduce back to the axioms without importing a domain as owner.
+These are internal consequences of the stated premises. Each argument identifies the assumptions it uses.
 
-## First Theorem: Boundary Earns Its Keep
+## First Theorem: Boundary Requires Multiplicity
 
-If boundary is simplex, then boundary can modify transformation.
+Every unity has mutually differentiated constituents by Axiom 2. Conversely, coexisting constituents share a common boundary that constitutes their unity.
 
-If boundary can modify transformation, then gradient dynamics cannot be reduced to simple distance values or difference alone.
+The same mutual boundary separates and connects its participants. Each depends on the others for its role in that relation. This is relational interdependence.
 
-Therefore, vector direction is selected through gradient dynamics that explicitly include the current state of the boundary-simplex.
+## Second Theorem: Simplex Closure
 
-### Validation condition
+Take any thing. It has a boundary by Axioms 1 and 2 and a configuration of constitutive relations by Axioms 2 and 3.
 
-Hold source energy-state constant.
+It therefore satisfies Axiom 4. Every simplex is a thing by that same definition, so thing and simplex have the same extension.
 
-Hold target energy-state constant.
+## Third Theorem: Tensor Emergence
 
-Change only boundary-simplex state.
+Each constituent of a unity is a thing and hence a simplex by Theorem 2. Their constitutive relations make the unity a tensor by Axiom 5.
 
-Observe changed vector direction, delay, filtering, propagation, or transformation outcome.
+Every tensor is itself a thing. Thus thing, simplex and tensor apply to the same beings, respectively in existence, participation as a whole and internal constitution.
 
-## Second Theorem: Tensor Precedes Time
+By Axiom 7 this constitution is emergence. No delay between the constituents and their whole follows.
 
-If tensor is simultaneous arrangement of energy-states, and time is sequential tensor alteration, then tensor precedes time in Energy Theory.
+## Fourth Theorem: Recursive Closure
 
-Therefore, without sequence there is not nothingness.
+Apply Theorems 2 and 3 to any constitutive relation, itself a thing by Axiom 6. It has state and is both simplex and tensor.
 
-Without sequence, there is tensor.
+The same reasoning applies to its own relations. State is recursively constituted. Primitiveness belongs to participation at a scale (Axiom 4).
 
-## Third Theorem: Question as Energy-State
+Recursive applicability alone specifies neither a count of distinct things nor a sequence of events.
 
-If a question is bounded and unresolved, and simplex holds energy in a state of being, then a question is a simplex holding unresolved energy-state.
+## Fifth Theorem: Scalar and Vector Are Distinct
 
-Therefore, questions are Energy Theory.
+A scalar measures a configuration (Axioms 3 and 9). A vector alters it (Axiom 8). These roles differ.
 
-## Fourth Theorem: Object Instantiation
+For a measured value of 1, adding one and doubling both yield 2. Even exact endpoints can leave the action underdetermined.
 
-If a formed object is a tensor of simplexes integrated at a scale, then object-instantiation does not require a human mind.
+## Sixth Theorem: Transformation Produces Time by Sequence
 
-Therefore, the physical cup is not created by cognition.
+A state alteration reconfigures constitutive relations (Axioms 3, 8 and 10). An ordered succession of these reconfigurations satisfies Axiom 11.
 
-Cognition may register cup-whole as a gestalt simplex.
+Registration can preserve this order. The order of a description of nested wholes alone establishes no succession of transformations.
 
-## Fifth Theorem: Root and Tool Separation
+## Seventh Theorem: Domain Terms Do Not Transfer by Structure Alone
 
-If domains influence tools but cannot alter the root, then Energy Theory can grow without root-drift.
+If a structure or action can recur in domains with different native terms and mechanisms, structural recurrence alone cannot establish that one domain's term names the others.
 
-Therefore, Energy Theory is a magpie, not a mimic.
+Therefore energy applies only where the applicable domain independently licenses energy; a common state-transformation pattern need not itself be energy.
 
-It may take the shiny shape of a question from any domain.
+## Eighth Theorem: Root and Tool Separation
 
-It may not surrender its root to any domain.
+If different domains may expose common structures without transferring domain identity, no single domain may own the root.
 
-## Sixth Theorem: Registration Is Not Time
-
-If time is sequential tensor alteration, and registration is the capacity of a simplex to preserve, express, or transmit sequential tensor alteration, then registration is not the parent of time.
-
-Therefore, time can occur without being consciously narrated, and registration can occur without consciousness.
-
-Story is one conscious registration of time, not time itself.
-
-## Seventh Theorem: Observer Role Is Earned by Registration
-
-If observer is a simplex performing registration, then a simplex is not an observer merely by being present in a tensor.
-
-Therefore, observer is a role performed by a simplex when it preserves, expresses, or transmits sequential tensor alteration.
-
-## Eighth Theorem: Consciousness Is Optional
-
-If observer is any simplex performing registration, and consciousness is one observer-mode, then consciousness is not required for registration.
-
-Therefore, non-conscious registration and conscious story can both be observer-mode expressions, but only story is conscious registration of time.
+Therefore domain implementations may reveal METAPAT structure without becoming METAPAT structure by identity.

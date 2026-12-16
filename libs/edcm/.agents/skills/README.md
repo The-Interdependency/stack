@@ -3,17 +3,18 @@
 This directory contains repo-local copies of canonical skills from
 `The-Interdependency/skill-lib`.
 
-Source commit: `a1c6a7124af537ee9937b6fc6084940091982fe5`
+Source commit: `b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc`
 
 Repo-local copies are not the source of truth. Edit `skill-lib` first,
 then propagate from the canonical source.
 
-Installed skills:
+Skills refreshed from the source commit above:
 
 - `canon/`
 - `domain-claims/`
+- `gonol-build/`
 - `interdependent-work-graph/`
-- `meta-module-build/`
 - `msdmd/`
+- `meta-module-build/`
 - `test-build/`
 - `the-interdependency/`

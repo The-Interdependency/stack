@@ -8,9 +8,9 @@ import sys
 
 AREA = Path(__file__).resolve().parent
 ROOT = AREA.parents[1]
-FROZEN = AREA / "receipts/native-mobius-v0-stack-99820c0e.json"
+FROZEN = AREA / "receipts/native-mobius-v0-metapat-v5.json"
 LOCK = ROOT / "docs/work-graphs/digital-metrics-manifest.json"
-FROZEN_FILE_SHA256 = "b9ac92ec314a6efcd50791dc0d74ca00c56cb92f04ae931b74ce6d21e8df6919"
+FROZEN_FILE_SHA256 = "751254972eeacc4bab8ed156412d18858ab45e84d373cc0616b46d73c0d4a2c3"
 
 
 def canonical_bytes(value):

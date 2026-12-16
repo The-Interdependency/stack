@@ -16,7 +16,7 @@
     },
     {
       "repository": "The-Interdependency/metapat",
-      "commit": "e4165b0cac9eca41daef9c2f941881028ca55d48",
+      "commit": "548420b2e9f0b3df4dacd99b65390b1c6910f7c0",
       "authority": "semantic definitions, question forms, interpretation constraints, and claim status",
       "relation": "exact affixiation-harmonics semantic constraint; supplies no calculated metric value"
     },
@@ -45,5 +45,5 @@
       "Independent implementation replay remains required before promotion beyond test-backed Stack research."
     ]
   },
-  "work_graph_sha256": "512c57dda57ffcff35a5d631135b96211df71f4bbc0e934346fa0ba12876c440"
+  "work_graph_sha256": "88fcc9d543992b3e888fd3585fe3c5d22feed611bbf5a0118e0ff56d77fcda52"
 }
