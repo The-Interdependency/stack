@@ -1,0 +1,19 @@
+
+SYSLINUX 6.04 20250413 Copyright (C) 1994-2015 H. Peter Anvin et al
+Loading /FIRST.KRN... ok
+Loading /INITRD.GZ...ok
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #4 Mon Dec 7 00:00:00 UTC 2026
+[    0.044677] Kernel command line: BOOT_IMAGE=/FIRST.KRN console=ttyS0,115200 rdinit=/init panic=-1 nokaslr loglevel=6 uchc.cold=oldest initrd=/INITRD.GZ
+[    0.045688] Unknown kernel command line parameters "nokaslr BOOT_IMAGE=/FIRST.KRN", will be passed to user space.
+[    0.047968] random: crng init done
+[    0.384186] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.422176] ACPI: Failed to create genetlink family for ACPI event
+[    0.461000] Warning: Processor Platform Limit event detected, but not handled.
+[    0.461138] Consider compiling CPUfreq support into your kernel.
+[    0.517516] virtio_blk virtio0: [vda] 198656 512-byte logical blocks (102 MB/97.0 MiB)
+[    0.544259] UCHC active scheduler text 488b470848893e4889460848893048897708c3cccccccccccccccccccccccccc
+HARNESS {"arch": "x86_64", "boot_id": "39833c8c-4a44-49d8-a1dd-17ba0bb14e8d", "cores": 1, "event": "cold_boot", "pid": 1, "release": "6.12.12-uchc", "rule": "oldest"}
+HARNESS {"boot_id": "39833c8c-4a44-49d8-a1dd-17ba0bb14e8d", "event": "dispatch", "pairs": [["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"]], "rule": "oldest"}
+HARNESS {"boot_id": "39833c8c-4a44-49d8-a1dd-17ba0bb14e8d", "event": "isolation", "observed": "child SIGSEGV, parent byte 0x51"}
+HARNESS {"boot_id": "39833c8c-4a44-49d8-a1dd-17ba0bb14e8d", "event": "cold_completed", "rule": "oldest"}
+[    6.605553] reboot: Power down

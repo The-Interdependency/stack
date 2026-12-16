@@ -22,9 +22,11 @@ jobs:
           - runner: ubuntu-24.04
             arch: x86_64
             qemu: qemu-system-x86
+            bootloader: syslinux syslinux-common seabios
           - runner: ubuntu-24.04-arm
             arch: aarch64
             qemu: qemu-system-arm
+            bootloader: u-boot-qemu
     name: Build, boot and change scheduler (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
     container: debian:trixie
@@ -32,18 +34,20 @@ jobs:
     steps:
       - name: Install native kernel build and replay tools
         env:
+          BOOT_PACKAGES: ${{ matrix.bootloader }}
           QEMU_PACKAGE: ${{ matrix.qemu }}
           DEBIAN_FRONTEND: noninteractive
         run: |
           apt-get update -q
-          apt-get install --no-install-recommends -qy bc bison build-essential ca-certificates curl flex git libelf-dev libssl-dev python3 xz-utils "$QEMU_PACKAGE"
+          apt-get install --no-install-recommends -qy bc bison build-essential ca-certificates curl flex git libelf-dev libssl-dev python3 xz-utils mtools dosfstools "$QEMU_PACKAGE" $BOOT_PACKAGES
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - name: Rebuild, boot, change wake order, and exercise negative controls
         working-directory: integration/uchc/kernel_reboot
         run: bash tools/qualify.sh
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+      - if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: scheduler-reboot-${{ matrix.arch }}
           path: |

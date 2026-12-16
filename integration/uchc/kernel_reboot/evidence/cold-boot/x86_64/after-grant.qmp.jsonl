@@ -1,0 +1,3 @@
+{"QMP": {"version": {"qemu": {"micro": 13, "minor": 0, "major": 10}, "package": "Debian 1:10.0.13+ds-0+deb13u1"}, "capabilities": ["oob"]}}
+{"return": {}}
+{"timestamp": {"seconds": 1796707947, "microseconds": 388753}, "event": "SHUTDOWN", "data": {"guest": true, "reason": "guest-shutdown"}}

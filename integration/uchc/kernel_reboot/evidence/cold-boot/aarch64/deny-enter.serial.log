@@ -1,0 +1,16 @@
+[    0.000000] Linux version 6.12.12-uchc (uchc@harness) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #3 SMP Mon Dec 7 00:00:00 UTC 2026
+[    0.000000] random: crng init done
+[    0.000000] Kernel command line: console=ttyAMA0,115200 panic=-1 nokaslr loglevel=6 rdinit=/denied_init probe_stage=enter
+[    0.000000] Unknown kernel command line parameters "probe_stage=enter", will be passed to user space.
+[    0.034924] cacheinfo: Unable to detect cache hierarchy for CPU 0
+[    0.211423] virtio_blk virtio0: [vda] 34316 512-byte logical blocks (17.6 MB/16.8 MiB)
+[    0.239050] virtio_blk virtio1: [vdb] 8449 512-byte logical blocks (4.33 MB/4.13 MiB)
+[    0.252704] UCHC active scheduler text 020440f9200000f9220400f9410000f9010400f9c0035fd6cccccccccccccccc
+HARNESS {"arch": "aarch64", "boot_id": "5690daab-4751-45d5-a01b-f57890cdd89c", "cores": 1, "event": "boot", "generation": 0, "pid": 1, "release": "6.12.12-uchc", "rule": "oldest", "sha256": "7bb29e415b3035e4c6d5ea2959c4a7c6877f2e79043a3e348deda23006cc703b"}
+HARNESS {"event": "dispatch", "generation": 0, "pairs": [["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"], ["ABC", "ABC"], ["ACB", "ACB"], ["BAC", "BAC"], ["BCA", "BCA"], ["CAB", "CAB"], ["CBA", "CBA"]]}
+HARNESS {"event": "isolation", "generation": 0, "observed": "child SIGSEGV, parent byte 0x51"}
+HARNESS {"arch": "aarch64", "assembly": ".text\n.globl queue_wakeup\nqueue_wakeup:\nldr x2, [x0, #0]\nstr x2, [x1, #0]\nstr x0, [x1, #8]\nstr x1, [x2, #8]\nstr x1, [x0, #0]\nret\n", "core": "202b69c96d4ef34ac72cb190256033b3733d5e3efd4d7b3f54ef7d9b356703a7", "donor": "sys_dlist_prepend", "event": "rebuilt", "input_sha256": "7bb29e415b3035e4c6d5ea2959c4a7c6877f2e79043a3e348deda23006cc703b", "native_bytes": "020040f9220000f9200400f9410400f9010000f9c0035fd6", "operation_record": "2c466b92d4aab42f48368bcad9119ec4e1bf7d184f3fbf50e35eea9d73b20843", "output_sha256": "a3754768e24b5885c6d6090b90494ee3c74bfe069660531df535dba44e376a88", "pid": 1, "policy_record": "d86dc836ad31bd7bea9c48a6b36a65b4f44b30e45062d2cfd96f9a1fc52a5313", "rule": "newest"}
+HARNESS {"event": "reboot", "image": "a3754768e24b5885c6d6090b90494ee3c74bfe069660531df535dba44e376a88", "initramfs": "73c582aab6766ee74a9da45cff7b5b2026dd1343e44440c9c62f8e2c8b54cdc4", "method": "kexec"}
+HARNESS {"boot_id": "5690daab-4751-45d5-a01b-f57890cdd89c", "cap_bnd": "000001ffffbfffff", "cap_eff": "000001ffffbfffff", "cap_prm": "000001ffffbfffff", "errno": 1, "errno_name": "EPERM", "event": "transition_failed", "kexec_loaded": "1", "pid": 1, "stage": "reboot"}
+WITNESS {"parent": 1, "reaped_child": 82, "boot_id": "5690daab-4751-45d5-a01b-f57890cdd89c"}
+HARNESS {"boot_id": "5690daab-4751-45d5-a01b-f57890cdd89c", "event": "pid1_alive", "pid": 1, "reaped": 2, "stage": "reboot"}

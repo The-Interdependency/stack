@@ -1,6 +1,7 @@
 #!/python/bin/python3.13
 """PID 1: observe dispatch, build the successor, read back the disk, and kexec."""
 import ctypes
+import errno
 import itertools
 import json
 import os
@@ -12,15 +13,87 @@ import time
 import traceback
 
 sys.path.insert(0,'/kit/src')
-from composer import DIGEST, compose_image, frame, inner, read_disk, select_and_compile, SPAN
+from composer import DIGEST, compose_image, frame, read_disk, select_and_compile
 C=ctypes.CDLL(None,use_errno=True)
 
+def diagnostic(text, stream=None):
+    """A lost serial console must not terminate init, even during recovery."""
+    try:
+        print(text, file=stream, flush=True)
+        return
+    except (OSError, ValueError):
+        pass
+    try:
+        fd = os.open('/dev/kmsg', os.O_WRONLY | os.O_NONBLOCK)
+        try:
+            os.write(fd, (text + '\n').encode())
+        finally:
+            os.close(fd)
+    except OSError:
+        pass
+
+
 def emit(event,**fields):
-    print('HARNESS '+json.dumps(dict(event=event,**fields),sort_keys=True),flush=True)
+    diagnostic('HARNESS '+json.dumps(dict(event=event,**fields),sort_keys=True))
 
 def checked(status,where):
     if status<0: raise OSError(ctypes.get_errno(),where+': '+os.strerror(ctypes.get_errno()))
     return status
+
+class TransitionFailure(OSError):
+    def __init__(self, stage, error):
+        super().__init__(error, f'{stage}: {os.strerror(error)}')
+        self.stage = stage
+
+
+def check_transition(status, stage):
+    if status < 0:
+        raise TransitionFailure(stage, ctypes.get_errno())
+
+
+def poweroff():
+    os.sync()
+    check_transition(C.reboot(0x4321fedc), 'poweroff')
+
+
+def optional_read(path):
+    try:
+        return Path(path).read_text().strip()
+    except OSError:
+        return None
+
+
+def supervise_failure(failure):
+    """Keep init alive, reap adopted children and report from the same live boot."""
+    boot_id = optional_read('/proc/sys/kernel/random/boot_id')
+    status = optional_read('/proc/self/status') or ''
+    fields = dict(line.split(':', 1) for line in status.splitlines() if ':' in line)
+    identity = dict(boot_id=boot_id, pid=os.getpid(), stage=failure.stage)
+    emit('transition_failed', **identity, errno=failure.errno,
+         errno_name=errno.errorcode.get(failure.errno),
+         cap_eff=fields.get('CapEff', '').strip() or None,
+         cap_prm=fields.get('CapPrm', '').strip() or None,
+         cap_bnd=fields.get('CapBnd', '').strip() or None,
+         kexec_loaded=optional_read('/sys/kernel/kexec_loaded'))
+
+    # Block SIGCHLD before draining zombies so no child exit can be lost
+    # between waitpid and the blocking wait for another signal.
+    children = {signal.SIGCHLD}
+    signal.pthread_sigmask(signal.SIG_BLOCK, children)
+    next_report = time.monotonic() + 1
+    reaped = 0
+    while True:
+        try:
+            while os.waitpid(-1, os.WNOHANG)[0] > 0:
+                reaped += 1
+        except ChildProcessError:
+            pass
+        now = time.monotonic()
+        if now >= next_report:
+            emit('pid1_alive', **identity, reaped=reaped)
+            next_report = now + 60
+        signal.sigtimedwait(children, max(0, next_report - now))
+
 
 def mount(name,path):
     checked(C.mount(name.encode(),path.encode(),name.encode(),0,None),'mount '+path)
@@ -49,7 +122,7 @@ def dispatch(order):
                 os.write(out_w,name.encode())
                 os._exit(0)
             except BaseException:
-                traceback.print_exc()
+                diagnostic(traceback.format_exc().rstrip(), sys.stderr)
                 os._exit(90)
         os.close(r);kids[name]=pid;signals[name]=w
     os.close(ack_w);os.close(out_w)
@@ -69,6 +142,17 @@ def dispatch(order):
     for pid in kids.values():
         if os.waitpid(pid,0)[1]!=0: raise RuntimeError('worker did not exit normally')
     return got
+
+def observe_dispatch(policy, **identity):
+    trials = []
+    for _ in range(3):
+        for seq in itertools.permutations('ABC'):
+            order = ''.join(seq)
+            trials.append([order, dispatch(order)])
+    emit('dispatch', pairs=trials, **identity)
+    if any(got != (wake if policy == 'oldest' else wake[::-1]) for wake, got in trials):
+        raise RuntimeError('observed dispatch disagrees with requested policy')
+
 
 def check_private_page():
     r,w=os.pipe()
@@ -96,6 +180,19 @@ def boot():
     mount('proc','/proc');mount('sysfs','/sys');mount('devtmpfs','/dev')
     arch=os.uname().machine
     boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+    args = Path('/proc/cmdline').read_text().split()
+    cold = [arg.partition('=')[2] for arg in args if arg.partition('=')[0] == 'uchc.cold']
+    if cold:
+        if len(cold) != 1 or cold[0] not in ('oldest', 'newest'):
+            raise ValueError('invalid cold-boot rule')
+        rule = cold[0]
+        emit('cold_boot', pid=os.getpid(), arch=arch, boot_id=boot_id, rule=rule,
+             cores=os.cpu_count(), release=os.uname().release)
+        observe_dispatch(rule, boot_id=boot_id, rule=rule)
+        emit('isolation', boot_id=boot_id, observed=check_private_page())
+        emit('cold_completed', boot_id=boot_id, rule=rule)
+        poweroff()
+        return
     for _ in range(250):
         if Path('/dev/vda').exists() and Path('/dev/vdb').exists():break
         time.sleep(.02)
@@ -106,20 +203,13 @@ def boot():
         gen=meta['generation']
         emit('boot',pid=os.getpid(),arch=arch,release=os.uname().release,boot_id=boot_id,
              generation=gen,sha256=DIGEST(image),rule=meta['rule'],cores=os.cpu_count())
-        trials=[]
-        for _ in range(3):
-            for seq in itertools.permutations('ABC'):
-                order=''.join(seq)
-                got=dispatch(order)
-                trials.append([order,got])
-        emit('dispatch',generation=gen,pairs=trials)
-        if any(y!=(x if meta['rule']=='oldest' else x[::-1]) for x,y in trials):
-            raise RuntimeError('observed dispatch disagrees with requested policy')
+        observe_dispatch(meta['rule'], generation=gen)
         emit('isolation',generation=gen,observed=check_private_page())
         if gen==1:
             if meta['parent_boot_id']==boot_id: raise RuntimeError('kernel failed to reboot')
             emit('completed',birth=meta['parent_boot_id'],successor=boot_id)
-            os.sync(); checked(C.reboot(0x4321fedc),'poweroff'); return
+            poweroff()
+            return
         if gen!=0: raise ValueError('unexpected generation')
         # This is the single controlled edit to the scheduling requirement.
         next_rule='newest'
@@ -141,12 +231,27 @@ def boot():
     cmd=Path('/proc/cmdline').read_bytes().strip()+b'\0'
     with kernel.open('rb') as k, archive.open('rb') as i:
         sysno={'x86_64':320,'aarch64':294}[arch]
-        checked(C.syscall(sysno,k.fileno(),i.fileno(),len(cmd),ctypes.c_char_p(cmd),0),'kexec_file_load')
+        check_transition(C.syscall(sysno,k.fileno(),i.fileno(),len(cmd),ctypes.c_char_p(cmd),0),'kexec_file_load')
     emit('reboot',method='kexec',image=DIGEST(verified),initramfs=DIGEST(initrd))
-    os.sync(); checked(C.reboot(0x45584543),'reboot into successor')
+    os.sync()
+    check_transition(C.reboot(0x45584543), 'reboot')
 
-if __name__=='__main__':
-    try: boot()
-    except BaseException:
-        traceback.print_exc();sys.stderr.flush();print('HARNESS_FAILURE',flush=True)
-        os.sync();C.reboot(0x4321fedc)
+
+def main():
+    if os.getpid() != 1:
+        raise RuntimeError('guest PID 1 only')
+    try:
+        try:
+            boot()
+        except TransitionFailure:
+            raise
+        except Exception:
+            diagnostic(traceback.format_exc().rstrip(), sys.stderr)
+            diagnostic('HARNESS_FAILURE')
+            poweroff()
+    except TransitionFailure as failure:
+        supervise_failure(failure)
+
+
+if __name__ == '__main__':
+    main()
