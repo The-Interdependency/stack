@@ -2,3 +2,5 @@
 {"stamp": "rand 5 2 XCCC kissat404", "event": "start", "start": 1797273182}
 {"stamp": "near1 5 2 XCCC kissat404", "event": "start", "start": 1797273182}
 {"stamp": "pos 5 1 XCCC kissat404", "event": "start", "start": 1797273253}
+{"stamp": "rand 5 2 XCCC kissat404", "event": "end", "rc": 0, "cap": 43200, "start": 1797273182, "end": 1797385971, "wall": 112789.4, "mono": 11550.1, "child_cpu": 11517.9}
+{"stamp": "near1 5 2 XCCC kissat404", "event": "end", "rc": 0, "cap": 43200, "start": 1797273182, "end": 1797442247, "wall": 169065.1, "mono": 17204.0, "child_cpu": 17166.5}

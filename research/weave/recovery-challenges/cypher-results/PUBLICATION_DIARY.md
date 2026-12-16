@@ -701,3 +701,22 @@ an hour of work done, so they need most of another 12 hours.
 
 **Lesson.** Long tests on a machine that sleeps or restarts take far longer in calendar time than their
 time limit suggests; check the work actually done, not the time since launch.
+
+---
+
+## Dec 16, 2026 — daily check (for website publication)
+
+**Effort.** Checked the original challenge folder and the repo's branch list for new puzzle cases.
+Neither has changed. Collected the results of the solver tests that finished overnight.
+
+**Result.** Both "should find nothing" tests on a second test file correctly found nothing (after
+about 3 and 5 hours). The solver also found the planted answer in another test file a second time. So
+every check on the solver has now passed on two test files instead of one. Because of that, I've
+upgraded the label on three real files from "ruled out, one test file" to "ruled out, two test
+files", only for the specific encryption setup I modelled.
+
+**Uncertainty.** One planted test file is still unsolved and still running. The solver's "nothing
+found" answers aren't independently proof-checked. Two test files is still a small sample.
+
+**Lesson.** The "should find nothing" tests took far longer than the real files did. Plan time for
+the checks, not just the main runs.

@@ -1332,3 +1332,22 @@ The box restarted again (uptime ~1 h 55 min at this check). The four kport4.py j
 rand s2, pos s1) are present with process start times of Dec 15 09:36–09:37 and only ~57 min CPU
 each, so they appear to have been restored and resumed rather than run continuously since Dec 14;
 the 43200 s timeout clock restarted with them. No new launch (all 4 slots busy). Nothing to report.
+
+## Round 37 — Dec 16, 2026 ~10:33 AM (America/Los_Angeles), daily check
+Shared weekly usage 11.7% at start (reset Mon Dec 21 9:10 AM PST); ceiling frozen at the 35% bot cap
+(below half of the remainder). Challenge folder unchanged (last commit 978951d Nov 16). Branch list
+(200 branches, 2 pages): no new puzzle/challenge/cypher branches; puzzles/case-7c19 still 006bac4,
+puzzles/case-f38b still d11170d. No other Cypher session running.
+r35 results (work/r35/out.jsonl, stamps.jsonl, unedited; box uptime 6 h 46 min, so another restart happened):
+- rand t=5 seed 2: none (rc 0) at 11515 s CPU.
+- near1 t=5 seed 2: none (rc 0) at 17164 s CPU.
+- pos t=5 seed 4: first model equals the planted message again at 9967 s CPU (r34: 8556 s); the
+  uniqueness stage is still running (process restarted Dec 16 04:44, ~5 h 49 min CPU at check).
+- pos t=5 seed 1: still running (same restart, ~5 h 48 min CPU at check), no answer yet.
+work/r35/real_t5_labels_2seed.jsonl relabels the three real t=5 XCCC rows from none_CONDITIONAL_1SEED
+to none_CONDITIONAL_2SEED (every planted check now shown on seeds 2 and 3). Earlier label files are unchanged.
+Caveats: the real rows returned none in 585–1413 s, while the planted negatives took 3–5 h to return none;
+both are UNSAT answers, but kissat's UNSAT was not proof-checked (no DRAT). Seed 1 is still unsolved.
+No new launch (2 jobs still running; cheap novel attack not identified this session).
+Lesson: negative controls at this size can take 10x longer than the real files did; budget for the
+negatives, not just the real runs.
