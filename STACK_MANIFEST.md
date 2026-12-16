@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `466aab0f89ccf24b1c2cfcf58f37d76ded93f36587820e469ad7bd7070e66ad2`
+Work-graph SHA-256: `9dbe49d49c879e3e5ca7e69b7218000de01d81353fbaa2e7727bd296f945b15f`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -47,7 +47,7 @@ meaning used by that repository.
 |---|---|---|---|---|
 | `The-Interdependency/skill-lib` | `e74ce1ee8a2cea50b0a6acce7697a6d3d9b2e128` | main | organization-wide build and evidence doctrine | operational snapshot at `skill-lib/` |
 | `The-Interdependency/metapat` | `548420b2e9f0b3df4dacd99b65390b1c6910f7c0` | main | semantic authority (Meta Energy Theory) | canon view `libs/metapat/`; research `research/metapat/` |
-| `The-Interdependency/ucns` | `828c0b8bbcfc267efb5701da714191c1f73a81ff` | main | geometry and mathematical representation | canon view `libs/ucns/`; research `research/ucns/` |
+| `The-Interdependency/ucns` | `4ac92bc262b0f30eb674df54f24bb26d1d5091a0` | main | geometry and mathematical representation | canon view `libs/ucns/`; research `research/ucns/` |
 | `The-Interdependency/edcm` | `c13e0595b6175ae1e8ab867365516e0e55476737` | main | measurement and evaluation of text-domain outputs | canon view `libs/edcm/`; measurement research `research/edcm/`; English Gonol construction is separate at `research/english-gonol/` |
 | `The-Interdependency/pcea` | `91ffa8c7249dfb810ca64a0bbc500481c0bd12a9` | main | prime circle encryption algorithm | canon view `libs/pcea/`; research `research/pcea/` |
 | `The-Interdependency/ptcna` | `97abdd1bbda61a68e0aac8595a32a3cb0ce73487` | main | prime tensor circled neural architecture | canon view `libs/ptcna/`; research `research/ptcna/` |
@@ -197,7 +197,7 @@ commit, the workspace must carry an explicit matching `research_participants` id
 That record preserves the newer/different research input without pretending `libs/` was
 refreshed. `research/ucns/` currently uses this form: its exact source base is UCNS
 `1975fe70cf4e0826a8020c2da3047569e277af64`, while `libs/ucns/` remains pinned at
-`828c0b8bbcfc267efb5701da714191c1f73a81ff`.
+`4ac92bc262b0f30eb674df54f24bb26d1d5091a0`.
 
 A newly separated stack-local component may instead preserve the repository it was
 extracted from as provenance while declaring a distinct `project` and stack-local
@@ -255,7 +255,7 @@ or six-month proof is established by this registration.
 |---|---|
 | skill-lib | MPL-2.0 (`LICENSE`) |
 | metapat | MPL-2.0 (`LICENSE`) |
-| ucns | none at `828c0b8` — `hmmm` |
+| ucns | MPL-2.0 at `4ac92bc` |
 | edcm | MPL-2.0 (`LICENSE`) |
 | pcea | present (`LICENSE`) |
 | ptcna | present (`LICENSE`) |
@@ -319,7 +319,7 @@ establish a base-independent generating law.
 
 ## hmmm
 
-- UCNS has no `LICENSE` file at pinned commit `828c0b8`.
+- UCNS runtime sources and LICENSE are from `4ac92bc`. Supporting files outside src retain their historical revisions.
 - English Gonol Construction remains stack-local research; independent repository/release authority and the exact UCNS displacement law have not been established.
 - Python Gonol Construction remains stack-local research; independent repository/release authority and exact UCNS affixiation geometry remain unresolved.
 - URPCS is retired for specification divergence; why GPT flattened/substituted the intended construction remains unresolved, and retained evidence is scoped only to the substituted implementation.

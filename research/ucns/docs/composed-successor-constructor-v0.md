@@ -9,7 +9,7 @@ Actor lane: A.
 The original v0 record below retains its historical identities. The executable
 now reads METAPAT `548420b2e9f0b3df4dacd99b65390b1c6910f7c0`.
 The following digests apply to Stack work graph
-`466aab0f89ccf24b1c2cfcf58f37d76ded93f36587820e469ad7bd7070e66ad2`.
+`9dbe49d49c879e3e5ca7e69b7218000de01d81353fbaa2e7727bd296f945b15f`.
 Changing the manifest also changes the replay digests.
 
 ```text
