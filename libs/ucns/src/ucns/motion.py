@@ -12,7 +12,7 @@
 #   user_data_boundary: none
 #   admin_only: false
 #   tests: tests.test_motion
-#   rollout: executable candidate motion; inherits the scoped-selection status of the lifted ordered-concatenation displacement candidate
+#   rollout: executable candidate motion; inherits the modular-control result of the lifted ordered-concatenation displacement candidate
 #   rollback: remove this module, facade exports, tests, and candidate documentation
 #   requires: ucns_lifted_displacement_candidate, directed_carrier_floor
 #   since: 2026-09-19
@@ -32,9 +32,9 @@
 #   class: correctness
 #   since: 2026-09-19
 #
-# id: motion_inherits_scoped_selected_displacement_status
+# id: motion_reports_displacement_control_result
 #   given: the consumed displacement candidate
-#   then: the motion record carries the candidate's scoped-selection status and never overstates the scope
+#   then: the motion record carries the candidate's modular-control result and never overstates the scope
 #   class: doctrine
 #   since: 2026-09-20
 #
@@ -51,8 +51,8 @@ One walk step ``(ordinal, semantic, context)`` advances a cumulative
 ``NativeMobiusState`` by the lifted ordered-concatenation displacement
 candidate. Radius is the canonical radial map on the semantic breadth;
 layer is the context deck-translation count. The consumed displacement
-candidate is SELECTED for the tested scope, and this motion candidate
-inherits that scoped status.
+candidate fails modular-orbit equivariance. This walk remains available
+for studying that failure.
 """
 
 from __future__ import annotations
@@ -67,10 +67,10 @@ from .direct_mobius import NativeMobiusState, native_mobius_state
 from .lifted_displacement import LiftedDisplacementError, build_lifted_displacement
 
 SCHEMA = "ucns.motion-candidate"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 _MODULUS = 157
 _DISPLACEMENT_CANDIDATE = "lifted-ordered-concatenation"
-_DISPLACEMENT_CANDIDATE_STATUS = "selected-scoped"
+_DISPLACEMENT_CANDIDATE_STATUS = "refuted-modular-orbit-permutation"
 
 
 class MotionError(ValueError):

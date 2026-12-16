@@ -44,6 +44,9 @@ same action. The comparison criterion is frozen before execution:
 * ordered-concatenation: the acted candidate must equal the state reached
   by advancing ``a * (ordinal + semantic + context mod 157) mod 157``
   turns from the identity;
+* lifted-ordered-concatenation: apply the same modular action to each
+  channel and compare with the full lift of the original turn multiplied
+  by a, including frame parity;
 * placement-frame: the acted ordinal angle must equal
   ``a * ordinal mod 157`` (its radius and layer channels are not turn
   observables and are recorded not-applicable).
@@ -64,7 +67,7 @@ from .placement_frame import build_placement_frame
 from .visible_displacement import build_visible_displacement
 
 SCHEMA = "ucns.displacement-selection"
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 _MODULUS = 157
 
 SELECTION_CONTROLS: dict[str, str] = {
@@ -75,11 +78,8 @@ SELECTION_CONTROLS: dict[str, str] = {
 }
 
 _HMMM = (
-    "selection is scoped to the executed preregistered controls; the "
-    "per-channel-reduction ordered-concatenation candidate is falsified, "
-    "while the lifted ordered-concatenation candidate that sums before "
-    "reduction is selected for the tested scope; the law selecting one "
-    "continuum covering lift d from d ≡ a (mod 157) remains hmmm"
+    "Channel-wise reduction can erase the parity of a whole turn. "
+    "The law selecting a continuum covering lift remains unresolved."
 )
 
 
@@ -126,7 +126,8 @@ def run_modular_orbit_permutation_control() -> dict[str, Any]:
 
     for a in (2, 3):
         for triple in ((7, 11, 13), (100, 57, 0)):
-            acted = build_lifted_displacement(*(a * r for r in triple))
+            residues = tuple(a * r % _MODULUS for r in triple)
+            acted = build_lifted_displacement(*residues)
             expected = native_mobius_state().advance(
                 Fraction(a * sum(triple), _MODULUS)
             )
@@ -138,14 +139,17 @@ def run_modular_orbit_permutation_control() -> dict[str, Any]:
                 f"a={a},triple={triple}"
             ] = {
                 "ok": ok,
-                "expected_turn": f"{expected.phase_turns.numerator}/{expected.phase_turns.denominator}",
+                "acted_channels": list(residues),
+                "expected_turn": str(Fraction(a * sum(triple), _MODULUS)),
+                "expected_frame": expected.frame.value,
+                "actual_frame": acted.frame,
                 "actual_turn": f"{acted.total_turn.numerator}/{acted.total_turn.denominator}",
             }
 
     verdicts = {}
     for name, cases in results.items():
         ok = all(case["ok"] for case in cases.values())
-        if name == "ordered-concatenation" and not ok:
+        if name in ("ordered-concatenation", "lifted-ordered-concatenation") and not ok:
             detail = (
                 "the complete NativeMobiusState does not transform by the "
                 "modular-orbit action: per-channel residue reduction "
@@ -226,7 +230,7 @@ def run_displacement_selection() -> dict[str, Any]:
         modular_ok = modular["verdicts"].get(name, {}).get("ok", True)
         ok = not refuted and modular_ok
         decisions[name] = {
-            "refuted_controls": refuted,
+            "refuted_controls": list(refuted) + ([] if modular_ok else ["modular-orbit-permutation"]),
             "modular_orbit_control": modular["verdicts"].get(name),
             "selected": ok,
         }

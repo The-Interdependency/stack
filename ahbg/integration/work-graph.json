@@ -7,7 +7,7 @@
     {
       "repository": "The-Interdependency/ucns",
       "reviewed_commit": "fc01e1f0323da45362704f92adbf6d3b8a008307",
-      "consumed_commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
+      "consumed_commit": "04846c8ae239a775d4d747c79515d5b816a783d4",
       "relevant_advance_commit": "42e9a3c7598bd2bd80701f58504aa0d51e55ec8b",
       "authority": "geometry and mathematical representation",
       "relation": "producer",

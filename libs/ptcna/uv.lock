@@ -775,7 +775,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=1.21" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "twine", marker = "extra == 'dev'" },
-    { name = "ucns", git = "https://github.com/The-Interdependency/ucns.git?rev=b7b6f35cce69c273860923489a1c8b5372d14eb0" },
+    { name = "ucns", git = "https://github.com/The-Interdependency/ucns.git?rev=7db3f3c94a131eb3747b7aeb92ee0c76fb97fc48" },
 ]
 provides-extras = ["dev"]
 
@@ -995,7 +995,7 @@ wheels = [
 [[package]]
 name = "ucns"
 version = "0.0.0.dev0"
-source = { git = "https://github.com/The-Interdependency/ucns.git?rev=b7b6f35cce69c273860923489a1c8b5372d14eb0#b7b6f35cce69c273860923489a1c8b5372d14eb0" }
+source = { git = "https://github.com/The-Interdependency/ucns.git?rev=7db3f3c94a131eb3747b7aeb92ee0c76fb97fc48#7db3f3c94a131eb3747b7aeb92ee0c76fb97fc48" }
 dependencies = [
     { name = "mpmath" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },

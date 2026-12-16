@@ -1,4 +1,4 @@
-# ratios: loc_comments=145:89 imports_exports=10:5 calls_definitions=28:11
+# ratios: loc_comments=147:89 imports_exports=10:5 calls_definitions=29:11
 """Compose fiqs through the shared circle and seed layers into a core.
 
 This module no longer defines duplicate ``Circle`` or ``Seed`` classes.
@@ -56,7 +56,7 @@ from .fiq import Fiq, wrap_tensor_fiq
 #   user_data_boundary: none
 #   admin_only: false
 #   tests: ptcna/core/prime_core/tests/test_ptca_core_stratified.py
-#   rollout: exact default shape consumes the pinned UCNS candidate receipt; all other shapes remain locally attributed
+#   rollout: exact default shape consumes the UCNS seed axis; all other shapes remain locally attributed
 #   rollback: remove prime-core exports; shared circle and seed layers remain available
 #   requires: ptcna_fiq_host, ptcna_circle_composition, ptcna_seed_composition, ptcna_ucns_integration
 #   since: 0.1.1
@@ -74,9 +74,9 @@ from .fiq import Fiq, wrap_tensor_fiq
 #   then: core, seed, circle, and fiq hosts report requires_grad false and core exposes no backward operation
 #   class: safety
 #
-# id: prime_core_ucns_receipt_scope_is_exact
-#   given: a core is built with the exact 157x7x7x53 receipt-covered shape or a different shape
-#   then: only the exact shape carries active UCNS state provenance while every different shape remains suspended and locally attributed
+# id: prime_core_ucns_axis_scope_is_exact
+#   given: a core is built with the exact 157x7x7x53 shape or a different shape
+#   then: only the exact shape carries UCNS seed-axis provenance while every different shape remains suspended and locally attributed
 #   class: evidence
 #
 # id: prime_core_default_profile_is_stable
@@ -202,8 +202,16 @@ def build_core(
     """
 
     spec = spec or CoreSpec()
+    state_shape = (
+        spec.seed_count,
+        spec.circles_per_seed,
+        spec.tensors_per_circle,
+        spec.tensor_dim,
+    )
+    status = ucns_integration_status(state_shape)
+    indices = status.seed_positions if status.adapter_active else range(spec.seed_count)
     seeds: list[Seed] = []
-    for seed_index in range(spec.seed_count):
+    for seed_index in indices:
         circles: list[CircleTensor] = []
         for circle_index in range(spec.circles_per_seed):
             fiqs: list[Fiq] = []
@@ -248,13 +256,7 @@ def build_core(
                 identity=f"ptcna-local:seed:{seed_index}",
             )
         )
-    state_shape = (
-        spec.seed_count,
-        spec.circles_per_seed,
-        spec.tensors_per_circle,
-        spec.tensor_dim,
-    )
-    return Core(seeds, spec, ucns_status=ucns_integration_status(state_shape))
+    return Core(seeds, spec, ucns_status=status)
 
 
 Circle = CircleTensor
@@ -270,4 +272,4 @@ __all__ = [
     "compose_seed",
     "heptagram_order",
 ]
-# ratios: loc_comments=145:89 imports_exports=10:5 calls_definitions=28:11
+# ratios: loc_comments=147:89 imports_exports=10:5 calls_definitions=29:11

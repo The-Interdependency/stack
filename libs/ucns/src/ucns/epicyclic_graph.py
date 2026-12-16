@@ -21,7 +21,7 @@
 # === CONTRACTS ===
 # id: epicyclic_edge_expands_through_space
 #   given: three exact channels
-#   then: the edge carries phase, frame, radius, and layer from the selected lifted displacement and placement frame
+#   then: the edge carries phase, frame, radius, and layer from the candidate lifted displacement and placement frame
 #   class: correctness
 # id: epicyclic_nodes_stay_on_the_deck_lattice
 #   given: any edge
