@@ -1,4 +1,4 @@
-# ratios: loc_comments=243:78 imports_exports=8:5 calls_definitions=58:23
+# ratios: loc_comments=242:78 imports_exports=8:5 calls_definitions=58:23
 """Explicit runtime boundary for the experimental PTCNA path and fallback.
 
 Usage:
@@ -140,9 +140,8 @@ class PTCNAEngine:
             "ucns_state": self.core.ucns_status.state.value,
             "ucns_adapter_active": self.core.ucns_status.adapter_active,
             "ucns_producer_profile": self.core.ucns_status.producer_profile,
-            "ucns_state_sha256": self.core.ucns_status.state_sha256,
             "provenance": (
-                "ucns-candidate-state"
+                "ptcna-local-with-ucns-seed-axis"
                 if self.core.ucns_status.adapter_active
                 else "ptcna-local"
             ),
@@ -369,4 +368,4 @@ __all__ = [
     "HashedLinearFallback",
     "PTCNARuntime",
 ]
-# ratios: loc_comments=243:78 imports_exports=8:5 calls_definitions=58:23
+# ratios: loc_comments=242:78 imports_exports=8:5 calls_definitions=58:23

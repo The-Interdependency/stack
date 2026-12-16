@@ -167,8 +167,8 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 # Original completed EPAC event. Advancing release pins cannot reselect history.
 EPAC_TRANSITION_COMMIT = "c81d807142d3f0fe3968a6879888afa00352eaff"
 # Refresh these together from the producer with git rev-parse <commit>:src/ucns.
-UCNS_SOURCE_COMMIT = "828c0b8bbcfc267efb5701da714191c1f73a81ff"
-UCNS_PACKAGE_TREE = "1e3f4fb89c6b277aa1d9d5ebf29d2c546f47490d"
+UCNS_SOURCE_COMMIT = "04846c8ae239a775d4d747c79515d5b816a783d4"
+UCNS_PACKAGE_TREE = "7fec8fc260f151fd7ef74d18cb259aa146113f2a"
 
 
 def load_json(path: Path) -> dict[str, Any]:

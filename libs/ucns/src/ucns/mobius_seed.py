@@ -7,7 +7,7 @@
 #   public_surface: Qsqrt3, ExactPoint2, Point3, BandSlot, TwistChirality, PairStanding, NodeStanding, ProjectionNode, PairProjectionEvent, PairRelation, MobiusBandSpec, MobiusSeedOfLife, build_mobius_seed_of_life
 #   internal_surface: exact sextant trigonometry, incidence construction, candidate validation, deterministic OBJ serialization
 #   auth_boundary: none
-#   storage_boundary: caller-supplied local paths only through write_obj and write_receipt
+#   storage_boundary: caller-supplied local paths only through write_obj
 #   network_boundary: none
 #   user_data_boundary: none
 #   admin_only: false
@@ -51,7 +51,7 @@
 #   since: 2026-08-10
 #
 # id: mobius_seed_candidate_is_nonselecting_and_proof_firewalled
-#   given: a receipt or OBJ realization is emitted
+#   given: an OBJ realization is emitted
 #   then: the artifact records selection effect none and explicitly denies zeta proof, electron ontology, Pauli-derived geometry, verified linking, and canonical UCNS completion
 #   class: doctrine
 #   since: 2026-08-10
@@ -71,7 +71,6 @@ from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
 import itertools
-import json
 import math
 from pathlib import Path
 
@@ -479,118 +478,6 @@ class MobiusSeedOfLife:
         )
         return values[0], values[1]
 
-    def receipt(self) -> dict[str, object]:
-        return {
-            "schema_id": self.schema_id,
-            "schema_version": self.schema_version,
-            "authority": "Erin Spencer",
-            "recorded_on": "2026-08-10",
-            "record_status": "authority-directed-implemented-candidate",
-            "selection_effect": self.selection_effect,
-            "jurisdiction": {
-                "construction_owner": "UCNS",
-                "metapat_role": "later semantic consumer only; no geometry or theorem-status transfer",
-                "edcm_activation": False,
-                "metapat_activation": False,
-            },
-            "source_basis": {
-                "name": SOURCE_DOCUMENT_NAME,
-                "sha256": SOURCE_DOCUMENT_SHA256,
-                "target_ucns_base_commit": TARGET_UCNS_BASE_COMMIT,
-            },
-            "construction": {
-                "primitive_arity": 7,
-                "projection_id": MOBIUS_SEED_PROJECTION_ID,
-                "lift_id": MOBIUS_SEED_LIFT_ID,
-                "lift_version": MOBIUS_SEED_LIFT_VERSION,
-                "radius": _fraction_text(self.radius),
-                "lift_amplitude": _fraction_text(self.lift_amplitude),
-                "half_width": _fraction_text(self.half_width),
-                "surface_identification": "X(t+1,b)=X(t,-b)",
-                "local_return": "X(t+2,b)=X(t,b)",
-            },
-            "counts": {
-                "bands": len(self.bands),
-                "all_unordered_pairs": len(self.relations),
-                "structural_vesica_pairs": len(self.structural_relations),
-                "incidental_secant_pairs": len(self.incidental_secants),
-                "incidental_tangent_pairs": len(self.incidental_tangencies),
-                "unique_projection_nodes": len(self.nodes),
-                "pairwise_projection_events": self.pairwise_projection_event_count,
-                "source_declared_structural_boundary_relation_events": self.declared_structural_boundary_event_count,
-            },
-            "bands": [
-                {
-                    "slot": b.slot.value,
-                    "center": b.center.as_dict(),
-                    "chirality": b.chirality.name.lower(),
-                    "twist_phase_turns": _fraction_text(b.twist_phase_turns),
-                    "braid_bias": b.braid_bias.as_dict(),
-                }
-                for b in self.bands
-            ],
-            "nodes": [
-                {
-                    "node_id": n.node_id,
-                    "point": n.point.as_dict(),
-                    "incident_slots": [slot.value for slot in n.incident_slots],
-                    "standing": n.standing.value,
-                    "is_vertex": n.is_vertex,
-                    "is_structural_null": n.is_structural_null,
-                    "lifted_occurrences": [
-                        {"slot": slot.value, "turn": _fraction_text(turn), "height": height.as_dict()}
-                        for slot, turn, height in self.lifted_occurrences(n.node_id)
-                    ],
-                }
-                for n in self.nodes
-            ],
-            "relations": [
-                {
-                    "relation_id": r.relation_id,
-                    "left": r.left.value,
-                    "right": r.right.value,
-                    "standing": r.standing.value,
-                    "center_distance_squared": r.center_distance_squared,
-                    "events": [
-                        {
-                            "event_id": e.event_id,
-                            "node_id": e.node_id,
-                            "left_turn": _fraction_text(e.left_turn),
-                            "right_turn": _fraction_text(e.right_turn),
-                        }
-                        for e in r.events
-                    ],
-                    "declared_boundary_relation_events": r.declared_boundary_relation_events,
-                    "boundary_realization_standing": r.boundary_realization_standing,
-                }
-                for r in self.relations
-            ],
-            "null": {
-                "projection_point": ORIGIN_2.as_dict(),
-                "semantics": "topological anchor and compactness-backed three-dimensional void candidate; not a vertex and not promoted to Structural Null",
-                "lane_heights": [height.as_dict() for height in self.null_lane_heights_exact()],
-                "origin_contact_margin": self.origin_contact_margin_exact().as_dict(),
-                "global_void_radius_standing": "positive by compactness after exact origin exclusion; closed-form maximum radius unresolved",
-            },
-            "nonclaims": [
-                "not a proof of the Riemann hypothesis or any zeta-function theorem",
-                "not a spectral operator or a correspondence with zeta zeros",
-                "not an established electron model or Pauli-exclusion derivation",
-                "not a verified four-intersection smooth boundary embedding",
-                "not a verified Hopf-link matrix or locked ambient-isotopy class",
-                "not a complete UCNSObject or canonical seven-gonol composition",
-                "not EDCM measurement validity or METAPAT validity",
-            ],
-            "hmmm": list(self.hmmm),
-        }
-
-    def receipt_json(self, *, indent: int = 2) -> str:
-        return json.dumps(self.receipt(), indent=indent, ensure_ascii=False) + "\n"
-
-    def write_receipt(self, path: str | Path, *, indent: int = 2) -> Path:
-        output = Path(path)
-        output.write_text(self.receipt_json(indent=indent), encoding="utf-8")
-        return output
 
     def obj_text(self, *, longitudinal_segments: int = 144, breadth_segments: int = 8) -> str:
         if isinstance(longitudinal_segments, bool) or not isinstance(longitudinal_segments, int) or longitudinal_segments < 12:
