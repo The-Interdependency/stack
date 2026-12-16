@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "466aab0f89ccf24b1c2cfcf58f37d76ded93f36587820e469ad7bd7070e66ad2",
+  "work_graph_sha256": "dfd83bdf52f49f6cdba3dcced75bbbf647071d36fc582b51504e33c6dfae8b87",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -17,15 +17,15 @@
     },
     {
       "repository": "The-Interdependency/ucns",
-      "commit": "828c0b8bbcfc267efb5701da714191c1f73a81ff",
+      "commit": "04846c8ae239a775d4d747c79515d5b816a783d4",
       "authority": "geometry and mathematical representation",
-      "relation": "pinned canonical repository view at libs/ucns/; stack-local work at research/ucns/"
+      "relation": "pinned runtime package at libs/ucns/src/ucns/ with historical supporting files; stack-local work at research/ucns/"
     },
     {
       "repository": "The-Interdependency/edcm",
-      "commit": "c13e0595b6175ae1e8ab867365516e0e55476737",
+      "commit": "2a30ed9e2f6e9433c35a7ed92f6edb7e199bf328",
       "authority": "measurement and evaluation of text-domain outputs",
-      "relation": "pinned canonical repository view at libs/edcm/; stack-local measurement research at research/edcm/; English Gonol construction is separate at research/english-gonol/"
+      "relation": "pinned runtime at libs/edcm/edcm/ with historical supporting files; stack-local measurement research at research/edcm/; English Gonol construction is separate at research/english-gonol/"
     },
     {
       "repository": "The-Interdependency/pcea",
@@ -35,9 +35,9 @@
     },
     {
       "repository": "The-Interdependency/ptcna",
-      "commit": "97abdd1bbda61a68e0aac8595a32a3cb0ce73487",
+      "commit": "4a396551f3b3aa3446aca0f15af8cb96782d9528",
       "authority": "prime tensor circled neural architecture",
-      "relation": "pinned canonical repository view at libs/ptcna/; stack-local work at research/ptcna/"
+      "relation": "pinned runtime at libs/ptcna/ptcna/ with historical supporting files; stack-local work at research/ptcna/"
     },
     {
       "authority": "independent implementation and public-contract authority for EPAC",
@@ -66,7 +66,7 @@
     "semantic_mapping": "external-provenance",
     "agent_scope": "cross-repository-work-graph",
     "hmmm": [
-      "ucns has no LICENSE file at snapshot commit 828c0b8",
+      "UCNS runtime source at 04846c8 carries MPL-2.0",
       "Python Gonol Construction remains stack-local research without independent repository or release authority",
       "URPCS is retired historical evidence after GPT-assisted implementation diverged from Erin Spencer's intended multi-arity interleaving specification; why the substitution occurred remains unresolved; immutable public intended-design transcript identity and detailed attribution remain unresolved",
       "skill-lib remains a special operational snapshot at stack root rather than following the libs/research pair",

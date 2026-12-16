@@ -92,12 +92,10 @@ continued = runtime.infer("question", fallback_on_error=True)
 runtime.reward(continued, outcome=1.0)
 ```
 
-The scaffold target consumes the bundled UCNS candidate receipt pinned to
-`The-Interdependency/ucns@b7b6f35cce69c273860923489a1c8b5372d14eb0`
-and independently verifies the exact `157×7×7×53` positive-zero state.
-That receipt established compatible construction for the scaffold only. It is
-not the prerequisite neural-audit evidence from which intended PTCNA is to be
-derived.
+For the `157×7×7×53` scaffold, the UCNS Public Gonol supplies the 157
+seed positions. PTCNA owns the inner dimensions, routing and payloads.
+Other shapes use local positions. The historical candidate-state file and
+its loaders have been removed. The upstream neural audit remains outstanding.
 
 The scaffold also uses a whole-string SHA-derived input projection. That input
 representation is historical and **not** the intended Unicode-character-gonol

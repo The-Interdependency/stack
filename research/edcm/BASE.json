@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "project": "edcm",
   "source_repository": "The-Interdependency/edcm",
-  "source_commit": "c13e0595b6175ae1e8ab867365516e0e55476737",
+  "source_commit": "2a30ed9e2f6e9433c35a7ed92f6edb7e199bf328",
   "canon_path": "../../libs/edcm",
   "authority": "The-Interdependency/edcm",
   "standing": "stack-local-research",
