@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "e169d74a8615d71a6bd42d38cc8422049a9c67b275d67ae46774e9016fce9b38",
+  "work_graph_sha256": "6322029a1116d8e9cd7e6f5ae9589ed3616ec8b3ba4b1f934551a0b3db9bb42a",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -756,7 +756,7 @@
       "workspace": "research/english-gonol/",
       "participant_id": "ordinal-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "ed0b0760f05cd975a7a811f8abeb70a11d09f00b",
+      "commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
       "authority": "Public Gonol and ordinal geometry",
       "relation": "exact native producer",
       "canonical_release": false,
@@ -786,9 +786,9 @@
       "workspace": "research/english-gonol/",
       "participant_id": "recursive-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "9cc00771e54336d58ee377faeec87a3a33dbd4bf",
+      "commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
       "authority": "native recursive planar attachment and exact expression geometry",
-      "relation": "exact producer; historical ordinal modules unchanged",
+      "relation": "exact producer for ordered attachment frames",
       "canonical_release": false,
       "authority_transfer": false
     },

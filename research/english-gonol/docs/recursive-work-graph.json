@@ -4,9 +4,9 @@
   "repositories": [
     {
       "repository": "The-Interdependency/ucns",
-      "commit": "9cc00771e54336d58ee377faeec87a3a33dbd4bf",
+      "commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
       "authority": "native recursive planar attachment and exact expression geometry",
-      "relation": "exact producer; historical ordinal modules unchanged"
+      "relation": "exact producer for ordered attachment frames"
     },
     {
       "repository": "The-Interdependency/stack",
@@ -38,5 +38,5 @@
       "Numerical definition attachment, expanded carrier and graduation remain open."
     ]
   },
-  "work_graph_sha256": "e89edc4cb70d7093d491492e0f37d75b5cb4ea70234b168a11a7e441f2ed75f0"
+  "work_graph_sha256": "d5971b7cab0353aa84a38760610c2c6354c285dddab6fed5905390198c70f1c1"
 }

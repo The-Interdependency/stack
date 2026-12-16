@@ -34,7 +34,7 @@
   "recursive_attachment_candidate": {
     "profile": "english.attachment/1",
     "work_graph": "docs/recursive-work-graph.json",
-    "native_commit": "9cc00771e54336d58ee377faeec87a3a33dbd4bf",
+    "native_commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
     "authority_transfer": false,
     "standing": "historical attachment compatibility; recursive validator repaired; candidate bearing remains explicit; graduation unchanged"
   },

@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `e169d74a8615d71a6bd42d38cc8422049a9c67b275d67ae46774e9016fce9b38`
+Work-graph SHA-256: `6322029a1116d8e9cd7e6f5ae9589ed3616ec8b3ba4b1f934551a0b3db9bb42a`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -367,7 +367,7 @@ See [source provenance and usage](research/english-gonol/docs/ordinal-geometry.m
 
 | Source | Exact commit | Role |
 | --- | --- | --- |
-| `The-Interdependency/ucns` | `ed0b0760f05cd975a7a811f8abeb70a11d09f00b` | Public Gonol and ordinal geometry; exact native producer |
+| `The-Interdependency/ucns` | `71bd38aec68d705d8f7b7edfaa3104c5c0191e45` | Public Gonol and ordinal geometry; exact native producer |
 | `The-Interdependency/uchc` | `c514e1a2a3f3da5ffae9ebf76d67a1d348845842` | unmerged ordinal proposal; not English implementation authority; source provenance preserved before rehoming and review repairs |
 | `The-Interdependency/skill-lib` | `e46accffcb67a10630516d486c89e67f6ad19c7a` | build, extraction and review discipline; governing source; no geometry authority |
 
@@ -407,7 +407,7 @@ The global libraries and historical ordinal source remain unchanged.
 
 | Source | Exact commit | Role |
 | --- | --- | --- |
-| `The-Interdependency/ucns` | `9cc00771e54336d58ee377faeec87a3a33dbd4bf` | native recursive planar attachment and exact expression geometry; exact producer; historical ordinal modules unchanged |
+| `The-Interdependency/ucns` | `71bd38aec68d705d8f7b7edfaa3104c5c0191e45` | native recursive planar attachment and exact expression geometry; exact producer for ordered attachment frames |
 | `The-Interdependency/stack` | `f19389bd7b15e6540f812ec47d67274e429daec5` | English construction forge pending domain graduation; input baseline; output extraction must pin the resulting forge commit |
 | `The-Interdependency/uchc` | `f2528c7f4cc182912df11b92fa355b16231b1fb5` | verified extraction consumer baseline; input baseline; candidate output identity is separate |
 | `The-Interdependency/skill-lib` | `d71a3a938cb6d646ffc0b59186452117e4a37d13` | build and verification discipline; resolved governing skills; no geometry authority |
