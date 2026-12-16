@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `1e045794b3627cae0daea3ff507e8d69b7d6c34aab464a36a73106a87a5346d7`
+Work-graph SHA-256: `080f48b88bfcfa464608c077df5597cc17024ee5486c9d8a97770c0b6f042806`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -93,8 +93,8 @@ release identity.
 | `research/typescript-gonol/` | `The-Interdependency/stack` | `932e05e548c20ebd85bd0d7d1f8e1212c801c4cd` | Historical TypeScript grammar and source-binding qualification | no |
 | `research/typescript-gonol/` | `microsoft/TypeScript` | `c63de15a992d37f0d6cec03ac7631872838602cb` | TypeScript 5.9.3 strict compiler witness | no |
 | `research/c-gonol/` | `The-Interdependency/stack` | `d38b16cd8f63db8792c6daf78c0358f1bae9b9db` | Stack development baseline for C source construction and qualification | no |
-| `research/c-gonol/` | `The-Interdependency/ucns` | `1edfa593ae9d8c9ad394b5462638bcc717f99fbd` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
-| `research/c-gonol/` | `The-Interdependency/uchc` | `ae685bb03c74945bdb21dadd66f12730c4e2b200` | UCHC ordinal construction of C frames and ordered trees | no |
+| `research/c-gonol/` | `The-Interdependency/ucns` | `71bd38aec68d705d8f7b7edfaa3104c5c0191e45` | Native Unicode glyphs, exact scalar bearings and ordinal disc geometry | no |
+| `research/c-gonol/` | `The-Interdependency/uchc` | `e78780739e81a371b9c2c4d30a51403d25032c9c` | UCHC ordinal construction of C frames and ordered trees | no |
 | `research/c-gonol/` | `The-Interdependency/termux-app` | `3df69d1da197dd9bd71a3bafd902dffd720576b4` | Termux C source corpus and fixed native behavior qualification | no |
 | `integration/uchc/termux_corpus/` | `The-Interdependency/stack` | `b9c33bad997f0a9cbff762dc07ff044d7faae33b` | Consumer baseline and Java/C witness helper source | no |
 | `integration/uchc/termux_corpus/` | `The-Interdependency/uchc` | `0aa9c7023fdf78632e09af6c253e26957572fe32` | Exact a11 source and original archive locks; maintained installed consumer requires public frozen-mode downloads and complete native qualification | no |

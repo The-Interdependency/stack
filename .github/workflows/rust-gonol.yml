@@ -218,4 +218,10 @@ jobs:
           python research/rust-gonol/qualify.py _corpus > "$RUNNER_TEMP/unicode-width.json"
           cmp "$RUNNER_TEMP/unicode-width.json" research/rust-gonol/evidence/unicode-width.json
       - name: Call recovered Rust code through the host C ABI
-        run: PYTHONPATH="$PWD/research/c-gonol:$PYTHONPATH" python research/rust-gonol/qualify_c_abi.py
+        run: |
+          python -m venv "$RUNNER_TEMP/c-abi"
+          export STACK_C_PYTHON="$RUNNER_TEMP/c-abi/bin/python"
+          "$STACK_C_PYTHON" -m pip install --no-deps \
+            git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45 \
+            git+https://github.com/The-Interdependency/uchc.git@e78780739e81a371b9c2c4d30a51403d25032c9c
+          python research/rust-gonol/qualify_c_abi.py
