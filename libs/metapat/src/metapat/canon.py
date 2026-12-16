@@ -21,7 +21,7 @@ repository; the aggregate public identity remains SHA-256.
 #   admin_only: false
 #   tests: tests.test_contracts, tests.test_envelope, tests.test_canon_integrity
 #   rollout: importable_package
-#   rollback: restore the prior identity schema while preserving exact canon constants and Markdown files
+#   rollback: restore the prior canon epoch while preserving exact historical identities
 #   requires: none
 #   since: 2026-07-12
 #   unresolved: formal governance process for future authorized canon rotations
@@ -66,7 +66,7 @@ repository; the aggregate public identity remains SHA-256.
 # === CONTRACTS ===
 # id: metapat_root_spine_exact
 #   given: canon definitions are imported
-#   then: root spine contains the current five load-bearing root lines in order
+#   then: root spine contains the current five load-bearing structural lines in order
 #   class: canon_contract
 #
 # id: metapat_time_not_registration
@@ -78,6 +78,11 @@ repository; the aggregate public identity remains SHA-256.
 #   given: the same exact canon constants and file manifest are serialized repeatedly
 #   then: canonical data and the sha256 digest remain byte-for-byte stable
 #   class: canon_contract
+#
+# id: metapat_canon_identity_schema_current
+#   given: the public canon identity shape is inspected
+#   then: schema version 5.0.0 names the v5 field set and no earlier schema version is reused
+#   class: safety
 #
 # id: metapat_canon_manifest_complete
 #   given: the public canon file manifest is inspected
@@ -102,37 +107,42 @@ import json
 from pathlib import Path
 from typing import Any, Mapping
 
-CANON_VERSION = "metapat-canon-v2"
-CANON_IDENTITY_SCHEMA_VERSION = "2.0.0"
+CANON_VERSION = "metapat-canon-v5"
+CANON_IDENTITY_SCHEMA_VERSION = "5.0.0"
 
 ROOT_SPINE: tuple[str, ...] = (
-    "Legible difference is distinction.",
-    "Distinction defines boundaries.",
-    "Boundaries define simplex.",
-    "Boundary is simplex of distinction.",
-    "Simplex holds or modifies energy in a state of being.",
+    "Thing is that which is.",
+    "A boundary simultaneously separates and connects its participants.",
+    "State is the configuration of a thing’s constitutive relations.",
+    "A simplex is a thing with boundary and state.",
+    "A tensor is a thing constituted through relations among simplexes.",
 )
 
 PRIMITIVE_EXTENSION: tuple[str, ...] = (
-    "Tensor is primitive simultaneous arrangement of energy-states.",
-    "Energy-state held is scalar.",
-    "Energy-state motioned is vector.",
-    "Energy-state vectors alter energy-state scalars.",
+    "Relate is this to that.",
+    "Emergence is the constitution of unity through relational multiplicity.",
+    "A vector is an action that alters state.",
+    "Scalar measurements constrain inference about vectors. Different vectors can produce the same measured change.",
+    "Scalar is a state metric.",
+    "Transformation is the resulting reconfiguration of constitutive relations.",
+    "Time is sequential transformation.",
+    "Structural recurrence does not transfer a domain term.",
 )
 
-TIME_DEFINITION = "Time is sequential tensor alteration."
+TIME_DEFINITION = "Time is sequential transformation."
+DOMAIN_QUALIFICATION_DEFINITION = "Structural recurrence does not transfer a domain term."
 ENERGY_THEORY_QUESTION = "What questions do I ask?"
 
 # Exact Git blob SHA-1 identities of the canon-bearing Markdown files on the
-# canon-v2 source epoch. Git blob identities bind file bytes including length.
+# canon-v5 source epoch. Git blob identities bind file bytes including length.
 CANON_FILE_BLOBS: Mapping[str, str] = {
-    "AXIOMS.md": "c7bd186da7e437c691dc3d3bfd305e843f0f149b",
-    "CHAPTER_ZERO.md": "2af21ec8286238e14456e94bb906799fdf0b6b67",
-    "DOMAIN_RESTRAINT.md": "d36a46037fa7bd9b3776b47372eab2ced402fd1e",
-    "GLOSSARY.md": "0fcc30c6400dde78aa85a34c3082741790273716",
-    "POSTULATES.md": "a0d8e6aa5069e366562ef09796424f9812a231f3",
-    "THEOREMS.md": "e2efa9038f8ef8f951637906fc2586b19b0832f5",
-    "THEORIES.md": "3cf10ab07c74bdf447dd4f5e0a99a06142af0466",
+    "AXIOMS.md": "2a7fe06fe94c24a1bd7f8dca2a9423fe6e20ea33",
+    "CHAPTER_ZERO.md": "d00d6296b6ab6bbf620c2090b9ab59185e2d0e66",
+    "DOMAIN_RESTRAINT.md": "8d3626384c55350832767ba6f4fa913f48a5afd0",
+    "GLOSSARY.md": "bd8b2b04014c728f289d1bcb28cfb8830b16b758",
+    "POSTULATES.md": "9dff0443adc9054784bfa789169be541722e4068",
+    "THEOREMS.md": "c960d3846c3aba8d4805ce4e8fc7b74aba1f5aee",
+    "THEORIES.md": "d698617895a3684a0fe0f762b1e03a7dfb52b533",
 }
 
 
@@ -141,12 +151,7 @@ class CanonIntegrityError(ValueError):
 
 
 def _canonical_json_bytes(data: Mapping[str, Any]) -> bytes:
-    return json.dumps(
-        data,
-        ensure_ascii=False,
-        sort_keys=True,
-        separators=(",", ":"),
-    ).encode("utf-8")
+    return json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
 
 
 def git_blob_sha1(data: bytes) -> str:
@@ -157,13 +162,13 @@ def git_blob_sha1(data: bytes) -> str:
 
 
 def root_spine() -> tuple[str, ...]:
-    """Return the exact current root spine."""
+    """Return the exact current structural root spine."""
 
     return tuple(ROOT_SPINE)
 
 
 def primitive_extension() -> tuple[str, ...]:
-    """Return the exact current primitive extension."""
+    """Return the exact current action, measurement, result, and qualification extension."""
 
     return tuple(PRIMITIVE_EXTENSION)
 
@@ -173,11 +178,30 @@ def definitions() -> dict[str, str]:
 
     return {
         "METAPAT": "Meta Energy Theory — Axioms, Postulates, Theorems, and Theories.",
-        "tensor": "Primitive simultaneous arrangement of energy-states.",
+        "being": "The action of self-referential creation.",
+        "unity": "The common boundary of differentiated constituents.",
+        "multiplicity": "Internal differentiation of unity.",
+        "distinction": "The registration of a boundary.",
+        "memory": "The persistence of consequences of registration.",
+        "perspective": "Historically constituted state.",
+        "observation": "Registration through sequential transformative emergence.",
+        "interdependence": "Reciprocal dependence of participants for their roles in a shared relation.",
+        "thing": "That which is.",
+        "boundary": "A boundary simultaneously separates and connects its participants.",
+        "state": "The configuration of a thing’s constitutive relations.",
+        "simplex": "A thing with boundary and state.",
+        "tensor": "A thing constituted through relations among simplexes.",
+        "relate": "This to that.",
+        "emerge": "The constitution of unity through relational multiplicity.",
+        "scalar": "A state metric.",
+        "vector": "An action that alters state.",
+        "transformation": "The resulting reconfiguration of constitutive relations.",
         "time": TIME_DEFINITION,
-        "registration": "Capacity of a simplex to preserve, express, or transmit sequential tensor alteration.",
+        "domain_qualification": DOMAIN_QUALIFICATION_DEFINITION,
+        "energy": "A domain-qualified term; METAPAT does not call every state transformation energy.",
+        "registration": "Preserving, expressing or transmitting transformation.",
         "observer": "A simplex performing registration; observer does not necessarily mean mind.",
-        "question": "A bounded unresolved energy-state.",
+        "question": "A bounded unresolved state or relation available to transformation.",
     }
 
 
@@ -199,12 +223,7 @@ def canon_manifest_digest() -> str:
 
 
 def canonical_canon_data() -> dict[str, Any]:
-    """Return the deterministic public canon surface used for identity binding.
-
-    The structure contains exact strings already declared by this module plus
-    the byte identities of every canon-bearing Markdown file. It adds no new
-    interpretation and does not rewrite the doctrine.
-    """
+    """Return the deterministic public canon surface used for identity binding."""
 
     return {
         "identity_schema_version": CANON_IDENTITY_SCHEMA_VERSION,
@@ -212,6 +231,7 @@ def canonical_canon_data() -> dict[str, Any]:
         "root_spine": list(ROOT_SPINE),
         "primitive_extension": list(PRIMITIVE_EXTENSION),
         "time_definition": TIME_DEFINITION,
+        "domain_qualification_definition": DOMAIN_QUALIFICATION_DEFINITION,
         "energy_theory_question": ENERGY_THEORY_QUESTION,
         "definitions": definitions(),
         "canon_manifest_digest": canon_manifest_digest(),
@@ -226,8 +246,6 @@ def canon_digest() -> str:
 
 
 def observed_canon_file_blobs(root: Path) -> dict[str, str | None]:
-    """Read declared canon files under ``root`` and return observed blob ids."""
-
     observed: dict[str, str | None] = {}
     for name in sorted(CANON_FILE_BLOBS):
         path = root / name
@@ -239,8 +257,6 @@ def observed_canon_file_blobs(root: Path) -> dict[str, str | None]:
 
 
 def canon_file_mismatches(root: Path) -> dict[str, dict[str, str | None]]:
-    """Return expected/observed identities for missing or changed canon files."""
-
     observed = observed_canon_file_blobs(root)
     return {
         name: {"expected": expected, "observed": observed[name]}
@@ -250,8 +266,6 @@ def canon_file_mismatches(root: Path) -> dict[str, dict[str, str | None]]:
 
 
 def assert_canon_files_match(root: Path) -> None:
-    """Fail closed when any canon-bearing file differs from the manifest."""
-
     mismatches = canon_file_mismatches(root)
     if mismatches:
         detail = "; ".join(
@@ -266,6 +280,7 @@ __all__ = [
     "CANON_IDENTITY_SCHEMA_VERSION",
     "CANON_VERSION",
     "CanonIntegrityError",
+    "DOMAIN_QUALIFICATION_DEFINITION",
     "ENERGY_THEORY_QUESTION",
     "PRIMITIVE_EXTENSION",
     "ROOT_SPINE",

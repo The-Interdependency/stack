@@ -36,7 +36,7 @@ any external byte-repeat claim.
 #   network_boundary: none; source acquisition and publication are separate
 #   user_data_boundary: exact source turns and dialogue ids are processed in memory but written outputs contain only aggregates and cryptographic chains
 #   admin_only: false
-#   tests: tests.test_multiwoz21_booking_holdout
+#   tests: hmmm
 #   rollout: explicit sealed experiment command only; no default measurement, production activation, or canon selection
 #   rollback: remove the experiment module and supersede its aggregate evidence by identity; raw source remains outside Git
 #   requires: edcm_multiwoz21_corpus, edcmbone_parser_turns_rounds, edcmbone_metrics_compute, ucns.profile.edcm-word-gonol at a98c9e6c69804a8a08d0786b1d8b450bb2c49a97
@@ -145,7 +145,7 @@ SCHEMA_ID = "edcm.multiwoz21-booking-outcome-holdout"
 SCHEMA_VERSION = "0.1.1"
 RECEIPT_SCHEMA_ID = "edcm.multiwoz21-booking-outcome-holdout-receipt"
 RECEIPT_SCHEMA_VERSION = "0.1.1"
-CANDIDATE_ID = "edcm.maintained-terminal-progress/0.1.0"
+CANDIDATE_ID = "edcm.maintained-terminal-progress/0.2.0"
 POSITIVE_LABEL = "Booking-Book"
 NEGATIVE_LABEL = "Booking-NoBook"
 PINNED_UCNS_COMMIT = "a98c9e6c69804a8a08d0786b1d8b450bb2c49a97"

@@ -2,80 +2,87 @@
 
 Energy Theory is a magpie, not a mimic.
 
-It may take the shiny shape of a question from any domain.
+It may learn from any domain.
 
 It may not surrender its root to any domain.
 
 ## Rule
 
 ```text
-Domains influence tools.
-Domains do not alter the root.
+Different domains may independently expose common structures and actions.
+Domains may clarify the root.
+Domains may not redefine the root.
+Structural resemblance does not transfer a domain term, mechanism, evidence standard, or conservation law.
+A domain term applies only where that domain independently licenses it.
 ```
 
 ## Root-protection test
 
-A proposed term, formula, metaphor, or example may enter METAPAT only if it passes all of these checks:
+A proposed term, formula, metaphor, component, or example may enter METAPAT only if it passes all of these checks:
 
 1. It clarifies a root or derived term.
 2. It does not require its source domain to be true everywhere.
-3. It does not replace Energy Theory vocabulary with domain vocabulary.
-4. It states what transfers and what does not.
-5. It remains demotable if it overreaches.
+3. It states what transfers and what remains domain-specific.
+4. It survives comparison with implementations from other domains.
+5. It remains demotable if a later domain falsifies or splits the candidate.
+6. It does not transfer a source-domain name merely because the target domain shares a structure.
 
 ## Domain capture failures
 
 Reject or demote a proposal when it does any of the following:
 
-- Makes conservation law root because physics uses conservation law.
-- Makes consciousness root because psychology or phenomenology uses consciousness.
-- Makes wave mechanics root because scalar/vector can be explicated as standing/propagating waves.
-- Makes algebraic tensors own the primitive because tensor is a mathematical word.
-- Makes language own questions because questions are linguistic in ordinary use.
-- Makes code logs own registration because log files can register.
+- Calls every state transformation `energy` because energetic systems also contain state, vectors, transformation, and time.
+- Makes an electrical component a universal operator because one circuit implements it clearly.
+- Makes mechanical motion the parent ontology because mechanics exposes constraint and trajectory well.
+- Makes mathematical scalar, vector, matrix, or tensor notation own the METAPAT terms.
+- Makes geometry the definition of relate merely because geometry is one relation.
+- Makes language own context, questions, or registration because language exposes them clearly.
+- Makes accounting balance a universal conservation law because double entry preserves a domain invariant.
+- Makes consciousness the creator of boundary, state, transformation, or time.
 
 ## Correct import pattern
 
 Use this form:
 
 ```text
-Domain term: <term>
-Status: explicationary tool / example / resonance / application constraint
-Clarifies: <Energy Theory term>
-Transfers: <what carries>
-Does not transfer: <what remains domain-specific>
-Root impact: none
+Domain implementation: <thing or formalism>
+Clarifies: <METAPAT structure or action>
+Transfers: <operation or structure that survives domain removal>
+Does not transfer: <domain-specific name, mechanism, law, evidence standard, or implementation>
+Root impact: none unless separately falsified and amended
 ```
 
-## Example: wave language
+## Example: storage
 
 ```text
-Domain term: standing wave / propagating wave
-Status: explicationary tool
-Clarifies: scalar / vector
-Transfers: held versus motioned energy-state behavior
-Does not transfer: full wave-physics ontology, conservation assumptions, medium-specific equations
+Electrical implementation: capacitor / battery
+Mechanical implementation: flywheel
+Linguistic implementation: written language
+Candidate transfer: preserved state made available later
+Does not transfer: voltage, chemistry, rotation, words, or any other domain-specific mechanism
 Root impact: none
 ```
 
-## Example: consciousness
+## Example: relation
 
 ```text
-Domain term: consciousness
-Status: observer-mode / registration application
-Clarifies: story, cognitive gestalt, mind-instantiation
-Transfers: conscious narration of registered time
-Does not transfer: requirement that time, registration, legibility, readability, or object-instantiation require mind
+Geometric implementation: position, distance, orientation, intersection
+Semantic implementation: meaning relation
+Logical implementation: implication or dependency
+Candidate transfer: this to that
+Does not transfer: geometry, semantics, or logic as universal parent ontology
 Root impact: none
 ```
 
-## Example: cup
+## Example: accounting adversary
 
 ```text
-Domain term: cup
-Status: example
-Clarifies: formed object as tensor of simplexes
-Transfers: boundary-simplex + space-within simplex + integration at scale
-Does not transfer: all objecthood reduces to cups, containers, or human use
-Root impact: none
+Accounting implementation: double-entry posting across at least two accounts
+Candidate transfer: related, measurable state transformation under a domain invariant
+Does not transfer: debit/credit terminology, accounting equation, monetary meaning, or the name energy
+Root impact: falsifies universal transfer of energy as a cross-domain name
 ```
+
+## hmmm
+
+Cross-domain recurrence is evidence for a candidate structure, not proof of universality, completeness, or semantic identity.

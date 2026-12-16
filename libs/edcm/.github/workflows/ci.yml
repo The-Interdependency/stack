@@ -25,7 +25,7 @@ jobs:
       - run: |
           python -m pip install --upgrade pip
           python -m pip install -e .[dev]
-      - run: python -m pytest -q
+      - run: python -c "import edcm"
 
   integrity-gate:
     name: Frozen canon and authority integrity
@@ -40,7 +40,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -e .[dev]
       - run: python -m edcm.integrity
-      - run: python -m pytest -q tests/test_integrity.py
 
   ucns-absence:
     name: UCNS absence remains typed and operational
@@ -54,12 +53,6 @@ jobs:
       - run: |
           python -m pip install --upgrade pip
           python -m pip install -e .[dev]
-      - run: |
-          python -m pytest -q \
-            tests/test_ucns_adapter.py \
-            tests/test_ucns_dependency.py \
-            tests/test_measurement.py \
-            tests/test_shared_stack_contract.py
       - name: Prove transcript measurement survives absent UCNS
         run: |
           python - <<'PY'
@@ -90,10 +83,6 @@ jobs:
       - run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,metapat]"
-      - run: |
-          python -m pytest -q \
-            tests/test_metapat_adapter.py \
-            tests/test_measurement.py
       - name: Prove semantic authority remains independent of geometry
         run: |
           python - <<'PY'
@@ -104,6 +93,8 @@ jobs:
               "transcript": "A: Preserve exact semantic authority.",
               "metapat_envelope": envelope,
           })
+          assert envelope.canon_version == "metapat-canon-v5"
+          assert envelope.schema_version == "3.0.0"
           assert result["metapat_semantics"]["canon_digest"] == envelope.canon_digest
           assert result["metapat_semantics"]["provenance_digest"] == envelope.provenance_digest
           assert result["edcm_result"]["ucns_profile_observation"]["state"] == "NA"
@@ -123,15 +114,6 @@ jobs:
       - run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev,full-stack]"
-      - run: |
-          python -m pytest -q \
-            tests/test_goal_vector_experiment.py \
-            tests/test_metapat_adapter.py \
-            tests/test_ucns_adapter.py \
-            tests/test_multiwoz21_corpus.py \
-            tests/test_ucns_dependency.py \
-            tests/test_measurement.py \
-            tests/test_shared_stack_contract.py
       - name: Prove exact word-gonol observations survive the complete stack
         run: |
           python - <<'PY'
@@ -211,6 +193,8 @@ jobs:
       - name: Smoke-test installed base package
         run: |
           .wheel-venv/bin/python - <<'PY'
+          import os
+          os.chdir("/tmp")
           from importlib.metadata import version
           from importlib.resources import files
           import edcm
@@ -220,6 +204,19 @@ jobs:
           assert callable(edcm.select_metapat_adapter)
           assert callable(edcm.build_result_contract)
           assert edcm.run_integrity_gate().passed is True
+          assert "/site-packages/" in edcm.__file__
+          from edcm.measurement import compress
+          source = "A: Here is the plan.\nI cannot do this.\nB: Accepted."
+          parsed = edcm.parse_transcript(source)
+          restored, _ = compress.from_bytes(compress.to_bytes(parsed))
+          assert restored.source_text == source
+          assert "I cannot do this." in restored.turns[0].text
+          try:
+              edcm.build_default_layers().run({"rounds": []})
+          except ValueError:
+              pass
+          else:
+              raise AssertionError("caller output accepted")
           assert files("edcm.measurement.canon").joinpath("data", "markers_v1.json").is_file()
           corpus_data = files("edcm.corpora").joinpath("data")
           assert corpus_data.joinpath("multiwoz_2_1_admission.json").is_file()

@@ -1,6 +1,6 @@
 # Digital metrics protocol v0
 
-Standing: **INCUBATING / TEST-BACKED STACK RESEARCH**.
+Standing: **INCUBATING / STACK RESEARCH**.
 
 This workspace provides the first strict cross-repository metric transport and
 receipt slice for METAPAT, UCNS, EDCM, and Stack. It is not canon and does not
@@ -52,13 +52,19 @@ producers use typed `git-commit` revisions. A pre-commit Stack artifact uses
 `candidate-content`, whose revision digest must equal its artifact digest; it
 never claims to exist at the baseline commit.
 
-## Frozen first slice
+## Current replay
+
+The [v5 reference](receipts/native-mobius-v0-metapat-v5.json) binds the current
+METAPAT application at `548420b`. All seven observation values match the historical
+`99820c0e` replay. The application binding, generator, graph and derived digests
+changed. Historical replay uses METAPAT `e4165b0` and the original Stack checkout.
+
 
 Semantic binding:
 
 ```text
 metapat.application.affixiation_harmonics
-affixiation-harmonics-application-v4
+affixiation-harmonics-application-v5
 ```
 
 Geometric producer:
@@ -90,30 +96,9 @@ File SHA-256: 3cfec6cc75a91661c113c7633db33c508a7b59d2d8e01f858752424c34272146
 
 ## Usage guidance
 
-Run the contract linkage audit. It source-loads the exact research-participant
-parser and parses source/test declarations without importing or executing those
-modules. Report version 0.2.0 exposes `linkage_passed`, `witness_execution:
-NOT_RUN`, and `verified_contracts: 0`. A linked test body may still fail, skip or
-be hostile; linkage supplies no behavioral proof credit. The former Python
-witness-attestation implementation is removed; see the
-[review repair](docs/review-repair-20261115.md).
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 \
-python3 research/digital-metrics/audit_contracts_cli.py \
-  --skill-lib-root /path/to/exact/skill-lib
-```
-
-Then run the separately reviewed repository test implementation. This gate
-rejects an empty suite, skips, expected failures, unexpected successes and test
-failures. It is ordinary trusted-source testing, with no claim to authenticate
-arbitrary Python supplied as a witness:
-
-```bash
-STACK_DIGITAL_METRICS_SKILL_LIB_ROOT=/path/to/exact/skill-lib \
-PYTHONDONTWRITEBYTECODE=1 \
-python3 research/digital-metrics/run_tests.py
-```
+The former contract linkage audit and test runner require the retired
+`tests/test_metric_protocol.py`. CI runs the historical and current replays
+independently of that suite. No test coverage is inferred from replay.
 
 Generate a candidate receipt from clean checkouts at the exact commits in
 `WORK_GRAPH.json`:

@@ -1,8 +1,8 @@
 # EDCM mathematical reference
 
-Version: 0.1.0
+Version: 0.2.0
 
-Date: 2026-08-02
+Date: 2026-09-17
 
 Status: complete compiled reference for the mathematics currently declared or
 implemented in this repository; not a joint UCNS–EDCM canon selection
@@ -13,7 +13,7 @@ This document is the human-readable copy of the current Energy–Dissonance
 Circuit Model mathematics. Its scope is exact:
 
 - `edcm/measurement/` is the maintained implementation authority for the
-  frozen baseline candidate `edcm-measurement-v1`;
+  current baseline candidate `edcm-measurement-v2`;
 - `edcm/ucns_objects.py` is the implemented EDCM signed-axis construction
   layer, not formal UCNS geometry;
 - `edcm/edcmucns/` is the implemented v0.3.1 EDCM architecture layer; its
@@ -67,7 +67,15 @@ u_i=(a_i,x_i),
 $$
 
 where $a_i$ is the speaker identifier and $x_i$ is the exact turn text.
-Turn order and multiplicity are load-bearing.
+Turn order and multiplicity are load-bearing. The 0.2.0 parser recognizes each
+line independently, retaining continuation lines and preamble. Exact raw labels,
+spacing and line endings are retained separately in `source_text`; turn text
+excludes recognized label syntax. See the [migration](migrations/0.2.0-audit-repair.md).
+
+Turn-content boundary: one terminal line ending before the next label or at
+document end is separator syntax. Interior continuation and blank lines remain
+content. Exact separator bytes remain available in `source_text`; they cannot
+create an utterance identity difference merely because turns were reordered.
 
 The maintained parser supports two round partitions:
 
@@ -286,20 +294,27 @@ N_t=\operatorname{clamp}\left(
 \right).
 $$
 
-### Confidence polarity
+### Scope motion compatibility carrier
 
-Let $o_t$ and $u_t$ be overconfidence and under-confidence marker hits:
+Bare $O$ is a legacy scalar carrier, not a canonical metric identity. The
+maintained baseline binds it explicitly to
+`edcm.behavioral.O_scope`; `edcm.behavioral.O_confidence` remains a distinct
+canonical axis and is not produced by `RoundMetrics`.
 
-$$
+Let $e_t$ and $c_t$ be hits from the frozen `scope_expansion` and
+`scope_containment` marker categories:
+
+$
 O_t=
 \begin{cases}
-0,&o_t+u_t=0,\\
-2\dfrac{o_t}{o_t+u_t}-1,&o_t+u_t>0.
+0,&e_t+c_t=0,\\
+2\dfrac{e_t}{e_t+c_t}-1,&e_t+c_t>0.
 \end{cases}
-$$
+$
 
-Positive is overconfident, negative is under-confident. This baseline zero is
-a within-domain no-hit value; it must not be reused as typed absence.
+Positive is scope expansion/overextension and negative is scope
+contraction/containment. This baseline zero is a within-domain no-hit value; it
+must not be reused as typed absence.
 
 ### Coherence loss
 
@@ -499,7 +514,7 @@ selected universal constants.
 
 ## 8. Matrix identity and present duplication
 
-`edcm/measurement/metrics/matrix.py` declares `MATRIX_VERSION = "1.0"`, the
+`edcm/measurement/metrics/matrix.py` declares `MATRIX_VERSION = "1.1"`, the
 Layer-0-to-Layer-1 weight dictionary, projections, thresholds, and crosswalk.
 The runtime formulas for the Layer-1 metrics remain hardcoded in
 `compute.py`; the matrix itself states that it is documentation-shaped rather
@@ -620,9 +635,13 @@ The field reader retains `previous_field_hash->current_field_hash` and appends
 the motion-presence flag and the three exact read tuples. This is a
 runtime-language identity contract, not a portable canonical-JSON signature.
 
-The axis registry also names $C,R,D,I,F,E,O_{scope},O_{confidence},L_{load},
-L_{loss},L_{resistance},N,P,\kappa$ and the six projections. Registration does
-not make an axis canonical.
+The axis registry names distinct canonical identities
+$O_{scope}\ne O_{confidence}$ and
+$L_{load}\ne L_{loss}\ne L_{resistance}$ alongside the remaining axes and
+projections. A bare symbol is not canonical identity. The maintained legacy
+round-vector carriers bind $O\rightarrow O_{scope}$ and
+$L\rightarrow L_{loss}$; those compatibility bindings do not alias the sibling
+axes.
 
 ## 10. Implemented v0.3.1 architecture layer
 
@@ -1300,13 +1319,14 @@ $d(x)$ and then attached to the report. The immutable evidence file also has a
 SHA-256 over its exact serialized bytes. These identities detect drift; they
 do not prove truth, authorship, or empirical validity.
 
-For `edcm.shared-stack-result/1.2.0`, `epoch_identity` is $d(x)$ over the
-METAPAT canon/provenance digests, UCNS profile identity/scope/source/options,
-EDCM manifest hash, and selected semantic-authority, UCNS-profile, and
-measurement implementations. `result_identity` is $d(x)$ over that epoch
-identity plus source evidence, the complete UCNS profile observation, EDCM
-readouts, factorization evidence, and status evidence. Geometry absence remains
-a typed compartment and does not become a fabricated geometry identity.
+For `edcm.shared-stack-result/2.0.0`, `epoch_identity` is $d(x)$ over the
+result-schema version, METAPAT canon/provenance digests, UCNS profile
+identity/scope/source/options, EDCM manifest hash, and selected semantic-authority,
+UCNS-profile, and measurement implementations. `result_identity` is $d(x)$ over
+the complete emitted contract with only `result_identity` removed. This includes
+all typed absence compartments, all implementation provenance and unresolved
+constraints. JSON serialization rejects non-finite numbers. Geometry and
+factorization remain typed `NA`; unsupported evidence is rejected.
 
 ## 16. What is not yet mathematics
 

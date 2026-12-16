@@ -1,8 +1,8 @@
 # METAPAT claims ledger
 
-Date: 2026-07-21
+Date: 2026-12-16
 
-This ledger classifies public doctrine and executable assertions without changing Erin Spencer's canon text. Executable checks of definitions and encoded conditions are contract tests; they are not independent empirical evidence, formal proof, or validation of Meta Energy Theory as external truth.
+This ledger classifies public doctrine and executable assertions without changing canon text. Contract checks protect encoded conditions; they are not independent empirical evidence, formal proof, or validation of Meta Energy Theory as external truth.
 
 ## Status vocabulary
 
@@ -17,106 +17,149 @@ EMPIRICAL-FRONTIER
 RETRACTED_OR_SUPERSEDED
 ```
 
-`WORKING-POSTULATE` names a revisable commitment that organizes application but may not rewrite root axioms. It was added so postulates are not flattened into either root stipulations or internal theorem claims.
+### Reading the statuses
 
-## Root canon and doctrine classes
+![Eight claim-status categories, not a confidence ranking or promotion path. Root stipulations, definitions, working postulates and internal derivations describe doctrine; implemented contracts check encoded conditions; applications require their own evidence; superseded claims remain historical.](graphics/claims-status-map.svg)
 
-| Statement or surface | Status | Source | Boundary |
-|---|---|---|---|
-| “Legible difference is distinction.” | ROOT-STIPULATION | `AXIOMS.md`, `CHAPTER_ZERO.md`, `metapat.canon.ROOT_SPINE[0]` | Substrate-independent canon; not inferred from UCNS or EDCM. |
-| “Distinction defines boundaries.” | ROOT-STIPULATION | same root sources | Canon statement. |
-| “Boundaries define simplex.” | ROOT-STIPULATION | same root sources | Canon statement. |
-| “Boundary is simplex of distinction.” | ROOT-STIPULATION | same root sources | Canon statement. |
-| “Simplex holds or modifies energy in a state of being.” | ROOT-STIPULATION | same root sources | Canon statement. |
-| Tensor as primitive simultaneous arrangement of energy-states | DEFINITION | `AXIOMS.md`, `metapat.canon.PRIMITIVE_EXTENSION` | Definition; deterministic tests only preserve encoding. |
-| Time as sequential tensor alteration | DEFINITION | `AXIOMS.md`, `metapat.canon.TIME_DEFINITION` | Definition; no empirical theory of time is established by a boolean helper. |
-| Registration | DEFINITION | `GLOSSARY.md`, `metapat.canon.definitions()` | Distinct from time and consciousness. |
-| Observer role | DEFINITION | `GLOSSARY.md`, `metapat.canon.definitions()` | Observer does not necessarily mean mind. |
-| Question as bounded unresolved energy-state | DEFINITION | root documents, `metapat.canon.definitions()` | Definition; unresolved questions remain unresolved. |
-| Seven current postulates | WORKING-POSTULATE | `POSTULATES.md`, catalog modules `metapat.postulate.1` through `.7` | Revisable application commitments; may not rewrite axioms or inherit proof status. |
-| Eight current theorems | INTERNAL-DERIVATION | `THEOREMS.md`, catalog modules `metapat.theorem.1` through `.8` | Internal reductions and proof sketches, not formal or empirical proofs. |
-| Theories 0–9 and 11 | INTERNAL-DERIVATION | `THEORIES.md`, corresponding catalog modules | Organized application lenses reducible to current doctrine; remain demotable. |
-| Theory 10, Symbolic and Memetic Transfer | CROSS-DOMAIN-HYPOTHESIS | `THEORIES.md`, `metapat.theory.10.symbolic_and_memetic_transfer` | Remains application-layer pending symbolic vertex tables, receiver tests, and UCNS-gonol mappings. |
+Use the graphic to locate a kind of claim, then read its exact statement and boundary in the tables below. These illustrations summarize this ledger; they do not add claims, status transitions, or canon relations. [Graphic sources and maintenance guidance](graphics/README.md).
 
-## Internal derivations and checks
+## Current canon
+
+| Statement/surface | Status | Boundary |
+|---|---|---|
+| Being is the action of self-referential creation. | ROOT-STIPULATION | The thing itself marks the boundary with nothing. |
+| Every thing is a unity of related constituents. | ROOT-STIPULATION | Mutual boundaries differentiate. The common boundary constitutes the whole. |
+| Thing, simplex and tensor coincide in extension. | INTERNAL-DERIVATION | Theorems 2–4 depend on universal composition in Axiom 2. |
+| Observation proceeds through sequential transformative emergence. | WORKING-POSTULATE | Postulates 4–5 relate registration, memory and perspective. |
+| Thing is that which is. | ROOT-STIPULATION | Root structure; no domain ownership implied. |
+| A boundary simultaneously separates and connects its participants. | ROOT-STIPULATION | Boundary requires distinct multiplicity; observation does not create it. |
+| State is the configuration of a thing’s constitutive relations. | ROOT-STIPULATION | State is not measurement. |
+| A simplex is a thing with boundary and state. | ROOT-STIPULATION | A constructed thing may participate as a whole. |
+| A tensor is a thing constituted through relations among simplexes. | DEFINITION | Tensor is constructed, not primitive before simplex. |
+| Relate is this to that. | DEFINITION | Geometry is one possible relation, not the definition. |
+| Emergence is the constitution of unity through relational multiplicity. | DEFINITION | Emergence is tied to related-simplex structure. |
+| A vector is an action that alters state. | DEFINITION | Vector is distinct from state metric; missing scalar observations do not establish the inference. |
+| Scalar is a state metric. | DEFINITION | Scalar measures state; it is not state. |
+| Transformation is the resulting reconfiguration of constitutive relations. | DEFINITION | Result of vector alteration. |
+| Time is sequential transformation. | DEFINITION | Registration may preserve time but does not produce it. |
+| Structural recurrence does not transfer a domain term, mechanism, evidence standard, or conservation law. | DEFINITION / domain-qualification rule | Similarity permits comparison, not semantic transfer. |
+| A domain term applies only where that domain independently licenses it. | DEFINITION / domain-qualification rule | Domain evidence owns the term; METAPAT structural resemblance is insufficient. |
+| Seven postulates | WORKING-POSTULATE | Revisable commitments; may not silently rewrite axioms. |
+| Eight theorems | INTERNAL-DERIVATION | Internal reductions, not external proof. |
+| Twelve theories | INTERNAL-DERIVATION | Organized derivation families; remain falsifiable. |
+
+Energy is therefore domain-qualified in v5. METAPAT does not call every state transformation energy merely because energetic systems may share some of the same abstract structure.
+
+## Cross-domain reconstruction
+
+| Claim | Status | Boundary |
+|---|---|---|
+| Different domains may independently expose common structures and actions. | WORKING-POSTULATE | Structural recurrence does not transfer domain-specific names or mechanisms. |
+| Cross-domain comparison may recover shared structure without making domains identical. | WORKING-POSTULATE | Similarity alone is insufficient. |
+| Similarity does not transfer domain-specific names, mechanisms, evidence standards, or conservation laws. | WORKING-POSTULATE | The target domain independently licenses its own terms. |
+| A shared candidate may be compared after domain implementation is removed. | WORKING-POSTULATE | Removal is a falsification method, not semantic transfer. |
+| A later domain may add, split, refine, or falsify a candidate. | WORKING-POSTULATE | No current primitive/operator set is certified complete. |
+| An electrical/mechanical/linguistic/accounting implementation is identical to a METAPAT primitive. | RETRACTED_OR_SUPERSEDED | Domain implementations remain domain-specific. |
+
+## Independent adversary standing
+
+The double-entry bookkeeping adversary is evidence about the tested v2→v3 synthesis, not a new canon source.
+
+![The tested synthesis is UNRESOLVED and did not survive; universal Energy naming is FALSIFIED. Supported mappings survive only at stated scopes, while Boundary, Simplex, Tensor, Emerge, the complete frozen sequence and invariant tests, and the weaker historical partial-property claim remain UNRESOLVED.](graphics/claims-adversary-standing.svg)
+
+Read this summary alongside the [preregistration](adversaries/double-entry-prereg.md) and [full result](adversaries/double-entry-result.md). Adversary outcomes are separate from the claim-status vocabulary above.
+
+| Surface | Standing | Boundary |
+|---|---|---|
+| Tested v2→v3 synthesis | UNRESOLVED; did not survive | The universal Energy mapping failed, but the frozen taxonomy reserves whole-synthesis `FALSIFIED` for a failed root claim and the material root mappings remain unresolved. |
+| Energy as a universal cross-domain name for the abstract state-change composite | FALSIFIED | Accounting does not independently license that term. |
+| Thing / State / Relate / Scalar / Transformation / Time mappings | SURVIVED at stated scopes | These are bounded adversary mappings, not universal proof. |
+| Vector mapping | SURVIVED at bounded operational scope | State-altering transaction effect inferred from scalar change; notation itself has no semantic authority. |
+| Boundary / Simplex / Tensor / Emerge mappings | UNRESOLVED | The selected accounting evidence does not establish the exact METAPAT relations required at that scale. |
+| Complete frozen sequence test | UNRESOLVED | Ordered postings support time, but the evidence substitutes a statement-of-position snapshot for the required ledger-structure test. |
+| Complete frozen invariant test | UNRESOLVED | Debit/credit equality is supported; the required accounting-equation evaluation is absent. |
+| “Every domain exposes some properties of Platonic energy.” | UNRESOLVED | Failure of the universal `energy` name does not directly falsify this weaker existential proposition. v4 withdrew the claim rather than laundering an unresolved result into falsification. |
+
+## Internal derivations and contract checks
 
 | Surface | Status | What it checks | What it does not establish |
 |---|---|---|---|
-| `boundary_earns_its_keep` | INTERNAL-DERIVATION plus IMPLEMENTED-CONTRACT | With supplied source/target held present, changed boundary and changed outcome satisfy the encoded condition. | Causal truth, empirical validation, theorem proof. |
-| `tensor_precedes_time` | INTERNAL-DERIVATION plus IMPLEMENTED-CONTRACT | A tensor value is present and an ordered alteration sequence has at least two states. | Metaphysical or physical proof of temporal priority. |
-| `registration_is_not_time` | INTERNAL-DERIVATION plus IMPLEMENTED-CONTRACT | Sequence may exist without registration; supplied registration preserves the sequence exactly. | Empirical validation of time or registration. |
-| `observer_role_by_registration` | INTERNAL-DERIVATION plus IMPLEMENTED-CONTRACT | Supplied simplex record preserves the supplied sequence. | Mind, consciousness, intent, or lived observer status. |
-| `consciousness_is_optional` | INTERNAL-DERIVATION plus IMPLEMENTED-CONTRACT | A non-conscious registration value is present whether or not a separate conscious story is supplied. | Detection or proof of consciousness. |
+| `boundary_requires_multiplicity` | INTERNAL-DERIVATION + IMPLEMENTED-CONTRACT | Encoded mutual boundary eligibility requires at least two distinct thing instances. | External metaphysical proof. |
+| `simplex_closes` | INTERNAL-DERIVATION + IMPLEMENTED-CONTRACT | Thing, boundary, and state are all present. | Empirical objecthood. |
+| `tensor_emerges` | INTERNAL-DERIVATION + IMPLEMENTED-CONTRACT | Multiple simplexes plus relation satisfy the encoded tensor condition. | Universal emergence law. |
+| `recursive_closure` | INTERNAL-DERIVATION + IMPLEMENTED-CONTRACT | A tensor with boundary and state satisfies simplex closure. | That any specific real system closes this way. |
+| `scalar_change_observed` | INTERNAL-DERIVATION + IMPLEMENTED-CONTRACT | Two present scalar observations differ. | Complete physical vector reconstruction or inference from missing data. |
+| `transformation_produces_time` | INTERNAL-DERIVATION + IMPLEMENTED-CONTRACT | Multiple ordered transformations satisfy the encoded sequence condition. | External theory of physical time. |
+| `domain_term_is_qualified` | INTERNAL-DERIVATION + IMPLEMENTED-CONTRACT | The applicable domain explicitly licenses the term; structural similarity alone is ignored as authorization. | That the domain license itself is empirically valid or that similarity establishes semantics. |
 
-## Implemented architecture and evidence contracts
+## Implemented architecture contracts
+
+![Exact canon sources bind to the semantic catalog, and applications bind to catalog identities. These are provenance dependencies, not proof transfers. Domain evidence, UCNS geometry and proof status, and EDCM measurements retain separate authority.](graphics/claims-evidence-boundaries.svg)
+
+Follow the arrows only as source/identity dependencies. The diagram is not the catalog's declared derivation graph, an execution pipeline, or a claim that application binding validates a domain. The [semantic catalog](semantic-module-catalog.md) and [application modules](application-modules.md) document the exact bindings.
 
 | Surface | Status | Contract |
 |---|---|---|
-| `metapat.canon.canon_digest()` | IMPLEMENTED-CONTRACT | Deterministically identifies the exact importable canon surface and complete canon-file manifest. |
-| `CANON_FILE_BLOBS` and `assert_canon_files_match()` | IMPLEMENTED-CONTRACT | Bind every canon-bearing Markdown file byte-for-byte and fail closed on drift or absence. Git SHA-1 is used only as repository blob identity; aggregate identity is SHA-256. |
-| `MetapatModuleEnvelope` | IMPLEMENTED-CONTRACT | Immutable schema `1.2.0` semantic-authority and provenance envelope; exact references, statements, constraints, permitted interpretations, unresolved `hmmm`, canon identity, and provenance digest survive strict serialization. |
-| `MetapatModuleRelation` | IMPLEMENTED-CONTRACT | Strict schema `1.0.0` record with bounded relation kind, evidence status, exact endpoints and source provenance, unresolved constraints, and deterministic digest; no theorem or measurement status transfer surface. |
-| `MetapatSemanticCatalog` | IMPLEMENTED-CONTRACT | Catalog schema `1.0.0` contains exactly 40 ordered modules and 52 exact source-declared derivation edges, binds canon identity, round-trips strictly, and rejects undeclared or inferred constitutive containment. |
-| `assert_catalog_complete()` | IMPLEMENTED-CONTRACT | Fails unless doctrine counts are exactly root 1, axioms 12, postulates 7, theorems 8, and theories 12. |
-| `assert_catalog_sources_match()` | IMPLEMENTED-CONTRACT | Resolves every module and relation statement against its exact declared Markdown section and fails on source drift. |
-| `tools/generate_catalog.py` | IMPLEMENTED-CONTRACT | Generates or checks the packaged `root-spine-envelope-v2.json` and `semantic-module-catalog-v2.json` fixtures byte-for-byte. |
-| `ApplicationCatalogBinding` | IMPLEMENTED-CONTRACT | Binds exact catalog module ID, digest, claim status, application role, and application statement without altering the module or transferring status. |
-| `MetapatApplicationModule` | IMPLEMENTED-CONTRACT | Strict schema `1.0.0` preserves domains, scales, source, catalog identity, bindings, transfer limits, evidence requirements, unresolved `hmmm`, and explicit false validation/status-transfer fields. |
-| `validate_application_against_catalog()` | IMPLEMENTED-CONTRACT | Fails on catalog version or digest drift and on any bound module identity, digest, or claim-status mismatch. |
-| `assert_application_sources_match()` | IMPLEMENTED-CONTRACT | Resolves every identity, binding, mapping, transfer, evidence, and `hmmm` statement against the exact application Markdown section. |
-| `quantum_magnetism_application_module()` | IMPLEMENTED-CONTRACT | Emits the first source-checked catalog-bound application fixture with twelve exact bindings and `CROSS-DOMAIN-HYPOTHESIS` status. |
-| `tools/generate_application_fixtures.py` | IMPLEMENTED-CONTRACT | Generates or checks the packaged quantum-magnetism and three-phase electromagnetic-pipe application fixtures byte-for-byte. |
-| `metapat.ucns.adapt_envelope_to_ucns` | IMPLEMENTED-CONTRACT | Constructs an actual `ucns.UCNSObject`; keeps METAPAT statements as external provenance; retains the complete semantic envelope; transfers no theorem status. |
-| `DEFAULT_UCNS_PHI_POLICY` | IMPLEMENTED-CONTRACT | Keeps `external-provenance` as default, requires explicit authorization for a semantic fork, permits only `constitutive-simultaneous`, and transfers no theorem or validity status. |
-| `UCNSForkAuthorization` and `authorize_constitutive_fork` | IMPLEMENTED-CONTRACT | Bind exact parent module, ordered child modules, canon digest, source references, policy version, unresolved constraints, and authorization digest. The record does not prove downstream topology. |
-| `validate_fork_authorization` | IMPLEMENTED-CONTRACT | Fails closed on parent, child-order, canon, source-reference, policy, relation-kind, or digest mismatch. It does not inspect an actual UCNS payload path. |
-| `tools/check_contract_graph.py` | IMPLEMENTED-CONTRACT | Reconciles source `CONTRACTS` and test `CHECKS` without imports and reports planted graph defects. |
-| `tools/generate_msdmd.py` | IMPLEMENTED-CONTRACT | Generates the committed product metadata graph through the pinned skill-lib collector and excludes vendored skill declarations. |
-| Package and wheel gates | IMPLEMENTED-CONTRACT | Installed public surface, metadata, typing marker, all packaged fixtures, catalog and application identity, Phi policy, and optional actual-UCNS integration work as declared. |
+| `metapat.canon.canon_digest()` | IMPLEMENTED-CONTRACT | Deterministically identifies the exact importable v5 canon and complete canon-file manifest. |
+| `CANON_FILE_BLOBS` / `assert_canon_files_match()` | IMPLEMENTED-CONTRACT | Bind all canon Markdown byte-for-byte and fail closed on drift. |
+| `MetapatModuleEnvelope` | IMPLEMENTED-CONTRACT | Strict semantic/provenance envelope preserving exact source, constraints, `hmmm`, canon identity, and digest. |
+| `MetapatModuleRelation` | IMPLEMENTED-CONTRACT | Strict relation record with exact endpoints/source and no theorem/measurement transfer. |
+| `MetapatSemanticCatalog` | IMPLEMENTED-CONTRACT | Catalog v5 contains exactly 40 ordered modules and 50 exact declared derivation edges. |
+| `assert_catalog_complete()` | IMPLEMENTED-CONTRACT | Enforces 1 root, 12 axioms, 7 postulates, 8 theorems, 12 theories. |
+| `assert_catalog_sources_match()` | IMPLEMENTED-CONTRACT | Every module/relation resolves to exact canon text. |
+| `tools/generate_catalog.py` | IMPLEMENTED-CONTRACT | Generates/checks `root-spine-envelope-v5.json` and `semantic-module-catalog-v5.json`. |
+| `MetapatApplicationModule` / `ApplicationCatalogBinding` | IMPLEMENTED-CONTRACT | Bind domain applications to exact catalog identities and evidence boundaries without status laundering. |
+| `validate_application_against_catalog()` | IMPLEMENTED-CONTRACT | Fails on catalog/module identity, digest, or status drift. |
+| `assert_application_sources_match()` | IMPLEMENTED-CONTRACT | Fails when application source headings/statements drift. |
+| `tools/generate_application_fixtures.py` | IMPLEMENTED-CONTRACT | Generates/checks current packaged v5 application fixtures. |
+| `metapat.ucns.adapt_envelope_to_ucns` | IMPLEMENTED-CONTRACT | Uses actual UCNS, preserves external semantic provenance, transfers no theorem status. |
+| `UCNSForkAuthorization` | IMPLEMENTED-CONTRACT | Records explicit `constitutive-simultaneous` semantic authorization; does not prove encoded topology. |
+| `tools/check_contract_graph.py` | IMPLEMENTED-CONTRACT | Reconciles source CONTRACTS with test CHECKS and reports graph defects. |
+| `tools/generate_msdmd.py` | IMPLEMENTED-CONTRACT | Generates the repository metadata graph from bounded source/test/tool surfaces. |
+| root `llms.txt` | IMPLEMENTED-CONTRACT when drift check passes | Generated projection of source `LLMS` declarations; not an independent doctrine source. |
 
-## Cross-domain and empirical status
+## Application and empirical status
 
 | Claim family | Status | Boundary |
 |---|---|---|
-| Applying METAPAT terms to a particular scientific, organizational, psychological, or AI domain | CROSS-DOMAIN-HYPOTHESIS unless separately demonstrated | Catalog or application-module addressability does not make the application root, theorem, measurement, or empirical result. |
-| A catalog module correctly reproduces the exact current source statement and declared status | IMPLEMENTED-CONTRACT | This establishes addressability and provenance only, not external truth. |
-| A catalog `derived-from` edge correctly reproduces a `THEORIES.md` declaration | IMPLEMENTED-CONTRACT | This records declared semantic ancestry, not formal proof of the derivation. |
-| Quantum-magnetism catalog bindings and source-current fixture | IMPLEMENTED-CONTRACT | Establish exact provenance and evidence limits only; physics validity remains a CROSS-DOMAIN-HYPOTHESIS. |
-| Quantum-magnetism physical interpretation and predictive adequacy | CROSS-DOMAIN-HYPOTHESIS / EMPIRICAL-FRONTIER | Requires precise scale and boundary definitions, explicit physical-variable mapping, distinguishing predictions, and experimental or computational comparison. |
-| Explicitly authorized ordered children are simultaneous constitutive components of one semantic parent | IMPLEMENTED-CONTRACT as a METAPAT declaration | The authorization records declared meaning and provenance; it does not establish that an actual UCNS fixture encodes the topology correctly. |
-| Binding a `UCNSForkAuthorization` to exact UCNS parent identity, payload path, ordered child hashes, and encoded topology | EMPIRICAL-FRONTIER / hmmm | Requires a downstream topology-binding schema and fail-closed linter. Geometry cannot supply missing semantic child identities by itself. |
-| Mapping METAPAT statements into UCNS payload or tag semantics outside an explicit constitutive authorization | EMPIRICAL-FRONTIER / hmmm | Current adapter remains external provenance with unit payloads. No broader payload or tag meaning is ratified. |
-| EDCM measurements corresponding to METAPAT semantic labels | EMPIRICAL-FRONTIER | Labels constrain interpretation; they are not measured values. |
-| Claims that contract tests validate the ontology externally | RETRACTED_OR_SUPERSEDED | Tests protect encoded contracts only. |
-| Claims that catalog membership promotes a statement's claim status | RETRACTED_OR_SUPERSEDED | Catalog modules retain declared status; addressability transfers no status. |
-| Claims that application binding validates a domain claim | RETRACTED_OR_SUPERSEDED | Binding establishes identity, provenance, and evidence boundaries only. |
-| Claims that UCNS theorem status proves METAPAT ontology | RETRACTED_OR_SUPERSEDED | Proof-status transfer is forbidden. |
+| Applying METAPAT to a scientific/technical/social/cognitive domain | CROSS-DOMAIN-HYPOTHESIS unless separately demonstrated | Addressability does not make an application root/theorem/measurement. |
+| Quantum-magnetism catalog binding/source fixture | IMPLEMENTED-CONTRACT | Establishes provenance/evidence limits only. |
+| Quantum-magnetism physical adequacy | CROSS-DOMAIN-HYPOTHESIS / EMPIRICAL-FRONTIER | Remains answerable to physics. |
+| Electromagnetic-pipe binding/design identity | IMPLEMENTED-CONTRACT | Establishes exact proposal identity, not performance. |
+| Electromagnetic-pipe performance | EMPIRICAL-FRONTIER | Requires simulation, characterization, thermal/insulation/fault tests, and prototypes. |
+| Explicit constitutive semantic authorization | IMPLEMENTED-CONTRACT | Does not establish downstream UCNS topology. |
+| EDCM values corresponding to METAPAT labels | EMPIRICAL-FRONTIER | Semantic labels constrain interpretation; they are not measured values. |
 
-## Superseded architecture statements
+## Superseded doctrine
 
 | Former surface | Status | Replacement |
 |---|---|---|
-| Single flow `UCNS -> METAPAT -> EDCM` | RETRACTED_OR_SUPERSEDED | Separate authority, runtime-data, and proof-status flows in `metapat.flow_plan`. |
-| METAPAT-native `UCNSObject`, normalization, carrier calculation, and composition | RETRACTED_OR_SUPERSEDED | Optional adapter to the actual `ucns` package; no second algebra. |
-| `call:` fields inside source `CONTRACTS` | RETRACTED_OR_SUPERSEDED | Test-owned `CHECKS` entries with `proves:` and `self::` resolution. |
-| Importable-constants-only canon digest | RETRACTED_OR_SUPERSEDED | Identity schema `2.0.0` binds the complete canon-file manifest alongside importable constants. |
-| Root spine classified as a `simplex` by constructor convenience | RETRACTED_OR_SUPERSEDED | Schema `1.2.0` classifies the root spine as a neutral `canon-module`; simplex claims require their own source authority. |
-| Postulates implicitly sharing theorem or root status | RETRACTED_OR_SUPERSEDED | `WORKING-POSTULATE` explicitly preserves revisability and non-root status. |
-| Whole documents required as the only machine-addressable semantic surface | RETRACTED_OR_SUPERSEDED | Catalog v2 supplies stable module IDs, exact source resolution, claim status, and deterministic identity without replacing canon files. |
-| Free-form application labels sufficient for downstream use | RETRACTED_OR_SUPERSEDED | Application schema `1.0.0` requires exact catalog module identities, digests, statuses, source statements, and explicit evidence boundaries. |
-| “theorem validation helpers” wording | RETRACTED_OR_SUPERSEDED | Deterministic canon contract checks with explicit non-validation boundaries. |
-| All payload, tag, and external-provenance semantics described as wholly unresolved | RETRACTED_OR_SUPERSEDED | Default adapter mapping is external provenance; explicit canon-bound `constitutive-simultaneous` authorization is ratified; topology binding and broader semantic mappings remain unresolved. |
+| “Legible difference is distinction.” as first root axiom | RETRACTED_OR_SUPERSEDED | Thing / Boundary / State root construction. |
+| “Distinction defines boundaries.” | RETRACTED_OR_SUPERSEDED | Boundary is prior to registered distinction. |
+| “Boundary is simplex of distinction.” | RETRACTED_OR_SUPERSEDED | A boundary simultaneously separates and connects its participants. |
+| “Tensor is primitive.” | RETRACTED_OR_SUPERSEDED | Tensor is structure produced when simplexes relate. |
+| “Energy-state held is scalar.” | RETRACTED_OR_SUPERSEDED | State is relational; scalar is a state metric. |
+| “Energy-state motioned is vector.” | RETRACTED_OR_SUPERSEDED | Scalar measurements constrain inference about vectors. Different vectors can produce the same measured change. |
+| “Time is sequential tensor alteration.” | RETRACTED_OR_SUPERSEDED | Time is sequential transformation. |
+| Energy as primitive substrate vocabulary | RETRACTED_OR_SUPERSEDED | State/action/measurement vocabulary without universal energy naming. |
+| v3 `Energy is vectors altering state through transformation across time.` as universal METAPAT definition | RETRACTED_OR_SUPERSEDED | v5 domain qualification; the target domain must license `energy`. |
+| v3 “Every domain exposes some properties of Platonic energy.” | RETRACTED_OR_SUPERSEDED | Withdrawn in v4. The double-entry adversary leaves its weaker existential standing UNRESOLVED rather than falsified. |
+| Catalog v2 / 52 declared edges | RETRACTED_OR_SUPERSEDED | Current catalog v5 / 50 declared edges. |
+| v2/v3/v4 root, catalog, and application fixtures | RETRACTED_OR_SUPERSEDED | v5 fixtures; all pre-v5 consumers fail closed until migrated. |
+| Single flow `UCNS -> METAPAT -> EDCM` | RETRACTED_OR_SUPERSEDED | Separate semantic authority, representation/geometry, measurement, and proof-status flows. |
+| Local METAPAT UCNS algebra | RETRACTED_OR_SUPERSEDED | Optional adapter to actual UCNS. |
+| Application binding as domain validation | RETRACTED_OR_SUPERSEDED | Binding establishes provenance and evidence boundaries only. |
 
 ## Usage
 
 When adding or changing a public claim:
 
-1. cite the exact source statement or executable surface;
+1. cite the exact source or executable surface;
 2. assign one status from this ledger;
 3. state what evidence would change that status;
-4. update affected catalog or application declarations, fixtures, code metadata, documentation, tests, generated msdmd, and canon manifest as applicable;
+4. update affected catalog/application declarations, fixtures, code metadata, docs, tests, generated msdmd/llms projections, and canon manifest;
 5. preserve unresolved constraints as `hmmm`.
 
 ## hmmm
 
-Catalog v2 can name current doctrine and declared ancestry without guessing. The first application vertical slice demonstrates that catalog reuse preserves the quantum-magnetism note's cross-domain status rather than laundering it into canon, proof, measurement, or UCNS topology. Physics evidence remains unresolved and external.
+The current v5 construction is deliberately incomplete in the epistemic sense: no finite domain set can certify that no later domain will add, split, refine, or falsify a candidate. The weaker historical partial-property proposition about Platonic energy remains unresolved by the double-entry adversary; it is not current v5 canon.

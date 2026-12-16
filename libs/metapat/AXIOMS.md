@@ -1,97 +1,91 @@
 # Meta Energy Theory Axioms
 
-## 0. Root is untouchable
+The root restraint is separate from the numbered axioms:
 
+```text
 Domains may influence the exploratory tools of Energy Theory.
-
 Domains may not redefine the root.
-
 No domain owns Energy Theory.
+Different domains may independently expose common structures and actions.
+Structural resemblance does not transfer a domain term, mechanism, evidence standard, or conservation law.
+```
 
-## 1. Legible difference
+## 1. Thing
 
-Legible difference is distinction.
+Thing is that which is.
 
-Without legible difference, no boundary can be defined.
+Being is the action of self-referential creation.
+
+A thing is itself the boundary separating its existence from nothing. Nothing requires no boundary of its own.
 
 ## 2. Boundary
 
-Distinction defines boundaries.
+A boundary simultaneously separates and connects its participants.
 
-Boundary is simplex of distinction.
+A mutual boundary is the thing between things. Unity is the common boundary of its constituents. Their mutual boundaries differentiate them within that unity.
 
-A boundary is a state-bearing simplex whose configuration may affect transformation.
+Every thing is a unity of related constituents. Coexisting things share a common boundary that is itself their whole.
 
-## 3. Simplex
+Unity and multiplicity imply one another. Neither precedes the other in time by definition.
 
-Boundaries define simplex.
+## 3. State
 
-A simplex is a bounded state-bearing object.
+State is the configuration of a thing’s constitutive relations.
 
-Simplex holds or modifies energy in a state of being.
+A measurement registers an aspect of that configuration. State exists independently of its measurement.
 
-## 4. Tensor
+## 4. Simplex
 
-Tensor is primitive.
+A simplex is a thing with boundary and state.
 
-Tensor is simultaneous arrangement of energy-states.
+A simplex is primitive where it participates as a whole.
 
-Without sequence, there is tensor.
+## 5. Tensor
 
-## 5. Energy-state
+A tensor is a thing constituted through relations among simplexes.
 
-Energy appears as state of being.
+Those relations belong to the constitution of the whole. An arbitrary comparison alone establishes no such constitution.
 
-Energy-state held is scalar.
+## 6. Relate
 
-Energy-state motioned is vector.
+Relate is this to that.
 
-Energy-state vectors alter energy-state scalars.
+Geometry is one possible relation, not the definition of relate.
 
-## 6. Relation
+Every existing relation is itself a thing.
 
-Relation is readable configuration within tensor.
+## 7. Emerge
 
-Relation includes configured possibility of alteration among simplexes, including boundary-simplexes.
+Emergence is the constitution of unity through relational multiplicity.
 
-## 7. Gradient
+A whole participates in the constitution of its constituents through their shared boundary. They constitute the whole through their relations.
 
-Gradient is readable difference within relation.
+## 8. Vector
 
-Gradient dynamics are how vectors select direction.
+A vector is an action that alters state.
 
-Gradient dynamics include tensor arrangement, simplex relations, and boundary-simplex states.
+Scalar measurements constrain inference about vectors. Different vectors can produce the same measured change.
 
-## 8. Transformation
+## 9. Scalar
 
-Transformation is vector-compelled alteration of energy-state.
+Scalar is a state metric.
 
-A simplex may hold energy-state.
+## 10. Transformation
 
-A simplex may modify energy-state.
+Transformation is the resulting reconfiguration of constitutive relations.
 
-A boundary-simplex may modify how alteration occurs.
+## 11. Time
 
-## 9. Time
+Time is sequential transformation.
 
-Time is sequential tensor alteration.
+Registration may preserve time.
 
-Registration is not the parent of time.
+Registration does not produce time.
 
-## 10. Registration
+## 12. Domain Qualification
 
-Registration is the capacity of a simplex to preserve, express, or transmit sequential tensor alteration.
+Structural recurrence does not transfer a domain term.
 
-An observer is a simplex performing registration.
+A domain term applies only where that domain independently licenses it.
 
-An observer need not be conscious.
-
-Consciousness is one possible observer-mode.
-
-Story is conscious registration of time.
-
-## 11. Question
-
-A question is a bounded unresolved energy-state.
-
-Energy Theory answers: What questions do I ask?
+Energy is domain-qualified. METAPAT does not call every state transformation energy merely because state, vector, transformation, and time are present.

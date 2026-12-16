@@ -1,5 +1,5 @@
 # Chapter Zero
-# Meta Energy Theory — Axioms, Postulates, and Theorems
+# Meta Energy Theory — Root Structure and Action
 
 ## Zeroth Note: Ordinal Counting
 
@@ -9,295 +9,240 @@ Zero is not nothing.
 
 Zero is position before the first domain.
 
-Ordinal counting marks order of appearance, not amount of substance. The zeroth place is the root-place: the place from which later distinctions, tools, domains, questions, and transformations become legible.
-
-## 0. Root Layer: Invariant Base
-
-### Zeroth Axiom: The Root Is Untouchable
+## 0. Root Restraint
 
 Domains may influence the exploratory tools of Energy Theory.
 
 Domains may not redefine the root.
 
-Energy Theory remains strictly prior to each application.
-
-Energy Theory may take explicationary tools from physics, mathematics, linguistics, thermodynamics, chemistry, literature, psychology, computation, and any other useful domain.
-
 No domain owns Energy Theory.
 
-### First Axiom: Legible Difference
+Different domains may independently expose common structures and actions.
 
-Legible difference is distinction.
+Structural resemblance does not transfer a domain term, mechanism, evidence standard, or conservation law.
 
-Without legible difference, no boundary can be defined.
+A domain term applies only where that domain independently licenses it.
 
-### Second Axiom: Boundary
+## 1. Being, unity and state
 
-Distinction defines boundaries.
+### 1. Thing
 
-Boundary is simplex of distinction.
+Thing is that which is.
 
-A boundary is not merely an edge. A boundary is a state-bearing simplex whose configuration may affect what passes, alters, translates, reflects, delays, amplifies, dampens, redirects, or fails to pass.
+Being is the action of self-referential creation.
 
-### Third Axiom: Simplex
+A thing is itself the boundary separating its existence from nothing. Nothing requires no boundary of its own.
 
-Boundaries define simplex.
+### 2. Boundary
 
-A simplex is a bounded state-bearing object.
+A boundary simultaneously separates and connects its participants.
 
-Simplex holds or modifies energy in a state of being.
+A mutual boundary is the thing between things. Unity is the common boundary of its constituents. Their mutual boundaries differentiate them within that unity.
 
-A simplex is not required to be physical. A simplex may be physical, spatial, linguistic, conceptual, archetypal, ideational, gestalt, mathematical, social, computational, or otherwise domain-expressed.
+Every thing is a unity of related constituents. Coexisting things share a common boundary that is itself their whole.
 
-## 1. Primitive Extension Layer
+Unity and multiplicity imply one another. Neither precedes the other in time by definition.
 
-### Fourth Axiom: Tensor
+### 3. State
 
-Tensor is primitive.
+State is the configuration of a thing’s constitutive relations.
 
-Tensor is simultaneous arrangement of energy-states.
+A measurement registers an aspect of that configuration. State exists independently of its measurement.
 
-Tensor is not merely a later map of relations. Tensor is the primitive arrangement within which relations, gradients, and transformations become readable.
+### 4. Simplex
 
-Without sequence, there is tensor.
+A simplex is a thing with boundary and state.
 
-#### Explanatory note: simultaneity, form, and recursion
+A simplex is primitive where it participates as a whole.
 
-Primitive does not mean atomic or indivisible. It means that simultaneous arrangement is prior in Energy Theory to sequential alteration.
+### 5. Tensor
 
-A tensor may be nested or recursively organized. A simplex or formed object may participate in a tensor at one scale while retaining tensor organization at another scale.
+A tensor is a thing constituted through relations among simplexes.
 
-Scalar, vector, matrix, and higher-order forms may become legible within tensor structure or may be used by a domain to represent it. Their domain-specific formal definitions remain explicationary tools unless separately established by the root; they do not redefine what METAPAT means by tensor.
+Those relations belong to the constitution of the whole. An arbitrary comparison alone establishes no such constitution.
 
-Accordingly, METAPAT tensor names the root fact of simultaneous arranged state while allowing richer mathematical, physical, computational, linguistic, or other domain-specific tensor structures to be compared against that root without owning it.
+## 2. Relation, emergence and action
 
-### Fifth Axiom: Energy-State
+### 6. Relate
 
-Energy appears as state of being.
+Relate is this to that.
 
-Energy-state held is scalar.
+Geometry is one possible relation, not the definition of relate.
 
-Energy-state motioned is vector.
+Every existing relation is itself a thing.
 
-Energy-state vectors alter energy-state scalars.
+### 7. Emerge
 
-Standing wave and propagating wave are explicationary tools. They clarify scalar and vector behavior; they do not make wave physics the owner of Energy Theory.
+Emergence is the constitution of unity through relational multiplicity.
 
-## 2. Relational Conditioning Layer
+A whole participates in the constitution of its constituents through their shared boundary. They constitute the whole through their relations.
 
-### Sixth Axiom: Relation
+### 8. Vector
 
-Relation is readable configuration within tensor.
+A vector is an action that alters state.
 
-Relation is not merely adjacency.
+Scalar measurements constrain inference about vectors. Different vectors can produce the same measured change.
 
-Relation includes the configured possibility of alteration among simplexes, including boundary-simplexes.
+## 3. Measurement, transformation and time
 
-### Seventh Axiom: Gradient
+### 9. Scalar
 
-Gradient is readable difference within relation.
+Scalar is a state metric.
 
-Gradient dynamics are how vectors select direction.
+### 10. Transformation
 
-Gradient dynamics include tensor arrangement, simplex relations, and boundary-simplex states.
+Transformation is the resulting reconfiguration of constitutive relations.
 
-A vector does not select direction from difference alone. Direction is selected through relation, boundary-simplex state, and total tensor arrangement.
+### 11. Time
 
-### Eighth Axiom: Transformation
+Time is sequential transformation.
 
-Transformation is vector-compelled alteration of energy-state.
+Registration may preserve time.
 
-A simplex may hold energy-state.
+Registration does not produce time.
 
-A simplex may modify energy-state.
+### 12. Domain Qualification
 
-A boundary-simplex may modify how alteration occurs.
+Structural recurrence does not transfer a domain term.
 
-## 3. Registration Layer: Emergent Sequentiality
+A domain term applies only where that domain independently licenses it.
 
-### Ninth Axiom: Time
+Energy is domain-qualified. METAPAT does not call every state transformation energy merely because state, vector, transformation, and time are present.
 
-Time is sequential tensor alteration.
+## 4. Recursive composition
 
-Tensor is simultaneous arrangement.
+A word offers a way to ask the question. In a sentence it participates as one word. Within the word, the letters and their order still matter. Reading “st” as part of a word need never erase the difference between “st” and “ts”. A construction that retains only the letter counts loses that distinction.
 
-Time is tensor alteration by sequence.
-
-Registration is not the parent of time.
-
-### Tenth Axiom: Registration
-
-Registration is the capacity of a simplex to preserve, express, or transmit sequential tensor alteration.
-
-An observer is a simplex performing registration.
-
-An observer need not be conscious.
-
-A rock stratum, log file, sensor stream, memory trace, written mark, downstream code module, or human mind may perform registration according to its native scale and structure.
-
-Consciousness is one possible observer-mode.
-
-Story is conscious registration of time.
-
-## 4. Meta-Layer
-
-### Eleventh Axiom: The Question
-
-A question is a bounded unresolved energy-state.
-
-Energy Theory answers the question:
-
-```text
-What questions do I ask?
-```
-
-It does so by finding shared question-forms among domains.
-
-Energy Theory is not first an answer-machine.
-
-Energy Theory is a question-finder.
+The word illustrates simultaneous roles. Its spelling alone cannot establish which relations carry meaning. That remains a question for language.
 
 ## 5. Postulates
 
-### First Postulate: Domain Similarity
+### First Postulate: Partial Domains
 
-When different domains show similarly shaped transformations, Energy Theory may compare them.
+Different domains may independently expose common structures and actions.
 
-The comparison does not make the domains identical.
+Cross-domain comparison may recover shared structure without making domains identical.
 
-The comparison reveals shared question-forms.
+Similarity does not transfer domain-specific names, mechanisms, evidence standards, or conservation laws.
 
 ### Second Postulate: Explicationary Use
 
-A domain term may be used as an explicationary tool if it clarifies the root.
+A domain term may clarify the root.
 
-A domain term must be rejected or demoted if it attempts to redefine the root.
+A domain term may not redefine the root.
 
-### Third Postulate: Formed Objects
+### Third Postulate: Recursive Closure
 
-A formed object is a tensor of simplexes integrated at a scale.
+Treat every constituent, including each constitutive relation, as a unity in its own right.
 
-Object-instantiation requires integration at its native scale, not consciousness.
+Follow the same construction at every scale. A stopping point chosen for description establishes no indivisible constituent.
 
-A physical object may require physical and spatial simplexes.
+### Fourth Postulate: Registration Plurality
 
-A mental object may require archetype, concept, idea, and gestalt simplexes.
+Registration preserves, expresses, or transmits transformation. An observer is a simplex performing registration.
 
-Gestalt simplex is cognitive registration of integrated object-whole. It is not the source of physical object existence.
+Distinction is the registration of a boundary.
 
-### Fourth Postulate: Integration
+Observation proceeds through sequential transformative emergence. An emergent observer registers emergence through successive reconfigurations of its own relations.
 
-Integration is a tensor configuration becoming object-whole at a native scale.
+Consciousness is one possible mode of registration.
 
-An integration simplex may instantiate object-whole at that scale.
+### Fifth Postulate: Observation Does Not Create Structure
 
-A cognitive gestalt may register that integration when a mind encounters or constructs it.
+An observer can register a structure without creating it. Registration can change the observer while the registered boundary persists.
 
-## 6. Core Theorems
+Memory is the persistence of consequences of registration. Perspective is historically constituted state.
 
-### First Theorem: Boundary Earns Its Keep
+A retained consequence participates in the configuration from which the observer registers again.
 
-If boundary is simplex, then boundary can modify transformation.
+### Sixth Postulate: Cross-Domain Falsification
 
-If boundary can modify transformation, then gradient dynamics cannot be reduced to simple distance values or difference alone.
+When different domains independently expose the same candidate structure or action, remove the domain-specific implementation and test what remains.
 
-Therefore, vector direction is selected through gradient dynamics that explicitly include the current state of the boundary-simplex.
+A new domain may add, split, refine, or falsify a candidate.
 
-### Second Theorem: Tensor Precedes Time
+Completeness is never presumed.
 
-If tensor is simultaneous arrangement of energy-states, and time is sequential tensor alteration, then tensor precedes time in Energy Theory.
+### Seventh Postulate: Discovery Before Recovery
 
-Therefore, without sequence there is not nothingness.
+Interest may select what to explore.
 
-Without sequence, there is tensor.
+Discovery may precede explanation.
 
-### Third Theorem: Question as Energy-State
+Freeze a result before independent recovery.
 
-If a question is bounded and unresolved, and simplex holds energy in a state of being, then a question is a simplex holding unresolved energy-state.
+Independent recovery tests the result, not the legitimacy of the discovery path.
 
-Therefore, questions are Energy Theory.
+A simpler recovery method does not invalidate a more complex discovery method.
 
-### Fourth Theorem: Object Instantiation
+## 6. Theorems
 
-If a formed object is a tensor of simplexes integrated at a scale, then object-instantiation does not require a human mind.
+### First Theorem: Boundary Requires Multiplicity
 
-Therefore, the physical cup is not created by cognition.
+Every unity has mutually differentiated constituents by Axiom 2. Conversely, coexisting constituents share a common boundary that constitutes their unity.
 
-Cognition may register cup-whole as a gestalt simplex.
+The same mutual boundary separates and connects its participants. Each depends on the others for its role in that relation. This is relational interdependence.
 
-### Fifth Theorem: Root and Tool Separation
+### Second Theorem: Simplex Closure
 
-If domains influence tools but cannot alter the root, then Energy Theory can grow without root-drift.
+Take any thing. It has a boundary by Axioms 1 and 2 and a configuration of constitutive relations by Axioms 2 and 3.
 
-Therefore, Energy Theory is a magpie, not a mimic.
+It therefore satisfies Axiom 4. Every simplex is a thing by that same definition, so thing and simplex have the same extension.
 
-It may take the shiny shape of a question from any domain.
+### Third Theorem: Tensor Emergence
 
-It may not surrender its root to any domain.
+Each constituent of a unity is a thing and hence a simplex by Theorem 2. Their constitutive relations make the unity a tensor by Axiom 5.
 
-## 7. Cup Example
+Every tensor is itself a thing. Thus thing, simplex and tensor apply to the same beings, respectively in existence, participation as a whole and internal constitution.
 
-A cup without form is not a cup.
+By Axiom 7 this constitution is emergence. No delay between the constituents and their whole follows.
 
-At cup-scale, the cup is not one simplex.
+### Fourth Theorem: Recursive Closure
 
-At physical scale, a cup is a tensor relation of at least two structural simplexes:
+Apply Theorems 2 and 3 to any constitutive relation, itself a thing by Axiom 6. It has state and is both simplex and tensor.
 
-1. physical wall simplex, playing boundary / retaining role;
-2. space-within simplex, playing interval / containment role.
+The same reasoning applies to its own relations. State is recursively constituted. Primitiveness belongs to participation at a scale (Axiom 4).
 
-The physical wall simplex gives form.
+Recursive applicability alone specifies neither a count of distinct things nor a sequence of events.
 
-The space-within simplex gives containment.
+### Fifth Theorem: Scalar and Vector Are Distinct
 
-The cup is the tensor relation of physical boundary simplex and space-within simplex.
+A scalar measures a configuration (Axioms 3 and 9). A vector alters it (Axiom 8). These roles differ.
 
-Heat the physical boundary simplex, and the space-within simplex alters.
+For a measured value of 1, adding one and doubling both yield 2. Even exact endpoints can leave the action underdetermined.
 
-The cup exists physically through boundary and hollow.
+### Sixth Theorem: Transformation Produces Time by Sequence
 
-The cup exists mentally when an observer-mode registers cup-whole through cognitive tensor profile: archetype, concept, idea, and gestalt.
+A state alteration reconfigures constitutive relations (Axioms 3, 8 and 10). An ordered succession of these reconfigurations satisfies Axiom 11.
 
-The cup's structural integrity remains independent of that observation.
+Registration can preserve this order. The order of a description of nested wholes alone establishes no succession of transformations.
 
-## 8. Zeroth Summary
+### Seventh Theorem: Domain Terms Do Not Transfer by Structure Alone
 
-Legible difference is distinction.
+If a structure or action can recur in domains with different native terms and mechanisms, structural recurrence alone cannot establish that one domain's term names the others.
 
-Distinction defines boundaries.
+Therefore energy applies only where the applicable domain independently licenses energy; a common state-transformation pattern need not itself be energy.
 
-Boundaries define simplex.
+### Eighth Theorem: Root and Tool Separation
 
-Boundary is simplex of distinction.
+If different domains may expose common structures without transferring domain identity, no single domain may own the root.
 
-Simplex holds or modifies energy in a state of being.
+Therefore domain implementations may reveal METAPAT structure without becoming METAPAT structure by identity.
 
-Tensor is primitive simultaneous arrangement of energy-states.
+## 7. Registration, memory and perspective
 
-Energy-state held is scalar.
+An observer registers from a state already shaped by whatever it retains. The consequences that persist form memory. They participate in subsequent registration. A shared boundary can therefore persist while observers differ in what they distinguish.
 
-Energy-state motioned is vector.
+A question is a bounded unresolved state or relation available to transformation.
 
-Energy-state vectors alter energy-state scalars.
+What questions do I ask?
 
-Relation is readable configuration within tensor.
+## 8. What follows
 
-Gradient is readable difference within relation.
+Thing, simplex and tensor have the same extension under these axioms. They answer different questions. What exists? Where does it participate as a whole? Which relations constitute it?
 
-Gradient dynamics select vector direction through tensor arrangement, simplex relations, and boundary-simplex states.
+Structural dependence describes what constitutes a whole. Sequential transformation describes how a configuration changes. The theory of observation uses both.
 
-Transformation is vector-compelled alteration of energy-state.
+## hmmm
 
-Time is sequential tensor alteration.
-
-Registration is the capacity of a simplex to preserve, express, or transmit sequential tensor alteration.
-
-Observer is a simplex performing registration.
-
-Consciousness is one possible observer-mode.
-
-Story is conscious registration of time.
-
-A question is a bounded unresolved energy-state.
-
-Energy Theory answers: What questions do I ask?
+Which retained relations change the next registration? Hold the encounter fixed, vary the relevant history and compare what the observer distinguishes. A difference needs an account of how the retained configuration carried it.

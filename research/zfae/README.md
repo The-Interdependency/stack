@@ -260,7 +260,7 @@ for geometric function operations or an acceptance result for PTCNA.
   strings. It does not establish different meanings or require every eventual
   readout to differ for different inputs. Deliberate normalization can be a
   derived view when its source remains recoverable.
-- METAPAT consultation at `e4165b0` contributes the distinction between state,
+- METAPAT consultation at `548420b` contributes the distinction between state,
   measurement, transformation and registration, and the domain-restraint rule.
   No consciousness property or physical propagation law transfers into an
   executable inference operator by structural resemblance. METAPAT root impact: none.

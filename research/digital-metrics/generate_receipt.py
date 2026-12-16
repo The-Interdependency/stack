@@ -631,8 +631,12 @@ def _load_metapat_application(root: Path, commit: str) -> tuple[Any, str]:
         application = module.affixiation_harmonics_application_module()
     if application.application_id != "metapat.application.affixiation_harmonics":
         raise ProducerIdentityError("unexpected METAPAT application identity")
-    if application.application_version != "affixiation-harmonics-application-v4":
+    if application.application_version != "affixiation-harmonics-application-v5":
         raise ProducerIdentityError("unexpected METAPAT affixiation application version")
+    if commit != "548420b2e9f0b3df4dacd99b65390b1c6910f7c0" or application.application_digest != (
+        "2d21a14c91329622e903c64c56a10457cea6c899a79506bb452a0bc3756dab59"
+    ):
+        raise ProducerIdentityError("unexpected METAPAT v5 revision or application digest")
     if application.measurement_validity_claim is not False or application.ucns_theorem_status_transfer is not False:
         raise ProducerIdentityError("METAPAT application improperly transfers downstream status")
     return application, _sha256_bytes(
