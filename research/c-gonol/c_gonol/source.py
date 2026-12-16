@@ -13,7 +13,7 @@ from importlib import import_module
 import json
 from pathlib import Path
 
-from uchc_halving.source_turns import turns, recover
+
 
 from .translation import project, require_phase2, segments
 
@@ -49,6 +49,7 @@ def construct(data: bytes, *, source_id: str, bindings: bool = False) -> dict:
     if type(bindings) is not bool:
         raise ValueError("bindings must be a boolean")
     source_id.encode("utf-8")
+    from uchc_halving.source_turns import turns
     text = data.decode("utf-8")
     _geometry()
     spans, diagnostics = segments(text)
@@ -77,6 +78,7 @@ def replay(record: dict, *, original: bytes | None = None) -> bytes:
         if record["profile"] != PROFILE:
             raise ValueError("unsupported C construct profile")
         _geometry()
+        from uchc_halving.source_turns import recover
         data = recover(record["turns"])
         if original is not None and (not isinstance(original, bytes) or data != original):
             raise ValueError("construct differs from original source bytes")

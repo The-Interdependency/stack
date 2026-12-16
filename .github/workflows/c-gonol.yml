@@ -46,4 +46,4 @@ jobs:
       - name: Validate source recovery, native behavior and the negative control
         run: |
           python research/c-gonol/qualify.py _corpus > "$RUNNER_TEMP/termux.json"
-          cmp "$RUNNER_TEMP/termux.json" research/c-gonol/evidence/termux.json
+          cmp "$RUNNER_TEMP/termux.json" research/c-gonol/evidence/termux-observations.json

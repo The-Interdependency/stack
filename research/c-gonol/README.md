@@ -81,9 +81,14 @@ Qualification uses a C17 compiler available as `cc`. The Termux corpus qualifica
 
 ```sh
 python research/c-gonol/qualify.py /path/to/termux-app > /tmp/c-termux.json
-cmp /tmp/c-termux.json research/c-gonol/evidence/termux.json
 ```
 
-The compiler witness checks preprocessing order, unsigned wrap, lexical shadowing, full-width return values and a seeded arithmetic change. Both Termux C files replayed byte-for-byte (7,918 bytes). The recovered `getZip` implementation returned seven expected byte prefixes through JNI on the host JVM. Shifting its source pointer by one byte changed all six nonempty results. The [Termux observations](evidence/termux.json) binds these observations to the source files.
+The compiler witness checks preprocessing order, unsigned wrap, lexical shadowing, full-width return values and a seeded arithmetic change. Both Termux C files replayed byte-for-byte (7,918 bytes). The recovered `getZip` implementation returned seven expected byte prefixes through JNI on the host JVM. Shifting its source pointer by one byte changed all six nonempty results. The [historical Termux run](evidence/termux-observations.json) binds these observations to the source files.
 
 **hmmm** — UCHC semantics for preprocessing directives, pointers, object representation and cross-unit linkage remain open. The host JNI witness has yet to be repeated on Android ART.
+
+The observations file projects only source identities and behavior from the
+[original JNI run](https://github.com/The-Interdependency/stack/blob/b3e91e9b2f029e0f991ea8efb89dce2f3ec67656/research/c-gonol/evidence/termux.json).
+It makes no claim about a new run. The C workflow compares current output to
+that projection. The Rust ABI job requires the isolated interpreter support
+from [#203](https://github.com/The-Interdependency/stack/pull/203/commits/925058a50d91149daf2529a681e10eb46bf2bf6a).

@@ -10,7 +10,7 @@ from dataclasses import dataclass
 import keyword
 import re
 
-from uchc_construction.ordered_tree import close_tree, recover_tree, tree_bytes
+from uchc_construction.ordered_tree import TreeDigestMismatch, close_tree, recover_tree, tree_bytes
 
 
 SCALARS = frozenset(("str", "int", "bool"))
@@ -271,6 +271,8 @@ def recover_semantic(receipt):
                     "semantic function structure")
             functions.append(Function(*item[1:]))
         return validate(Program(tuple(functions)), forward_calls=True)
+    except TreeDigestMismatch as exc:
+        raise ValueError("outside ordered program profile: semantic tree identity") from exc
     except (KeyError, TypeError, AttributeError, IndexError) as exc:
         raise ValueError("outside ordered program profile: invalid semantic record") from exc
 # ratios: loc_comments=53:184 imports_exports=4:10 calls_definitions=115:21
