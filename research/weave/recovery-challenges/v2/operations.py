@@ -1,4 +1,4 @@
-# ratios: loc_comments=131:37 imports_exports=14:10 calls_definitions=75:10
+# ratios: loc_comments=131:36 imports_exports=14:10 calls_definitions=75:10
 """Pinned-source byte adapters; CLI receives no plaintext or encoder trace.
 
 Run: python operations.py receive --request request.json --output restored.bin
@@ -14,7 +14,6 @@ literal packet, not a new encryption claim. R is exact three-byte-record reversa
 #   owner: Erin Spencer
 #   public_surface: transform, receive, verify_sources
 #   internal_surface: profile conversion and native loader
-#   tests: test_harness.py
 #   rollout: research challenge v2 only
 #   rollback: remove v2
 #   auth_boundary: none
@@ -194,4 +193,4 @@ def main():
 
 if __name__ == '__main__':
     main()
-# ratios: loc_comments=131:37 imports_exports=14:10 calls_definitions=75:10
+# ratios: loc_comments=131:36 imports_exports=14:10 calls_definitions=75:10

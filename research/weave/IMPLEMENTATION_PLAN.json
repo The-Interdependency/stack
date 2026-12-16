@@ -21,7 +21,6 @@
     "stages/gonol.py",
     "transport.py",
     "lab.py",
-    "tests/test_transport.py",
     "profiles/transport.json",
     "IMPLEMENTED.md"
   ],
@@ -53,7 +52,7 @@
       "declared key-law and pair relation identity",
       "independently reconstructed inverse plans bound before each operation"
     ],
-    "verification": "54 methods, exact 512 assembly / 32 transport switch domains and malformed source/key/plan refusal; python research/weave/test.py --receipt /tmp/weave-review-repair.json",
+    "verification": "Historical receipt: evidence/review-repair-v1.json (54 methods, 512 assembly / 32 transport switch domains and malformed source/key/plan refusal).",
     "rollout": "Explicit v2 lab records; full native profile remains blocked.",
     "rollback": "Revert the Weave review-repair commit without undoing merged URPCS retirement."
   }

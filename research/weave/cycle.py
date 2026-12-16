@@ -11,7 +11,6 @@
 #   network_boundary: none
 #   user_data_boundary: read
 #   admin_only: false
-#   tests: tests/test_cycle.py
 #   rollout: explicit research cycle API and CLI; no full-profile cipher promotion
 #   rollback: remove cycle, profile, tests, native binding and workflow additions
 #   requires: weave_numeral_construction, weave_sequence_discovery, weave_prime_schedule, weave_native_binary_binding

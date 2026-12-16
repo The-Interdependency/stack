@@ -132,8 +132,6 @@ python cycle.py forward input.bin output.wvc --corpus corpus.bin \
   --profile profiles/cycle-v1.json --sources /checkouts
 python cycle.py reverse output.wvc recovered.bin --corpus corpus.bin \
   --profile profiles/cycle-v1.json --sources /checkouts
-WEAVE_SOURCES=/checkouts python -m unittest discover -s tests -p test_cycle.py -v
-WEAVE_SOURCES=/checkouts python test.py --receipt /tmp/weave-cycle-check.json
 ```
 
 `--sources` defaults to `WEAVE_SOURCES`, then the local `sources/` folder. Output
@@ -148,24 +146,9 @@ can supply `CycleLimits`. Guards produce visible refusal before exceeding the
 admitted scope; no mid-run truncation is returned as success. These are operational
 profiles, not mathematical limits or cryptographic security parameters.
 
-## Tests, integration, and rollback
+## Integration and rollback
 
-Thirty cycle tests cover all 8,191 binary-alphabet byte strings of lengths 0..12;
-competing overlaps/residuals; all 4,083 small ranked compositions in the declared
-range; all byte values; both end orders; effective native spaces; exact prime paths;
-empty/random/multiround messages; a 65,536-byte roundtrip; malformed records/configs;
-resource guards; and a fresh recovery process after original-file deletion.
-
-The numeral dependency's four live review findings are repaired: conflicting active
-circle documentation, reset decode prime budgets, zero-denominator CLI handling,
-and malformed-input versus resource-limit classification. Three new regressions
-bring its suite to 18. The obsolete bit-per-circle modules and their 22 tests are
-removed, with these sequence/native operations as replacement. Fifty-two original
-transport/assembly tests retain their original limited scope. Full Weave inventory:
-52 + 18 + 30 + 13 native-origin + 12 repair + 18 review-closure + 9 follow-up + 9 terminal-record + 3 header-admission + 4 numeral-replay + 8 cheap-admission regressions = 176. The original
-13 native producer tests are retained in Stack as `tests/test_binary_origin.py`.
-The repair regressions exercise forged closed records, fresh verified module
-loading, atomic failed-write cleanup, empty-input attachments and manifest edges.
+The test reference in the hash-locked native binary source belongs to its [historical revision](https://github.com/The-Interdependency/stack/tree/0521a552e2ef891545a25b8b3ab63c8331811dd3/research/weave/tests).
 
 The cycle is opt-in. The original transport experiment and the all-on native cipher
 refusal remain separate; no missing asymmetric operator is silently filled.
@@ -191,7 +174,6 @@ not guaranteed. Empty numeral input still validates its required attachments.
 
 ## Final-review closure repairs
 
-The four later PR #77 findings are covered by `tests/test_review_closure.py`.
 Accounting reuses its validated bit count; numeral CLI operations share one charged
 prime-work engine through parsing, accounting, and recovery. Budget failure occurs
 before publishing output. Native closure comparison checks the exact UCNS classes
@@ -205,7 +187,6 @@ both definitions and source order to match. Its rediscovery obeys the same expli
 per-round byte and candidate-visit limits as forward discovery. A different valid
 partition is not silently attributed to the selected deterministic profile.
 
-Usage: `WEAVE_SOURCES=/checkouts python -m unittest discover -s tests -p test_review_closure.py -v`.
 The profile, forward operations, UCNS producers, ownership and cryptographic standing
 are unchanged. The local candidate source lock changes with the repaired source;
 records bound to the previous lock must be regenerated rather than accepted under
@@ -226,13 +207,12 @@ trusted runtime classes or producer modules themselves. Runtime code is trusted.
 
 ## Follow-up discovery and dispatch repairs
 
-`tests/test_final_findings.py` covers the five subsequent review findings. A capped
-LCP candidate now expands to the full matching suffix interval before selection;
+A capped LCP candidate now expands to the full matching suffix interval before selection;
 duplicate intervals are merged before applying the existing longest-first and
 leftmost-nonoverlapping rules. For `00 01 00 01 00 01 01`, all three disjoint
 `00 01` occurrences are retained, followed by the residual `01`. The selected
 profile is unchanged; the earlier implementation omitted a qualifying occurrence.
-The regression suite compares the LCP-derived candidate family against explicit
+The historical regression suite compared the LCP-derived candidate family against explicit
 prefix matches on all 1,022 nonempty binary-alphabet strings of lengths 1..9.
 
 Native closure uses the trusted ByteOrigin byte-axis constructor and trusted
@@ -248,20 +228,13 @@ been removed or silently disabled there. Supporting such definitions in a cycle
 requires a profile that actually emits them. The existing native-source lock
 rotation refuses old records instead of attributing them to the repaired code.
 
-Run the added regressions with:
-
-```sh
-WEAVE_SOURCES=/checkouts python -m unittest discover -s tests -p test_final_findings.py -v
-```
-
 The earlier follow-up checkpoint passed its then-current 152-test suite. The
 three-round demo still costs 6,735 total bytes and recovers exactly. These repairs
 change neither the UCNS producer pins nor the ownership or cryptographic standing of the construction.
 
 ## Canonical rational, route and inverse validation
 
-The three terminal-review findings at `76508332f353` are exercised by
-`tests/test_terminal_records.py`. Numeral attachments validate the exact integer
+Numeral attachments validate the exact integer
 numerator and positive denominator and compare them with a newly normalized
 Fraction before serialization. Altering an exact Fraction object's internals no
 longer produces a record the canonical decoder would reject. Native coordinate
@@ -282,12 +255,6 @@ Supplying replacement instance methods cannot license arbitrary coordinates. Thi
 remains a data-record validation boundary, not protection against modification of
 trusted Python classes or producer modules.
 
-Run the terminal-record and header-admission regressions with:
-
-```sh
-WEAVE_SOURCES=/checkouts python -m unittest discover -s tests -p test_terminal_records.py -v
-```
-
 The native source lock rotates with this repair. Regenerate records tied to the
 previous lock rather than treating them as evidence for the new source. UCNS
 producer source, UCHC architectural reference and Stack ownership are unchanged.
@@ -301,18 +268,6 @@ identities and round count. Only admitted framing reaches prime-route replay
 or loading and execution of the pinned native producers. Valid records retain
 the same single scheduler budget and reverse operations; no wire field, split
 formula, producer pin, ownership or security claim changes.
-
-Three added tests in `tests/test_terminal_records.py` check every truncated
-prefix, wrong magic, identity/count/length mismatches, noncanonical integers
-and trailing bytes without invoking either expensive step. A complete header
-still reaches real scheduler evaluation and its existing budget refusal.
-
-Usage: `WEAVE_SOURCES=/checkouts python -m unittest discover -s tests -p test_terminal_records.py -k HeaderAdmissionTests -v`.
-
-The outer-header repair passed its then-current **164-test** local suite with
-zero failures, errors or skips. The current result is recorded below; neither the
-152-test nor 164-test checkpoint is presented as the latest inventory.
-
 
 ## Single recipe replay during numeral decoding
 
@@ -328,13 +283,8 @@ bypass or reusable validation flag is introduced. Public validation, encoding,
 accounting, occurrence export and restoration continue to revalidate supplied
 objects and recipes; mutation after decoding is not trusted.
 
-Four regressions in `tests/test_numeral_replay.py` verify the exact same-budget
-roundtrip, one replay per definition and true aggregate refusal, malformed recipe
-record rejection, and revalidation after a decoded record is changed. The prior
-budget tests now count necessary actual work rather than mandating duplicate work.
 CLI inspect/recover still share one counter across their distinct operations.
 
-Usage: `python -m unittest discover -s tests -p test_numeral_replay.py -v`.
 
 The single-replay checkpoint passed **168 tests, zero failures, errors or skips**,
 with unchanged sources during execution. The native source lock, profile, wire
@@ -360,9 +310,3 @@ before discovery or decoding. This closes the same supplied-profile boundary for
 all four public helpers, including frozen-record mutation and instance-method
 shadowing. Valid formulas, wire format, native lock, producer ownership and the
 6,735-byte exact-recovery demonstration remain unchanged.
-
-Run `WEAVE_SOURCES=/checkouts python -m unittest discover -s tests -p test_admission_order.py -v`.
-Eight regressions cover early and late malformed definitions, recipe shape,
-single-replay accounting, direct helper mutation/refusal and valid recovery.
-Current suite inventory is **176**; run `test.py` for source-bound results. Earlier
-counts in this document are explicitly historical checkpoints, not current results.

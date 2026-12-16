@@ -1,4 +1,4 @@
-# ratios: loc_comments=18:164 imports_exports=8:7 calls_definitions=54:7
+# ratios: loc_comments=18:163 imports_exports=8:7 calls_definitions=54:7
 """Operator-only staged exports and exact-byte grading.
 
 Run: python release.py release --private /operator --id OPAQUE_ID --level 0 --out /new/attempt
@@ -14,7 +14,6 @@ protocol, not a sandbox. No original plaintext or answer digest is exported at a
 #   owner: Erin Spencer
 #   public_surface: export, grade
 #   internal_surface: source-copy allowlist and stage-specific parameter projections
-#   tests: test_harness.py
 #   rollout: operator controlled levels zero through six
 #   rollback: stop releasing additional levels
 #   auth_boundary: none
@@ -201,4 +200,4 @@ def main():
 
 if __name__ == '__main__':
     main()
-# ratios: loc_comments=18:164 imports_exports=8:7 calls_definitions=54:7
+# ratios: loc_comments=18:163 imports_exports=8:7 calls_definitions=54:7

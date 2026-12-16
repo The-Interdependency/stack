@@ -11,7 +11,6 @@
 #   network_boundary: none
 #   user_data_boundary: read
 #   admin_only: false
-#   tests: tests/test_cycle.py
 #   rollout: explicitly selected maximal-lcp-longest-first-v1 profile
 #   rollback: remove this module and its round-runner binding
 #   unresolved: selection is a declared executable profile, not optimal compression or a universal affixiation rule

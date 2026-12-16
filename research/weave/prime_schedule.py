@@ -11,7 +11,6 @@
 #   network_boundary: none
 #   user_data_boundary: read
 #   admin_only: false
-#   tests: tests/test_cycle.py
 #   rollout: explicit prime-route-compositions-v1 profile only
 #   rollback: remove scheduler and its cycle bindings
 #   requires: weave_numeral_construction

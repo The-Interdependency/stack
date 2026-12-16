@@ -1,4 +1,4 @@
-# ratios: loc_comments=86:28 imports_exports=3:5 calls_definitions=57:5
+# ratios: loc_comments=86:27 imports_exports=3:5 calls_definitions=57:5
 """Typed historical transport experiments; none supplies native private binding.
 
 X splits; J joins; C is the prior assistant-proposed corpus end route; I is the
@@ -15,7 +15,6 @@ No implicit join or padding is used to make an invalid schedule pass.
 #   owner: Erin Spencer
 #   public_surface: run, contexts, encode_lanes, decode_lanes
 #   internal_surface: shape replay independent of message bits
-#   tests: test_harness.py
 #   rollout: historical scope only
 #   rollback: remove v2
 #   auth_boundary: none
@@ -125,4 +124,4 @@ def run(data, schedule, parameters, inverse=False):
             raise ValueError('initial lane shape mismatch')
         return o.packed(tuple(b for lane in state.lanes for b in lane))
     return encode_lanes(state)
-# ratios: loc_comments=86:28 imports_exports=3:5 calls_definitions=57:5
+# ratios: loc_comments=86:27 imports_exports=3:5 calls_definitions=57:5

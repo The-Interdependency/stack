@@ -1,4 +1,4 @@
-# ratios: loc_comments=66:22 imports_exports=10:2 calls_definitions=34:3
+# ratios: loc_comments=71:21 imports_exports=10:2 calls_definitions=36:3
 """Rebuild the source bundle from the exact Git objects, without executing them.
 
 Usage: python build_source_bundle.py --stack-root /stack --ucns-root /ucns --check
@@ -16,7 +16,6 @@ from __future__ import annotations
 #   owner: The-Interdependency/stack
 #   public_surface: build,main
 #   internal_surface: fixed source mapping, blob verification and deterministic ZIP serialization
-#   tests: test_source_snapshot.py and explicit --check replay
 #   rollout: new candidate directory followed by content review
 #   rollback: retain the prior accepted bundle and source lock
 #   auth_boundary: source content identities only; no producer authentication
@@ -33,7 +32,7 @@ from pathlib import Path
 import stat
 import subprocess
 import zipfile
-from source_snapshot import _blob, _path, _unique
+from source_snapshot import _blob, _path, _unique, receiver_files
 
 HERE = Path(__file__).resolve().parent
 
@@ -46,15 +45,20 @@ def _git(root, commit, path):
 def build(stack, ucns, source=HERE / 'SOURCE.json'):
     raw = source.read_bytes()
     lock = json.loads(raw, object_pairs_hook=_unique)
-    files = {}
+    entries = {}
     for row in lock['files']:
         name = _path(row['path']).as_posix()
+        if name in entries:
+            raise ValueError('duplicate locked source: ' + name)
+        entries[name] = row['git_blob']
+    files = {}
+    for name, expected_blob in receiver_files(entries).items():
         native = name.startswith('sources/ucns/')
         data = _git(ucns if native else stack,
                     lock['ucns_commit' if native else 'stack_commit'],
                     name[len('sources/ucns/'):] if native else name)
-        if name in files or _blob(data) != row['git_blob']:
-            raise ValueError('source Git blob mismatch or duplicate: ' + name)
+        if _blob(data) != expected_blob:
+            raise ValueError('source Git blob mismatch: ' + name)
         files[name] = data
     licenses = []
     for root, commit, name in ((stack, lock['stack_commit'], 'LICENSE'),
@@ -70,7 +74,7 @@ def build(stack, ucns, source=HERE / 'SOURCE.json'):
             entry.external_attr = (stat.S_IFREG | 0o644) << 16
             archive.writestr(entry, data)
     zipped = memory.getvalue()
-    metadata = {'schema': 'weave.frozen-source-bundle/v1',
+    metadata = {'schema': 'weave.frozen-source-bundle/v2',
                 'source_lock_sha256': sha256(raw).hexdigest(),
                 'archive_sha256': sha256(zipped).hexdigest(), 'licenses': licenses}
     return {'frozen-sources.zip': zipped,
@@ -99,4 +103,4 @@ def main():
 
 if __name__ == '__main__':
     main()
-# ratios: loc_comments=66:22 imports_exports=10:2 calls_definitions=34:3
+# ratios: loc_comments=71:21 imports_exports=10:2 calls_definitions=36:3

@@ -1,4 +1,4 @@
-# ratios: loc_comments=263:48 imports_exports=16:16 calls_definitions=150:16
+# ratios: loc_comments=263:47 imports_exports=16:16 calls_definitions=150:16
 """Freeze, generate and verify actual challenges without publishing their answers.
 
 Usage: python build.py freeze --private /absolute/operator
@@ -16,7 +16,6 @@ Private paths resolve outside the checkout; use an operator-owned directory.
 #   owner: Erin Spencer
 #   public_surface: freeze, generate, package
 #   internal_surface: per-case checkpoints and fresh receiver subprocess
-#   tests: test_harness.py
 #   rollout: private first, public ciphertext archive after verification
 #   rollback: remove v2; preserve already released v1
 #   auth_boundary: none
@@ -345,4 +344,4 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
-# ratios: loc_comments=263:48 imports_exports=16:16 calls_definitions=150:16
+# ratios: loc_comments=263:47 imports_exports=16:16 calls_definitions=150:16

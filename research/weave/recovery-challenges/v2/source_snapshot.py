@@ -1,4 +1,4 @@
-# ratios: loc_comments=160:30 imports_exports=13:2 calls_definitions=87:17
+# ratios: loc_comments=166:30 imports_exports=13:3 calls_definitions=91:18
 """Load the historical challenge inputs independently of the active checkout.
 
 Usage: operations.py loads SOURCE_BUNDLE.json, SOURCE.json and frozen-sources.zip
@@ -16,7 +16,6 @@ from __future__ import annotations
 #   owner: The-Interdependency/stack
 #   public_surface: load_snapshot
 #   internal_surface: bounded archive validation, temporary source view and checked-buffer imports
-#   tests: test_source_snapshot.py
 #   rollout: v2 challenge replay and source disclosures only
 #   rollback: revert adapters and bundle together; never rewrite historical locks
 #   auth_boundary: content identity under reviewed source metadata; no producer authentication
@@ -77,6 +76,12 @@ def _path(name):
     if path.is_absolute() or path.as_posix() != name or any(p in ('.', '..') for p in path.parts):
         raise ValueError('escaped frozen source path')
     return path
+
+
+def receiver_files(files):
+    """Select the receiver distribution from the complete historical source lock."""
+    return {name: value for name, value in files.items()
+            if name != 'research/weave/test.py' and not name.startswith('research/weave/tests/')}
 
 
 def _blob(data):
@@ -160,7 +165,7 @@ class Snapshot:
         for name, expected in self.files.items():
             if _read(self.root / name, MAX_MEMBER) != expected:
                 raise ValueError('materialized frozen source changed: ' + name)
-        return len(self.lock['files'])
+        return sum(row['path'] in self.files for row in self.lock['files'])
 
     def close(self):
         if self.finder in sys.meta_path:
@@ -175,7 +180,7 @@ def load_snapshot(here):
     archive = _read(here / 'frozen-sources.zip', MAX_ARCHIVE)
     lock = json.loads(raw, object_pairs_hook=_unique)
     metadata = json.loads(metadata_raw, object_pairs_hook=_unique)
-    if set(metadata) != {'schema', 'source_lock_sha256', 'archive_sha256', 'licenses'} or metadata['schema'] != 'weave.frozen-source-bundle/v1':
+    if set(metadata) != {'schema', 'source_lock_sha256', 'archive_sha256', 'licenses'} or metadata['schema'] not in ('weave.frozen-source-bundle/v1', 'weave.frozen-source-bundle/v2'):
         raise ValueError('unsupported frozen source bundle metadata')
     if metadata['source_lock_sha256'] != sha256(raw).hexdigest() or metadata['archive_sha256'] != sha256(archive).hexdigest():
         raise ValueError('frozen source bundle identity mismatch')
@@ -193,6 +198,9 @@ def load_snapshot(here):
         if name in expected or type(row['git_blob']) is not str or re.fullmatch(r'[0-9a-f]{40}', row['git_blob']) is None:
             raise ValueError('duplicate or invalid frozen source identity')
         expected[name] = row['git_blob']
+    if metadata['schema'] == 'weave.frozen-source-bundle/v2':
+        expected = receiver_files(expected)
+        expected.update((row['path'], row['git_blob']) for row in metadata['licenses'])
     files, total = {}, 0
     with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
         entries = bundle.infolist()
@@ -215,4 +223,4 @@ def load_snapshot(here):
     identities = {name: sha256(data).hexdigest() for name, data in (
         ('SOURCE.json', raw), ('SOURCE_BUNDLE.json', metadata_raw), ('frozen-sources.zip', archive))}
     return Snapshot(here, lock, files, identities)
-# ratios: loc_comments=160:30 imports_exports=13:2 calls_definitions=87:17
+# ratios: loc_comments=166:30 imports_exports=13:3 calls_definitions=91:18

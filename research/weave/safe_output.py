@@ -7,7 +7,6 @@
 #   public_surface: write_new
 #   storage_boundary: write
 #   network_boundary: none
-#   tests: tests/test_cycle_repairs.py
 #   rollback: retain equivalent no-partial-output and no-overwrite guarantees
 # === END MODULE_BUILD ===
 # === CONTRACTS ===
