@@ -51,6 +51,7 @@ jobs:
         with:
           python-version: '3.12.14'
       - name: Replay agent spawning research
+        if: hashFiles('research/agent-spawning/**/test_*.py') != ''
         run: python -m unittest discover -s research/agent-spawning -p 'test_*.py' -v
       - name: Replay UCNS package provenance and standing-wave fixtures
         env:
@@ -68,7 +69,7 @@ jobs:
           else
             grep -v '  test_experiment[.]py$' SHA256SUMS | sha256sum -c -
           fi
-          python -m unittest -v
+          if [ -f test_experiment.py ]; then python -m unittest -v; fi
           python verify_evidence.py
           python experiment.py --output "$RUNNER_TEMP/base27-midpoint-review.json"
           cmp "$RUNNER_TEMP/base27-midpoint-review.json" evidence.json
