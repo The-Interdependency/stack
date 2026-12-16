@@ -9,7 +9,7 @@ import sys
 import tempfile
 from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
-from .geometry import GrammarGeometry, recover_atlas
+from .geometry import GrammarGeometry, recover_atlas, _native_root
 from .inventory import entries
 from .sources import PINS, load_grammar
 
@@ -78,19 +78,25 @@ def verify(path, cache_dir, *, offline=False, ucns_source_root=None):
             literals = [row["attributes"]["value"] for row in operators
                         if row["kind"] == "STRING" and row["path"][0] != "precedences"]
             count = len(operators)
-            nodes = [row["construction"] for row in record["graph"]["nodes"]]
-            labels = {row["receipt"] for row in record["graph"]["nodes"]
-                      if row["construction"]["identity"] == "occurrence"}
-            occurrences = [node for node in nodes if node["participants"][0].get("interior") in labels]
-            attached_spellings = sum(len(node["participants"]) == 4 for node in occurrences)
+            seen, occurrences = set(), []
+            pending = [_native_root(record, ucns_source_root)]
+            while pending:
+                frame = pending.pop()
+                if id(frame) in seen:
+                    continue
+                seen.add(id(frame))
+                children = [part.interior for part in frame.participants if hasattr(part, "interior")]
+                if children and children[0].identity == "occurrence":
+                    occurrences.append(frame)
+                pending.extend(children)
+            attached_spellings = sum(len(node.participants) == 4 for node in occurrences)
             if len(occurrences) != count or attached_spellings != len(literals):
                 raise ValueError(f"{language}: native occurrence count differs from its source")
             result[language] = {
                 "commit": pin["commit"], "grammar_sha256": pin["sha256"],
                 "productions": len(grammar["rules"]), "grammar_occurrences": count,
                 "literal_occurrences": len(literals), "literal_scalar_occurrences": sum(map(len, literals)),
-                "native_graph_nodes": len(record["graph"]["nodes"]),
-                "native_root": record["graph"]["root"],
+                "native_graph_nodes": len(seen),
             }
     return result
 

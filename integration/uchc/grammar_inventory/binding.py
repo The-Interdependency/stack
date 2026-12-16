@@ -11,7 +11,7 @@ from .sources import PINS, load_grammar
 from .witnesses import ROLES, SOURCES, WitnessError, _observe, parse_source
 
 
-def _receipt(value):
+def _typed_json(value):
     # Exact JSON types matter: Python compares true, 1 and 1.0 as equal.
     return json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
@@ -76,10 +76,10 @@ def close_occurrence(language, role_index, cache_dir, *, offline=False, ucns_sou
 
 
 def _authenticate(language, recovered, pin, program):
-    if language not in PINS or _receipt(pin) != _receipt(PINS[language]):
+    if language not in PINS or _typed_json(pin) != _typed_json(PINS[language]):
         raise WitnessError(f"{language}: source binding has a different upstream pin")
     expected = _reading(language, recovered.get("index"), program)
-    if _receipt(recovered) != _receipt(expected):
+    if _typed_json(recovered) != _typed_json(expected):
         raise WitnessError(f"{language}: source binding differs from authenticated parser and inventory")
     return recovered
 
@@ -90,14 +90,14 @@ def recover_occurrence(record, cache_dir, *, offline=False, ucns_source_root=Non
     program = _witness_program(language, cache_dir, offline)
     verified = _authenticate(language, reading, pin, program)
     attached = binding_occurrences(record, grammar=program.grammar, ucns_source_root=ucns_source_root)
-    return {"language": language, "pin": pin, "grammar_roots": [part["id"] for part in attached], **verified}
+    return {"language": language, "pin": pin, "grammar_paths": [part["path"] for part in attached], **verified}
 
 
 def qualify_bindings(cache_dir, *, offline=False, ucns_source_root=None):
     results = {}
     for language, roles in ROLES.items():
         program = _witness_program(language, cache_dir, offline)
-        receipts = []
+        observations = []
         for index in range(len(roles)):
             reading = _reading(language, index, program)
             record = _close(language, reading, program, ucns_source_root)
@@ -107,12 +107,12 @@ def qualify_bindings(cache_dir, *, offline=False, ucns_source_root=None):
             _authenticate(language, recovered, pin, program)
             attached = binding_occurrences(record, grammar=program.grammar, ucns_source_root=ucns_source_root)
             observed = recovered["observation"]
-            receipts.append({
+            observations.append({
                 "index": index, "role": observed["role"], "bytes": observed["bytes"],
-                "grammar_occurrences": observed["grammar_occurrences"], "root": record["graph"]["root"],
-                "grammar_roots": [part["id"] for part in attached],
+                "grammar_occurrences": observed["grammar_occurrences"],
+                "grammar_paths": [part["path"] for part in attached],
             })
-        results[language] = {"occurrences": receipts}
+        results[language] = {"occurrences": observations}
 
     # Each alternate is a valid geometry. Authenticate the bytes, function and
     # actual attached grammar participant against the original source reading.
@@ -134,17 +134,17 @@ def qualify_bindings(cache_dir, *, offline=False, ucns_source_root=None):
             altered["observation"]["grammar_occurrences"] = [candidates[0]["id"]]
         record = _close("python", altered, program, ucns_source_root)
         language, recovered, pin = recover_binding(record, ucns_source_root=ucns_source_root)
-        if _receipt(recovered) != _receipt(altered):
+        if _typed_json(recovered) != _typed_json(altered):
             raise WitnessError("seeded alternate geometry failed its own replay")
         try:
             _authenticate(language, recovered, pin, program)
         except WitnessError as error:
             attachments = binding_occurrences(record, grammar=program.grammar, ucns_source_root=ucns_source_root)
-            roots = [item["id"] for item in attachments]
+            roots = [item["path"] for item in attachments]
             if (name == "reserved_def_as_function_introducer" and
-                    roots == results["python"]["occurrences"][2]["grammar_roots"]):
+                    roots == results["python"]["occurrences"][2]["grammar_paths"]):
                 raise WitnessError("reserved def and function introducer share a grammar root")
-            defects[name] = {"root": record["graph"]["root"], "grammar_roots": roots, "caught_by": str(error)}
+            defects[name] = {"grammar_paths": roots, "caught_by": str(error)}
         else:
             raise WitnessError(f"wrong binding accepted: {name}")
     return {"languages": results, "seeded_binding_defects": defects}

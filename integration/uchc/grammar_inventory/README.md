@@ -29,11 +29,11 @@ python -m "$grammar" lookup python --literal def
 
 This finds `python/rules/function_definition/members/1` and `python/reserved/global/21`. The first is the introducer in a definition. The second is its declaration in the global reserved-word set.
 
-Install the geometry owners to close and replay a unit. The construction requirement pins the public wheel by SHA-256. The reader requirements file pins the Linux x86-64 CPython 3.12 wheel. Other platforms need the same Tree-sitter binding version and a working C11 shared-library toolchain for source inspection.
+Install the geometry owners to close and replay a unit. The two source revisions below must be installed together. The reader requirements file pins the Linux x86-64 CPython 3.12 wheel. Other platforms need the same Tree-sitter binding version and a working C11 shared-library toolchain for source inspection.
 
 ```sh
-python -m pip install --no-deps 'ucns @ git+https://github.com/The-Interdependency/ucns.git@1edfa593ae9d8c9ad394b5462638bcc717f99fbd'
-python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+python -m pip install --no-deps 'ucns @ git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45'
+python -m pip install --no-deps 'uchc @ git+https://github.com/The-Interdependency/uchc.git@9cdd099aeaae64c2b4ee8a6c516fd977fabd6eae'
 python -m pip install --no-deps --only-binary=:all: --require-hashes -r integration/uchc/grammar_inventory/reader-requirements.txt
 python -m "$grammar" close python --id python/rules/function_definition/members/1 > def.json
 python -m "$grammar" replay python occurrence def.json
@@ -87,6 +87,6 @@ python -m "$grammar.atlas" recover grammar-gonols.zip --language python > recove
 
 The archive contains a complete native UCHC occurrence graph per language. Replay verifies ordinal geometry, recovers every production in declaration order and compares the recovered grammar to the pinned source. The JSON Lines index supports inexpensive queries. Its addresses locate the corresponding functional occurrences in the archive.
 
-The fifteen additional source-span probes include prefix and postfix C increment, a multibyte Python name and a case-insensitive Fortran keyword. The fixed contextual witnesses use the same bytes in different roles. In Python, `//` binds two operands for floor division. In Fortran it binds concatenation operands. C, C++, Java, Rust and TypeScript use it to open a line comment. Ruby’s empty regexp contains two ordered slash delimiters. Each language also has a quoted-text contrast. The qualifier challenges the source, grammar entry, operand order, language and geometry. The workflow rebuilds its receipts and archives the native graphs. Checked-in receipts bind the result to the exact inputs. [Complete atlas replay](evidence/eight-language/atlas-replay.json) · [Context qualification](evidence/eight-language/qualification.json) · [Source spans](evidence/eight-language/source-bindings.json) [Qualification workflow](../../../.github/workflows/uchc-grammar-inventory.yml)
+The fifteen additional source-span probes include prefix and postfix C increment, a multibyte Python name and a case-insensitive Fortran keyword. The fixed contextual witnesses use the same bytes in different roles. In Python, `//` binds two operands for floor division. In Fortran it binds concatenation operands. C, C++, Java, Rust and TypeScript use it to open a line comment. Ruby’s empty regexp contains two ordered slash delimiters. Each language also has a quoted-text contrast. The qualifier challenges the source, grammar entry, operand order, language and geometry. The workflow rebuilds the geometry and recovers the grammar from the saved frames. Earlier evidence files refer to the retired graph format. [Qualification workflow](../../../.github/workflows/uchc-grammar-inventory.yml)
 
 **hmmm** — Coverage is measured against the pinned grammar files. Language-standard conformance, every external scanner state, type checking and runtime meaning across all contexts remain open. The earlier four-language executable comparisons qualify their own scorer profiles. Adding another language requires a source pin, coverage and replay of its grammar, plus witnesses for its context-dependent readings.

@@ -1,6 +1,6 @@
 # ratios: loc_comments=131:7 imports_exports=5:2 calls_definitions=61:11
 """Affix an exact UTF-8 source occurrence to its pinned, language-specific grammar."""
-from .binding import _receipt
+from .binding import _typed_json
 from .geometry import close_binding, recover_binding
 from .inventory import entries
 from .sources import PINS, load_grammar
@@ -146,7 +146,7 @@ def replay_source(language, source, record, cache_dir, *, offline=False, ucns_so
     """Recover the binding, then rerun the reader and grammar selection on supplied bytes."""
     grammar = load_grammar(language, cache_dir, offline=offline)
     found_language, reading, pin = recover_binding(record, grammar=grammar, ucns_source_root=ucns_source_root)
-    if language != found_language or language not in PINS or _receipt(pin) != _receipt(PINS[language]):
+    if language != found_language or language not in PINS or _typed_json(pin) != _typed_json(PINS[language]):
         raise WitnessError("source binding language or pin differs")
     if reading.get("profile") != PROFILE:
         raise WitnessError("expected a source-span binding")
@@ -155,10 +155,10 @@ def replay_source(language, source, record, cache_dir, *, offline=False, ucns_so
         raise WitnessError("invalid bound source span")
     spelling = _source_span(source, *span)
     text = source.decode("utf-8")
-    if _receipt(reading.get("source_parts")) != _receipt(_parts(text)):
+    if _typed_json(reading.get("source_parts")) != _typed_json(_parts(text)):
         raise WitnessError("supplied source differs from bound input")
     _, expected = _read_source(language, source, *span, cache_dir, offline, grammar=grammar)
-    if _receipt(reading) != _receipt(expected):
+    if _typed_json(reading) != _typed_json(expected):
         raise WitnessError("bound reading disagrees with pinned parser or grammar occurrences")
     return {**reading, "language": language, "pin": pin, "source": text, "spelling": spelling}
 # ratios: loc_comments=131:7 imports_exports=5:2 calls_definitions=61:11

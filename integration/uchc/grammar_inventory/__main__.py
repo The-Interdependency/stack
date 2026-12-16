@@ -234,7 +234,7 @@ def run(args):
                 raise ValueError("recovered production has a different language or name")
             reference = grammar["rules"][name]
             canonical = GrammarGeometry(language, grammar, pin).close_production(name)
-        if record["graph"]["root"] != canonical["graph"]["root"]:
+        if record["geometry"] != canonical["geometry"]:
             raise ValueError("recovered root differs from the pinned construction")
         if actual_pin != pin or json.dumps(recovered, sort_keys=True) != json.dumps(reference, sort_keys=True):
             raise ValueError("recovered unit differs from the pinned grammar")
