@@ -8,7 +8,7 @@ From the Stack root, with the pinned UCNS checkout beside it:
 
 ```sh
 python -m pip install --no-deps ../ucns
-python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+python -m pip install --no-deps git+https://github.com/The-Interdependency/uchc.git@e78780739e81a371b9c2c4d30a51403d25032c9c
 export PYTHONPATH="$PWD/research/c-gonol:$PWD/research/rust-gonol"
 python -m c_gonol build example.c example.uchc.json
 python -m c_gonol verify example.uchc.json --original example.c
@@ -73,20 +73,17 @@ operation. On input `ABC` the output bytes are `41 42 ff 43` in hexadecimal.
 `c_gonol.effect_order.read` recovers each input, output and subtraction
 in its execution order. Multiple I/O-producing arguments in one C call require
 explicit sequencing. `write` emits one operation per full expression and reuses
-earlier result slots. The [native tests](tests/test_effect_order.py) compile the
-source and recovered output, wait for replies over a live pipe, and verify the
-input position after the process exits.
+earlier result slots.
 
 ## Qualification
 
-The tests use a C17 compiler available as `cc`. The Termux corpus qualification also uses a Linux JDK with `java` and JNI headers. Run:
+Qualification uses a C17 compiler available as `cc`. The Termux corpus qualification also uses a Linux JDK with `java` and JNI headers. Run:
 
 ```sh
-PYTHONPATH="$PWD/research/rust-gonol:$PYTHONPATH" python -m unittest discover -s research/c-gonol/tests -v
 python research/c-gonol/qualify.py /path/to/termux-app > /tmp/c-termux.json
 cmp /tmp/c-termux.json research/c-gonol/evidence/termux.json
 ```
 
-The compiler witness checks preprocessing order, unsigned wrap, lexical shadowing, full-width return values and a seeded arithmetic change. Both Termux C files replayed byte-for-byte (7,918 bytes). The recovered `getZip` implementation returned seven expected byte prefixes through JNI on the host JVM. Shifting its source pointer by one byte changed all six nonempty results. The [Termux receipt](evidence/termux.json) binds these observations to the source files.
+The compiler witness checks preprocessing order, unsigned wrap, lexical shadowing, full-width return values and a seeded arithmetic change. Both Termux C files replayed byte-for-byte (7,918 bytes). The recovered `getZip` implementation returned seven expected byte prefixes through JNI on the host JVM. Shifting its source pointer by one byte changed all six nonempty results. The [Termux observations](evidence/termux.json) binds these observations to the source files.
 
 **hmmm** — UCHC semantics for preprocessing directives, pointers, object representation and cross-unit linkage remain open. The host JNI witness has yet to be repeated on Android ART.

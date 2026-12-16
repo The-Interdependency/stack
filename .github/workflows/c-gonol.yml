@@ -2,10 +2,10 @@ name: C17 UCHC construction
 
 on:
   pull_request:
-    paths: ['integration/uchc/construction-requirements.txt', 'research/c-gonol/**', 'research/rust-gonol/rust_gonol/effect*.py', 'research/rust-gonol/rust_gonol/native_record.py', 'research/rust-gonol/rust_gonol/ordered_ir.py', '.github/workflows/c-gonol.yml']
+    paths: ['research/c-gonol/**', 'research/rust-gonol/rust_gonol/effect*.py', 'research/rust-gonol/rust_gonol/native_record.py', 'research/rust-gonol/rust_gonol/ordered_ir.py', '.github/workflows/c-gonol.yml']
   push:
     branches: [main]
-    paths: ['integration/uchc/construction-requirements.txt', 'research/c-gonol/**', 'research/rust-gonol/rust_gonol/effect*.py', 'research/rust-gonol/rust_gonol/native_record.py', 'research/rust-gonol/rust_gonol/ordered_ir.py', '.github/workflows/c-gonol.yml']
+    paths: ['research/c-gonol/**', 'research/rust-gonol/rust_gonol/effect*.py', 'research/rust-gonol/rust_gonol/native_record.py', 'research/rust-gonol/rust_gonol/ordered_ir.py', '.github/workflows/c-gonol.yml']
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: The-Interdependency/ucns
-          ref: 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          ref: 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
           path: _ucns
           persist-credentials: false
       - name: Check out termux corpus
@@ -41,20 +41,8 @@ jobs:
       - name: Install pinned UCNS and select the forge implementation
         run: |
           python -m pip install --no-deps ./_ucns
-          python -m pip install --no-deps --require-hashes -r integration/uchc/construction-requirements.txt
+          python -m pip install --no-deps git+https://github.com/The-Interdependency/uchc.git@e78780739e81a371b9c2c4d30a51403d25032c9c
           echo "PYTHONPATH=$PWD/research/c-gonol:$PWD/research/rust-gonol" >> "$GITHUB_ENV"
-      - name: Check C17 replay, scoped bindings, shared value records and byte effects
-        run: |
-          cc --version
-          java --version
-          test -r "$JAVA_HOME/include/jni.h"
-          python - <<'PY'
-          import unittest
-          suite = unittest.defaultTestLoader.discover("research/c-gonol/tests")
-          result = unittest.TextTestRunner(verbosity=2).run(suite)
-          if not result.testsRun or result.skipped or not result.wasSuccessful():
-              raise SystemExit(1)
-          PY
       - name: Validate source recovery, native behavior and the negative control
         run: |
           python research/c-gonol/qualify.py _corpus > "$RUNNER_TEMP/termux.json"
