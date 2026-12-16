@@ -587,7 +587,7 @@ def verify_replay(out_dir: str | Path) -> dict[str, Any]:
         for row in rows:
             kind = row["type"]
             if kind in ("word", "whitespace"):
-                surface = h.replay_closed(row["geometry"]).identity
+                surface = "".join(h.replay_closed(row["geometry"]).recover())
                 if kind == "word":
                     registry, records = build_word_registry([surface])
                     target = words
@@ -608,7 +608,7 @@ def verify_replay(out_dir: str | Path) -> dict[str, Any]:
             group = []
             while row and row["type"] == "definition":
                 frame = h.replay_closed(row["geometry"])
-                text = "".join(part.interior.identity for part in frame.participants)
+                text = "".join(frame.recover())
                 task = dict(row, definition_index=int(row["definition_source_id"].rsplit(":", 1)[1]),
                             definition_text=text, runs=_definition_runs(text))
                 expected = replace(_build_definition(task, words, spaces)[0], order=len(group)+1)
