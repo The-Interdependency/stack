@@ -57,17 +57,20 @@ import sys
 from threading import Lock
 from types import ModuleType
 
-UCNS_COMMIT = "300877066436a03d046b8951772c1e2aed2c5166"
+UCNS_COMMIT = "4ac92bc262b0f30eb674df54f24bb26d1d5091a0"
 UCNS_SOURCE = "src/ucns/unicode_gonol.py"
-UCNS_SOURCE_SHA256 = "302cdb12a1314b21a54a84e4263ec7da498b27c3ec3d82758e2b726a90e2252a"
 NATIVE_SOURCES = {
-    "unicode_gonol": UCNS_SOURCE_SHA256,
-    "ordinal_affixiation": "d76656ada0cd464b51e5f3b58041743f0a85ab07ffe5451a5d654c465034d213",
-    "attachment_stack": "a68ce6c286345d8e94865ec73f0dff426a24fcba54738113e7a1713387c6c15f",
-    "unicode_recursive": "69e420f98bbfd96d9717a0303d69570267cc1d3261897673052f41446109f0ea",
+    "scalar_bearing": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
+    "direct_mobius": "d8d1360c753dac7431071e007c5105a21b5396dd9e2f7e5ba4089d99e056a5bf",
+    "origin_lines": "04ff13fa2f5b1b82844ec87b5f9b3fb666b83887375045d5a171b73e82777444",
+    "unicode_gonol": "5e50049183f6d3388af215b1066e95c264775380b4d06a1035c5c325b58a4c82",
+    "ordinal_affixiation": "fa203f7d88883fa2f70058c7d6f999e6d90342041e9b6d4f938e58c9ba23c308",
+    "attachment_stack": "759cced147be8e7d701ff8556313f1009b6f23e4c56ccc2244b44ed77ef236aa",
+    "unicode_recursive": "e3a1dd874354f8a9da99d461e28d8f0f35d3a827dc57f7e3331e098d731b0638"
 }
+UCNS_SOURCE_SHA256 = NATIVE_SOURCES["unicode_gonol"]
 PROFILE = "uchc.unicode-bit-radius/1"
-RECURSIVE_PROFILE = "uchc.unicode-recursive/2"
+RECURSIVE_PROFILE = "uchc.unicode-recursive/3"
 _NATIVE_LOAD_LOCK = Lock()
 
 

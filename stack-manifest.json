@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "466aab0f89ccf24b1c2cfcf58f37d76ded93f36587820e469ad7bd7070e66ad2",
+  "work_graph_sha256": "e169d74a8615d71a6bd42d38cc8422049a9c67b275d67ae46774e9016fce9b38",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -826,7 +826,7 @@
       "workspace": "research/english-gonol/",
       "participant_id": "unicode-bit-radius-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "300877066436a03d046b8951772c1e2aed2c5166",
+      "commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
       "authority": "native Unicode geometry and retained recursive vector addition",
       "relation": "exact native addition producer consumed by the English constructor",
       "canonical_release": false,
@@ -838,7 +838,7 @@
       "repository": "The-Interdependency/stack",
       "commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
       "authority": "active language construction research forge",
-      "relation": "exact runtime and test checkpoint for recursive Unicode addition",
+      "relation": "historical source for sealed structural admission only",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -888,7 +888,7 @@
       "repository": "The-Interdependency/stack",
       "commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
       "authority": "English construction forge",
-      "relation": "exact runtime and test checkpoint for recursive Unicode addition",
+      "relation": "historical source for sealed structural admission only",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -896,7 +896,7 @@
       "workspace": "research/english-gonol/",
       "participant_id": "unicode-corpus-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "300877066436a03d046b8951772c1e2aed2c5166",
+      "commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
       "authority": "native Unicode geometry and retained recursive vector addition",
       "relation": "exact native addition producer consumed by the English constructor",
       "canonical_release": false,

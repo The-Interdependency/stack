@@ -7,12 +7,12 @@
       "repository": "The-Interdependency/stack",
       "commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
       "authority": "English construction forge",
-      "relation": "exact runtime and test checkpoint for recursive Unicode addition"
+      "relation": "historical source for sealed structural admission only"
     },
     {
       "participant_id": "unicode-corpus-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "300877066436a03d046b8951772c1e2aed2c5166",
+      "commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
       "authority": "native Unicode geometry and retained recursive vector addition",
       "relation": "exact native addition producer consumed by the English constructor"
     },
@@ -61,5 +61,5 @@
       "The general scale-transition law and independent domain graduation remain separate."
     ]
   },
-  "work_graph_sha256": "09993b47d7c07a5414bba034d6a6afcfa7cd4a81974e9faf52719644c59f36d6"
+  "work_graph_sha256": "7b924910b29a03649e044e83a006b45d44b2d0ae86f34319b2ae6277684506c2"
 }

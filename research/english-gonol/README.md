@@ -1,5 +1,20 @@
 # English Gonol Construction
 
+The native English frame readers use the paired runtime revisions below.
+Run from this directory with the local package on PYTHONPATH.
+
+```sh
+python -m pip install --no-deps git+https://github.com/The-Interdependency/ucns.git@71bd38aec68d705d8f7b7edfaa3104c5c0191e45 git+https://github.com/The-Interdependency/uchc.git@e78780739e81a371b9c2c4d30a51403d25032c9c
+python -m english_gonol.attachment_construction compound rain bow
+```
+
+Unicode corpus v3 loads the verified sources of UCNS 4ac92bc from the explicit
+checkout. Use the historical 87025797 Stack checkout for the sealed admission
+input. Rebuild the Unicode database to migrate from v2. Current words recover
+from the ordered character geometry. The admission manifest identifies the
+corpus input separately.
+
+
 ## English punctuation
 
 The [English punctuation parser](docs/punctuation.md) attaches definition-backed

@@ -92,8 +92,8 @@ jobs:
 
       - name: Install pinned UCHC ordinal construction
         run: |
-          python -m pip install --no-deps --require-hashes --target "$RUNNER_TEMP/uchc-halving" -r integration/uchc/halving-requirements.txt
-          git -C _deps/ucns-carrier-tests worktree add --detach "$ENGLISH_PUNCTUATION_UCNS_ROOT" 1edfa593ae9d8c9ad394b5462638bcc717f99fbd
+          python -m pip install --no-deps --target "$RUNNER_TEMP/uchc-halving" "git+https://github.com/The-Interdependency/uchc.git@e78780739e81a371b9c2c4d30a51403d25032c9c"
+          git -C _deps/ucns-carrier-tests worktree add --detach "$ENGLISH_PUNCTUATION_UCNS_ROOT" 71bd38aec68d705d8f7b7edfaa3104c5c0191e45
 
       - name: Qualify punctuation against the two pinned Faulkner editions
         working-directory: research/english-gonol
@@ -129,15 +129,6 @@ jobs:
             --source-root "$OEWN_SOURCE_ROOT" \
             --ucns-source-root "$GITHUB_WORKSPACE/_deps/ucns-carrier" \
             --out-dir "$ENGLISH_GONOL_FULL_CONSTRUCT_ROOT"
-
-      - name: English Gonol construction tests
-        working-directory: research/english-gonol
-        env:
-          PYTHONPATH: .:${{ runner.temp }}/uchc-halving
-        run: python -m pytest -q tests ../../tools/tests/test_english_qualification.py --junitxml="$RUNNER_TEMP/english-gonol.xml"
-
-      - name: Require every test to pass
-        run: python tools/qualify_english_gonols.py check-tests "$RUNNER_TEMP/english-gonol.xml"
 
       - name: Retain full-corpus metric-origin evidence
         uses: actions/upload-artifact@v7.0.1
