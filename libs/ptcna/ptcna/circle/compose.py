@@ -9,7 +9,7 @@ Usage:
     assert circle.at(circle.anchor_order[0]) == "n0"
 
 The routing is local PTCNA structure. The exact default aggregate may carry its
-separate UCNS candidate-state receipt; this constructor does not grant that
+UCNS seed-axis attribution; this constructor does not grant that
 provenance to arbitrary circles.
 """
 from __future__ import annotations

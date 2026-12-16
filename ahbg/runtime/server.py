@@ -428,7 +428,7 @@ def field_to_presentation(field: Any, *, plane_id: str = "plane-0") -> dict[str,
         "turn": field.turn,
         "geometry_source": {
             "repository": "The-Interdependency/ucns",
-            "commit": "828c0b8bbcfc267efb5701da714191c1f73a81ff",
+            "commit": "04846c8ae239a775d4d747c79515d5b816a783d4",
             "module": "src/ucns/mobius_seed.py",
             "schema_id": "ucns.mobius-seed-of-life",
             "schema_version": "0.1.0",
