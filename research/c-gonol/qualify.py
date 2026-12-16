@@ -84,7 +84,7 @@ def qualify(checkout):
         if recovered != original:
             raise ValueError(f"physical source failed at {path}")
         rows.append({"path": path, "blob": blob, "bytes": len(original),
-                     "source_sha256": sha256(original).hexdigest(), "receipt": record["receipt"]})
+                     "source_sha256": sha256(original).hexdigest()})
         if path == BOOTSTRAP:
             bootstrap = recovered
 

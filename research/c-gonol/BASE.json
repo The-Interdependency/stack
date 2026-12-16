@@ -11,12 +11,12 @@
   "inputs": [
     {
       "repository": "The-Interdependency/ucns",
-      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
       "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry"
     },
     {
       "repository": "The-Interdependency/uchc",
-      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "commit": "e78780739e81a371b9c2c4d30a51403d25032c9c",
       "relation": "UCHC ordinal construction of C frames and ordered trees"
     },
     {

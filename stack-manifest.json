@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "dfd83bdf52f49f6cdba3dcced75bbbf647071d36fc582b51504e33c6dfae8b87",
+  "work_graph_sha256": "63f8bd0ec2a9036188093e6fab318cb4b47d9561a39abff5b7a125d28bd534ee",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -288,7 +288,7 @@
       "workspace": "research/c-gonol/",
       "participant_id": "c-unicode",
       "repository": "The-Interdependency/ucns",
-      "commit": "1edfa593ae9d8c9ad394b5462638bcc717f99fbd",
+      "commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
       "relation": "Native Unicode glyphs, exact scalar bearings and ordinal disc geometry",
       "canonical_release": false,
       "authority_transfer": false
@@ -297,7 +297,7 @@
       "workspace": "research/c-gonol/",
       "participant_id": "c-uchc-halving",
       "repository": "The-Interdependency/uchc",
-      "commit": "ae685bb03c74945bdb21dadd66f12730c4e2b200",
+      "commit": "e78780739e81a371b9c2c4d30a51403d25032c9c",
       "relation": "UCHC ordinal construction of C frames and ordered trees",
       "canonical_release": false,
       "authority_transfer": false
