@@ -37,8 +37,8 @@ def witness(directory, native_root):
                 raise ValueError('independent scalar replay mismatch')
             glyphs[char] = [n,d]
         word_count = occurrence_count = 0
-        for wid, text in db.execute('SELECT * FROM words ORDER BY id'):
-            frame = native.unicode_gonol.build_unicode_scalar_frame(text)
+        for wid, text, raw in db.execute('SELECT * FROM words ORDER BY id'):
+            frame = native.unicode_recursive.replay_unicode_graph(json.loads(raw))
             if (frame.recover(), frame.utf32_be) != (text, text.encode('utf-32-be')):
                 raise ValueError(f'word frame mismatch: {wid}')
             if len(frame.placements) != len(text):
@@ -53,11 +53,13 @@ def witness(directory, native_root):
         definition_count = number_names = unknown = 0
         for cp, ordinal, entry_json, relation, _, word_id in db.execute('SELECT * FROM definitions ORDER BY cp,ordinal'):
             char = chr(cp)
-            bearings = (Fraction(0),) if word_id is None else (Fraction(0), Fraction(1,2))
+            bearings = (Fraction(0),) if relation == "definition:hmmm" else (Fraction(0), Fraction(1,2))
             item = corpus._definition(source, db, char, ordinal, native, bearings)
             restored = native.unicode_recursive.replay_unicode_graph(item['construction'])
             entry = json.loads(entry_json)
-            if restored.recover() != char + (entry['number_name'] if word_id is not None else ''):
+            declaration = entry['number_name'] if word_id is not None else (
+                '' if relation == 'definition:hmmm' else relation.split(':', 1)[1])
+            if restored.recover() != char + declaration:
                 raise ValueError('inherited definition failed recursive replay')
             if word_id is not None:
                 stored, = db.execute('SELECT text FROM words WHERE id=?',(word_id,)).fetchone()
