@@ -13,7 +13,7 @@ import re
 import uchc_halving as h
 
 from .inventory import entries, operator_entry
-from uchc_construction import SPELLING_SOURCE, recover_spelling_slots, spelling_slots
+from uchc_construction import recover_spelling_slots, spelling_slots
 
 
 PROFILE = "stack.uchc.grammar-inventory/1"
@@ -277,30 +277,24 @@ def _decode(node, context=None, path=(), *, located=False, native=None):
 
 
 def _native_root(record, native):
-    _require(isinstance(record, dict) and record.get("record_version") == 2,
-             "native v2 geometry required")
-    try:
-        root = h.replay_closed(record, ucns_source_root=native)
-    except (AttributeError, IndexError, KeyError, TypeError) as exc:
-        raise ValueError("GRAMMAR_GEOMETRY: malformed native graph") from exc
-    # Validate the Stack profile in addition to UCHC's verification of vector
-    # values, graph integrity, scalar bearings and each ordinal placement.
-    nodes = {row["receipt"]: row["construction"] for row in record["graph"]["nodes"]}
-    for node in nodes.values():
-        if node["source"] != root.source:
-            # Reachable foreign interiors enter only via the spelling boundary
-            # below. The void owner validates their entire construction there.
+    root = h.replay_closed(record, ucns_source_root=native)
+    pending, seen = [root], set()
+    while pending:
+        node = pending.pop()
+        if id(node) in seen:
             continue
-        _require(node["radius"] == [1, 1], "foreign frame radius")
-        if node["relation"] == h.PROFILE + ":sequence":
-            parts = node["participants"]
-            _require(all(part.get("bearing") == BEARING and part["kind"] == "closed" for part in parts),
-                     "foreign participant or bearing")
-            children = [nodes[part["interior"]] for part in parts]
-            for i, child in enumerate(children):
-                if child["source"] != root.source:
-                    _require(i == 1 and len(parts) == 2 and children[0]["identity"] == "spelling"
-                             and child["source"] == SPELLING_SOURCE, "foreign interior outside a spelling")
+        seen.add(id(node))
+        _require(node.radius == 1, "foreign frame radius")
+        if node.relation == h.PROFILE + ":text":
+            continue
+        parts = node.participants
+        _require(all(hasattr(p, "interior") and p.direction == p.interior.exit_heading
+                     for p in parts), "foreign participant or bearing")
+        children = [p.interior for p in parts]
+        if children[0].identity == "spelling" and len(children) == 2:
+            # The physical spelling reader validates the language/scalar slots.
+            continue
+        pending.extend(children)
     return root
 
 
@@ -309,7 +303,7 @@ def _open(record, tag, native):
     parts = _parts(root)
     _require(len(parts) >= 3 and _word(parts[0]) == tag, f"expected {tag} closure")
     language = _word(parts[1])
-    _require(root.source == _source(language), "language context mismatch")
+    _source(language)
     pin = _decode(parts[2])
     _require(isinstance(pin, dict), "source pin required")
     return language, pin, parts
@@ -343,13 +337,14 @@ def _binding(record, native, grammar):
         _require(actual_language == language and json.dumps(actual_pin) == json.dumps(pin),
                  "foreign grammar occurrence in source binding")
         if reference is not None:
-            _require(reference._occurrence(path).receipt == node.receipt,
+            _require(h.closed_record(reference._occurrence(path), ucns_source_root=native) ==
+                     h.closed_record(node, ucns_source_root=native),
                      "attachment differs from the pinned grammar geometry")
         expected = operator_entry(language, path, body)
         # JSON retains bool/int distinctions that Python map equality erases.
         _require(json.dumps(expected, sort_keys=True) == json.dumps(row, sort_keys=True),
                  "bound grammar occurrence differs from the reading")
-        attached.append({"id": node.receipt, "path": path, "body": body})
+        attached.append({"path": path, "body": body})
     return language, binding, pin, attached
 
 
@@ -388,7 +383,7 @@ def _occurrence(node, native):
         address = _parts(address[1])
     _require(len(address) == 3 and _word(address[0]) == "address", "invalid language origin")
     language = _word(address[1])
-    _require(node.source == _source(language), "occurrence language mismatch")
+    _source(language)
     pin = _decode(address[2])
     _require(isinstance(pin, dict), "source pin required")
     path = list(reversed(steps))

@@ -155,16 +155,15 @@ def verify_production(language, grammar, name, pin, ucns_source_root):
     replay = {
         "production": name,
         "body_sha256": hashlib.sha256(json_bytes(body)).hexdigest(),
-        "graph_root": closed["graph"]["root"],
     }
-    coefficient = closed["vectors"]["placement_endpoint"][0]["coefficient"]
+    coefficient = closed["geometry"]["frames"][-1]["rays"][0]["radius"]
     coefficient[0] += coefficient[1]
     try:
         recover_production(closed, ucns_source_root=ucns_source_root)
     except ValueError as error:
         defect = {
-            "defect": "altered_placement_coefficient",
-            "location": ["vectors", "placement_endpoint", 0, "coefficient"],
+            "defect": "altered_placement_radius",
+            "location": ["geometry", "frames", -1, "rays", 0, "radius"],
             "caught_by": str(error),
         }
     else:
@@ -177,7 +176,7 @@ def qualify(cache_dir, *, ucns_source_root=None, offline=False):
     from .witnesses import qualify_witnesses
 
     require(PRODUCTIONS.keys() == PINS.keys(), "a grammar pin or fixed qualification witness is missing")
-    receipt = {
+    report = {
         "schema": "uchc-grammar-inventory-qualification/v1",
         "languages": {},
         "hmmm": [
@@ -197,13 +196,13 @@ def qualify(cache_dir, *, ucns_source_root=None, offline=False):
         replay, defect = verify_production(language, grammar, name, pin, ucns_source_root)
         result["geometric_replay"] = replay
         result["seeded_defects"].append(defect)
-        receipt["languages"][language] = result
+        report["languages"][language] = result
     witnesses = qualify_witnesses(cache_dir, offline=offline)
     require(witnesses["languages"].keys() == PINS.keys(), "a language has no parser witness")
     for language, observed in witnesses["languages"].items():
         require(observed["commit"] == PINS[language]["commit"], f"{language}: parser and inventory pins differ")
         require(bool(observed["observed"]), f"{language}: empty parser observation")
-    receipt["parser_witnesses"] = witnesses
+    report["parser_witnesses"] = witnesses
     bindings = qualify_bindings(cache_dir, offline=offline, ucns_source_root=ucns_source_root)
     require(bindings["languages"].keys() == PINS.keys(), "a language has no geometric source binding")
     for language, group in bindings["languages"].items():
@@ -214,8 +213,8 @@ def qualify(cache_dir, *, ucns_source_root=None, offline=False):
             require(occurrence["index"] == index, f"{language}: source binding order differs")
             for key in ("role", "bytes", "grammar_occurrences"):
                 require(occurrence[key] == parsed[key], f"{language}: source binding {key} differs")
-    receipt["source_bindings"] = bindings
-    return receipt
+    report["source_bindings"] = bindings
+    return report
 
 
 def main():
