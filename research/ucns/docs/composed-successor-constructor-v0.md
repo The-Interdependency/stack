@@ -4,6 +4,25 @@ Status: FALSIFIED stack-local successor experiment, not UCNS canon.
 
 Actor lane: A.
 
+## METAPAT v5 replay
+
+The original v0 record below retains its historical identities. The executable
+now reads METAPAT `548420b2e9f0b3df4dacd99b65390b1c6910f7c0`.
+The following digests apply to Stack work graph
+`466aab0f89ccf24b1c2cfcf58f37d76ded93f36587820e469ad7bd7070e66ad2`.
+Changing the manifest also changes the replay digests.
+
+```text
+producer_code_reference = sha256:05330f604f81402c3fa12e17f1c9d9c23f1510a9304b8c15631e13cf3fb3d2ce
+mechanic_1_receipt_sha256 = c26d19bff22dc3d71ac5b54776db267ce56cb98106e9ca3bcf621ebebe0c2cba
+mechanic_2_receipt_sha256 = 34e29c7ab965c7ac1f2cc172c4b4a2018a3fc6e7fad75e10c7234c6be84fc799
+mechanic_3_receipt_sha256 = 28a7764645364d3928745c01311038e3fbffc9dad2a9e8b2540382454681793e
+successor_receipt_sha256 = 6fa33c932e9e67fbd4b81b18e6691bfe3536c8b625c4b84a006778339888fc16
+status = FALSIFIED
+```
+
+## Historical v0 record
+
 ## Purpose
 
 This pass resumes the successor experiment only after freezing the three

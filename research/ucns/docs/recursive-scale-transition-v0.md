@@ -4,6 +4,24 @@ Status: stack-local research machinery, not UCNS canon.
 
 Actor lane: A.
 
+## METAPAT v5 replay
+
+The original v0 record below retains its historical identities. The executable
+now reads METAPAT `548420b2e9f0b3df4dacd99b65390b1c6910f7c0`.
+The following digests apply to Stack work graph
+`466aab0f89ccf24b1c2cfcf58f37d76ded93f36587820e469ad7bd7070e66ad2`.
+Changing the manifest also changes the replay digests.
+
+```text
+producer_code_reference = sha256:7b43ead62f1b1c926bc97506a4b5f0db9323b9b9ccae4cf490e6eceb8f449678
+mechanic_1_receipt_sha256 = c26d19bff22dc3d71ac5b54776db267ce56cb98106e9ca3bcf621ebebe0c2cba
+mechanic_2_receipt_sha256 = 34e29c7ab965c7ac1f2cc172c4b4a2018a3fc6e7fad75e10c7234c6be84fc799
+mechanic_3_receipt_sha256 = 28a7764645364d3928745c01311038e3fbffc9dad2a9e8b2540382454681793e
+sample_digest = c7e868ce20be576d8e254990f2e2b6fecda7c825a9b9373d6ca8f60c70c61f7c
+```
+
+## Historical v0 record
+
 ## Purpose
 
 This pass formalizes the third missing mechanic:
