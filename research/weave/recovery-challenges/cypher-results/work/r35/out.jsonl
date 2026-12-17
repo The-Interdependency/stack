@@ -1,3 +1,6 @@
 {"mode": "pos", "t": 5, "seed": 4, "sched": "XCCC", "solver": "kissat404", "clauses": 3067473, "stage": "first_model", "status": "sat", "rec_eq_planted": true, "wall": 109517.0, "mono": 9989.0, "cpu": 9967.4}
 {"mode": "rand", "t": 5, "seed": 2, "sched": "XCCC", "solver": "kissat404", "clauses": 3067473, "status": "none", "rec_eq_planted": null, "wall": 112786.2, "mono": 11546.9, "cpu": 11515.0}
 {"mode": "near1", "t": 5, "seed": 2, "sched": "XCCC", "solver": "kissat404", "clauses": 3067473, "status": "none", "rec_eq_planted": null, "wall": 169062.0, "mono": 17200.9, "cpu": 17163.7}
+{"mode": "pos", "t": 5, "seed": 1, "sched": "XCCC", "solver": "kissat404", "clauses": 3067473, "stage": "first_model", "status": "sat", "rec_eq_planted": true, "wall": 180606.4, "mono": 25778.7, "cpu": 25738.0}
+{"DONE":1}
+{"DONE_s1":1}

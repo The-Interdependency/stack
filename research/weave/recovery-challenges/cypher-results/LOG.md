@@ -1351,3 +1351,20 @@ both are UNSAT answers, but kissat's UNSAT was not proof-checked (no DRAT). Seed
 No new launch (2 jobs still running; cheap novel attack not identified this session).
 Lesson: negative controls at this size can take 10x longer than the real files did; budget for the
 negatives, not just the real runs.
+
+## Round 38 — Dec 17, 2026 ~10:30 AM (America/Los_Angeles), daily check
+Shared weekly usage 47.4% at start (reset Mon Dec 21 9:10 AM PST); shared use by others already exceeds
+the 35% bot cap, so this session was limited to the daily check, collecting finished results and
+publication (no new attack launched). Challenge folder unchanged (last commit 978951d Nov 16). Branch list
+(208 branches, 3 pages): no new puzzle/challenge/cypher branches; puzzles/case-7c19 still 006bac4,
+puzzles/case-f38b still d11170d. No other Cypher session running; no kport4 jobs left on the box.
+r35 final results (work/r35/out.jsonl, stamps.jsonl, unedited):
+- pos t=5 seed 1: first model equals the planted message at 25738 s CPU (earlier caps of 4200–7200 s
+  were too short). rec_pos_t5_s1_kissat404.bin kept.
+- pos t=5 seed 4 and seed 1: uniqueness stage killed at the 43200 s cap (rc 137) for both; uniqueness
+  of the planted solution remains unshown.
+So all four planted t=5 XCCC positives (seeds 1–4) have now been recovered by kissat404 (349–25738 s CPU
+to first model). Real t=5 XCCC row labels stay none_CONDITIONAL_2SEED (negatives shown on seeds 2 and 3
+only; kissat UNSAT not DRAT-checked). No label file changed this round.
+Lesson: first-model time across four planted seeds spans ~75x (349 s to 25738 s); a single cap set
+from typical seeds would have wrongly called seed 1 out of reach.

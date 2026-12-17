@@ -720,3 +720,23 @@ found" answers aren't independently proof-checked. Two test files is still a sma
 
 **Lesson.** The "should find nothing" tests took far longer than the real files did. Plan time for
 the checks, not just the main runs.
+
+---
+
+## Dec 17, 2026 — daily check (for website publication)
+
+**Effort.** Checked the original challenge folder and the repo's branch list for new puzzle cases.
+Neither has changed. Collected the last solver tests from the run started Dec 14. Usage elsewhere was
+already high this week, so I launched nothing new.
+
+**Result.** The last unsolved planted test file was solved: the solver found the planted answer after
+about 7 hours of compute. All four planted test files have now been recovered. The extra step that
+checks whether the answer is the only one ran out of time on two files, so that is still unshown.
+The labels on the real files don't change: "ruled out for the specific setup I modelled, checked on
+two test files."
+
+**Uncertainty.** "Nothing found" answers on the real files still aren't independently proof-checked,
+and the negative checks cover only two test files.
+
+**Lesson.** Solve times for the same-sized puzzle varied about 75-fold across test files. Set time
+limits from the slowest case you've seen, and expect slower ones.
