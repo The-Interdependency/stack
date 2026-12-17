@@ -292,7 +292,8 @@ Pinned and vendored components keep their own licenses:
 | `libs/metapat/` | MPL-2.0 | `libs/metapat/LICENSE`, pinned from The-Interdependency/metapat |
 | `libs/pcea/` | MIT | `libs/pcea/LICENSE` (Copyright (c) 2026 Erin Patrick Spencer) |
 | `libs/ptcna/` | MPL-2.0 | `libs/ptcna/LICENSE`, pinned from The-Interdependency/ptcna |
-| `libs/ucns/` | `hmmm`: no `LICENSE` at pinned commit `828c0b8` | Upstream ucns carries MPL-2.0 again from 2026-09-11; a refresh of this pin would bring it in |
+| `libs/ucns/` | MPL-2.0 | [Vendored license](libs/ucns/LICENSE) at the pin recorded in [STACK_MANIFEST.md](STACK_MANIFEST.md) |
+| `integration/uchc/kernel_reboot/build_deps/` | FSL-1.1-ALv2 | [Local license](integration/uchc/kernel_reboot/build_deps/LICENSE); this entry does not cover the rest of the integration. |
 | `skill-lib/` | MPL-2.0, plus Apache-2.0 imports | `skill-lib/LICENSE` (MPL-2.0). The Apache-2.0 skills imported from anthropics/knowledge-work-plugins (`sql-queries/`, `statistical-analysis/`, `explore-data/`, `validate-data/`, and `data-visualization/SKILL.md` only) are listed in `skill-lib/ATTRIBUTION.md`. The other files in `skill-lib/data-visualization/` are original to skill-lib under MPL-2.0. The Apache-2.0 text is in [`skill-lib/LICENSES/Apache-2.0.txt`](skill-lib/LICENSES/Apache-2.0.txt) |
 
 The whole `skill-lib/` snapshot, including
