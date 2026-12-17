@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `080f48b88bfcfa464608c077df5597cc17024ee5486c9d8a97770c0b6f042806`
+Work-graph SHA-256: `55d08950b5047def7b7376afa255043bd4d1d8dd706c8c1d5a44f49c2c47d497`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -128,6 +128,8 @@ release identity.
 | `research/zfae/` | `The-Interdependency/metapat` | `548420b2e9f0b3df4dacd99b65390b1c6910f7c0` | current domain-restraint consultation; root impact none | no |
 | `research/zfae/` | `The-Interdependency/skill-lib` | `abd259b4722901317e4388d774a20d6819d959c2` | current research, source, structural-update and metadata rules; no snapshot refresh | no |
 | `research/zfae/` | `The-Interdependency/ucns` | `4086ab82399c4d142b0eacfbc09e0a69ed151aa5` | exact Public Gonol carrier consumed by the Stack glyph producer for the finite parser profile; no function semantics inferred | no |
+| `research/zfae/` | `The-Interdependency/ucns` | `0a7a1134258eaacc70290b3f94545074dfeea502` | recursive comparison and same-ray transport through enclosing charts for ZFAE | no |
+| `research/zfae/` | `The-Interdependency/uchc` | `c8de816ddf3f9815b517080ea503454ed9e30e9f` | English 235-bearing grids and simultaneous attention evaluation for ZFAE | no |
 | `research/agent-spawning/` | `The-Interdependency/stack` | `811a5e6644f0a57ba84846ad78c383c7fdb8fc8e` | Starting forge baseline for the incubating research workspace | no |
 | `research/agent-spawning/` | `The-Interdependency/a0` | `39ca3daef999129668bbb1918eda0280e8a6a557` | Archived spawning implementation and current application integration boundary | no |
 | `research/agent-spawning/` | `The-Interdependency/skill-lib` | `b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc` | Source-pinned agent-instantiation methodology and project graduation criteria | no |
@@ -227,12 +229,14 @@ ZFAE construction research lives at `research/zfae/`. Its exact research-only
 inputs are recorded above. The parser consumes the existing English GlyphGonol
 producer at the Stack baseline and the separately pinned UCNS carrier. Its
 finite profile preserves occurrences and refuses incomplete gonol admission.
-Conceptual authority remains in ZFAE, neural
-construction in PTCNA, and runtime integration in a0. The a0-betatest parser is
-a separate comparison source. Current PTCNA retains its UCNS neural-audit gate;
-UCHC extraction has not completed release/reconsumption. No `libs/` pin or
-upstream authority changes. Usage: read `research/zfae/README.md` and replay its
-source-bound input and gonol-parser probes.
+The joint inference experiment uses the research sources `ucns-attention`
+and `uchc-attention` together. The historical parser inputs, installed UCHC
+reader release and `libs/` pins remain unchanged. See
+[the ZFAE replay instructions](research/zfae/README.md) for each profile.
+
+ZFAE retains conceptual authority, PTCNA owns neural construction and a0 owns
+runtime integration. The a0-betatest parser remains a separate comparison
+source. The PTCNA neural audit remains a prerequisite for neural adoption.
 
 ## a0 Municipality placement
 

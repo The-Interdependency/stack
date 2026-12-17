@@ -1,6 +1,5 @@
-# Usage: test current legacy-parser contracts, then replay their unchanged
-# sealed evidence from its exact historical work graph. A new portfolio
-# participant must not rewrite old receipts or silently change their inputs.
+# Replay the original parser graph before installing the attention sources.
+# Run the bounded ZFAE tests here. The full analogy benchmark stays opt-in.
 name: zfae-research
 
 on:
@@ -60,10 +59,6 @@ jobs:
           curl --fail --location --retry 2 \
             https://raw.githubusercontent.com/The-Interdependency/ucns/4086ab82399c4d142b0eacfbc09e0a69ed151aa5/src/ucns/public_gonol.py \
             --output "$RUNNER_TEMP/public_gonol.py"
-      - name: Verify current gonol input contracts and harness controls
-        env:
-          ZFAE_UCNS_SOURCE: ${{ runner.temp }}/public_gonol.py
-        run: python3 -W error::ResourceWarning -m unittest discover -s research/zfae/tests -v
       - name: Replay every frozen pair with its original graph
         run: |
           cd "$FROZEN"
@@ -96,3 +91,35 @@ jobs:
           observed['python'] = expected['python']
           assert observed == expected, 'Gonol parser replay differs; inspect complete evidence'
           PY
+      - name: Resolve the two ZFAE attention sources
+        run: |
+          set -euo pipefail
+          for repo in ucns uchc; do
+            sha=$(jq -er --arg repo "$repo" '
+              [.research_participants[] | select(.workspace == "research/zfae/"
+                and .participant_id == ($repo + "-attention"))]
+              | select(length == 1) | .[0]
+              | select(.repository == ("The-Interdependency/" + $repo)
+                and .canonical_release == false and .authority_transfer == false)
+              | .commit' stack-manifest.json)
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+            target="$RUNNER_TEMP/$repo"
+            git init -q "$target"
+            git -C "$target" fetch -q --depth=1 "https://github.com/The-Interdependency/$repo.git" "$sha"
+            git -C "$target" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$target" rev-parse HEAD)" = "$sha"
+            echo "$repo $sha"
+          done
+      - name: Verify current ZFAE inference and gonol input contracts
+        env:
+          ZFAE_UCNS_SOURCE: ${{ runner.temp }}/public_gonol.py
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/zfae-env"
+          python="$RUNNER_TEMP/zfae-env/bin/python"
+          # UCNS uv.lock, CPython 3.12 manylinux x86_64 wheel.
+          "$python" -m pip install --require-hashes --no-deps --only-binary=:all: -r /dev/stdin <<'REQ'
+          numpy==2.2.6 --hash=sha256:fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249
+          REQ
+          export PYTHONPATH="$PWD/research/zfae:$RUNNER_TEMP/ucns/src:$RUNNER_TEMP/uchc/human/english:$RUNNER_TEMP/uchc/shared"
+          "$python" -W error::ResourceWarning -m unittest discover -s research/zfae/tests -v

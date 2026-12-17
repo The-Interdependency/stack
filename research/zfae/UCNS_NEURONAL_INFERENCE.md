@@ -14,6 +14,13 @@ neural-audit gate; ZFAE retains conceptual authority and a0 runtime integration.
 The pinned UCNS input remains carrier-only, with no function semantics inferred.
 UCHC's release/reconsumption and authority-transition boundary remains incomplete.
 
+## Related executable experiment
+
+[ZFAE joint geometric echo](ECHO.md) now tests a Stack-specific readout and
+recurrence. It uses ordinary UCNS ordered frames and stars. The proposed
+general tensor product, neural operator and PTCNA capability comparison
+below remain open.
+
 ## Usage guidance
 
 Read the current source bindings in BASE.json and UCHC_INPUT.json before using

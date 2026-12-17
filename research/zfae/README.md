@@ -9,6 +9,20 @@ conceptual specification; PTCNA owns its eventual neural construction; a0 owns
 runtime integration. The existing a0-betatest engine is a separate comparison
 source. These names do not establish equivalent implementations.
 
+## Executable ZFAE candidate
+
+[Joint geometric echo](ECHO.md) constructs a fourth gonol from retained
+transitions and a new input. One constituent ray must survive both recursive
+comparison and inter-scale placement. A unique output can participate in
+the next event. On 19,544 public analogies the operator returned 1,436
+correct, 852 wrong and 17,256 absent. All correct words also followed from
+literal substitution. The geometric selection is executable. The stronger
+usefulness claim failed.
+
+This Stack experiment consumes the research sources `ucns-attention` and
+`uchc-attention` from the root manifest. It leaves the historical input
+profiles, published wheel and PTCNA adoption requirements intact.
+
 ## Usage guidance
 
 Read the construction sequence below, then [INPUT_PROBE.json](INPUT_PROBE.json)
@@ -58,7 +72,7 @@ It is neither rerun nor generalized to the intended construction here.
 
 ## UCNS neuronal inference candidate
 
-A new bounded candidate is recorded in
+The separate neural hypothesis is recorded in
 [UCNS_NEURONAL_INFERENCE.md](UCNS_NEURONAL_INFERENCE.md).
 
 Proposed inference authority: **unassigned**. This is a future hypothesis, not
@@ -286,5 +300,5 @@ for geometric function operations or an acceptance result for PTCNA.
 - Derive the state, propagation, learning and readout laws; justify any triad,
   sentinel partition or phase-lock threshold rather than inheriting old counts.
 - Select a task, held-out data and admissible controls for useful inference.
-- Replay and source identity are delivered evidence; inference capability remains
-  the work ahead. The blueprint has acquired a workbench.
+- The geometric echo has an executable readout. Useful semantic generalization
+  and a derived neural law remain open.
