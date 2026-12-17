@@ -1,0 +1,325 @@
+{
+  "branches": {
+    "arity": 7217,
+    "closed": 126,
+    "displacement": 224,
+    "embedded": 7571,
+    "no embedding": 4406
+  },
+  "changed_by_transport": 0,
+  "correct_outside_inputs": 4593,
+  "counts": {
+    "all": {
+      "joint": {
+        "absent": 11847,
+        "correct": 4593,
+        "wrong": 3104
+      },
+      "literal": {
+        "absent": 11973,
+        "correct": 4593,
+        "wrong": 2978
+      },
+      "planar": {
+        "absent": 11623,
+        "correct": 4593,
+        "wrong": 3328
+      },
+      "recursive": {
+        "absent": 11847,
+        "correct": 4593,
+        "wrong": 3104
+      }
+    },
+    "capital-common-countries": {
+      "joint": {
+        "absent": 487,
+        "wrong": 19
+      },
+      "literal": {
+        "absent": 506
+      },
+      "planar": {
+        "absent": 477,
+        "wrong": 29
+      },
+      "recursive": {
+        "absent": 487,
+        "wrong": 19
+      }
+    },
+    "capital-world": {
+      "joint": {
+        "absent": 4438,
+        "wrong": 86
+      },
+      "literal": {
+        "absent": 4485,
+        "wrong": 39
+      },
+      "planar": {
+        "absent": 4324,
+        "wrong": 200
+      },
+      "recursive": {
+        "absent": 4438,
+        "wrong": 86
+      }
+    },
+    "city-in-state": {
+      "joint": {
+        "absent": 2456,
+        "wrong": 11
+      },
+      "literal": {
+        "absent": 2467
+      },
+      "planar": {
+        "absent": 2407,
+        "wrong": 60
+      },
+      "recursive": {
+        "absent": 2456,
+        "wrong": 11
+      }
+    },
+    "currency": {
+      "joint": {
+        "absent": 862,
+        "wrong": 4
+      },
+      "literal": {
+        "absent": 866
+      },
+      "planar": {
+        "absent": 840,
+        "wrong": 26
+      },
+      "recursive": {
+        "absent": 862,
+        "wrong": 4
+      }
+    },
+    "family": {
+      "joint": {
+        "absent": 431,
+        "wrong": 75
+      },
+      "literal": {
+        "absent": 440,
+        "wrong": 66
+      },
+      "planar": {
+        "absent": 425,
+        "wrong": 81
+      },
+      "recursive": {
+        "absent": 431,
+        "wrong": 75
+      }
+    },
+    "gram1-adjective-to-adverb": {
+      "joint": {
+        "absent": 91,
+        "correct": 812,
+        "wrong": 89
+      },
+      "literal": {
+        "absent": 93,
+        "correct": 812,
+        "wrong": 87
+      },
+      "planar": {
+        "absent": 90,
+        "correct": 812,
+        "wrong": 90
+      },
+      "recursive": {
+        "absent": 91,
+        "correct": 812,
+        "wrong": 89
+      }
+    },
+    "gram2-opposite": {
+      "joint": {
+        "correct": 354,
+        "wrong": 458
+      },
+      "literal": {
+        "correct": 354,
+        "wrong": 458
+      },
+      "planar": {
+        "correct": 354,
+        "wrong": 458
+      },
+      "recursive": {
+        "correct": 354,
+        "wrong": 458
+      }
+    },
+    "gram3-comparative": {
+      "joint": {
+        "absent": 144,
+        "correct": 714,
+        "wrong": 474
+      },
+      "literal": {
+        "absent": 144,
+        "correct": 714,
+        "wrong": 474
+      },
+      "planar": {
+        "absent": 144,
+        "correct": 714,
+        "wrong": 474
+      },
+      "recursive": {
+        "absent": 144,
+        "correct": 714,
+        "wrong": 474
+      }
+    },
+    "gram4-superlative": {
+      "joint": {
+        "absent": 163,
+        "correct": 518,
+        "wrong": 441
+      },
+      "literal": {
+        "absent": 165,
+        "correct": 518,
+        "wrong": 439
+      },
+      "planar": {
+        "absent": 153,
+        "correct": 518,
+        "wrong": 451
+      },
+      "recursive": {
+        "absent": 163,
+        "correct": 518,
+        "wrong": 441
+      }
+    },
+    "gram5-present-participle": {
+      "joint": {
+        "absent": 320,
+        "correct": 342,
+        "wrong": 394
+      },
+      "literal": {
+        "absent": 320,
+        "correct": 342,
+        "wrong": 394
+      },
+      "planar": {
+        "absent": 320,
+        "correct": 342,
+        "wrong": 394
+      },
+      "recursive": {
+        "absent": 320,
+        "correct": 342,
+        "wrong": 394
+      }
+    },
+    "gram6-nationality-adjective": {
+      "joint": {
+        "absent": 803,
+        "correct": 153,
+        "wrong": 643
+      },
+      "literal": {
+        "absent": 819,
+        "correct": 153,
+        "wrong": 627
+      },
+      "planar": {
+        "absent": 793,
+        "correct": 153,
+        "wrong": 653
+      },
+      "recursive": {
+        "absent": 803,
+        "correct": 153,
+        "wrong": 643
+      }
+    },
+    "gram7-past-tense": {
+      "joint": {
+        "absent": 1560
+      },
+      "literal": {
+        "absent": 1560
+      },
+      "planar": {
+        "absent": 1560
+      },
+      "recursive": {
+        "absent": 1560
+      }
+    },
+    "gram8-plural": {
+      "joint": {
+        "absent": 92,
+        "correct": 992,
+        "wrong": 248
+      },
+      "literal": {
+        "absent": 108,
+        "correct": 992,
+        "wrong": 232
+      },
+      "planar": {
+        "absent": 90,
+        "correct": 992,
+        "wrong": 250
+      },
+      "recursive": {
+        "absent": 92,
+        "correct": 992,
+        "wrong": 248
+      }
+    },
+    "gram9-plural-verbs": {
+      "joint": {
+        "correct": 708,
+        "wrong": 162
+      },
+      "literal": {
+        "correct": 708,
+        "wrong": 162
+      },
+      "planar": {
+        "correct": 708,
+        "wrong": 162
+      },
+      "recursive": {
+        "correct": 708,
+        "wrong": 162
+      }
+    }
+  },
+  "positive_incidence": 0,
+  "rows_sha256": "c5dec4377f89a5c259ec7e8aaa6278615aba18db6ea2f23e2a21155a904c7e94",
+  "source": {
+    "data_sha256": "8c29b3332afc46f3fb8be04cb5297bf96f39aa7131272dff57869b4485b22a36",
+    "files": {
+      "echo": "de4d352a9894374e891bc6e682279a7d1388ed74190dba2f84dc46934ad4bdf1",
+      "english_gonol.lexical_grid": "255227ac481b50fd3437f32615e969316a3d8adf3df3cdb7a7309abc9cefdddb",
+      "english_gonol.unicode_construction": "e318171963229d1dc0c8210b1ed872d7430e38504275313c61354040caf0c0d9",
+      "plan": "04b832eb7ebe3cd45414001dbcec563683ebb2aeaee27f31aaee6885e057baeb",
+      "probe": "0701aff16b2f4d8d004476e4e08c7a2308c3dcc51329e5c8ff6f2e15d00a0feb",
+      "ucns.attention": "dc075ee0325fd7e25b020690bd710d270c08960f7dcd25776233218613b65a13",
+      "ucns.inter_scale": "eeb20eae96a26ff8c163664c1d39e586b9a9adcee8c52ce952d075bfbe3b62af",
+      "ucns.normal_grid": "16001b452871d1c8bf76c787a7a2178462946d128acfacaab8a8e810bb730ac7"
+    },
+    "pins": {
+      "uchc-attention": "bb91a12109f84ec18b08646fd4cab4e43b7ea3f9",
+      "ucns-attention": "d42f3e52b5e01fd81ccf80dd7e6d99dc6c7d8304"
+    },
+    "profile": "english.frequency-even.ewt-gum-written-235/1"
+  },
+  "trials": 19544
+}
