@@ -1,0 +1,2327 @@
+{
+  "competition": {
+    "counts": {
+      "all": {
+        "area": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "baseline": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "bend": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "centroid": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "forward": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "geometry": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "handedness": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "local_only": {
+          "absent": 194,
+          "ambiguous": 169,
+          "correct": 56,
+          "wrong": 51
+        },
+        "neither": {
+          "absent": 470
+        },
+        "normal_step": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "origin_only": {
+          "absent": 460,
+          "correct": 5,
+          "wrong": 5
+        },
+        "origin_space": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "perimeter": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "space_only": {
+          "absent": 414,
+          "correct": 28,
+          "wrong": 28
+        },
+        "spread": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "twist": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "volume": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "walk": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "winding": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "without_center": {
+          "absent": 470
+        },
+        "without_inner": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "without_local": {
+          "absent": 410,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "without_siblings": {
+          "absent": 470
+        }
+      },
+      "new": {
+        "area": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "baseline": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "bend": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "centroid": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "forward": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "geometry": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "handedness": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "local_only": {
+          "absent": 194,
+          "ambiguous": 168,
+          "correct": 56,
+          "wrong": 50
+        },
+        "neither": {
+          "absent": 468
+        },
+        "normal_step": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "origin_only": {
+          "absent": 458,
+          "correct": 5,
+          "wrong": 5
+        },
+        "origin_space": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "perimeter": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "space_only": {
+          "absent": 412,
+          "correct": 28,
+          "wrong": 28
+        },
+        "spread": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "twist": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "volume": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "walk": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "winding": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "without_center": {
+          "absent": 468
+        },
+        "without_inner": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "without_local": {
+          "absent": 408,
+          "ambiguous": 10,
+          "correct": 25,
+          "wrong": 25
+        },
+        "without_siblings": {
+          "absent": 468
+        }
+      },
+      "seen": {
+        "area": {
+          "absent": 2
+        },
+        "baseline": {
+          "absent": 2
+        },
+        "bend": {
+          "absent": 2
+        },
+        "centroid": {
+          "absent": 2
+        },
+        "forward": {
+          "absent": 2
+        },
+        "geometry": {
+          "absent": 2
+        },
+        "handedness": {
+          "absent": 2
+        },
+        "local_only": {
+          "ambiguous": 1,
+          "wrong": 1
+        },
+        "neither": {
+          "absent": 2
+        },
+        "normal_step": {
+          "absent": 2
+        },
+        "origin_only": {
+          "absent": 2
+        },
+        "origin_space": {
+          "absent": 2
+        },
+        "perimeter": {
+          "absent": 2
+        },
+        "space_only": {
+          "absent": 2
+        },
+        "spread": {
+          "absent": 2
+        },
+        "twist": {
+          "absent": 2
+        },
+        "volume": {
+          "absent": 2
+        },
+        "walk": {
+          "absent": 2
+        },
+        "winding": {
+          "absent": 2
+        },
+        "without_center": {
+          "absent": 2
+        },
+        "without_inner": {
+          "absent": 2
+        },
+        "without_local": {
+          "absent": 2
+        },
+        "without_siblings": {
+          "absent": 2
+        }
+      }
+    },
+    "eligible": 470,
+    "paired": {
+      "area": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "baseline": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "bend": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "centroid": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "forward": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "geometry": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "handedness": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "local_only": {
+        "absent_to_ambiguous": 113,
+        "absent_to_correct": 54,
+        "absent_to_wrong": 49,
+        "changed": 262,
+        "changed_paths": 262,
+        "correct_to_ambiguous": 23,
+        "wrong_to_ambiguous": 23
+      },
+      "neither": {
+        "ambiguous_to_absent": 10,
+        "changed": 60,
+        "changed_paths": 60,
+        "correct_to_absent": 25,
+        "wrong_to_absent": 25
+      },
+      "normal_step": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "origin_only": {
+        "ambiguous_to_correct": 5,
+        "ambiguous_to_wrong": 5,
+        "changed": 60,
+        "changed_paths": 60,
+        "correct_to_absent": 25,
+        "wrong_to_absent": 25
+      },
+      "origin_space": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "perimeter": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "space_only": {
+        "ambiguous_to_correct": 5,
+        "ambiguous_to_wrong": 5,
+        "changed": 14,
+        "changed_paths": 14,
+        "correct_to_absent": 2,
+        "wrong_to_absent": 2
+      },
+      "spread": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "twist": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "volume": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "walk": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "winding": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "without_center": {
+        "ambiguous_to_absent": 10,
+        "changed": 60,
+        "changed_paths": 60,
+        "correct_to_absent": 25,
+        "wrong_to_absent": 25
+      },
+      "without_inner": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "without_local": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "without_siblings": {
+        "ambiguous_to_absent": 10,
+        "changed": 60,
+        "changed_paths": 60,
+        "correct_to_absent": 25,
+        "wrong_to_absent": 25
+      }
+    },
+    "trials": 470
+  },
+  "public": {
+    "correct_outside_literal": 0,
+    "counts": {
+      "all": {
+        "area": {
+          "absent": 17301,
+          "correct": 1401,
+          "wrong": 842
+        },
+        "baseline": {
+          "absent": 17256,
+          "correct": 1436,
+          "wrong": 852
+        },
+        "bend": {
+          "absent": 17316,
+          "correct": 1420,
+          "wrong": 808
+        },
+        "centroid": {
+          "absent": 17281,
+          "correct": 1420,
+          "wrong": 843
+        },
+        "forward": {
+          "absent": 17428,
+          "correct": 1334,
+          "wrong": 782
+        },
+        "geometry": {
+          "absent": 17282,
+          "correct": 1418,
+          "wrong": 844
+        },
+        "handedness": {
+          "absent": 17277,
+          "correct": 1433,
+          "wrong": 834
+        },
+        "literal": {
+          "absent": 11973,
+          "correct": 4593,
+          "wrong": 2978
+        },
+        "local_only": {
+          "absent": 13401,
+          "correct": 3714,
+          "wrong": 2429
+        },
+        "neither": {
+          "absent": 18050,
+          "correct": 974,
+          "wrong": 520
+        },
+        "normal_step": {
+          "absent": 17328,
+          "correct": 1384,
+          "wrong": 832
+        },
+        "origin_only": {
+          "absent": 18051,
+          "correct": 979,
+          "wrong": 514
+        },
+        "origin_space": {
+          "absent": 17745,
+          "correct": 1141,
+          "wrong": 658
+        },
+        "perimeter": {
+          "absent": 17410,
+          "correct": 1346,
+          "wrong": 788
+        },
+        "space_only": {
+          "absent": 17979,
+          "correct": 1005,
+          "wrong": 560
+        },
+        "spread": {
+          "absent": 17285,
+          "correct": 1420,
+          "wrong": 839
+        },
+        "twist": {
+          "absent": 17273,
+          "correct": 1447,
+          "wrong": 824
+        },
+        "volume": {
+          "absent": 17282,
+          "correct": 1418,
+          "wrong": 844
+        },
+        "walk": {
+          "absent": 17348,
+          "correct": 1382,
+          "wrong": 814
+        },
+        "winding": {
+          "absent": 17358,
+          "correct": 1380,
+          "wrong": 806
+        },
+        "without_center": {
+          "absent": 18378,
+          "correct": 817,
+          "wrong": 349
+        },
+        "without_inner": {
+          "absent": 17130,
+          "correct": 1554,
+          "wrong": 860
+        },
+        "without_local": {
+          "absent": 15960,
+          "correct": 2188,
+          "wrong": 1396
+        },
+        "without_siblings": {
+          "absent": 18226,
+          "correct": 864,
+          "wrong": 454
+        }
+      },
+      "capital-common-countries": {
+        "area": {
+          "absent": 503,
+          "wrong": 3
+        },
+        "baseline": {
+          "absent": 501,
+          "wrong": 5
+        },
+        "bend": {
+          "absent": 504,
+          "wrong": 2
+        },
+        "centroid": {
+          "absent": 503,
+          "wrong": 3
+        },
+        "forward": {
+          "absent": 504,
+          "wrong": 2
+        },
+        "geometry": {
+          "absent": 503,
+          "wrong": 3
+        },
+        "handedness": {
+          "absent": 502,
+          "wrong": 4
+        },
+        "literal": {
+          "absent": 506
+        },
+        "local_only": {
+          "absent": 491,
+          "wrong": 15
+        },
+        "neither": {
+          "absent": 505,
+          "wrong": 1
+        },
+        "normal_step": {
+          "absent": 503,
+          "wrong": 3
+        },
+        "origin_only": {
+          "absent": 504,
+          "wrong": 2
+        },
+        "origin_space": {
+          "absent": 504,
+          "wrong": 2
+        },
+        "perimeter": {
+          "absent": 504,
+          "wrong": 2
+        },
+        "space_only": {
+          "absent": 504,
+          "wrong": 2
+        },
+        "spread": {
+          "absent": 503,
+          "wrong": 3
+        },
+        "twist": {
+          "absent": 504,
+          "wrong": 2
+        },
+        "volume": {
+          "absent": 503,
+          "wrong": 3
+        },
+        "walk": {
+          "absent": 503,
+          "wrong": 3
+        },
+        "winding": {
+          "absent": 503,
+          "wrong": 3
+        },
+        "without_center": {
+          "absent": 506
+        },
+        "without_inner": {
+          "absent": 504,
+          "wrong": 2
+        },
+        "without_local": {
+          "absent": 499,
+          "wrong": 7
+        },
+        "without_siblings": {
+          "absent": 506
+        }
+      },
+      "capital-world": {
+        "area": {
+          "absent": 4502,
+          "wrong": 22
+        },
+        "baseline": {
+          "absent": 4506,
+          "wrong": 18
+        },
+        "bend": {
+          "absent": 4505,
+          "wrong": 19
+        },
+        "centroid": {
+          "absent": 4502,
+          "wrong": 22
+        },
+        "forward": {
+          "absent": 4505,
+          "wrong": 19
+        },
+        "geometry": {
+          "absent": 4502,
+          "wrong": 22
+        },
+        "handedness": {
+          "absent": 4501,
+          "wrong": 23
+        },
+        "literal": {
+          "absent": 4485,
+          "wrong": 39
+        },
+        "local_only": {
+          "absent": 4455,
+          "wrong": 69
+        },
+        "neither": {
+          "absent": 4510,
+          "wrong": 14
+        },
+        "normal_step": {
+          "absent": 4502,
+          "wrong": 22
+        },
+        "origin_only": {
+          "absent": 4510,
+          "wrong": 14
+        },
+        "origin_space": {
+          "absent": 4506,
+          "wrong": 18
+        },
+        "perimeter": {
+          "absent": 4501,
+          "wrong": 23
+        },
+        "space_only": {
+          "absent": 4507,
+          "wrong": 17
+        },
+        "spread": {
+          "absent": 4502,
+          "wrong": 22
+        },
+        "twist": {
+          "absent": 4505,
+          "wrong": 19
+        },
+        "volume": {
+          "absent": 4502,
+          "wrong": 22
+        },
+        "walk": {
+          "absent": 4501,
+          "wrong": 23
+        },
+        "winding": {
+          "absent": 4502,
+          "wrong": 22
+        },
+        "without_center": {
+          "absent": 4519,
+          "wrong": 5
+        },
+        "without_inner": {
+          "absent": 4502,
+          "wrong": 22
+        },
+        "without_local": {
+          "absent": 4488,
+          "wrong": 36
+        },
+        "without_siblings": {
+          "absent": 4516,
+          "wrong": 8
+        }
+      },
+      "city-in-state": {
+        "area": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "baseline": {
+          "absent": 2466,
+          "wrong": 1
+        },
+        "bend": {
+          "absent": 2465,
+          "wrong": 2
+        },
+        "centroid": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "forward": {
+          "absent": 2465,
+          "wrong": 2
+        },
+        "geometry": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "handedness": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "literal": {
+          "absent": 2467
+        },
+        "local_only": {
+          "absent": 2457,
+          "wrong": 10
+        },
+        "neither": {
+          "absent": 2466,
+          "wrong": 1
+        },
+        "normal_step": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "origin_only": {
+          "absent": 2466,
+          "wrong": 1
+        },
+        "origin_space": {
+          "absent": 2465,
+          "wrong": 2
+        },
+        "perimeter": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "space_only": {
+          "absent": 2466,
+          "wrong": 1
+        },
+        "spread": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "twist": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "volume": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "walk": {
+          "absent": 2465,
+          "wrong": 2
+        },
+        "winding": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "without_center": {
+          "absent": 2466,
+          "wrong": 1
+        },
+        "without_inner": {
+          "absent": 2464,
+          "wrong": 3
+        },
+        "without_local": {
+          "absent": 2460,
+          "wrong": 7
+        },
+        "without_siblings": {
+          "absent": 2466,
+          "wrong": 1
+        }
+      },
+      "currency": {
+        "area": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "baseline": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "bend": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "centroid": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "forward": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "geometry": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "handedness": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "literal": {
+          "absent": 866
+        },
+        "local_only": {
+          "absent": 864,
+          "wrong": 2
+        },
+        "neither": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "normal_step": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "origin_only": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "origin_space": {
+          "absent": 866
+        },
+        "perimeter": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "space_only": {
+          "absent": 866
+        },
+        "spread": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "twist": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "volume": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "walk": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "winding": {
+          "absent": 866
+        },
+        "without_center": {
+          "absent": 865,
+          "wrong": 1
+        },
+        "without_inner": {
+          "absent": 866
+        },
+        "without_local": {
+          "absent": 864,
+          "wrong": 2
+        },
+        "without_siblings": {
+          "absent": 866
+        }
+      },
+      "family": {
+        "area": {
+          "absent": 498,
+          "wrong": 8
+        },
+        "baseline": {
+          "absent": 495,
+          "wrong": 11
+        },
+        "bend": {
+          "absent": 497,
+          "wrong": 9
+        },
+        "centroid": {
+          "absent": 498,
+          "wrong": 8
+        },
+        "forward": {
+          "absent": 500,
+          "wrong": 6
+        },
+        "geometry": {
+          "absent": 498,
+          "wrong": 8
+        },
+        "handedness": {
+          "absent": 496,
+          "wrong": 10
+        },
+        "literal": {
+          "absent": 440,
+          "wrong": 66
+        },
+        "local_only": {
+          "absent": 448,
+          "wrong": 58
+        },
+        "neither": {
+          "absent": 500,
+          "wrong": 6
+        },
+        "normal_step": {
+          "absent": 499,
+          "wrong": 7
+        },
+        "origin_only": {
+          "absent": 501,
+          "wrong": 5
+        },
+        "origin_space": {
+          "absent": 500,
+          "wrong": 6
+        },
+        "perimeter": {
+          "absent": 498,
+          "wrong": 8
+        },
+        "space_only": {
+          "absent": 500,
+          "wrong": 6
+        },
+        "spread": {
+          "absent": 498,
+          "wrong": 8
+        },
+        "twist": {
+          "absent": 498,
+          "wrong": 8
+        },
+        "volume": {
+          "absent": 498,
+          "wrong": 8
+        },
+        "walk": {
+          "absent": 498,
+          "wrong": 8
+        },
+        "winding": {
+          "absent": 497,
+          "wrong": 9
+        },
+        "without_center": {
+          "absent": 501,
+          "wrong": 5
+        },
+        "without_inner": {
+          "absent": 497,
+          "wrong": 9
+        },
+        "without_local": {
+          "absent": 481,
+          "wrong": 25
+        },
+        "without_siblings": {
+          "absent": 501,
+          "wrong": 5
+        }
+      },
+      "gram1-adjective-to-adverb": {
+        "area": {
+          "absent": 700,
+          "correct": 265,
+          "wrong": 27
+        },
+        "baseline": {
+          "absent": 708,
+          "correct": 257,
+          "wrong": 27
+        },
+        "bend": {
+          "absent": 713,
+          "correct": 250,
+          "wrong": 29
+        },
+        "centroid": {
+          "absent": 696,
+          "correct": 269,
+          "wrong": 27
+        },
+        "forward": {
+          "absent": 717,
+          "correct": 248,
+          "wrong": 27
+        },
+        "geometry": {
+          "absent": 698,
+          "correct": 267,
+          "wrong": 27
+        },
+        "handedness": {
+          "absent": 692,
+          "correct": 273,
+          "wrong": 27
+        },
+        "literal": {
+          "absent": 93,
+          "correct": 812,
+          "wrong": 87
+        },
+        "local_only": {
+          "absent": 287,
+          "correct": 639,
+          "wrong": 66
+        },
+        "neither": {
+          "absent": 777,
+          "correct": 189,
+          "wrong": 26
+        },
+        "normal_step": {
+          "absent": 704,
+          "correct": 261,
+          "wrong": 27
+        },
+        "origin_only": {
+          "absent": 775,
+          "correct": 191,
+          "wrong": 26
+        },
+        "origin_space": {
+          "absent": 744,
+          "correct": 223,
+          "wrong": 25
+        },
+        "perimeter": {
+          "absent": 704,
+          "correct": 258,
+          "wrong": 30
+        },
+        "space_only": {
+          "absent": 770,
+          "correct": 197,
+          "wrong": 25
+        },
+        "spread": {
+          "absent": 698,
+          "correct": 267,
+          "wrong": 27
+        },
+        "twist": {
+          "absent": 702,
+          "correct": 260,
+          "wrong": 30
+        },
+        "volume": {
+          "absent": 698,
+          "correct": 267,
+          "wrong": 27
+        },
+        "walk": {
+          "absent": 709,
+          "correct": 254,
+          "wrong": 29
+        },
+        "winding": {
+          "absent": 705,
+          "correct": 261,
+          "wrong": 26
+        },
+        "without_center": {
+          "absent": 830,
+          "correct": 144,
+          "wrong": 18
+        },
+        "without_inner": {
+          "absent": 694,
+          "correct": 272,
+          "wrong": 26
+        },
+        "without_local": {
+          "absent": 573,
+          "correct": 387,
+          "wrong": 32
+        },
+        "without_siblings": {
+          "absent": 799,
+          "correct": 169,
+          "wrong": 24
+        }
+      },
+      "gram2-opposite": {
+        "area": {
+          "absent": 520,
+          "correct": 158,
+          "wrong": 134
+        },
+        "baseline": {
+          "absent": 530,
+          "correct": 152,
+          "wrong": 130
+        },
+        "bend": {
+          "absent": 535,
+          "correct": 148,
+          "wrong": 129
+        },
+        "centroid": {
+          "absent": 518,
+          "correct": 159,
+          "wrong": 135
+        },
+        "forward": {
+          "absent": 552,
+          "correct": 141,
+          "wrong": 119
+        },
+        "geometry": {
+          "absent": 516,
+          "correct": 159,
+          "wrong": 137
+        },
+        "handedness": {
+          "absent": 514,
+          "correct": 162,
+          "wrong": 136
+        },
+        "literal": {
+          "correct": 354,
+          "wrong": 458
+        },
+        "local_only": {
+          "absent": 140,
+          "correct": 314,
+          "wrong": 358
+        },
+        "neither": {
+          "absent": 619,
+          "correct": 109,
+          "wrong": 84
+        },
+        "normal_step": {
+          "absent": 516,
+          "correct": 161,
+          "wrong": 135
+        },
+        "origin_only": {
+          "absent": 619,
+          "correct": 109,
+          "wrong": 84
+        },
+        "origin_space": {
+          "absent": 585,
+          "correct": 121,
+          "wrong": 106
+        },
+        "perimeter": {
+          "absent": 539,
+          "correct": 151,
+          "wrong": 122
+        },
+        "space_only": {
+          "absent": 606,
+          "correct": 118,
+          "wrong": 88
+        },
+        "spread": {
+          "absent": 517,
+          "correct": 161,
+          "wrong": 134
+        },
+        "twist": {
+          "absent": 512,
+          "correct": 159,
+          "wrong": 141
+        },
+        "volume": {
+          "absent": 516,
+          "correct": 159,
+          "wrong": 137
+        },
+        "walk": {
+          "absent": 525,
+          "correct": 155,
+          "wrong": 132
+        },
+        "winding": {
+          "absent": 517,
+          "correct": 159,
+          "wrong": 136
+        },
+        "without_center": {
+          "absent": 642,
+          "correct": 113,
+          "wrong": 57
+        },
+        "without_inner": {
+          "absent": 509,
+          "correct": 164,
+          "wrong": 139
+        },
+        "without_local": {
+          "absent": 354,
+          "correct": 235,
+          "wrong": 223
+        },
+        "without_siblings": {
+          "absent": 656,
+          "correct": 90,
+          "wrong": 66
+        }
+      },
+      "gram3-comparative": {
+        "area": {
+          "absent": 1014,
+          "correct": 190,
+          "wrong": 128
+        },
+        "baseline": {
+          "absent": 1013,
+          "correct": 185,
+          "wrong": 134
+        },
+        "bend": {
+          "absent": 1034,
+          "correct": 181,
+          "wrong": 117
+        },
+        "centroid": {
+          "absent": 1009,
+          "correct": 195,
+          "wrong": 128
+        },
+        "forward": {
+          "absent": 1040,
+          "correct": 173,
+          "wrong": 119
+        },
+        "geometry": {
+          "absent": 1010,
+          "correct": 194,
+          "wrong": 128
+        },
+        "handedness": {
+          "absent": 1028,
+          "correct": 183,
+          "wrong": 121
+        },
+        "literal": {
+          "absent": 144,
+          "correct": 714,
+          "wrong": 474
+        },
+        "local_only": {
+          "absent": 438,
+          "correct": 535,
+          "wrong": 359
+        },
+        "neither": {
+          "absent": 1144,
+          "correct": 114,
+          "wrong": 74
+        },
+        "normal_step": {
+          "absent": 1018,
+          "correct": 187,
+          "wrong": 127
+        },
+        "origin_only": {
+          "absent": 1140,
+          "correct": 115,
+          "wrong": 77
+        },
+        "origin_space": {
+          "absent": 1108,
+          "correct": 131,
+          "wrong": 93
+        },
+        "perimeter": {
+          "absent": 1052,
+          "correct": 170,
+          "wrong": 110
+        },
+        "space_only": {
+          "absent": 1134,
+          "correct": 116,
+          "wrong": 82
+        },
+        "spread": {
+          "absent": 1012,
+          "correct": 192,
+          "wrong": 128
+        },
+        "twist": {
+          "absent": 1031,
+          "correct": 183,
+          "wrong": 118
+        },
+        "volume": {
+          "absent": 1010,
+          "correct": 194,
+          "wrong": 128
+        },
+        "walk": {
+          "absent": 1035,
+          "correct": 178,
+          "wrong": 119
+        },
+        "winding": {
+          "absent": 1036,
+          "correct": 175,
+          "wrong": 121
+        },
+        "without_center": {
+          "absent": 1203,
+          "correct": 84,
+          "wrong": 45
+        },
+        "without_inner": {
+          "absent": 1036,
+          "correct": 169,
+          "wrong": 127
+        },
+        "without_local": {
+          "absent": 831,
+          "correct": 291,
+          "wrong": 210
+        },
+        "without_siblings": {
+          "absent": 1178,
+          "correct": 93,
+          "wrong": 61
+        }
+      },
+      "gram4-superlative": {
+        "area": {
+          "absent": 887,
+          "correct": 126,
+          "wrong": 109
+        },
+        "baseline": {
+          "absent": 856,
+          "correct": 145,
+          "wrong": 121
+        },
+        "bend": {
+          "absent": 895,
+          "correct": 122,
+          "wrong": 105
+        },
+        "centroid": {
+          "absent": 880,
+          "correct": 131,
+          "wrong": 111
+        },
+        "forward": {
+          "absent": 898,
+          "correct": 125,
+          "wrong": 99
+        },
+        "geometry": {
+          "absent": 880,
+          "correct": 132,
+          "wrong": 110
+        },
+        "handedness": {
+          "absent": 885,
+          "correct": 130,
+          "wrong": 107
+        },
+        "literal": {
+          "absent": 165,
+          "correct": 518,
+          "wrong": 439
+        },
+        "local_only": {
+          "absent": 457,
+          "correct": 353,
+          "wrong": 312
+        },
+        "neither": {
+          "absent": 982,
+          "correct": 76,
+          "wrong": 64
+        },
+        "normal_step": {
+          "absent": 881,
+          "correct": 131,
+          "wrong": 110
+        },
+        "origin_only": {
+          "absent": 983,
+          "correct": 75,
+          "wrong": 64
+        },
+        "origin_space": {
+          "absent": 959,
+          "correct": 84,
+          "wrong": 79
+        },
+        "perimeter": {
+          "absent": 900,
+          "correct": 113,
+          "wrong": 109
+        },
+        "space_only": {
+          "absent": 975,
+          "correct": 77,
+          "wrong": 70
+        },
+        "spread": {
+          "absent": 883,
+          "correct": 132,
+          "wrong": 107
+        },
+        "twist": {
+          "absent": 883,
+          "correct": 129,
+          "wrong": 110
+        },
+        "volume": {
+          "absent": 880,
+          "correct": 132,
+          "wrong": 110
+        },
+        "walk": {
+          "absent": 895,
+          "correct": 118,
+          "wrong": 109
+        },
+        "winding": {
+          "absent": 911,
+          "correct": 106,
+          "wrong": 105
+        },
+        "without_center": {
+          "absent": 1005,
+          "correct": 65,
+          "wrong": 52
+        },
+        "without_inner": {
+          "absent": 883,
+          "correct": 128,
+          "wrong": 111
+        },
+        "without_local": {
+          "absent": 680,
+          "correct": 241,
+          "wrong": 201
+        },
+        "without_siblings": {
+          "absent": 991,
+          "correct": 72,
+          "wrong": 59
+        }
+      },
+      "gram5-present-participle": {
+        "area": {
+          "absent": 810,
+          "correct": 120,
+          "wrong": 126
+        },
+        "baseline": {
+          "absent": 800,
+          "correct": 128,
+          "wrong": 128
+        },
+        "bend": {
+          "absent": 821,
+          "correct": 111,
+          "wrong": 124
+        },
+        "centroid": {
+          "absent": 808,
+          "correct": 122,
+          "wrong": 126
+        },
+        "forward": {
+          "absent": 816,
+          "correct": 114,
+          "wrong": 126
+        },
+        "geometry": {
+          "absent": 808,
+          "correct": 122,
+          "wrong": 126
+        },
+        "handedness": {
+          "absent": 814,
+          "correct": 117,
+          "wrong": 125
+        },
+        "literal": {
+          "absent": 320,
+          "correct": 342,
+          "wrong": 394
+        },
+        "local_only": {
+          "absent": 417,
+          "correct": 307,
+          "wrong": 332
+        },
+        "neither": {
+          "absent": 879,
+          "correct": 91,
+          "wrong": 86
+        },
+        "normal_step": {
+          "absent": 811,
+          "correct": 119,
+          "wrong": 126
+        },
+        "origin_only": {
+          "absent": 888,
+          "correct": 89,
+          "wrong": 79
+        },
+        "origin_space": {
+          "absent": 861,
+          "correct": 100,
+          "wrong": 95
+        },
+        "perimeter": {
+          "absent": 814,
+          "correct": 118,
+          "wrong": 124
+        },
+        "space_only": {
+          "absent": 869,
+          "correct": 93,
+          "wrong": 94
+        },
+        "spread": {
+          "absent": 808,
+          "correct": 122,
+          "wrong": 126
+        },
+        "twist": {
+          "absent": 823,
+          "correct": 111,
+          "wrong": 122
+        },
+        "volume": {
+          "absent": 808,
+          "correct": 122,
+          "wrong": 126
+        },
+        "walk": {
+          "absent": 816,
+          "correct": 117,
+          "wrong": 123
+        },
+        "winding": {
+          "absent": 836,
+          "correct": 112,
+          "wrong": 108
+        },
+        "without_center": {
+          "absent": 945,
+          "correct": 56,
+          "wrong": 55
+        },
+        "without_inner": {
+          "absent": 801,
+          "correct": 122,
+          "wrong": 133
+        },
+        "without_local": {
+          "absent": 634,
+          "correct": 206,
+          "wrong": 216
+        },
+        "without_siblings": {
+          "absent": 903,
+          "correct": 82,
+          "wrong": 71
+        }
+      },
+      "gram6-nationality-adjective": {
+        "area": {
+          "absent": 1381,
+          "correct": 31,
+          "wrong": 187
+        },
+        "baseline": {
+          "absent": 1379,
+          "correct": 34,
+          "wrong": 186
+        },
+        "bend": {
+          "absent": 1390,
+          "correct": 33,
+          "wrong": 176
+        },
+        "centroid": {
+          "absent": 1383,
+          "correct": 31,
+          "wrong": 185
+        },
+        "forward": {
+          "absent": 1389,
+          "correct": 31,
+          "wrong": 179
+        },
+        "geometry": {
+          "absent": 1383,
+          "correct": 31,
+          "wrong": 185
+        },
+        "handedness": {
+          "absent": 1386,
+          "correct": 29,
+          "wrong": 184
+        },
+        "literal": {
+          "absent": 819,
+          "correct": 153,
+          "wrong": 627
+        },
+        "local_only": {
+          "absent": 958,
+          "correct": 120,
+          "wrong": 521
+        },
+        "neither": {
+          "absent": 1457,
+          "correct": 24,
+          "wrong": 118
+        },
+        "normal_step": {
+          "absent": 1390,
+          "correct": 29,
+          "wrong": 180
+        },
+        "origin_only": {
+          "absent": 1457,
+          "correct": 24,
+          "wrong": 118
+        },
+        "origin_space": {
+          "absent": 1409,
+          "correct": 29,
+          "wrong": 161
+        },
+        "perimeter": {
+          "absent": 1393,
+          "correct": 29,
+          "wrong": 177
+        },
+        "space_only": {
+          "absent": 1448,
+          "correct": 26,
+          "wrong": 125
+        },
+        "spread": {
+          "absent": 1382,
+          "correct": 31,
+          "wrong": 186
+        },
+        "twist": {
+          "absent": 1386,
+          "correct": 34,
+          "wrong": 179
+        },
+        "volume": {
+          "absent": 1383,
+          "correct": 31,
+          "wrong": 185
+        },
+        "walk": {
+          "absent": 1391,
+          "correct": 30,
+          "wrong": 178
+        },
+        "winding": {
+          "absent": 1386,
+          "correct": 30,
+          "wrong": 183
+        },
+        "without_center": {
+          "absent": 1509,
+          "correct": 14,
+          "wrong": 76
+        },
+        "without_inner": {
+          "absent": 1370,
+          "correct": 40,
+          "wrong": 189
+        },
+        "without_local": {
+          "absent": 1250,
+          "correct": 60,
+          "wrong": 289
+        },
+        "without_siblings": {
+          "absent": 1466,
+          "correct": 19,
+          "wrong": 114
+        }
+      },
+      "gram7-past-tense": {
+        "area": {
+          "absent": 1560
+        },
+        "baseline": {
+          "absent": 1560
+        },
+        "bend": {
+          "absent": 1560
+        },
+        "centroid": {
+          "absent": 1560
+        },
+        "forward": {
+          "absent": 1560
+        },
+        "geometry": {
+          "absent": 1560
+        },
+        "handedness": {
+          "absent": 1560
+        },
+        "literal": {
+          "absent": 1560
+        },
+        "local_only": {
+          "absent": 1560
+        },
+        "neither": {
+          "absent": 1560
+        },
+        "normal_step": {
+          "absent": 1560
+        },
+        "origin_only": {
+          "absent": 1560
+        },
+        "origin_space": {
+          "absent": 1560
+        },
+        "perimeter": {
+          "absent": 1560
+        },
+        "space_only": {
+          "absent": 1560
+        },
+        "spread": {
+          "absent": 1560
+        },
+        "twist": {
+          "absent": 1560
+        },
+        "volume": {
+          "absent": 1560
+        },
+        "walk": {
+          "absent": 1560
+        },
+        "winding": {
+          "absent": 1560
+        },
+        "without_center": {
+          "absent": 1560
+        },
+        "without_inner": {
+          "absent": 1560
+        },
+        "without_local": {
+          "absent": 1560
+        },
+        "without_siblings": {
+          "absent": 1560
+        }
+      },
+      "gram8-plural": {
+        "area": {
+          "absent": 980,
+          "correct": 299,
+          "wrong": 53
+        },
+        "baseline": {
+          "absent": 959,
+          "correct": 325,
+          "wrong": 48
+        },
+        "bend": {
+          "absent": 936,
+          "correct": 339,
+          "wrong": 57
+        },
+        "centroid": {
+          "absent": 979,
+          "correct": 300,
+          "wrong": 53
+        },
+        "forward": {
+          "absent": 992,
+          "correct": 292,
+          "wrong": 48
+        },
+        "geometry": {
+          "absent": 979,
+          "correct": 300,
+          "wrong": 53
+        },
+        "handedness": {
+          "absent": 965,
+          "correct": 314,
+          "wrong": 53
+        },
+        "literal": {
+          "absent": 108,
+          "correct": 992,
+          "wrong": 232
+        },
+        "local_only": {
+          "absent": 288,
+          "correct": 849,
+          "wrong": 195
+        },
+        "neither": {
+          "absent": 1081,
+          "correct": 227,
+          "wrong": 24
+        },
+        "normal_step": {
+          "absent": 994,
+          "correct": 287,
+          "wrong": 51
+        },
+        "origin_only": {
+          "absent": 1080,
+          "correct": 228,
+          "wrong": 24
+        },
+        "origin_space": {
+          "absent": 1040,
+          "correct": 253,
+          "wrong": 39
+        },
+        "perimeter": {
+          "absent": 999,
+          "correct": 291,
+          "wrong": 42
+        },
+        "space_only": {
+          "absent": 1076,
+          "correct": 229,
+          "wrong": 27
+        },
+        "spread": {
+          "absent": 979,
+          "correct": 300,
+          "wrong": 53
+        },
+        "twist": {
+          "absent": 952,
+          "correct": 330,
+          "wrong": 50
+        },
+        "volume": {
+          "absent": 979,
+          "correct": 300,
+          "wrong": 53
+        },
+        "walk": {
+          "absent": 974,
+          "correct": 308,
+          "wrong": 50
+        },
+        "winding": {
+          "absent": 966,
+          "correct": 315,
+          "wrong": 51
+        },
+        "without_center": {
+          "absent": 1056,
+          "correct": 259,
+          "wrong": 17
+        },
+        "without_inner": {
+          "absent": 877,
+          "correct": 401,
+          "wrong": 54
+        },
+        "without_local": {
+          "absent": 788,
+          "correct": 456,
+          "wrong": 88
+        },
+        "without_siblings": {
+          "absent": 1105,
+          "correct": 201,
+          "wrong": 26
+        }
+      },
+      "gram9-plural-verbs": {
+        "area": {
+          "absent": 617,
+          "correct": 212,
+          "wrong": 41
+        },
+        "baseline": {
+          "absent": 618,
+          "correct": 210,
+          "wrong": 42
+        },
+        "bend": {
+          "absent": 596,
+          "correct": 236,
+          "wrong": 38
+        },
+        "centroid": {
+          "absent": 616,
+          "correct": 213,
+          "wrong": 41
+        },
+        "forward": {
+          "absent": 625,
+          "correct": 210,
+          "wrong": 35
+        },
+        "geometry": {
+          "absent": 616,
+          "correct": 213,
+          "wrong": 41
+        },
+        "handedness": {
+          "absent": 605,
+          "correct": 225,
+          "wrong": 40
+        },
+        "literal": {
+          "correct": 708,
+          "wrong": 162
+        },
+        "local_only": {
+          "absent": 141,
+          "correct": 597,
+          "wrong": 132
+        },
+        "neither": {
+          "absent": 705,
+          "correct": 144,
+          "wrong": 21
+        },
+        "normal_step": {
+          "absent": 621,
+          "correct": 209,
+          "wrong": 40
+        },
+        "origin_only": {
+          "absent": 703,
+          "correct": 148,
+          "wrong": 19
+        },
+        "origin_space": {
+          "absent": 638,
+          "correct": 200,
+          "wrong": 32
+        },
+        "perimeter": {
+          "absent": 617,
+          "correct": 216,
+          "wrong": 37
+        },
+        "space_only": {
+          "absent": 698,
+          "correct": 149,
+          "wrong": 23
+        },
+        "spread": {
+          "absent": 614,
+          "correct": 215,
+          "wrong": 41
+        },
+        "twist": {
+          "absent": 588,
+          "correct": 241,
+          "wrong": 41
+        },
+        "volume": {
+          "absent": 616,
+          "correct": 213,
+          "wrong": 41
+        },
+        "walk": {
+          "absent": 611,
+          "correct": 222,
+          "wrong": 37
+        },
+        "winding": {
+          "absent": 609,
+          "correct": 222,
+          "wrong": 39
+        },
+        "without_center": {
+          "absent": 771,
+          "correct": 82,
+          "wrong": 17
+        },
+        "without_inner": {
+          "absent": 567,
+          "correct": 258,
+          "wrong": 45
+        },
+        "without_local": {
+          "absent": 498,
+          "correct": 312,
+          "wrong": 60
+        },
+        "without_siblings": {
+          "absent": 713,
+          "correct": 138,
+          "wrong": 19
+        }
+      }
+    },
+    "eligible": 7697,
+    "paired": {
+      "area": {
+        "absent_to_correct": 88,
+        "absent_to_wrong": 56,
+        "changed": 333,
+        "changed_paths": 434,
+        "correct_to_absent": 123,
+        "wrong_to_absent": 66
+      },
+      "baseline": {
+        "changed": 0,
+        "changed_paths": 0
+      },
+      "bend": {
+        "absent_to_correct": 168,
+        "absent_to_wrong": 83,
+        "changed": 562,
+        "changed_paths": 754,
+        "correct_to_absent": 184,
+        "wrong_to_absent": 127
+      },
+      "centroid": {
+        "absent_to_correct": 99,
+        "absent_to_wrong": 54,
+        "changed": 331,
+        "changed_paths": 431,
+        "correct_to_absent": 115,
+        "wrong_to_absent": 63
+      },
+      "forward": {
+        "absent_to_correct": 103,
+        "absent_to_wrong": 60,
+        "changed": 498,
+        "changed_paths": 650,
+        "correct_to_absent": 205,
+        "wrong_to_absent": 130
+      },
+      "geometry": {
+        "absent_to_correct": 96,
+        "absent_to_wrong": 53,
+        "changed": 324,
+        "changed_paths": 425,
+        "correct_to_absent": 114,
+        "wrong_to_absent": 61
+      },
+      "handedness": {
+        "absent_to_correct": 128,
+        "absent_to_wrong": 69,
+        "changed": 415,
+        "changed_paths": 546,
+        "correct_to_absent": 131,
+        "wrong_to_absent": 87
+      },
+      "literal": {
+        "absent_to_correct": 3157,
+        "absent_to_wrong": 2160,
+        "changed": 5351,
+        "wrong_to_absent": 34
+      },
+      "local_only": {
+        "absent_to_correct": 2354,
+        "absent_to_wrong": 1645,
+        "changed": 4143,
+        "changed_paths": 5688,
+        "correct_to_absent": 76,
+        "wrong_to_absent": 68
+      },
+      "neither": {
+        "changed": 794,
+        "changed_paths": 1003,
+        "correct_to_absent": 462,
+        "wrong_to_absent": 332
+      },
+      "normal_step": {
+        "absent_to_correct": 88,
+        "absent_to_wrong": 61,
+        "changed": 370,
+        "changed_paths": 482,
+        "correct_to_absent": 140,
+        "wrong_to_absent": 81
+      },
+      "origin_only": {
+        "changed": 795,
+        "changed_paths": 1004,
+        "correct_to_absent": 457,
+        "wrong_to_absent": 338
+      },
+      "origin_space": {
+        "absent_to_correct": 22,
+        "absent_to_wrong": 19,
+        "changed": 571,
+        "changed_paths": 730,
+        "correct_to_absent": 317,
+        "wrong_to_absent": 213
+      },
+      "perimeter": {
+        "absent_to_correct": 97,
+        "absent_to_wrong": 59,
+        "changed": 466,
+        "changed_paths": 621,
+        "correct_to_absent": 187,
+        "wrong_to_absent": 123
+      },
+      "space_only": {
+        "absent_to_correct": 3,
+        "absent_to_wrong": 4,
+        "changed": 737,
+        "changed_paths": 966,
+        "correct_to_absent": 434,
+        "wrong_to_absent": 296
+      },
+      "spread": {
+        "absent_to_correct": 99,
+        "absent_to_wrong": 56,
+        "changed": 339,
+        "changed_paths": 438,
+        "correct_to_absent": 115,
+        "wrong_to_absent": 69
+      },
+      "twist": {
+        "absent_to_correct": 174,
+        "absent_to_wrong": 81,
+        "changed": 527,
+        "changed_paths": 726,
+        "correct_to_absent": 163,
+        "wrong_to_absent": 109
+      },
+      "volume": {
+        "absent_to_correct": 96,
+        "absent_to_wrong": 53,
+        "changed": 324,
+        "changed_paths": 425,
+        "correct_to_absent": 114,
+        "wrong_to_absent": 61
+      },
+      "walk": {
+        "absent_to_correct": 116,
+        "absent_to_wrong": 75,
+        "changed": 474,
+        "changed_paths": 637,
+        "correct_to_absent": 170,
+        "wrong_to_absent": 113
+      },
+      "winding": {
+        "absent_to_correct": 124,
+        "absent_to_wrong": 83,
+        "changed": 516,
+        "changed_paths": 710,
+        "correct_to_absent": 180,
+        "wrong_to_absent": 129
+      },
+      "without_center": {
+        "absent_to_correct": 131,
+        "absent_to_wrong": 76,
+        "changed": 1536,
+        "changed_paths": 1862,
+        "correct_to_absent": 750,
+        "wrong_to_absent": 579
+      },
+      "without_inner": {
+        "absent_to_correct": 255,
+        "absent_to_wrong": 109,
+        "changed": 602,
+        "changed_paths": 896,
+        "correct_to_absent": 137,
+        "wrong_to_absent": 101
+      },
+      "without_local": {
+        "absent_to_correct": 829,
+        "absent_to_wrong": 597,
+        "changed": 1556,
+        "changed_paths": 2295,
+        "correct_to_absent": 77,
+        "wrong_to_absent": 53
+      },
+      "without_siblings": {
+        "absent_to_correct": 17,
+        "absent_to_wrong": 6,
+        "changed": 1016,
+        "changed_paths": 1285,
+        "correct_to_absent": 589,
+        "wrong_to_absent": 404
+      }
+    },
+    "trials": 19544
+  },
+  "rows_sha256": "49bc9531c498449030228d3b1c89f6c3e32431e7b489ae9d7867c20e6c9d400c",
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "source": {
+    "data_sha256": "8c29b3332afc46f3fb8be04cb5297bf96f39aa7131272dff57869b4485b22a36",
+    "files": {
+      "ORIGIN_PLAN.md": "7caa432096eb27f2b54dd7277f20c94c39320efc63d21e73bd7f766e0995e99a",
+      "competition-v2.json": "b35429640fc1859c484f8aea16135ce6074bae4a5331c9a6e32c33ffbd8c7ba3",
+      "competition.py": "52ff7c133ede4cc80a81b581d8ac22e0c36856cc9c28007601e51491ce547688",
+      "echo": "d518ca65f03a3150809e9d809aedf80418010adf37f3535a55c8843660822e54",
+      "english_gonol.joint_inference": "20ba752fce6a512d80975096aed39eca5641830267ae2bcebf4f760ec9520509",
+      "english_gonol.lexical_grid": "255227ac481b50fd3437f32615e969316a3d8adf3df3cdb7a7309abc9cefdddb",
+      "english_gonol.unicode_construction": "e318171963229d1dc0c8210b1ed872d7430e38504275313c61354040caf0c0d9",
+      "joint-echo-v2.json": "0e09d9daa616426654eb58c6a0b19672f81c9d5c3014b52fd90cf688bf9f46b4",
+      "origin_echo.py": "581d4d808bd07dd6726d8b7f157db7764cbcf925fedb36e9412fa09b6cad0424",
+      "origin_probe.py": "44e8fe4974c6937d483cc8e0fe9144608967c9b8abca533777a9fd6a25b48ce1",
+      "plan": "9865110eadd299f6c0d12696787d9e0ecb3336d2b15518e95b272a1fd280f6d0",
+      "probe": "b2435995880b679d97cc6b1afd573f1aa5b5bb55901a007c0593d806838e1aef",
+      "ucns.attention": "3e3b47a2eb282d65bff7e2861357591d0ccb3f4324099c76fe8bae4748697c93",
+      "ucns.inter_scale": "7c6d5751e1c8528c3c548771763a2e263a5eede50b223d5051bad9132075c48e",
+      "ucns.joint_attention": "893c6c6a2c53a6e0c28b331bbd8c8a865de459b9d8d8461088db301db995a3b9",
+      "ucns.normal_grid": "3ac382f393386bbbaab088c7c0948637fd91c99ee0f04437dd2aa12448d7c268",
+      "ucns.shape": "3da708cae95e010a72307f2fa44e8b5a257a68c1448154c4f3ff3b91cdf3d0eb"
+    },
+    "pins": {
+      "uchc-attention": "c8de816ddf3f9815b517080ea503454ed9e30e9f",
+      "ucns-attention": "0a7a1134258eaacc70290b3f94545074dfeea502"
+    },
+    "profile": "english.frequency-even.ewt-gum-written-235/1"
+  }
+}
