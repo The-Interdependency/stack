@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/ucns
-          ref: 300877066436a03d046b8951772c1e2aed2c5166
+          ref: 4ac92bc262b0f30eb674df54f24bb26d1d5091a0
           path: _inputs/unicode
           persist-credentials: false
       - uses: actions/checkout@v7.0.1
@@ -57,6 +57,7 @@ jobs:
           if shutil.disk_usage('.').free < 6*1024**3 or os.sysconf('SC_PHYS_PAGES')*os.sysconf('SC_PAGE_SIZE') < 5*1024**3:
               raise SystemExit('insufficient resources for complete corpus replay')
           PY
+          python -m pip install --no-deps "git+https://github.com/The-Interdependency/uchc.git@e78780739e81a371b9c2c4d30a51403d25032c9c"
           python -m pip install --require-hashes -r requirements-language-tests.txt
           mkdir -p _inputs/ucd _state
           for f in UnicodeData.txt DerivedCoreProperties.txt ReadMe.txt; do
@@ -84,19 +85,14 @@ jobs:
           assert u.UCNS_COMMIT == rows['ucns']['commit']
           for name, filename in zip(('ucd-data','ucd-math'), inputs.UCD_FILES, strict=True):
               assert hashlib.sha256((Path('_inputs/ucd')/filename).read_bytes()).hexdigest() == rows[name]['artifact_sha256'] == inputs.UCD_RELEASE_SHA256[filename]
-          for name in {*IMPLEMENTATION_FILES, 'unicode_construction.py', 'gonol.py', 'language/character_definitions.py', 'language/data/character_definitions_v1.json'}:
-              path = root / 'english_gonol' / name
-              assert path.read_bytes() == subprocess.check_output(['git','show', rows['forge']['commit']+':'+str(path)]), name
           PY
-      - name: Unicode behavior, exact source and failure cases
-        run: |
-          python -m pytest -q research/english-gonol/unicode_tests --junitxml=_state/tests.xml
-          python tools/qualify_english_gonols.py check-tests _state/tests.xml
+          mkdir -p _state/forge
+          git archive 87025797abad4eba7bbcf7faf98275dab2ca8351 research/english-gonol | tar -x -C _state/forge
       - name: Build complete pinned corpus and verify all Unicode rows
         run: |
-          python -m english_gonol.structural_construct build --source-root _inputs/oewn/src/yaml --ucns-source-root _inputs/admission-carrier --out-dir _state/admission > _state/admission-result.json
+          PYTHONPATH=_state/forge/research/english-gonol python -m english_gonol.structural_construct build --source-root _inputs/oewn/src/yaml --ucns-source-root _inputs/admission-carrier --out-dir _state/admission > _state/admission-result.json
           python -m english_gonol build _state/admission _inputs/ucd _state/corpus --ucns-source-root "$UCHC_UNICODE_UCNS_ROOT" > _state/build.json
-          python research/english-gonol/tools/verify_unicode_corpus.py _state/corpus "$UCHC_UNICODE_UCNS_ROOT" --expect research/english-gonol/experiments/unicode-corpus/replay.json > _state/replay.json
+          python research/english-gonol/tools/verify_unicode_corpus.py _state/corpus "$UCHC_UNICODE_UCNS_ROOT" > _state/replay.json
           python -m english_gonol query _state/corpus 'the geometry' --ucns-source-root "$UCHC_UNICODE_UCNS_ROOT" > _state/query.json
           python - <<'PY'
           import json

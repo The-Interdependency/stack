@@ -34,30 +34,30 @@
   "recursive_attachment_candidate": {
     "profile": "english.attachment/1",
     "work_graph": "docs/recursive-work-graph.json",
-    "native_commit": "9cc00771e54336d58ee377faeec87a3a33dbd4bf",
+    "native_commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
     "authority_transfer": false,
     "standing": "historical attachment compatibility; recursive validator repaired; candidate bearing remains explicit; graduation unchanged"
   },
   "unicode_bit_radius": {
     "profile": "uchc.unicode-bit-radius/1",
     "work_graph": "docs/unicode-bit-radius-work-graph.json",
-    "native_commit": "300877066436a03d046b8951772c1e2aed2c5166",
+    "native_commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
     "authority": "Stack UCHC language entrypoint consumes native UCNS Unicode gonols",
     "authority_transfer": false,
     "standing": "forward primitive and recursive Unicode objects; 16 b rad; 32-bit big-endian diameter; English corpus implementation in unicode_corpus"
   },
   "unicode_recursive": {
-    "profile": "uchc.unicode-recursive/2",
+    "profile": "uchc.unicode-recursive/3",
     "work_graph": "docs/unicode-bit-radius-work-graph.json",
-    "native_commit": "300877066436a03d046b8951772c1e2aed2c5166",
+    "native_commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
     "authority_transfer": false,
     "standing": "complete native vector results participate recursively without new bearings; explicit placement remains replayable"
   },
   "unicode_corpus": {
-    "profile": "uchc.english-unicode-corpus/2",
+    "profile": "uchc.english-unicode-corpus/3",
     "entrypoint": "python -m english_gonol",
     "work_graph": "docs/unicode-corpus-work-graph.json",
-    "native_commit": "300877066436a03d046b8951772c1e2aed2c5166",
+    "native_commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
     "ordinal_replay": "30e081a5f0e624d4be45161d96fcc09c37c9edb6",
     "authority_transfer": false
   },

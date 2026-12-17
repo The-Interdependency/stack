@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `63f8bd0ec2a9036188093e6fab318cb4b47d9561a39abff5b7a125d28bd534ee`
+Work-graph SHA-256: `080f48b88bfcfa464608c077df5597cc17024ee5486c9d8a97770c0b6f042806`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -367,7 +367,7 @@ See [source provenance and usage](research/english-gonol/docs/ordinal-geometry.m
 
 | Source | Exact commit | Role |
 | --- | --- | --- |
-| `The-Interdependency/ucns` | `ed0b0760f05cd975a7a811f8abeb70a11d09f00b` | Public Gonol and ordinal geometry; exact native producer |
+| `The-Interdependency/ucns` | `71bd38aec68d705d8f7b7edfaa3104c5c0191e45` | Public Gonol and ordinal geometry; exact native producer |
 | `The-Interdependency/uchc` | `c514e1a2a3f3da5ffae9ebf76d67a1d348845842` | unmerged ordinal proposal; not English implementation authority; source provenance preserved before rehoming and review repairs |
 | `The-Interdependency/skill-lib` | `e46accffcb67a10630516d486c89e67f6ad19c7a` | build, extraction and review discipline; governing source; no geometry authority |
 
@@ -407,7 +407,7 @@ The global libraries and historical ordinal source remain unchanged.
 
 | Source | Exact commit | Role |
 | --- | --- | --- |
-| `The-Interdependency/ucns` | `9cc00771e54336d58ee377faeec87a3a33dbd4bf` | native recursive planar attachment and exact expression geometry; exact producer; historical ordinal modules unchanged |
+| `The-Interdependency/ucns` | `71bd38aec68d705d8f7b7edfaa3104c5c0191e45` | native recursive planar attachment and exact expression geometry; exact producer for ordered attachment frames |
 | `The-Interdependency/stack` | `f19389bd7b15e6540f812ec47d67274e429daec5` | English construction forge pending domain graduation; input baseline; output extraction must pin the resulting forge commit |
 | `The-Interdependency/uchc` | `f2528c7f4cc182912df11b92fa355b16231b1fb5` | verified extraction consumer baseline; input baseline; candidate output identity is separate |
 | `The-Interdependency/skill-lib` | `d71a3a938cb6d646ffc0b59186452117e4a37d13` | build and verification discipline; resolved governing skills; no geometry authority |
@@ -432,12 +432,12 @@ The following identities govern current recursive addition. Earlier producer ent
 
 | Workspace | Participant | Repository | Identity | Authority and relation |
 |---|---|---|---|---|
-| `research/english-gonol/` | `unicode-bit-radius-ucns` | `The-Interdependency/ucns` | `300877066436a03d046b8951772c1e2aed2c5166` | native Unicode geometry and retained recursive vector addition; exact native addition producer consumed by the English constructor |
-| `research/english-gonol/` | `unicode-bit-radius-stack` | `The-Interdependency/stack` | `87025797abad4eba7bbcf7faf98275dab2ca8351` | active language construction research forge; exact runtime and test checkpoint for recursive Unicode addition |
+| `research/english-gonol/` | `unicode-bit-radius-ucns` | `The-Interdependency/ucns` | `4ac92bc262b0f30eb674df54f24bb26d1d5091a0` | native Unicode geometry and retained recursive vector addition; exact native addition producer consumed by the English constructor |
+| `research/english-gonol/` | `unicode-bit-radius-stack` | `The-Interdependency/stack` | `87025797abad4eba7bbcf7faf98275dab2ca8351` | active language construction research forge; historical source for sealed structural admission only |
 | `research/english-gonol/` | `unicode-bit-radius-uchc` | `The-Interdependency/uchc` | `b13e0e0614da34e0e47e38d65cfc3de0177514c7` | extracted language-hyperspace candidates pending graduation; previous extracted candidate; the addition increment retains its own source receipt |
 | `research/english-gonol/` | `unicode-bit-radius-skill-lib` | `The-Interdependency/skill-lib` | `9e76d5e509bc2ab2de74addaf9ca78d2a171d71f` | construction, domain-claim and cross-repository evidence discipline; governing source for this scoped representation change |
-| `research/english-gonol/` | `unicode-corpus-forge` | `The-Interdependency/stack` | `87025797abad4eba7bbcf7faf98275dab2ca8351` | English construction forge; exact runtime and test checkpoint for recursive Unicode addition |
-| `research/english-gonol/` | `unicode-corpus-ucns` | `The-Interdependency/ucns` | `300877066436a03d046b8951772c1e2aed2c5166` | native Unicode geometry and retained recursive vector addition; exact native addition producer consumed by the English constructor |
+| `research/english-gonol/` | `unicode-corpus-forge` | `The-Interdependency/stack` | `87025797abad4eba7bbcf7faf98275dab2ca8351` | English construction forge; historical source for sealed structural admission only |
+| `research/english-gonol/` | `unicode-corpus-ucns` | `The-Interdependency/ucns` | `4ac92bc262b0f30eb674df54f24bb26d1d5091a0` | native Unicode geometry and retained recursive vector addition; exact native addition producer consumed by the English constructor |
 | `research/english-gonol/` | `unicode-corpus-admission` | `The-Interdependency/ucns` | `4f863ad37096b7baab8f62820ad5cb937b62a3a7` | historical structural admission carrier; reproduce the immutable source admission |
 | `research/english-gonol/` | `unicode-corpus-oewn` | `globalwordnet/english-wordnet` | `dc343f2683279ecbb13fab4e2fd778d7b162d287` | OEWN 2025 source; lexical entries, definitions, membership, order and provenance |
 | `research/english-gonol/` | `unicode-corpus-replay` | `The-Interdependency/stack` | `30e081a5f0e624d4be45161d96fcc09c37c9edb6` | historical English ordinal experiment; preserve original implementation, repairs, corpus witness and operator answers |

@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "63f8bd0ec2a9036188093e6fab318cb4b47d9561a39abff5b7a125d28bd534ee",
+  "work_graph_sha256": "080f48b88bfcfa464608c077df5597cc17024ee5486c9d8a97770c0b6f042806",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -756,7 +756,7 @@
       "workspace": "research/english-gonol/",
       "participant_id": "ordinal-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "ed0b0760f05cd975a7a811f8abeb70a11d09f00b",
+      "commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
       "authority": "Public Gonol and ordinal geometry",
       "relation": "exact native producer",
       "canonical_release": false,
@@ -786,9 +786,9 @@
       "workspace": "research/english-gonol/",
       "participant_id": "recursive-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "9cc00771e54336d58ee377faeec87a3a33dbd4bf",
+      "commit": "71bd38aec68d705d8f7b7edfaa3104c5c0191e45",
       "authority": "native recursive planar attachment and exact expression geometry",
-      "relation": "exact producer; historical ordinal modules unchanged",
+      "relation": "exact producer for ordered attachment frames",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -826,7 +826,7 @@
       "workspace": "research/english-gonol/",
       "participant_id": "unicode-bit-radius-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "300877066436a03d046b8951772c1e2aed2c5166",
+      "commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
       "authority": "native Unicode geometry and retained recursive vector addition",
       "relation": "exact native addition producer consumed by the English constructor",
       "canonical_release": false,
@@ -838,7 +838,7 @@
       "repository": "The-Interdependency/stack",
       "commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
       "authority": "active language construction research forge",
-      "relation": "exact runtime and test checkpoint for recursive Unicode addition",
+      "relation": "historical source for sealed structural admission only",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -888,7 +888,7 @@
       "repository": "The-Interdependency/stack",
       "commit": "87025797abad4eba7bbcf7faf98275dab2ca8351",
       "authority": "English construction forge",
-      "relation": "exact runtime and test checkpoint for recursive Unicode addition",
+      "relation": "historical source for sealed structural admission only",
       "canonical_release": false,
       "authority_transfer": false
     },
@@ -896,7 +896,7 @@
       "workspace": "research/english-gonol/",
       "participant_id": "unicode-corpus-ucns",
       "repository": "The-Interdependency/ucns",
-      "commit": "300877066436a03d046b8951772c1e2aed2c5166",
+      "commit": "4ac92bc262b0f30eb674df54f24bb26d1d5091a0",
       "authority": "native Unicode geometry and retained recursive vector addition",
       "relation": "exact native addition producer consumed by the English constructor",
       "canonical_release": false,
