@@ -1,0 +1,671 @@
+{
+  "branches": {
+    "arity": 7217,
+    "closed": 126,
+    "displacement": 224,
+    "embedded": 7571,
+    "no embedding": 4406
+  },
+  "changed_from_local": 4901,
+  "correct_outside_inputs": 1436,
+  "counts": {
+    "all": {
+      "joint": {
+        "absent": 17256,
+        "correct": 1436,
+        "wrong": 852
+      },
+      "literal": {
+        "absent": 11973,
+        "correct": 4593,
+        "wrong": 2978
+      },
+      "local_only": {
+        "absent": 12355,
+        "correct": 4291,
+        "wrong": 2898
+      },
+      "planar": {
+        "absent": 11623,
+        "correct": 4593,
+        "wrong": 3328
+      },
+      "ungated": {
+        "absent": 11847,
+        "correct": 4593,
+        "wrong": 3104
+      },
+      "without_center": {
+        "absent": 17631,
+        "correct": 1290,
+        "wrong": 623
+      },
+      "without_inner": {
+        "absent": 16877,
+        "correct": 1702,
+        "wrong": 965
+      },
+      "without_local": {
+        "absent": 15820,
+        "correct": 2269,
+        "wrong": 1455
+      },
+      "without_siblings": {
+        "absent": 17628,
+        "correct": 1225,
+        "wrong": 691
+      }
+    },
+    "capital-common-countries": {
+      "joint": {
+        "absent": 501,
+        "wrong": 5
+      },
+      "literal": {
+        "absent": 506
+      },
+      "local_only": {
+        "absent": 488,
+        "wrong": 18
+      },
+      "planar": {
+        "absent": 477,
+        "wrong": 29
+      },
+      "ungated": {
+        "absent": 487,
+        "wrong": 19
+      },
+      "without_center": {
+        "absent": 500,
+        "wrong": 6
+      },
+      "without_inner": {
+        "absent": 501,
+        "wrong": 5
+      },
+      "without_local": {
+        "absent": 498,
+        "wrong": 8
+      },
+      "without_siblings": {
+        "absent": 505,
+        "wrong": 1
+      }
+    },
+    "capital-world": {
+      "joint": {
+        "absent": 4506,
+        "wrong": 18
+      },
+      "literal": {
+        "absent": 4485,
+        "wrong": 39
+      },
+      "local_only": {
+        "absent": 4442,
+        "wrong": 82
+      },
+      "planar": {
+        "absent": 4324,
+        "wrong": 200
+      },
+      "ungated": {
+        "absent": 4438,
+        "wrong": 86
+      },
+      "without_center": {
+        "absent": 4504,
+        "wrong": 20
+      },
+      "without_inner": {
+        "absent": 4503,
+        "wrong": 21
+      },
+      "without_local": {
+        "absent": 4491,
+        "wrong": 33
+      },
+      "without_siblings": {
+        "absent": 4510,
+        "wrong": 14
+      }
+    },
+    "city-in-state": {
+      "joint": {
+        "absent": 2466,
+        "wrong": 1
+      },
+      "literal": {
+        "absent": 2467
+      },
+      "local_only": {
+        "absent": 2456,
+        "wrong": 11
+      },
+      "planar": {
+        "absent": 2407,
+        "wrong": 60
+      },
+      "ungated": {
+        "absent": 2456,
+        "wrong": 11
+      },
+      "without_center": {
+        "absent": 2463,
+        "wrong": 4
+      },
+      "without_inner": {
+        "absent": 2466,
+        "wrong": 1
+      },
+      "without_local": {
+        "absent": 2462,
+        "wrong": 5
+      },
+      "without_siblings": {
+        "absent": 2465,
+        "wrong": 2
+      }
+    },
+    "currency": {
+      "joint": {
+        "absent": 865,
+        "wrong": 1
+      },
+      "literal": {
+        "absent": 866
+      },
+      "local_only": {
+        "absent": 862,
+        "wrong": 4
+      },
+      "planar": {
+        "absent": 840,
+        "wrong": 26
+      },
+      "ungated": {
+        "absent": 862,
+        "wrong": 4
+      },
+      "without_center": {
+        "absent": 865,
+        "wrong": 1
+      },
+      "without_inner": {
+        "absent": 865,
+        "wrong": 1
+      },
+      "without_local": {
+        "absent": 865,
+        "wrong": 1
+      },
+      "without_siblings": {
+        "absent": 864,
+        "wrong": 2
+      }
+    },
+    "family": {
+      "joint": {
+        "absent": 495,
+        "wrong": 11
+      },
+      "literal": {
+        "absent": 440,
+        "wrong": 66
+      },
+      "local_only": {
+        "absent": 437,
+        "wrong": 69
+      },
+      "planar": {
+        "absent": 425,
+        "wrong": 81
+      },
+      "ungated": {
+        "absent": 431,
+        "wrong": 75
+      },
+      "without_center": {
+        "absent": 495,
+        "wrong": 11
+      },
+      "without_inner": {
+        "absent": 491,
+        "wrong": 15
+      },
+      "without_local": {
+        "absent": 476,
+        "wrong": 30
+      },
+      "without_siblings": {
+        "absent": 500,
+        "wrong": 6
+      }
+    },
+    "gram1-adjective-to-adverb": {
+      "joint": {
+        "absent": 708,
+        "correct": 257,
+        "wrong": 27
+      },
+      "literal": {
+        "absent": 93,
+        "correct": 812,
+        "wrong": 87
+      },
+      "local_only": {
+        "absent": 116,
+        "correct": 789,
+        "wrong": 87
+      },
+      "planar": {
+        "absent": 90,
+        "correct": 812,
+        "wrong": 90
+      },
+      "ungated": {
+        "absent": 91,
+        "correct": 812,
+        "wrong": 89
+      },
+      "without_center": {
+        "absent": 716,
+        "correct": 249,
+        "wrong": 27
+      },
+      "without_inner": {
+        "absent": 654,
+        "correct": 304,
+        "wrong": 34
+      },
+      "without_local": {
+        "absent": 564,
+        "correct": 391,
+        "wrong": 37
+      },
+      "without_siblings": {
+        "absent": 739,
+        "correct": 226,
+        "wrong": 27
+      }
+    },
+    "gram2-opposite": {
+      "joint": {
+        "absent": 530,
+        "correct": 152,
+        "wrong": 130
+      },
+      "literal": {
+        "correct": 354,
+        "wrong": 458
+      },
+      "local_only": {
+        "absent": 31,
+        "correct": 345,
+        "wrong": 436
+      },
+      "planar": {
+        "correct": 354,
+        "wrong": 458
+      },
+      "ungated": {
+        "correct": 354,
+        "wrong": 458
+      },
+      "without_center": {
+        "absent": 563,
+        "correct": 147,
+        "wrong": 102
+      },
+      "without_inner": {
+        "absent": 495,
+        "correct": 167,
+        "wrong": 150
+      },
+      "without_local": {
+        "absent": 354,
+        "correct": 240,
+        "wrong": 218
+      },
+      "without_siblings": {
+        "absent": 603,
+        "correct": 114,
+        "wrong": 95
+      }
+    },
+    "gram3-comparative": {
+      "joint": {
+        "absent": 1013,
+        "correct": 185,
+        "wrong": 134
+      },
+      "literal": {
+        "absent": 144,
+        "correct": 714,
+        "wrong": 474
+      },
+      "local_only": {
+        "absent": 241,
+        "correct": 656,
+        "wrong": 435
+      },
+      "planar": {
+        "absent": 144,
+        "correct": 714,
+        "wrong": 474
+      },
+      "ungated": {
+        "absent": 144,
+        "correct": 714,
+        "wrong": 474
+      },
+      "without_center": {
+        "absent": 1099,
+        "correct": 153,
+        "wrong": 80
+      },
+      "without_inner": {
+        "absent": 986,
+        "correct": 203,
+        "wrong": 143
+      },
+      "without_local": {
+        "absent": 809,
+        "correct": 302,
+        "wrong": 221
+      },
+      "without_siblings": {
+        "absent": 1060,
+        "correct": 162,
+        "wrong": 110
+      }
+    },
+    "gram4-superlative": {
+      "joint": {
+        "absent": 856,
+        "correct": 145,
+        "wrong": 121
+      },
+      "literal": {
+        "absent": 165,
+        "correct": 518,
+        "wrong": 439
+      },
+      "local_only": {
+        "absent": 270,
+        "correct": 464,
+        "wrong": 388
+      },
+      "planar": {
+        "absent": 153,
+        "correct": 518,
+        "wrong": 451
+      },
+      "ungated": {
+        "absent": 163,
+        "correct": 518,
+        "wrong": 441
+      },
+      "without_center": {
+        "absent": 884,
+        "correct": 151,
+        "wrong": 87
+      },
+      "without_inner": {
+        "absent": 827,
+        "correct": 160,
+        "wrong": 135
+      },
+      "without_local": {
+        "absent": 644,
+        "correct": 259,
+        "wrong": 219
+      },
+      "without_siblings": {
+        "absent": 900,
+        "correct": 136,
+        "wrong": 86
+      }
+    },
+    "gram5-present-participle": {
+      "joint": {
+        "absent": 800,
+        "correct": 128,
+        "wrong": 128
+      },
+      "literal": {
+        "absent": 320,
+        "correct": 342,
+        "wrong": 394
+      },
+      "local_only": {
+        "absent": 346,
+        "correct": 341,
+        "wrong": 369
+      },
+      "planar": {
+        "absent": 320,
+        "correct": 342,
+        "wrong": 394
+      },
+      "ungated": {
+        "absent": 320,
+        "correct": 342,
+        "wrong": 394
+      },
+      "without_center": {
+        "absent": 881,
+        "correct": 89,
+        "wrong": 86
+      },
+      "without_inner": {
+        "absent": 774,
+        "correct": 136,
+        "wrong": 146
+      },
+      "without_local": {
+        "absent": 611,
+        "correct": 218,
+        "wrong": 227
+      },
+      "without_siblings": {
+        "absent": 810,
+        "correct": 125,
+        "wrong": 121
+      }
+    },
+    "gram6-nationality-adjective": {
+      "joint": {
+        "absent": 1379,
+        "correct": 34,
+        "wrong": 186
+      },
+      "literal": {
+        "absent": 819,
+        "correct": 153,
+        "wrong": 627
+      },
+      "local_only": {
+        "absent": 845,
+        "correct": 138,
+        "wrong": 616
+      },
+      "planar": {
+        "absent": 793,
+        "correct": 153,
+        "wrong": 653
+      },
+      "ungated": {
+        "absent": 803,
+        "correct": 153,
+        "wrong": 643
+      },
+      "without_center": {
+        "absent": 1422,
+        "correct": 34,
+        "wrong": 143
+      },
+      "without_inner": {
+        "absent": 1348,
+        "correct": 46,
+        "wrong": 205
+      },
+      "without_local": {
+        "absent": 1217,
+        "correct": 73,
+        "wrong": 309
+      },
+      "without_siblings": {
+        "absent": 1412,
+        "correct": 32,
+        "wrong": 155
+      }
+    },
+    "gram7-past-tense": {
+      "joint": {
+        "absent": 1560
+      },
+      "literal": {
+        "absent": 1560
+      },
+      "local_only": {
+        "absent": 1560
+      },
+      "planar": {
+        "absent": 1560
+      },
+      "ungated": {
+        "absent": 1560
+      },
+      "without_center": {
+        "absent": 1560
+      },
+      "without_inner": {
+        "absent": 1560
+      },
+      "without_local": {
+        "absent": 1560
+      },
+      "without_siblings": {
+        "absent": 1560
+      }
+    },
+    "gram8-plural": {
+      "joint": {
+        "absent": 959,
+        "correct": 325,
+        "wrong": 48
+      },
+      "literal": {
+        "absent": 108,
+        "correct": 992,
+        "wrong": 232
+      },
+      "local_only": {
+        "absent": 178,
+        "correct": 925,
+        "wrong": 229
+      },
+      "planar": {
+        "absent": 90,
+        "correct": 992,
+        "wrong": 250
+      },
+      "ungated": {
+        "absent": 92,
+        "correct": 992,
+        "wrong": 248
+      },
+      "without_center": {
+        "absent": 952,
+        "correct": 355,
+        "wrong": 25
+      },
+      "without_inner": {
+        "absent": 847,
+        "correct": 426,
+        "wrong": 59
+      },
+      "without_local": {
+        "absent": 758,
+        "correct": 491,
+        "wrong": 83
+      },
+      "without_siblings": {
+        "absent": 1040,
+        "correct": 261,
+        "wrong": 31
+      }
+    },
+    "gram9-plural-verbs": {
+      "joint": {
+        "absent": 618,
+        "correct": 210,
+        "wrong": 42
+      },
+      "literal": {
+        "correct": 708,
+        "wrong": 162
+      },
+      "local_only": {
+        "absent": 83,
+        "correct": 633,
+        "wrong": 154
+      },
+      "planar": {
+        "correct": 708,
+        "wrong": 162
+      },
+      "ungated": {
+        "correct": 708,
+        "wrong": 162
+      },
+      "without_center": {
+        "absent": 727,
+        "correct": 112,
+        "wrong": 31
+      },
+      "without_inner": {
+        "absent": 560,
+        "correct": 260,
+        "wrong": 50
+      },
+      "without_local": {
+        "absent": 511,
+        "correct": 295,
+        "wrong": 64
+      },
+      "without_siblings": {
+        "absent": 660,
+        "correct": 169,
+        "wrong": 41
+      }
+    }
+  },
+  "disjoint_masks": 1252,
+  "positive_paths": 2288,
+  "rows_sha256": "ef47865929605d71399c1fa595a27f37ba9b4dbbdb68522eabf6943081462895",
+  "source": {
+    "data_sha256": "8c29b3332afc46f3fb8be04cb5297bf96f39aa7131272dff57869b4485b22a36",
+    "files": {
+      "echo": "d518ca65f03a3150809e9d809aedf80418010adf37f3535a55c8843660822e54",
+      "english_gonol.joint_inference": "20ba752fce6a512d80975096aed39eca5641830267ae2bcebf4f760ec9520509",
+      "english_gonol.lexical_grid": "255227ac481b50fd3437f32615e969316a3d8adf3df3cdb7a7309abc9cefdddb",
+      "english_gonol.unicode_construction": "e318171963229d1dc0c8210b1ed872d7430e38504275313c61354040caf0c0d9",
+      "plan": "9865110eadd299f6c0d12696787d9e0ecb3336d2b15518e95b272a1fd280f6d0",
+      "probe": "b2435995880b679d97cc6b1afd573f1aa5b5bb55901a007c0593d806838e1aef",
+      "ucns.attention": "3e3b47a2eb282d65bff7e2861357591d0ccb3f4324099c76fe8bae4748697c93",
+      "ucns.inter_scale": "7c6d5751e1c8528c3c548771763a2e263a5eede50b223d5051bad9132075c48e",
+      "ucns.joint_attention": "893c6c6a2c53a6e0c28b331bbd8c8a865de459b9d8d8461088db301db995a3b9",
+      "ucns.normal_grid": "3ac382f393386bbbaab088c7c0948637fd91c99ee0f04437dd2aa12448d7c268",
+      "ucns.shape": "3da708cae95e010a72307f2fa44e8b5a257a68c1448154c4f3ff3b91cdf3d0eb"
+    },
+    "pins": {
+      "uchc-attention": "91d15542e37dd52924df6c2c86ded0c6eb0de8b6",
+      "ucns-attention": "0a7a1134258eaacc70290b3f94545074dfeea502"
+    },
+    "profile": "english.frequency-even.ewt-gum-written-235/1"
+  },
+  "trials": 19544
+}

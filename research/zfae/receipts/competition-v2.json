@@ -1,0 +1,46 @@
+{
+  "counts": {
+    "new": {
+      "cold_absent": 408,
+      "cold_ambiguous": 10,
+      "cold_correct": 25,
+      "cold_wrong": 25,
+      "local_only_absent": 186,
+      "local_only_ambiguous": 182,
+      "local_only_correct": 50,
+      "local_only_wrong": 50,
+      "without_local_absent": 408,
+      "without_local_ambiguous": 10,
+      "without_local_correct": 25,
+      "without_local_wrong": 25
+    },
+    "seen": {
+      "cold_absent": 2,
+      "local_only_ambiguous": 2,
+      "without_local_absent": 2
+    }
+  },
+  "rows_sha256": "f58055cade61fe3f43db4f4bb5da3c286ba1b772b9bfb45ec222db643db6ac2a",
+  "source": {
+    "competition": "52ff7c133ede4cc80a81b581d8ac22e0c36856cc9c28007601e51491ce547688",
+    "files": {
+      "echo": "d518ca65f03a3150809e9d809aedf80418010adf37f3535a55c8843660822e54",
+      "english_gonol.joint_inference": "20ba752fce6a512d80975096aed39eca5641830267ae2bcebf4f760ec9520509",
+      "english_gonol.lexical_grid": "255227ac481b50fd3437f32615e969316a3d8adf3df3cdb7a7309abc9cefdddb",
+      "english_gonol.unicode_construction": "e318171963229d1dc0c8210b1ed872d7430e38504275313c61354040caf0c0d9",
+      "plan": "9865110eadd299f6c0d12696787d9e0ecb3336d2b15518e95b272a1fd280f6d0",
+      "probe": "b2435995880b679d97cc6b1afd573f1aa5b5bb55901a007c0593d806838e1aef",
+      "ucns.attention": "3e3b47a2eb282d65bff7e2861357591d0ccb3f4324099c76fe8bae4748697c93",
+      "ucns.inter_scale": "7c6d5751e1c8528c3c548771763a2e263a5eede50b223d5051bad9132075c48e",
+      "ucns.joint_attention": "893c6c6a2c53a6e0c28b331bbd8c8a865de459b9d8d8461088db301db995a3b9",
+      "ucns.normal_grid": "3ac382f393386bbbaab088c7c0948637fd91c99ee0f04437dd2aa12448d7c268",
+      "ucns.shape": "3da708cae95e010a72307f2fa44e8b5a257a68c1448154c4f3ff3b91cdf3d0eb"
+    },
+    "pins": {
+      "uchc-attention": "91d15542e37dd52924df6c2c86ded0c6eb0de8b6",
+      "ucns-attention": "0a7a1134258eaacc70290b3f94545074dfeea502"
+    },
+    "profile": "english.frequency-even.ewt-gum-written-235/1"
+  },
+  "trials": 470
+}
