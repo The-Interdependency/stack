@@ -14,12 +14,13 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 import json
+import subprocess
 from pathlib import Path
 
 from english_gonol.lexical_grid import spelling, surfaces
 from english_gonol.unicode_construction import PROFILE
-from ucns import attention, inter_scale, normal_grid
-from english_gonol import lexical_grid, unicode_construction
+from ucns import attention, inter_scale, normal_grid, joint_attention, shape
+from english_gonol import lexical_grid, unicode_construction, joint_inference
 import echo
 
 HERE = Path(__file__).resolve().parent
@@ -48,19 +49,21 @@ def evaluate(observed):
     event = echo.infer(echo.retain((a, b)), c)
     joint = _resolve([event.output]) if event.output else (event.status, None)
     proposals = [p for p in event.branches if p.proposal is not None]
-    # Exact paired interventions on the same proposals. 'planar' retains
-    # the opening construction but omits BOTH final closure constraints.
-    recursive = _resolve(p.proposal for p in proposals if p.reason != 'displacement')
-    planar = _resolve(p.proposal for p in proposals)
+    admitted = [p for p in proposals if p.reason in ('closed', 'embedded')]
+    controls = {m: _resolve(p.proposal for p in admitted if p.mask(m))
+                for m in ('local_only', 'without_local', 'without_inner',
+                          'without_center', 'without_siblings')}
+    controls['ungated'] = _resolve(p.proposal for p in admitted)
+    controls['planar'] = _resolve(p.proposal for p in proposals)
     # Independent spelling control. No part of this calculation enters echo.
     x, y, z = observed
     literal = {y[:i] + z + y[i+len(x):] for i in range(len(y)-len(x)+1)
                if y.startswith(x, i)}
     copy = ('closed', literal.pop()) if len(literal) == 1 else (
         'ambiguous' if literal else 'absent', None)
-    return (dict(joint=joint, recursive=recursive, planar=planar, literal=copy),
+    return (dict(joint=joint, literal=copy, **controls),
             [p.reason for p in event.branches],
-            any(p.incidence[0] for p in proposals if p.reason in ('closed', 'embedded')))
+            [(p.mask(), p.mask('local_only'), p.mask('without_local')) for p in admitted])
 
 
 def _sha(path):
@@ -71,10 +74,21 @@ def _source():
     manifest = json.loads((HERE.parents[1] / 'stack-manifest.json').read_text())
     pins = {p['participant_id']: p['commit'] for p in manifest['research_participants']
             if p['workspace'] == 'research/zfae/' and p['participant_id'].endswith('-attention')}
-    modules = (echo, attention, inter_scale, normal_grid, lexical_grid, unicode_construction)
+    for dep, root in [('ucns', Path(attention.__file__).resolve().parents[2]),
+                      ('uchc', Path(lexical_grid.__file__).resolve().parents[3])]:
+        head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+        if head != pins[dep + '-attention'] or subprocess.check_output(
+                ['git', 'status', '--porcelain'], cwd=root):
+            raise ValueError(f'{dep} must be a clean checkout at the research pin')
+    modules = (echo, attention, inter_scale, normal_grid, lexical_grid, unicode_construction,
+               joint_inference, joint_attention, shape)
+    for peers in ((attention, inter_scale, normal_grid, joint_attention, shape),
+                  (lexical_grid, unicode_construction, joint_inference)):
+        if len({Path(m.__file__).resolve().parent for m in peers}) != 1:
+            raise ValueError('mixed producer modules')
     return dict(pins=pins, profile=PROFILE, data_sha256=DATA,
                 files={**{m.__name__: _sha(m.__file__) for m in modules},
-                       'probe': _sha(__file__), 'plan': _sha(HERE / 'ECHO_PLAN.md')})
+                       'probe': _sha(__file__), 'plan': _sha(HERE / 'JOINT_PLAN.md')})
 
 
 def run(data, workers, log):
@@ -93,14 +107,15 @@ def run(data, workers, log):
     counts = defaultdict(lambda: defaultdict(Counter))
     reasons = Counter()
     source = _source()
-    positive = changed = novel = 0
+    positive = changed = novel = split = 0
     digest = sha256()
     with ProcessPoolExecutor(workers) as pool:
         rows = pool.map(evaluate, (obs for _, obs, _ in records), chunksize=32)
         for idx, ((group, obs, gold), (answers, why, hit)) in enumerate(zip(records, rows, strict=True)):
             reasons.update(why)
-            positive += hit
-            changed += answers['joint'] != answers['recursive']
+            positive += any(both for both, _, _ in hit)
+            split += any(local and outer and not both for both, local, outer in hit)
+            changed += answers['joint'] != answers['local_only']
             novel += answers['joint'] == ('closed', gold) and gold not in obs
             for mode, (status, word) in answers.items():
                 outcome = ('correct' if word == gold else 'wrong') if status == 'closed' else status
@@ -111,7 +126,7 @@ def run(data, workers, log):
             if log:
                 log.write(row)
     return dict(source=source, trials=len(records), counts=counts, branches=reasons,
-                positive_incidence=positive, changed_by_transport=changed,
+                positive_paths=positive, changed_from_local=changed, disjoint_masks=split,
                 correct_outside_inputs=novel, rows_sha256=digest.hexdigest())
 
 

@@ -19,6 +19,7 @@ The input and optional result are frames. No text or answer bank enters here.
 from dataclasses import dataclass
 from fractions import Fraction
 
+from english_gonol import joint_inference
 from ucns import normal_grid as grid
 from ucns.attention import compare, measure
 from ucns.inter_scale import placements, transport
@@ -31,9 +32,12 @@ class Branch:
     # A motion records the nested path, turn, transported offsets and heading.
     # An embedding records its bounding radii. Full operands stay in field.
     joints: tuple
-    # Closed constituent-to-parent transports in the retained and proposed
-    # episodes. None means there was no such proposal to test.
-    incidence: tuple | None = None
+    # One bit per candidate spoke in each UCHC view. No cross-ray votes.
+    masks: tuple = ()
+
+    def mask(self, mode='cold'):
+        return self.masks[joint_inference.MODES.index(mode)] if self.masks else 0
+
 
 
 @dataclass(frozen=True)
@@ -66,7 +70,7 @@ def _ordered(frame):
 
 def _offset(lower, upper):
     # This planar part alone reduces to joint minus exit. The independent
-    # inter-scale constraint below uses the full transported and actual tips.
+    # inter-scale constraint carries the same ray through the entire field.
     landing = transport(lower, upper)
     parent = upper.comparison.branches[1]
     return (landing.carried.turn - parent[-1].turn) % 1
@@ -165,34 +169,29 @@ def _branch(a, b, c):
         return [Branch(None, str(miss), tuple(trace))]
 
 
-def _landings(episode):
-    """Addresses of *exact* incidences. Preserve the full ancestor path."""
-    def walk(upper, path):
-        frame = upper.comparison.branches[0]
-        for lower in placements(frame):
-            landing = transport(lower, upper)
-            spoke = frame[lower.index]
-            here = path + (spoke.radius,)
-            if landing.closed:
-                yield here
-            if spoke.interior:
-                yield from walk(lower, here)
+class _Cold:
+    """No external corpus. Each actual occurrence remains in the UCNS field."""
+    @staticmethod
+    def unit(_):
+        return (0,) * 6
 
-    return tuple(address for top in placements(episode)
-                 for address in walk(top, (episode[top.index].radius,)))
+    center = glyph = unit
 
 
-def _joint(episode, query, branches):
-    # Compare homologous *episodes*, not the unlike seats of the temporary
-    # triple. Only joint solutions enter the simultaneous set or the echo.
-    before = _landings(episode)
-    for branch in branches:
-        if branch.proposal is None:
-            yield branch
-            continue
-        after = _landings(grid.sequence((query, branch.proposal)))
-        reason = branch.reason if before == after or branch.reason == 'displacement' else 'inter-scale'
-        yield Branch(branch.proposal, reason, branch.joints, (before, after))
+def _joint(a, b, c, history, branches):
+    # Orient the question around A -> B -> D -> C. Keep D open until each
+    # proposal is embedded at the same focus in B,D,C and A,B,D,C. The
+    # complete previous state surrounds the present, including repeated pairs.
+    pool = tuple(p.proposal for p in branches if p.proposal is not None)
+    if not pool:
+        yield from branches
+        return
+    job = (c, history, pool, (a, b), (c,), (b,), (c,),
+           ((0,) * 6,) * len(history), (((0, 0), (0, 0)),) * len(pool))
+    rows = iter(joint_inference.evaluate(job, _Cold()))
+    for p in branches:
+        masks = next(rows) if p.proposal is not None else ()
+        yield Branch(p.proposal, p.reason, p.joints, masks)
 
 
 def infer(state, present):
@@ -202,18 +201,18 @@ def infer(state, present):
     c = _ordered(present)
     field = grid.centered(c, state)
     query, history = grid.separate(field)
+    episodes = tuple(_ordered(s.interior) for s in history)
     branches = []
-    for spoke in history:
-        episode = _ordered(spoke.interior)
+    for episode in episodes:
         if len(episode) != 2 or not all(s.interior for s in episode):
             raise ValueError('expected a transition between two frames')
         a, b = (_ordered(s.interior) for s in episode)
-        branches.extend(_joint(grid.sequence((a, b)), query, _branch(a, b, query)))
-    proposals = [p.proposal for p in branches if p.reason in ('closed', 'embedded')]
+        branches.extend(_joint(a, b, query, episodes, _branch(a, b, query)))
+    proposals = [p.proposal for p in branches if p.reason in ('closed', 'embedded') and p.mask()]
     if not proposals or any(p != proposals[0] for p in proposals):
         return Event(field, tuple(branches), None, state,
                      'ambiguous' if proposals else 'absent')
     result = proposals[0]
     episode = grid.sequence((query, result))
-    updated = grid.star([*(s.interior for s in history), episode])
+    updated = grid.star((*episodes, episode))
     return Event(field, tuple(branches), result, updated, 'closed')
