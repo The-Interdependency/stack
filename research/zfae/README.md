@@ -9,6 +9,15 @@ conceptual specification; PTCNA owns its eventual neural construction; a0 owns
 runtime integration. The existing a0-betatest engine is a separate comparison
 source. These names do not establish equivalent implementations.
 
+## Origin and SPACE in recursive attention
+
+[Experiment 3](ORIGIN.md) measures each ordered chart from its own origin
+through a structural SPACE and every real constituent. Requiring a common
+ray through geometry and all twelve measures returned 1,141 correct answers,
+658 errors and 17,745 abstentions. It lost 295 correct answers and avoided
+194 net errors relative to joint echo. Use the separate origin_echo entry
+point to reproduce this experiment.
+
 ## Executable ZFAE candidate
 
 [Joint geometric echo](ECHO.md) constructs a fourth gonol from retained
