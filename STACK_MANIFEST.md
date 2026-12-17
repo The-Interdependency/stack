@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `4185953970643e2f1f7ba82afc5e94bd0a3878ef9cf7baad5d0dd7090c1b3c85`
+Work-graph SHA-256: `55d08950b5047def7b7376afa255043bd4d1d8dd706c8c1d5a44f49c2c47d497`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -129,7 +129,7 @@ release identity.
 | `research/zfae/` | `The-Interdependency/skill-lib` | `abd259b4722901317e4388d774a20d6819d959c2` | current research, source, structural-update and metadata rules; no snapshot refresh | no |
 | `research/zfae/` | `The-Interdependency/ucns` | `4086ab82399c4d142b0eacfbc09e0a69ed151aa5` | exact Public Gonol carrier consumed by the Stack glyph producer for the finite parser profile; no function semantics inferred | no |
 | `research/zfae/` | `The-Interdependency/ucns` | `0a7a1134258eaacc70290b3f94545074dfeea502` | recursive comparison and same-ray transport through enclosing charts for ZFAE | no |
-| `research/zfae/` | `The-Interdependency/uchc` | `91d15542e37dd52924df6c2c86ded0c6eb0de8b6` | English 235-bearing grids and simultaneous attention evaluation for ZFAE | no |
+| `research/zfae/` | `The-Interdependency/uchc` | `c8de816ddf3f9815b517080ea503454ed9e30e9f` | English 235-bearing grids and simultaneous attention evaluation for ZFAE | no |
 | `research/agent-spawning/` | `The-Interdependency/stack` | `811a5e6644f0a57ba84846ad78c383c7fdb8fc8e` | Starting forge baseline for the incubating research workspace | no |
 | `research/agent-spawning/` | `The-Interdependency/a0` | `39ca3daef999129668bbb1918eda0280e8a6a557` | Archived spawning implementation and current application integration boundary | no |
 | `research/agent-spawning/` | `The-Interdependency/skill-lib` | `b3bcb5f51c19dd9f5e61a38a4d7cb72af178c9cc` | Source-pinned agent-instantiation methodology and project graduation criteria | no |

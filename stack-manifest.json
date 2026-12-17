@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "4185953970643e2f1f7ba82afc5e94bd0a3878ef9cf7baad5d0dd7090c1b3c85",
+  "work_graph_sha256": "55d08950b5047def7b7376afa255043bd4d1d8dd706c8c1d5a44f49c2c47d497",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -586,7 +586,7 @@
       "workspace": "research/zfae/",
       "participant_id": "uchc-attention",
       "repository": "The-Interdependency/uchc",
-      "commit": "91d15542e37dd52924df6c2c86ded0c6eb0de8b6",
+      "commit": "c8de816ddf3f9815b517080ea503454ed9e30e9f",
       "authority": "UCHC English glyph bearings and lexical grid construction",
       "relation": "English 235-bearing grids and simultaneous attention evaluation for ZFAE",
       "canonical_release": false,
