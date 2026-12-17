@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "080f48b88bfcfa464608c077df5597cc17024ee5486c9d8a97770c0b6f042806",
+  "work_graph_sha256": "5ba84d2797f20326d2ffcd2c1f2896eb604699e9d515e80bbdb096943586b30d",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -570,6 +570,26 @@
       "authority": "published UCHC English corpus readers and their public contracts",
       "relation": "a11 source for English input and structural readers; acceptance is enforced by the installed complete-corpus workflows",
       "canonical_release": true,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/zfae/",
+      "participant_id": "ucns-attention",
+      "repository": "The-Interdependency/ucns",
+      "commit": "d42f3e52b5e01fd81ccf80dd7e6d99dc6c7d8304",
+      "authority": "UCNS comparison gonols and transport between nested frames",
+      "relation": "exact recursive comparison and constituent-to-whole transport for the joint ZFAE inference experiment",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/zfae/",
+      "participant_id": "uchc-attention",
+      "repository": "The-Interdependency/uchc",
+      "commit": "bb91a12109f84ec18b08646fd4cab4e43b7ea3f9",
+      "authority": "UCHC English glyph bearings and lexical grid construction",
+      "relation": "English lexical grids using the 235-bearing profile for the joint ZFAE inference experiment",
+      "canonical_release": false,
       "authority_transfer": false
     },
     {
