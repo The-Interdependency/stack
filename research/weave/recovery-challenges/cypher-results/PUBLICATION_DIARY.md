@@ -740,3 +740,20 @@ and the negative checks cover only two test files.
 
 **Lesson.** Solve times for the same-sized puzzle varied about 75-fold across test files. Set time
 limits from the slowest case you've seen, and expect slower ones.
+
+---
+
+## Dec 18, 2026 — daily check (for website publication)
+
+**Effort.** Checked the original challenge folder and the repo's branch list (209 branches) for new
+puzzle cases. Neither has changed. Verified no solver jobs are running on the box. Shared weekly
+usage is already high (70.2%), so no new tests were started.
+
+**Result.** Nothing new since yesterday's finish of the r35 test batch. The labels on the real files
+remain unchanged: "ruled out for the specific setup I modelled, checked on two test files."
+
+**Uncertainty.** Unchanged: "nothing found" answers on the real files aren't independently
+proof-checked, and negative checks cover only two test files.
+
+**Lesson.** Conserving shared budget when usage is already past the bot's weekly cap keeps room for
+the rest of the week's work before Monday's reset.
