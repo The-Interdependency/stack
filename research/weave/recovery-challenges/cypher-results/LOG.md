@@ -1376,3 +1376,23 @@ Challenge folder unchanged (last commit 978951d Nov 16). Branch list (209 branch
 puzzle/challenge/cypher branches; puzzles/case-7c19 still 006bac4, puzzles/case-f38b still d11170d.
 No other Cypher session or solver job running on the box. No new results since r35 finished Dec 17;
 real t=5 XCCC labels stay none_CONDITIONAL_2SEED. Nothing to report.
+
+## Weekly review — Dec 18, 2026 ~4:35 PM (America/Los_Angeles)
+Shared weekly usage 70.4% at start (reset Mon Dec 21, 9:10 AM PST); cheap review,
+no compute launched; no solver jobs running on the box. Read back diary and log
+for Dec 5–18 (the Dec 11/12 weekly review failed on usage exhaustion, so this
+covers two weeks). Updated 4 standing working rules in profile memory and logged
+a dated entry in weekly-diary-review:
+(1) timing/caps & negatives: same-size SAT solve times vary ~75x across seeds
+(349 s–25738 s at t=5), and planted negatives can take 10x longer than real UNSAT
+runs (correcting the Dec 4 claim that near-miss is cheaper than random: on seed 2,
+near1 took 17164 s vs rand 11515 s); set caps from the slowest observed seed,
+budget for negative controls, record sample size in conditional labels
+(none_CONDITIONAL_2SEED), and note when UNSAT is not DRAT proof-checked;
+(2) wrapper CPU logging: use `timeout --foreground -s KILL` so killed jobs report
+child CPU instead of exiting before reaping (0.0 s in r32);
+(3) challenge discovery: check all pages of the repo's branch list for new
+`puzzles/` branches in addition to the original challenge folder's tree
+fingerprint;
+(4) publication verification: before publishing, re-run rebuild checks from a clean
+copy of only the published files plus the challenge input.
