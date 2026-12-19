@@ -1,0 +1,864 @@
+{
+  "assessment": {
+    "public_vs_independent_net_correct": 1138,
+    "public_vs_independent_net_wrong": 794,
+    "public_vs_twist_net_correct": 1040,
+    "public_vs_twist_net_wrong": 730,
+    "strict_more_correct_without_more_wrong": false
+  },
+  "elapsed_seconds": 360.25717753599974,
+  "historical_controls": {
+    "comparison_fields_per_branch": 5,
+    "every_answer_matched": true,
+    "every_seventeen_lane_field_mask_matched": true,
+    "labels_enter_workers": false
+  },
+  "hmmm": [
+    "The full-displacement mass and affine packet readout are explicit experimental choices, not canonical physical laws.",
+    "The known benchmark gives more correct answers and more errors; useful semantic generalization and numerical certification near boundaries remain unestablished."
+  ],
+  "inputs": {
+    "prior_independent_phase_archive_sha256": "19f398fba111333a8cddd4a3e43ac5ace27860b35ae66b42476ad95abc810f11",
+    "profile": "english.frequency-even.ewt-gum-written-235/1",
+    "profile_data_sha256": "7e275c419d9d226e05d7d6eaa5bcabffbebc6c43ffb151a517f25577dbaca4f7",
+    "questions_words_sha256": "8c29b3332afc46f3fb8be04cb5297bf96f39aa7131272dff57869b4485b22a36"
+  },
+  "operator": "research/zfae/packet_phase.py",
+  "output": {
+    "artifact": "packet-phase-v1.jsonl.gz",
+    "rows_compressed_sha256": "906396b0ededdadc99cb98272d09068c2f3d836cfae6612d95f662cfafa7bc6b",
+    "rows_uncompressed_sha256": "e2563ace8adef864117061e6e94d08b93a727e0b049b69340cb15ffb68565907",
+    "stored_outside_repository": true
+  },
+  "publication_equivalence": {
+    "final_ucns_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+    "representative_cases": 8,
+    "representative_outputs_fields_margins_controls_byte_identical": true,
+    "three_candidate_modules": {
+      "packet_phase.py": {
+        "change": "supplemental module and behavioral contract comments only",
+        "executable_ast_identical": true,
+        "frozen_sha256": "b7d12ddd37b4f7c401f153513eff5aa1aaed15d4e7d164930af9ed8edaa7a8f8",
+        "publication_sha256": "8f604ec40f3099a49ddfc1da76f26dedbbea4156cc5f7e5ba546ace919830aa6"
+      },
+      "packet_probe.py": {
+        "change": "supplemental module and behavioral contract comments only",
+        "executable_ast_identical": true,
+        "frozen_sha256": "6965e9e5d448adcde572180ffaa217104800219108ecba722243543c4a85d8e6",
+        "publication_sha256": "5f0dd12cb2739cae04677d210c3a3e309ec8f13ca3580953b230c5be035c8f2b"
+      },
+      "recursive_phase.py": {
+        "change": "supplemental module and behavioral contract comments only",
+        "executable_ast_identical": true,
+        "frozen_sha256": "87297eb285d705fe0af080eb08400ba96b9ca5ce1566097a45c30a6e8fad240e",
+        "publication_sha256": "f4981afe7d27778389314dc720649cc09cf7475bb18dfa84ebc3991551cc0e9c"
+      }
+    },
+    "uchc": {
+      "executed_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "modules": {
+        "english_gonol.heat_inference": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "ba5e65d6982d4123546daa62348f02fd0e872fa85e58eb9883acb178d450e42d",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/heat_inference.py",
+          "publication_sha256": "ba5e65d6982d4123546daa62348f02fd0e872fa85e58eb9883acb178d450e42d",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "_locate",
+            "_trial",
+            "_near",
+            "_heats",
+            "_span_index",
+            "_outcome",
+            "_attend_job",
+            "_focused_jobs",
+            "experiment"
+          ]
+        },
+        "english_gonol.heat_maps": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "ebb1c63dc8160e27dc2fefe795e3cac7e51e04e08ec89693e1ddc457f3b6bad0",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<genexpr>",
+            "<module>",
+            "HeatMaps"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/heat_maps.py",
+          "publication_sha256": "ebb1c63dc8160e27dc2fefe795e3cac7e51e04e08ec89693e1ddc457f3b6bad0",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "_counts",
+            "_frames",
+            "HeatMaps"
+          ]
+        },
+        "english_gonol.joint_inference": {
+          "added_defined_symbols": [
+            "_local_heat"
+          ],
+          "added_symbols_not_called_in_representatives": [
+            "_local_heat"
+          ],
+          "changed_defined_symbols": [
+            "_arrays"
+          ],
+          "changed_symbols_not_called_in_representatives": [
+            "_arrays"
+          ],
+          "executed_sha256": "c085dda2d351f4a438ffa2da897b3a1bfd879ab02daa1fe2b21a328f43404c85",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/joint_inference.py",
+          "publication_sha256": "581f669eb940710a09fc90edb6c648b90e47de799a2e748f7bb02b74621d477d",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "_copies",
+            "_span",
+            "evaluate",
+            "_load",
+            "_jobs",
+            "_init",
+            "_worker",
+            "_proposals",
+            "experiment"
+          ]
+        },
+        "english_gonol.language": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "0620712b60b0c51483f45212dc63fc139b1c51a561ad863512344a5477727352",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/language/__init__.py",
+          "publication_sha256": "0620712b60b0c51483f45212dc63fc139b1c51a561ad863512344a5477727352",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": []
+        },
+        "english_gonol.language.affixes": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "50df16c8dd71dcc0e1d964ac36909b3d48fbedbf404e27312492024261e36392",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "AffixRecord"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/language/affixes.py",
+          "publication_sha256": "50df16c8dd71dcc0e1d964ac36909b3d48fbedbf404e27312492024261e36392",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "AffixRecord",
+            "_canon_path",
+            "_slug",
+            "load_affix_inventory",
+            "affix_inventory_record"
+          ]
+        },
+        "english_gonol.language.manifest": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "ae0b1176398f48463c3082f46afc7cd82e7273a72555a3c76e47e8fe90e15155",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "EnglishEmbeddingManifest"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/language/manifest.py",
+          "publication_sha256": "ae0b1176398f48463c3082f46afc7cd82e7273a72555a3c76e47e8fe90e15155",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "EnglishEmbeddingManifest",
+            "embedding_manifest"
+          ]
+        },
+        "english_gonol.language.model": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "35a8ce27dcc70011cba1d31c3d6f9b1c4ec24f49a63316226ff92d12ce3332b4",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "AtomicForkRelation",
+            "AtomicForkResult",
+            "Attestation",
+            "CompositionNode",
+            "LexicalEvidence",
+            "Soundness"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/language/model.py",
+          "publication_sha256": "35a8ce27dcc70011cba1d31c3d6f9b1c4ec24f49a63316226ff92d12ce3332b4",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "Attestation",
+            "Soundness",
+            "AtomicForkRelation",
+            "CompositionNode",
+            "LexicalEvidence",
+            "AtomicForkResult"
+          ]
+        },
+        "english_gonol.language.morphology": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "84ea74d3498442c313bc318f0d19c4951ef59ad8411f0122bdb7a116383460ce",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "Decomposition",
+            "MorphologyGraph"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/language/morphology.py",
+          "publication_sha256": "84ea74d3498442c313bc318f0d19c4951ef59ad8411f0122bdb7a116383460ce",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "Decomposition",
+            "MorphologyGraph",
+            "_compound_parts",
+            "_alternative_key",
+            "_affix_candidate_index",
+            "_candidate_affixes",
+            "build_morphology_graph"
+          ]
+        },
+        "english_gonol.language.relational_bridge": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "1c1185c01bd63d82c29277cf3271b788e60f39ee20ba6c486986ff46ff9c8f79",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "DirectAtomicFreeze",
+            "LexicalBridgeError",
+            "MolecularFreeze",
+            "UCNSProducerVerification"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/language/relational_bridge.py",
+          "publication_sha256": "1c1185c01bd63d82c29277cf3271b788e60f39ee20ba6c486986ff46ff9c8f79",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "LexicalBridgeError",
+            "canonical_json_bytes",
+            "_digest",
+            "_git",
+            "UCNSProducerVerification",
+            "_committed_ucns_module_bytes",
+            "verify_ucns_producer",
+            "_load_verified_ucns_module",
+            "_ucns_api",
+            "_relation_codes",
+            "DirectAtomicFreeze",
+            "MolecularFreeze",
+            "build_direct_atomic",
+            "build_molecular",
+            "freeze_branch",
+            "_read_branch",
+            "validate_frozen_branch",
+            "compare_frozen_branches"
+          ]
+        },
+        "english_gonol.language.rendering": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "83a1b8c8fb31c7bc64a857b7f57a67079e01daa19f0d7e1d74cd501b61b0ec20",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "TransformationRule"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/language/rendering.py",
+          "publication_sha256": "83a1b8c8fb31c7bc64a857b7f57a67079e01daa19f0d7e1d74cd501b61b0ec20",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "TransformationRule",
+            "transformation_inventory",
+            "normalize_lemma",
+            "_ordered_unique",
+            "_is_cvc",
+            "render_affix_candidates",
+            "inverse_affix_candidates",
+            "compound_candidates"
+          ]
+        },
+        "english_gonol.language.source": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "beb4d86f9c2a2879d3f63f4b73867af19edf33a2fdd6fea32e4e6e14c6b4ae2f",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "LexemeRecord",
+            "SenseRecord",
+            "SynsetRecord",
+            "WordnetSnapshot"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/language/source.py",
+          "publication_sha256": "beb4d86f9c2a2879d3f63f4b73867af19edf33a2fdd6fea32e4e6e14c6b4ae2f",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "SenseRecord",
+            "LexemeRecord",
+            "SynsetRecord",
+            "WordnetSnapshot",
+            "_load_yaml",
+            "_source_tree_digest",
+            "_relation_values",
+            "_iter_entry_files",
+            "_iter_synset_files",
+            "load_oewn_2025"
+          ]
+        },
+        "english_gonol.lexical_grid": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "9bbf067034d2f0a1a3d72b32526c71e08165e25bdbd637ac57e5e4f3f15aa929",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "bearing",
+            "letter",
+            "spelling",
+            "surfaces",
+            "surfaces.<locals>.flatten"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/lexical_grid.py",
+          "publication_sha256": "9bbf067034d2f0a1a3d72b32526c71e08165e25bdbd637ac57e5e4f3f15aa929",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "bearing",
+            "letter",
+            "spelling",
+            "sequential",
+            "dependent",
+            "surfaces",
+            "completions",
+            "_legacy",
+            "_components",
+            "_reader",
+            "restore",
+            "_lexicon",
+            "_blocks",
+            "_pack",
+            "_center_batch",
+            "_extras",
+            "complete",
+            "build"
+          ]
+        },
+        "english_gonol.recursive_heat": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "77ba0c71a62a7adad997ce5a587186395bf575cca7dd0cae0e4fcbb399ddc9cf",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/recursive_heat.py",
+          "publication_sha256": "77ba0c71a62a7adad997ce5a587186395bf575cca7dd0cae0e4fcbb399ddc9cf",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "runs",
+            "records",
+            "_record",
+            "_batch",
+            "_read_batch",
+            "project",
+            "corpus",
+            "_span_counts",
+            "_roles",
+            "_observe",
+            "_write",
+            "aggregate",
+            "build"
+          ]
+        },
+        "english_gonol.unicode_construction": {
+          "added_defined_symbols": [],
+          "changed_defined_symbols": [],
+          "executed_sha256": "c5ae5b1232af5a642093d5ebce7a21602f02b1b3b27bbf646fd50bd1a7d60180",
+          "module_scope_ast_identical": true,
+          "observed_call_symbols": [
+            "<module>",
+            "_inventory",
+            "_inventory.<locals>.<genexpr>",
+            "_inventory.<locals>.<lambda>"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "human/english/english_gonol/unicode_construction.py",
+          "publication_sha256": "c5ae5b1232af5a642093d5ebce7a21602f02b1b3b27bbf646fd50bd1a7d60180",
+          "removed_defined_symbols": [],
+          "unchanged_defined_symbols": [
+            "_inventory",
+            "_replay_closed",
+            "main"
+          ]
+        },
+        "uchc_halving": {
+          "executed_sha256": "e402810a2b57246d7712e3f10feb6eaab0d6de0207141bd2242437f2570a8eab",
+          "observed_call_symbols": [
+            "<module>",
+            "BearingProfile"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "shared/uchc_halving/__init__.py",
+          "publication_sha256": "e402810a2b57246d7712e3f10feb6eaab0d6de0207141bd2242437f2570a8eab",
+          "source_bytes_identical": true
+        },
+        "uchc_halving.cli": {
+          "executed_sha256": "1a3a4383e34086df5e6b85d084ea78273ebc0ba7bdfa0c830891997789f52754",
+          "observed_call_symbols": [
+            "<module>"
+          ],
+          "observed_call_symbols_unchanged": true,
+          "path": "shared/uchc_halving/cli.py",
+          "publication_sha256": "1a3a4383e34086df5e6b85d084ea78273ebc0ba7bdfa0c830891997789f52754",
+          "source_bytes_identical": true
+        }
+      },
+      "publication_commit": "fbeefb61b353d6d314e4084fe976862880e16b1a",
+      "representative_replay": {
+        "cases": 8,
+        "changed_or_added_uchc_functions_called": false,
+        "complete_outputs_fields_margins_controls_byte_identical": true,
+        "observed_uchc_call_set_identical": true,
+        "outputs_sha256": "b25d6a41a0f1653a2a8de68b829ca6bb7e63571d377e847e3b5d55f9ce296c2a",
+        "uchc_commit": "fbeefb61b353d6d314e4084fe976862880e16b1a",
+        "ucns_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711"
+      },
+      "static_call_scope": "Packet infer uses echo._branch, and controls call origin_echo._trace directly; neither path calls echo._joint or joint_inference.evaluate. The only changed UCHC definition, joint_inference._arrays, is reachable through joint_inference.evaluate, which is outside these operator paths. heat_maps source is byte-identical between these two exact commits."
+    },
+    "ucns_scope": "all executed symbols and module-level AST unchanged; closest_affine_rays changed but not called, local_measurements added but not called"
+  },
+  "results": {
+    "competition": {
+      "packet": {
+        "absent": 228,
+        "ambiguous": 134,
+        "correct": 54,
+        "wrong": 54
+      },
+      "phase": {
+        "absent": 410,
+        "ambiguous": 10,
+        "correct": 25,
+        "wrong": 25
+      },
+      "twist": {
+        "absent": 410,
+        "ambiguous": 10,
+        "correct": 25,
+        "wrong": 25
+      }
+    },
+    "public": {
+      "packet": {
+        "absent": 15503,
+        "correct": 2487,
+        "wrong": 1554
+      },
+      "phase": {
+        "absent": 17435,
+        "correct": 1349,
+        "wrong": 760
+      },
+      "twist": {
+        "absent": 17273,
+        "correct": 1447,
+        "wrong": 824
+      }
+    }
+  },
+  "runtime": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "schema": "the-interdependency.stack-zfae-packet-replay",
+  "scope": {
+    "competition": 470,
+    "one_blas_thread_per_worker": true,
+    "public": 19544,
+    "sample": false,
+    "total": 20014,
+    "workers": 4
+  },
+  "source": {
+    "competition": {
+      "base_or_publication_commit": "38c58d774a8d9c288671f1ab1b3cd7b3ea56d0d2",
+      "executed_sha256": "52ff7c133ede4cc80a81b581d8ac22e0c36856cc9c28007601e51491ce547688",
+      "path": "research/zfae/competition.py",
+      "repository": "The-Interdependency/stack"
+    },
+    "echo": {
+      "base_or_publication_commit": "38c58d774a8d9c288671f1ab1b3cd7b3ea56d0d2",
+      "executed_sha256": "d518ca65f03a3150809e9d809aedf80418010adf37f3535a55c8843660822e54",
+      "path": "research/zfae/echo.py",
+      "repository": "The-Interdependency/stack"
+    },
+    "echo_probe": {
+      "base_or_publication_commit": "38c58d774a8d9c288671f1ab1b3cd7b3ea56d0d2",
+      "executed_sha256": "b2435995880b679d97cc6b1afd573f1aa5b5bb55901a007c0593d806838e1aef",
+      "path": "research/zfae/echo_probe.py",
+      "repository": "The-Interdependency/stack"
+    },
+    "english_gonol.heat_inference": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "ba5e65d6982d4123546daa62348f02fd0e872fa85e58eb9883acb178d450e42d",
+      "path": "human/english/english_gonol/heat_inference.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.heat_maps": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "ebb1c63dc8160e27dc2fefe795e3cac7e51e04e08ec89693e1ddc457f3b6bad0",
+      "path": "human/english/english_gonol/heat_maps.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.joint_inference": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "c085dda2d351f4a438ffa2da897b3a1bfd879ab02daa1fe2b21a328f43404c85",
+      "path": "human/english/english_gonol/joint_inference.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.language": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "0620712b60b0c51483f45212dc63fc139b1c51a561ad863512344a5477727352",
+      "path": "human/english/english_gonol/language/__init__.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.language.affixes": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "50df16c8dd71dcc0e1d964ac36909b3d48fbedbf404e27312492024261e36392",
+      "path": "human/english/english_gonol/language/affixes.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.language.manifest": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "ae0b1176398f48463c3082f46afc7cd82e7273a72555a3c76e47e8fe90e15155",
+      "path": "human/english/english_gonol/language/manifest.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.language.model": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "35a8ce27dcc70011cba1d31c3d6f9b1c4ec24f49a63316226ff92d12ce3332b4",
+      "path": "human/english/english_gonol/language/model.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.language.morphology": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "84ea74d3498442c313bc318f0d19c4951ef59ad8411f0122bdb7a116383460ce",
+      "path": "human/english/english_gonol/language/morphology.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.language.relational_bridge": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "1c1185c01bd63d82c29277cf3271b788e60f39ee20ba6c486986ff46ff9c8f79",
+      "path": "human/english/english_gonol/language/relational_bridge.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.language.rendering": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "83a1b8c8fb31c7bc64a857b7f57a67079e01daa19f0d7e1d74cd501b61b0ec20",
+      "path": "human/english/english_gonol/language/rendering.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.language.source": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "beb4d86f9c2a2879d3f63f4b73867af19edf33a2fdd6fea32e4e6e14c6b4ae2f",
+      "path": "human/english/english_gonol/language/source.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.lexical_grid": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "9bbf067034d2f0a1a3d72b32526c71e08165e25bdbd637ac57e5e4f3f15aa929",
+      "path": "human/english/english_gonol/lexical_grid.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.recursive_heat": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "77ba0c71a62a7adad997ce5a587186395bf575cca7dd0cae0e4fcbb399ddc9cf",
+      "path": "human/english/english_gonol/recursive_heat.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "english_gonol.unicode_construction": {
+      "base_or_publication_commit": "4ee267034168303d77df6fc27bbcf3151ead897d",
+      "executed_sha256": "c5ae5b1232af5a642093d5ebce7a21602f02b1b3b27bbf646fd50bd1a7d60180",
+      "path": "human/english/english_gonol/unicode_construction.py",
+      "repository": "The-Interdependency/uchc"
+    },
+    "origin_echo": {
+      "base_or_publication_commit": "38c58d774a8d9c288671f1ab1b3cd7b3ea56d0d2",
+      "executed_sha256": "581d4d808bd07dd6726d8b7f157db7764cbcf925fedb36e9412fa09b6cad0424",
+      "path": "research/zfae/origin_echo.py",
+      "repository": "The-Interdependency/stack"
+    },
+    "origin_probe": {
+      "base_or_publication_commit": "38c58d774a8d9c288671f1ab1b3cd7b3ea56d0d2",
+      "executed_sha256": "44e8fe4974c6937d483cc8e0fe9144608967c9b8abca533777a9fd6a25b48ce1",
+      "path": "research/zfae/origin_probe.py",
+      "repository": "The-Interdependency/stack"
+    },
+    "packet_phase": {
+      "base_or_publication_commit": "38c58d774a8d9c288671f1ab1b3cd7b3ea56d0d2",
+      "executed_sha256": "b7d12ddd37b4f7c401f153513eff5aa1aaed15d4e7d164930af9ed8edaa7a8f8",
+      "path": "research/zfae/packet_phase.py",
+      "publication_ast_identical": true,
+      "publication_sha256": "8f604ec40f3099a49ddfc1da76f26dedbbea4156cc5f7e5ba546ace919830aa6",
+      "repository": "The-Interdependency/stack",
+      "snapshot_change": "new candidate over Stack baseline; publication adds metadata comments only"
+    },
+    "packet_probe": {
+      "base_or_publication_commit": "38c58d774a8d9c288671f1ab1b3cd7b3ea56d0d2",
+      "executed_sha256": "6965e9e5d448adcde572180ffaa217104800219108ecba722243543c4a85d8e6",
+      "path": "research/zfae/packet_probe.py",
+      "publication_ast_identical": true,
+      "publication_sha256": "5f0dd12cb2739cae04677d210c3a3e309ec8f13ca3580953b230c5be035c8f2b",
+      "repository": "The-Interdependency/stack",
+      "snapshot_change": "new candidate over Stack baseline; publication adds metadata comments only"
+    },
+    "ucns.attention": {
+      "added_unused_symbols": [],
+      "base_or_publication_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "changed_unused_symbols": [],
+      "executed_sha256": "3e3b47a2eb282d65bff7e2861357591d0ccb3f4324099c76fe8bae4748697c93",
+      "module_scope_ast_identical": true,
+      "path": "src/ucns/attention.py",
+      "publication_sha256": "3e3b47a2eb282d65bff7e2861357591d0ccb3f4324099c76fe8bae4748697c93",
+      "repository": "The-Interdependency/ucns",
+      "unchanged_defined_symbols": [
+        "Gonol",
+        "Shape",
+        "_check",
+        "compare",
+        "_chart",
+        "_canonical",
+        "_pair",
+        "_measure",
+        "measure"
+      ]
+    },
+    "ucns.inter_scale": {
+      "added_unused_symbols": [],
+      "base_or_publication_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "changed_unused_symbols": [],
+      "executed_sha256": "7c6d5751e1c8528c3c548771763a2e263a5eede50b223d5051bad9132075c48e",
+      "module_scope_ast_identical": true,
+      "path": "src/ucns/inter_scale.py",
+      "publication_sha256": "7c6d5751e1c8528c3c548771763a2e263a5eede50b223d5051bad9132075c48e",
+      "repository": "The-Interdependency/ucns",
+      "unchanged_defined_symbols": [
+        "Placement",
+        "Landing",
+        "_ordered",
+        "_placements",
+        "placements",
+        "_chart",
+        "_lift",
+        "transport",
+        "_descend",
+        "attention",
+        "centered_focus"
+      ]
+    },
+    "ucns.joint_attention": {
+      "added_unused_symbols": [],
+      "base_or_publication_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "changed_unused_symbols": [],
+      "executed_sha256": "893c6c6a2c53a6e0c28b331bbd8c8a865de459b9d8d8461088db301db995a3b9",
+      "module_scope_ast_identical": true,
+      "path": "src/ucns/joint_attention.py",
+      "publication_sha256": "893c6c6a2c53a6e0c28b331bbd8c8a865de459b9d8d8461088db301db995a3b9",
+      "repository": "The-Interdependency/ucns",
+      "unchanged_defined_symbols": [
+        "Trace",
+        "_validate",
+        "_moments",
+        "_field",
+        "_local",
+        "_sequence_rays",
+        "_point",
+        "Surround"
+      ]
+    },
+    "ucns.native_observables": {
+      "added_unused_symbols": [],
+      "base_or_publication_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "changed_unused_symbols": [
+        "closest_affine_rays"
+      ],
+      "executed_sha256": "d639469ed218cef5904954a68df90243e4741d68a65e9efbbef1abe7f3778fd2",
+      "module_scope_ast_identical": true,
+      "path": "src/ucns/native_observables.py",
+      "publication_sha256": "876651d5619200435ebdaf631a661cb1bcbdf1a745caa8c5a34a209672c7edf6",
+      "repository": "The-Interdependency/ucns",
+      "unchanged_defined_symbols": [
+        "_readonly",
+        "NativeChart",
+        "_ray_data",
+        "chart_points",
+        "native_symmetry",
+        "RayIncidence",
+        "_coincident",
+        "frame_ray_incidence",
+        "AffineRayDistance",
+        "AffinePlacement",
+        "child_placement"
+      ]
+    },
+    "ucns.native_sweep": {
+      "added_unused_symbols": [],
+      "base_or_publication_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "changed_unused_symbols": [],
+      "executed_sha256": "1d6e5e5bd90140c3d5dedb660aac87ed94561b5c92e6c729737ee238c5fa718c",
+      "module_scope_ast_identical": true,
+      "path": "src/ucns/native_sweep.py",
+      "publication_sha256": "1d6e5e5bd90140c3d5dedb660aac87ed94561b5c92e6c729737ee238c5fa718c",
+      "repository": "The-Interdependency/ucns",
+      "unchanged_defined_symbols": [
+        "_angles",
+        "orbits",
+        "_walk",
+        "_layers",
+        "_profile",
+        "_interference",
+        "_cells",
+        "_intersection",
+        "Sweep",
+        "_space_cells",
+        "_carry",
+        "SpaceSweep",
+        "_octaves",
+        "_waves",
+        "_width",
+        "HarmonicSweep",
+        "_spin_coefficients",
+        "PerspectiveSweep",
+        "NestedSweep",
+        "ComplexSweep"
+      ]
+    },
+    "ucns.normal_grid": {
+      "added_unused_symbols": [],
+      "base_or_publication_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "changed_unused_symbols": [],
+      "executed_sha256": "3ac382f393386bbbaab088c7c0948637fd91c99ee0f04437dd2aa12448d7c268",
+      "module_scope_ast_identical": true,
+      "path": "src/ucns/normal_grid.py",
+      "publication_sha256": "3ac382f393386bbbaab088c7c0948637fd91c99ee0f04437dd2aa12448d7c268",
+      "repository": "The-Interdependency/ucns",
+      "unchanged_defined_symbols": [
+        "Spoke",
+        "_exact",
+        "_advance",
+        "_anchor",
+        "_bearing",
+        "sequence",
+        "star",
+        "read",
+        "axes",
+        "lifted_axes",
+        "centered",
+        "separate",
+        "normal_vectors"
+      ]
+    },
+    "ucns.scalar_bearing": {
+      "added_unused_symbols": [],
+      "base_or_publication_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "changed_unused_symbols": [],
+      "executed_sha256": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
+      "module_scope_ast_identical": true,
+      "path": "src/ucns/scalar_bearing.py",
+      "publication_sha256": "e2f31f51676974b1d40379c7ff211926c86d9d6a9f37bd8c36c14dff17215013",
+      "repository": "The-Interdependency/ucns",
+      "unchanged_defined_symbols": [
+        "scalar_value",
+        "unicode_scalar_turn",
+        "scalar_from_turn"
+      ]
+    },
+    "ucns.shape": {
+      "added_unused_symbols": [
+        "local_measurements"
+      ],
+      "base_or_publication_commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "changed_unused_symbols": [],
+      "executed_sha256": "5c0fc0246ea6bcb89a33a85f05d913d5802676d9a85953840af40c3dd65ae761",
+      "module_scope_ast_identical": true,
+      "path": "src/ucns/shape.py",
+      "publication_sha256": "f9b9a9e373a0c6ba8dd7ff5411bdea7f8fa46b6a2a73f28035752183577d3b86",
+      "repository": "The-Interdependency/ucns",
+      "unchanged_defined_symbols": [
+        "_angles",
+        "_cloud",
+        "_walk",
+        "_points",
+        "_crossings",
+        "_overlay",
+        "_sector",
+        "_symmetry",
+        "_leaf",
+        "_mirror",
+        "_node",
+        "inspect",
+        "local_shape"
+      ]
+    }
+  },
+  "specification": "research/zfae/PACKET_PHASE.md",
+  "standing": "experimental native packet readout; no semantic advantage established",
+  "verification": {
+    "complete_source_hashes_unchanged_during_run": true,
+    "direct_geometry_checks": {
+      "all_thirteen_nonempty_symmetric_lanes_retained": true,
+      "base_packets": 7,
+      "child_endpoint_lands": true,
+      "common_rotation": true,
+      "expected_base": 7,
+      "nested_geometry_intervention": true,
+      "normal_support": [
+        1,
+        0
+      ],
+      "retained_packets": 9,
+      "signed_interference": [
+        2.0000000000000004,
+        0.0
+      ],
+      "symmetric_half_energies": [
+        0.33333333333333354,
+        0.3333333333333333
+      ],
+      "symmetric_margin": 2.220446049250313e-16
+    },
+    "independent_recount_matches": true,
+    "strict_polar_control": {
+      "all_five_masks_and_outputs_match_original_inherited_candidate": true,
+      "cases": 6,
+      "undefined_field_retained": true,
+      "unresolved_preserves_input_state_identity": true
+    }
+  },
+  "version": "1.0.0"
+}

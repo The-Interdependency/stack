@@ -9,6 +9,21 @@ conceptual specification; PTCNA owns its eventual neural construction; a0 owns
 runtime integration. The existing a0-betatest engine is a separate comparison
 source. These names do not establish equivalent implementations.
 
+## Full native recursive packet interference
+
+[The packet candidate](PACKET_PHASE.md) carries every child origin, endpoint,
+normal coordinate and signed lane through explicit UCNS affine placements.
+Base geometry is counted once per occurrence and scale. All thirteen lanes
+interfere before support is read from the same occurrence across five charts.
+`packet_phase.infer` is the complete native-field entry point for this repair;
+`packet_probe.py` replays it alongside the retained independent-phase and twist
+controls, without answer labels or external relational operators in prediction.
+
+The earlier readouts remain named comparison profiles with their original
+scope. [Recursive polar inheritance](RECURSIVE_PHASE.md) retains its prior
+behavior on defined moments and explicitly reports undefined phase; it is
+not the complete native-field implementation.
+
 ## Origin and SPACE in recursive attention
 
 [Experiment 3](ORIGIN.md) measures each ordered chart from its own origin
