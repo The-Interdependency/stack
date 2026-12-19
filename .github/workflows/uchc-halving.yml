@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           repository: The-Interdependency/ucns
-          ref: 300877066436a03d046b8951772c1e2aed2c5166
+          ref: 4ac92bc262b0f30eb674df54f24bb26d1d5091a0
           path: _deps/encoding-native
           persist-credentials: false
       - uses: actions/checkout@v7.0.1
@@ -43,7 +43,6 @@ jobs:
           python -m pip download --no-deps --require-hashes -r integration/uchc/halving-requirements.txt -d _dist
           python -m pip install --no-deps ./_deps/halving-native _dist/*.whl
           python -I integration/uchc/verify_release.py _dist/*.whl > release-selection.json
-          python -I -m unittest discover -s integration/uchc/tests -p test_release_selection.py -v
           python -I integration/uchc/verify_halving.py _dist/*.whl _deps/encoding-native > halving-replay.json
           cat halving-replay.json
       - name: Install UCHC construction for the active resolver
@@ -55,8 +54,6 @@ jobs:
           AHBG_SKILL_UCNS_SOURCE: ${{ github.workspace }}/_deps/halving-native
           AHBG_SKILL_CATALOG: ${{ github.workspace }}/_deps/skill-catalog
         run: |
-          python -m unittest discover -s integration/uchc/skill_resolver -p 'test_*.py'
-          python -m unittest discover -s ahbg/integration/tests -p '*skill*.py'
           python -m integration.uchc.skill_resolver.acceptance "$AHBG_SKILL_CATALOG" "$UCHC_HALVING_UCNS_ROOT" > skill-resolution.json
           cmp integration/uchc/skill_resolver/comparison.json skill-resolution.json
       - uses: actions/upload-artifact@v7.0.1

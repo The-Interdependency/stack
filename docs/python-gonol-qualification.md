@@ -30,14 +30,13 @@ independent process executions.
 
 ## Reproduction
 
-Use Python 3.12.14 and `pip install --require-hashes -r requirements-language-tests.txt`.
+Use Python 3.12.14.
 Set `UCNS_SOURCE_ROOT` to UCNS `ee8addc0af36f02b64b42cb355734cb72a126ea5`.
-From `research/python-gonol`:
-
-```bash
-python -m pytest -q tests ../../tools/tests/test_python_qualification.py --junitxml=/tmp/python-tests.xml
-python ../../tools/qualify_python_gonols.py check-tests /tmp/python-tests.xml
-```
+The construction and qualification test suites were retired in
+`23411d5c3105e0321c57c35a522a727c8950c176`. Their historical qualification records
+remain intact. The current `python-gonol.yml` checks Stack consistency and the
+selected installed release identity; it does not rerun the deleted tests or
+the complete qualification below.
 
 From Stack's root, run `python-pass` twice in separate processes and new output
 directories, then compare. Install the [hash-locked wheel](../integration/uchc/python-requirements.txt)
