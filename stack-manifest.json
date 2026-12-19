@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "0cee19eb3647791d8dd60d748439926c602cc18ae6fa22da3e85059bfad56aca",
+  "work_graph_sha256": "f5779575d429d0ac417513c7a1fb0c77656d923596f576685acaa7a5faa02026",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -73,7 +73,8 @@
       "Weave has an explicit Stack-owned native binary sequence-cycle candidate with exact recovery; other profiles, private/public lifting, authentication/state and full-cipher security remain unresolved.",
       "Weave native public/private key derivation and source of asymmetry remain unresolved; source-bound key metadata does not establish a native asymmetric law.",
       "a0 Municipality is specification-first composition research; native semantic-origin/affixiation integration, operational authorities and its fifth workflow remain unresolved; no runtime or six-month proof is established by placement.",
-      "Pi radix research has measured finite cross-base recurrences; a base-independent segmentation or generating law remains unestablished, and no pi normality or cryptographic security follows from the finite prefixes."
+      "Pi radix research has measured finite cross-base recurrences; a base-independent segmentation or generating law remains unestablished, and no pi normality or cryptographic security follows from the finite prefixes.",
+      "The native source-execution lane in research/edcm/python_contracts/native_geometry/ remains a bounded Stack research evaluator; unrestricted Python and native replacements for its declared process/library adapters are not established, and no general Python construction or canonical authority transfers."
     ]
   },
   "research_participants": [
@@ -1301,6 +1302,66 @@
       "canonical_release": false,
       "authority_transfer": false,
       "artifact_sha256": "84d821531a5c4767b3d5a09b9feb0d76a0498d2ab34a1fda3e4b8d4300027b84"
+    },
+    {
+      "workspace": "research/edcm/python_contracts/native_geometry/",
+      "participant_id": "native-execution-stack",
+      "repository": "The-Interdependency/stack",
+      "commit": "4f8713f8cee712932a4ffe061d4297b187db19dd",
+      "authority": "Stack-local bounded contract-evaluator execution profile",
+      "relation": "integration baseline for native source grammar, values, scopes, heap and control; candidate implementation is identified by its containing Stack commit",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/edcm/python_contracts/native_geometry/",
+      "participant_id": "native-execution-ucns",
+      "repository": "The-Interdependency/ucns",
+      "commit": "f0d9dd4e111b6e15943e65019d084a353bbb8711",
+      "authority": "native scalar bearings and recursive disc-stack geometry",
+      "relation": "exact geometry producer consumed by the native source-execution lane; no geometry ownership transfers to Stack or EDCM",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/edcm/python_contracts/native_geometry/",
+      "participant_id": "native-execution-uchc",
+      "repository": "The-Interdependency/uchc",
+      "commit": "fbeefb61b353d6d314e4084fe976862880e16b1a",
+      "authority": "ordinal construction and verification of the consumed UCNS producer",
+      "relation": "exact verified producer loader for native source occurrences and ordered frames",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/edcm/python_contracts/native_geometry/",
+      "participant_id": "native-execution-edcm",
+      "repository": "The-Interdependency/edcm",
+      "commit": "39a8bbe49560291c516dc79ae84984eb80b029c6",
+      "authority": "measurement projection and typed-observation readout contracts",
+      "relation": "Jaccard readout of independently specified process observations; exact obligations decide pass or failure",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/edcm/python_contracts/native_geometry/",
+      "participant_id": "native-execution-rule-scorer",
+      "repository": "The-Interdependency/skill-lib",
+      "commit": "32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf",
+      "authority": "fixed rule-scorer source and its source-owned behavioral obligations",
+      "relation": "unchanged complete scorer input and owner evidence for native source-sensitive execution qualification",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "research/edcm/python_contracts/native_geometry/",
+      "participant_id": "native-execution-doctrine",
+      "repository": "The-Interdependency/skill-lib",
+      "commit": "4f660b3c74a0c877d3e624032928c8bb03f1b9f2",
+      "authority": "cross-repository work-graph, construction-performance and evidence doctrine",
+      "relation": "exact current doctrine for this scoped structural integration; does not refresh the operational skill snapshot",
+      "canonical_release": false,
+      "authority_transfer": false
     }
   ]
 }

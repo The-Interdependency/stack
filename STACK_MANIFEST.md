@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `0cee19eb3647791d8dd60d748439926c602cc18ae6fa22da3e85059bfad56aca`
+Work-graph SHA-256: `f5779575d429d0ac417513c7a1fb0c77656d923596f576685acaa7a5faa02026`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -465,3 +465,42 @@ Experiment work-graph SHA-256: `ac4adab9c75b01a0a1a70bd0ea5c64841ff99b65c9fb8398
 | `epicycle-metapat` | `The-Interdependency/metapat` | `a283a4289c469e8252641aba439fd49d77e671e9` | recursive simplex participation and measurement distinction |
 | `epicycle-skill-lib` | `The-Interdependency/skill-lib` | `c778d5c2c9bd2370a4e0e2a0120508377f5ad3eb` | maximal coherent action and cross-source evidence discipline |
 | `epicycle-uchc-wheel` | `The-Interdependency/uchc` | `ff5341a86fce2bedfcafbee4f74f236c99ed9a17206e3efdf156850d0f2eab88` | verified release bytes |
+
+
+## Native source execution within the EDCM contract instrument
+
+The bounded candidate in `research/edcm/python_contracts/native_geometry/`
+constructs and executes the supplied scorer source through native grammar, values,
+scopes, heap and control. Its [profile](research/edcm/python_contracts/native_geometry/SOURCE_PROFILE.md)
+and [replay guidance](research/edcm/python_contracts/native_geometry/README.md)
+declare supported syntax, explicit refusals, delegated adapters and qualification.
+The Stack implementation is identified by its containing commit; the Stack row
+below records the integration baseline. These are research source identities,
+not an independent canonical release.
+
+| Participant | Repository | Exact commit | Authority | Relation |
+| --- | --- | --- | --- | --- |
+| `native-execution-stack` | `The-Interdependency/stack` | `4f8713f8cee712932a4ffe061d4297b187db19dd` | Stack-local bounded contract-evaluator execution profile | integration baseline for native source grammar, values, scopes, heap and control; candidate implementation is identified by its containing Stack commit |
+| `native-execution-ucns` | `The-Interdependency/ucns` | `f0d9dd4e111b6e15943e65019d084a353bbb8711` | native scalar bearings and recursive disc-stack geometry | exact geometry producer consumed by the native source-execution lane; no geometry ownership transfers to Stack or EDCM |
+| `native-execution-uchc` | `The-Interdependency/uchc` | `fbeefb61b353d6d314e4084fe976862880e16b1a` | ordinal construction and verification of the consumed UCNS producer | exact verified producer loader for native source occurrences and ordered frames |
+| `native-execution-edcm` | `The-Interdependency/edcm` | `39a8bbe49560291c516dc79ae84984eb80b029c6` | measurement projection and typed-observation readout contracts | Jaccard readout of independently specified process observations; exact obligations decide pass or failure |
+| `native-execution-rule-scorer` | `The-Interdependency/skill-lib` | `32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf` | fixed rule-scorer source and its source-owned behavioral obligations | unchanged complete scorer input and owner evidence for native source-sensitive execution qualification |
+| `native-execution-doctrine` | `The-Interdependency/skill-lib` | `4f660b3c74a0c877d3e624032928c8bb03f1b9f2` | cross-repository work-graph, construction-performance and evidence doctrine | exact current doctrine for this scoped structural integration; does not refresh the operational skill snapshot |
+
+The historical interpreted contract lane, epicycle research and their exact pins
+remain unchanged. `libs/` and ZFAE pins remain unchanged. General Python source/gonol
+construction and bottom-up affixiation remain at `research/python-gonol/`; this
+entry assigns only the finite evaluator's source-execution profile. UCNS owns
+geometry, UCHC owns its consumed construction/producer verification, EDCM owns
+measurement readout, and Stack owns the bounded evaluator candidate.
+
+Source-owned obligations, isolated host witnesses and declared process/library
+adapters retain distinct roles. No semantic, proof, empirical, certification,
+measurement or release status transfers through these connections. Run the
+existing Stack consistency gate and the owning profile's actual-source
+qualification before integration; passing structural checks alone establishes
+only projection coherence.
+
+**hmmm:** Unrestricted Python and native replacements for the declared adapters
+remain outside this finite profile; no general Python construction or canonical
+authority transfers.
