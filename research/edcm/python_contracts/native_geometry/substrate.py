@@ -33,9 +33,10 @@ from ..substrate import Substrate, verify_checkout, _load_module
 from .native_frames import NativeFrames
 from .native_source import construct_program, SourceError
 from .native_program import Machine, NativeProgramRefusal
+from .native_values import NativeValueError
 
 
-EXECUTION = 'native-geometry-source-v2'
+EXECUTION = 'native-geometry-source-v3'
 MAX_SOURCE_SCALARS = 65536
 MAX_REDUCTION_STEPS = 200000
 MAX_CALL_DEPTH = 64
@@ -46,14 +47,16 @@ PINS = {
     'edcm': '39a8bbe49560291c516dc79ae84984eb80b029c6',
 }
 PROFILE = {
-    'source': 'stack.native-python-source/2',
-    'values': 'stack.native-python-values/2',
-    'reducer': 'stack.native-python-reduction/2',
+    'source': 'stack.native-python-source/3',
+    'values': 'stack.native-python-values/3',
+    'reducer': 'stack.native-python-reduction/3',
     'geometry': 'uchc.ordinal-halving/1',
     'adapters': 'edcm.program-adapters/1',
     'source_encoding': 'utf-8-sig',
     'limits': {'source_scalars': MAX_SOURCE_SCALARS, 'reduction_steps': MAX_REDUCTION_STEPS,
-               'call_depth': MAX_CALL_DEPTH, 'active_reduction_depth': MAX_ACTIVE_REDUCTIONS},
+               'call_depth': MAX_CALL_DEPTH, 'active_reduction_depth': MAX_ACTIVE_REDUCTIONS,
+               'collection_items': 4096, 'scalar_items': 16384, 'heap_objects': 4096,
+               'heap_slots': 32768, 'constructed_ray_units': 134217728},
     'producer_commits': PINS,
     'delegated_operations': ['argparse', 'json.loads', 'json.dumps', 'str.encode', 'bytes.decode'],
 }
@@ -109,7 +112,19 @@ class NativeSubstrate(Substrate):
     """Use native source grammar and state; EDCM compares observation only."""
     execution = EXECUTION
 
-    def __init__(self, uchc, ucns, edcm):
+    def __init__(self, uchc, ucns, edcm, *, native_limits=None):
+        limits = dict(PROFILE['limits'])
+        for key, value in ({} if native_limits is None else native_limits).items():
+            if key not in limits or type(value) is not int or value <= 0:
+                raise ValueError('native limits require declared positive integer capacities')
+            if key == 'source_scalars' and value > MAX_SOURCE_SCALARS:
+                raise ValueError('native source scalar grammar limit cannot be enlarged')
+            limits[key] = value
+        self.profile = {**PROFILE, 'limits': limits}
+        self.value_limits = {'max_collection_items': limits['collection_items'],
+                             'max_scalar_items': limits['scalar_items'],
+                             'max_constructed_ray_units': limits['constructed_ray_units']}
+
         uchc, self.ucns, edcm = (Path(p).resolve() for p in (uchc, ucns, edcm))
         for name, path in (('uchc', uchc), ('ucns', self.ucns), ('edcm', edcm)):
             verify_checkout(name, path, revision=PINS[name])
@@ -127,17 +142,34 @@ class NativeSubstrate(Substrate):
         self._metric = _load_module('edcm', edcm, 'edcm/measurement/metrics/stats.py').jaccard
 
     def replay(self, raw, source_id, destination):
+        try:
+            return self._replay(raw, source_id, destination)
+        except MemoryError as error:
+            raise SourceError('native source exceeds host memory availability') from error
+
+    def _replay(self, raw, source_id, destination):
         # This UTF-8 transport boundary does not classify source tokens.
         text = raw.decode('utf-8-sig')
-        if not text or len(text) > MAX_SOURCE_SCALARS:
+        if not text or len(text) > self.profile['limits']['source_scalars']:
             raise SourceError('native source scalar count outside declared profile')
         source = self.scorer.text(text)
-        program = construct_program(self.scorer, source)
+        program = construct_program(self.scorer, source, value_limits=self.value_limits)
         return NativeReplay(source, raw, geometry_digest(self.scorer, program), program)
 
     def execute(self, replay, environment):
-        machine = Machine(self.scorer, environment, max_steps=MAX_REDUCTION_STEPS,
-                          max_call_depth=MAX_CALL_DEPTH, max_active_reductions=MAX_ACTIVE_REDUCTIONS)
+        try:
+            return self._execute(replay, environment)
+        except NativeValueError as error:
+            raise NativeProgramRefusal(str(error)) from error
+        except MemoryError as error:
+            raise NativeProgramRefusal('native execution exceeds host memory availability') from error
+
+    def _execute(self, replay, environment):
+        limits = self.profile['limits']
+        machine = Machine(self.scorer, environment, max_steps=limits['reduction_steps'],
+                          max_call_depth=limits['call_depth'], max_active_reductions=limits['active_reduction_depth'],
+                          max_heap_objects=limits['heap_objects'], max_heap_slots=limits['heap_slots'],
+                          **self.value_limits)
         result = machine.run(replay.program)
         _, _, attachments = self.scorer.children(replay.program)
         construction = {
@@ -145,6 +177,8 @@ class NativeSubstrate(Substrate):
             'source_attachments': len(self.scorer.children(attachments)),
             'reduction_steps': machine.steps,
             'heap_objects': len(self.scorer.children(machine.heap)),
+            'heap_slots': machine.heap_slots,
+            'constructed_ray_units': machine.v.constructed_ray_units,
             'native_state_sha256': geometry_digest(self.scorer, result.state),
         }
         return result.observation, construction

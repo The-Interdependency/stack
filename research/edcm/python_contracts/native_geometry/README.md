@@ -99,6 +99,60 @@ demanded. No native refusal falls back to the historical interpreter.
 
 ## Replay
 
+### Native v3 resource configuration
+
+The v3 profile repairs receiver-specific method dispatch, exception-class
+raising, division validation/error observations, generator cleanup and incremental
+dictionary-comprehension insertion. A dictionary entry evaluates its key and
+value before insertion; an invalid key stops later entries. Namespace attributes
+remain available even when named `get`, `values`, `append` or `strip`.
+Admitted native method signatures are `dict.get(key[, default])`, `dict.values()`,
+`list.append(value)` and zero-argument `str.strip()`. Other native method
+signatures explicitly refuse. Unsupported identity-sensitive keys and
+string/bytes formatting also explicitly refuse.
+
+| Operational capacity | Qualified default |
+| --- | ---: |
+| Source scalars | 65,536 |
+| Reductions | 200,000 |
+| Active calls / active reductions | 64 / 64 |
+| List, tuple, dictionary or set children | 4,096 |
+| Scalar/byte occurrences per native string/bytes value | 16,384 |
+| Retained mutable heap objects | 4,096 |
+| Direct heap value slots | 32,768 |
+| Cumulative value-construction ray units | 134,217,728 |
+
+Dictionary entries contribute two direct heap slots; other mutable elements
+contribute one. Aliases share an object. Replacement subtracts its old slot
+charge before adding its new charge. Allocated objects remain in the execution's
+retained heap. Source geometry/attachments retain their separate source limit.
+Adapter transport limits are unchanged; default native admission may refuse a
+value that fits a larger external transport limit.
+
+Before each typed value frame with `n` rays including its tag is constructed,
+the meter charges `n*(n+1)/2` ordinal ray units. Each typed-value constructor
+instance has its own cumulative budget: source construction, runtime source
+revalidation and execution each start a fresh meter. This allocation-work
+bound covers immutable values as well as collections. It is not a byte estimate,
+a language predicate or a measured memory footprint. Builders guard size before
+expanding geometry and close generators before errors/refusals propagate.
+Fixed-size quota observation does not consume execution capacity.
+
+Larger operational budgets are explicit: for example,
+`NativeSubstrate(..., native_limits={"scalar_items": 65536,
+"constructed_ray_units": 4294967296})`. Corresponding `Machine` and
+`execute_native_program` keyword arguments are available. Source construction,
+revalidation, execution and the returned profile share the configuration. The
+source grammar limit cannot be enlarged this way. This is a different declared
+profile; the qualified consumer binds the defaults. No override promises host
+resource availability.
+
+Host `MemoryError` during native admission, initialization, execution, adapters
+or final observation is terminal evaluator unavailability. Source handlers and
+`finally` cannot turn it into success. Capacity refusal never truncates or falls
+back. Existing v1/v2 receipts remain historical evidence for their exact sources;
+new v3 qualification must bind these changed bytes and limits.
+
 Use clean checkouts at `substrate.PINS`; no numerical package is needed.
 
 ```sh
@@ -127,9 +181,35 @@ suite. Independent focused review probes remain external, reproducible evidence.
 Rollback selects the historical explicit lane while retaining native receipts.
 The consumer must update its Stack pin and validator before activating this lane.
 
-## Observed result
+## Observed v3 result
 
-The [active v2 receipt](../../evidence/native-source-execution-v2.json.gz) records
+The [v3 receipt](../../evidence/native-source-execution-v3.json.gz) records
+**120/120** exact CPython matches across the same eight source variants and
+fifteen process cases. Every complete observation, obligation failure and effect
+address equals the preserved v2 result. Original and equivalent observations
+remain identical. The decisive FALSIFIED mapping mutation preserves stdout,
+stderr, adapter provenance and all prior effects while changing exit one to zero
+and the final native-state geometry.
+
+External orchestration used two workers capped at **256 MiB address space each**;
+the complete matrix took 297.699 seconds with maximum worker RSS 82,460 KiB.
+The existing qualifier's cases, variants and oracle logic are unchanged; its
+profile metadata now records the actual engine configuration. Both the runtime
+source and the external orchestrator are bound in the receipt.
+
+The actual isolated public CLI passes all three registered cases. All 27 existing
+function probes match, including 100 repeats in 15,130 reductions, 329 heap
+objects, 1,003 direct slots and 11,303,662 ray units. Function replay used at most
+71,360 KiB RSS under the same 256 MiB cap. Independent external evidence passes
+415 semantic checks, 34 resource/configuration boundaries and six capped growth
+scenarios. Resource refusal is followed by a passing next public case; it does
+not abort qualification. These are finite observations for this declared profile,
+not unrestricted Python compatibility. Publication and the exact downstream
+consumer pin/replay remain separate gates.
+
+## Historical v2 result
+
+The [historical v2 receipt](../../evidence/native-source-execution-v2.json.gz) records
 120/120 exact CPython matches on the repaired source: all 15 process cases for
 the unchanged scorer, equivalent rewrite and six planted defects. Original and
 equivalent programs satisfy every independent obligation and have identical
@@ -160,6 +240,12 @@ including the hosted counterexamples and ordinary source cleanup paired controls
 All 27 complete function-profile probes also match, including 100 repeated
 observations in 15,130 native reductions, on the same frozen runtime.
 Those observations are bounded evidence, not unrestricted Python proof.
+
+Hosted review of that exact source subsequently found six additional admitted
+semantic/resource gaps. The v3 changes above repair those constructions and have
+new complete qualification. A replacement consumer pin and archived replay are
+required before downstream activation.
+The v1/v2 files retain their original bytes and historical standing.
 
 ## hmmm
 

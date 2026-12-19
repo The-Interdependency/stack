@@ -55,7 +55,7 @@ def qualify(engine, checkout):
     here = Path(__file__).parent
     report = {
         'schema': 'the-interdependency.native-source-qualification', 'version': '1.0.0',
-        'native_profile': PROFILE, 'source_sha256': {name: HASHES[name] for name in files},
+        'native_profile': engine.profile, 'source_sha256': {name: HASHES[name] for name in files},
         'instrument_sha256': {p.name: digest(p.read_bytes()) for p in sorted(here.glob('*.py'))},
         'checker': 'fixed independent process obligations plus isolated fixed-source CPython 3.12.16 oracle',
         'variants': {},

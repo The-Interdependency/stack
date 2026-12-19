@@ -60,7 +60,7 @@ EXCEPTION_PARENTS = {
     'ConnectionResetError': ('ConnectionError',),
 }
 EXCEPTION_CONSTRUCTORS = ('ValueError', 'TypeError', 'OSError', 'Exception',
-                          'BaseException', 'SystemExit', 'KeyError', 'IndexError', 'RuntimeError')
+                          'BaseException', 'SystemExit', 'KeyError', 'IndexError', 'RuntimeError', 'AttributeError')
 
 
 class Transfer(BaseException):
@@ -79,9 +79,15 @@ class Machine:
     """Bounded reducer; scheduling is host control, language state is native."""
 
     def __init__(self, scorer, environment, *, max_steps=200000, max_call_depth=64,
-                 max_active_reductions=64):
+                 max_active_reductions=64, max_collection_items=4096,
+                 max_heap_objects=4096, max_heap_slots=32768, max_scalar_items=16384,
+                 max_constructed_ray_units=134217728):
         from ..program_runtime import ProgramRuntime
-        self.s, self.v = scorer, NativeValues(scorer)
+        self.s, self.v = scorer, NativeValues(scorer, max_collection_items=max_collection_items,
+                                             max_scalar_items=max_scalar_items,
+                                             max_constructed_ray_units=max_constructed_ray_units)
+        self.max_heap_objects, self.max_heap_slots = max_heap_objects, max_heap_slots
+        self.heap_slots = 0
         self.scopes = [self.v.mapping()]
         self.heap = self.v.mapping()
         self.callbacks = self.v.mapping()
@@ -104,7 +110,7 @@ class Machine:
         self.builtins = ('isinstance', 'len', 'set', 'list', 'tuple', 'dict',
                          'str', 'int', 'bool', 'any', 'all', 'ValueError',
                          'TypeError', 'OSError', 'Exception', 'BaseException',
-                         'SystemExit', 'KeyError', 'IndexError', 'RuntimeError')
+                         'SystemExit', 'KeyError', 'IndexError', 'RuntimeError', 'AttributeError')
 
     def checkpoint(self, node):
         self.steps += 1
@@ -113,10 +119,17 @@ class Machine:
         self.current = node
 
     def state(self):
+        # Fixed-size quota observation must not consume execution capacity.
+        scalar = NativeValues(self.s).integer
         return self.s.seq('machine-state', (self.current, self.control,
                           self.s.seq('scopes', self.scopes), self.heap, self.callbacks,
                           self.s.seq('calls', self.calls), self.process_values,
-                          self.s.seq('active-reductions', self.active_reductions)))
+                          self.s.seq('active-reductions', self.active_reductions),
+                          self.s.seq('capacity', (scalar(self.v.max_collection_items),
+                              scalar(self.max_heap_objects), scalar(self.max_heap_slots),
+                              scalar(self.heap_slots), scalar(self.v.max_scalar_items),
+                              scalar(self.v.max_constructed_ray_units),
+                              scalar(self.v.constructed_ray_units)))))
 
     def enter_reduction(self, node):
         if len(self.active_reductions) >= self.max_active_reductions:
@@ -162,10 +175,22 @@ class Machine:
     def allocate(self, value):
         if not any(self.tag(value, k) for k in ('list', 'dict', 'set')):
             return value
+        if len(self.parts(self.heap)) >= self.max_heap_objects:
+            raise NativeProgramRefusal('native heap object capacity exhausted')
+        slots = self.value_slots(value)
+        self.check_heap_slots(self.heap_slots + slots)
         index = self.next_object
         self.next_object = self.v.add(index, self.v.integer(1))
         self.heap = self.v.mapping_set(self.heap, index, value)
+        self.heap_slots += slots
         return self.s.seq('reference', (index,))
+
+    def value_slots(self, value):
+        return len(self.parts(value)) * (2 if self.tag(value, 'dict') else 1)
+
+    def check_heap_slots(self, slots):
+        if slots > self.max_heap_slots:
+            raise NativeProgramRefusal('native heap occurrence capacity exhausted')
 
     def deref(self, value):
         if self.tag(value, 'reference'):
@@ -178,7 +203,10 @@ class Machine:
     def replace(self, reference, value):
         if not self.tag(reference, 'reference'):
             self.fail('TypeError', self.v.string('immutable native receiver'))
+        slots = self.heap_slots - self.value_slots(self.deref(reference)) + self.value_slots(value)
+        self.check_heap_slots(slots)
         self.heap = self.v.mapping_set(self.heap, self.parts(reference)[0], value)
+        self.heap_slots = slots
 
     def materialize(self, value, seen=()):
         if self.tag(value, 'reference'):
@@ -201,6 +229,7 @@ class Machine:
             for previous, reference in self.adapter_objects:
                 if previous is value:
                     return reference
+            self.v.check_size(len(value))
             reference = self.allocate(self.v.make('list') if type(value) is list else self.v.mapping())
             self.adapter_objects.append((value, reference))
             result = (self.v.make('list', (self.admit_value(x) for x in value))
@@ -209,6 +238,7 @@ class Machine:
             self.replace(reference, result)
             return reference
         if type(value) is tuple:
+            self.v.check_size(len(value))
             return self.v.make('tuple', (self.admit_value(x) for x in value))
         return self.v.from_python(value)
 
@@ -436,11 +466,26 @@ class Machine:
             return self.format(value)
         raise NativeProgramRefusal('argument repr type is outside native exception-message profile')
 
-    def divide(self, a, b):
-        if not self.v.truth(b):
-            self.fail('ZeroDivisionError', self.v.string('integer division or modulo by zero'))
+    def divide(self, a, b, operator='//'):
+        kinds = self.v.kind(a), self.v.kind(b)
+        if 'float' in kinds:
+            raise NativeProgramRefusal('floating-point arithmetic is outside native value algebra')
+        if operator == '%' and kinds[0] in ('str', 'bytes'):
+            raise NativeProgramRefusal('string/bytes formatting is outside native integer modulo')
+        if any(kind not in ('integer', 'true', 'false') for kind in kinds):
+            names = []
+            for value, kind in zip((a, b), kinds):
+                if kind == 'capability':
+                    raise NativeProgramRefusal('opaque operand typename outside native arithmetic error profile')
+                names.append(self.s.spell(self.parts(value)[0]) if kind == 'exception' else
+                             {'integer': 'int', 'true': 'bool', 'false': 'bool', 'none': 'NoneType'}.get(kind, kind))
+            self.fail('TypeError', self.v.string("unsupported operand type(s) for " + operator +
+                       ": '" + names[0] + "' and '" + names[1] + "'"))
         na, aa = self.v._parts(a)
         nb, bb = self.v._parts(b)
+        if not bb:
+            self.fail('ZeroDivisionError', self.v.string('integer modulo by zero' if operator == '%'
+                                                        else 'integer division or modulo by zero'))
         remainder, qbits = self.v.integer(0), []
         divisor = self.v._bits(bb)
         for bit in aa:
@@ -480,9 +525,20 @@ class Machine:
         if self.tag(node, 'attribute'):
             value = self.expr(p[0])
             raw = p[1]
-            for name in ('get', 'values', 'append', 'strip'):
+            receiver = self.deref(value)
+            for name, kind in (('get', 'dict'), ('values', 'dict'), ('append', 'list'), ('strip', 'str')):
                 if self.s.equal(raw, self.s.text(name)):
-                    return self.s.seq('method', (value, raw))
+                    if self.tag(receiver, kind):
+                        return self.s.seq('method', (value, raw))
+                    if self.tag(receiver, 'capability'):
+                        break
+                    actual = self.v.kind(receiver)
+                    if name == 'strip' and actual == 'bytes':
+                        raise NativeProgramRefusal('bytes.strip is outside the native method profile')
+                    typename = {'integer': 'int', 'true': 'bool', 'false': 'bool', 'none': 'NoneType'}.get(actual, actual)
+                    if actual == 'exception':
+                        typename = self.s.spell(self.parts(receiver)[0])  # error-message projection only
+                    self.fail('AttributeError', self.v.string("'" + typename + "' object has no attribute '" + name + "'"))
             return self.adapter(self.runtime.attribute, self.project_adapter(value), self.s.spell(raw))
         if self.tag(node, 'subscript'):
             return self.lookup(self.expr(p[0]), self.expr(p[1]))
@@ -557,7 +613,7 @@ class Machine:
                         if self.s.equal(bit, self.v.one):
                             result = self.v.add(result, a)
                     return self.v.negate(result) if negative else result
-                quotient, remainder = self.divide(a, b)
+                quotient, remainder = self.divide(a, b, '%' if kind == 'modulo' else '//')
                 return remainder if kind == 'modulo' else quotient
         for kind in ('listcomp', 'dictcomp', 'generator'):
             if self.tag(node, kind):
@@ -567,18 +623,28 @@ class Machine:
                     first = self.parts(self.parts(p[-1])[0])[1]
                     outer = self.expr(first)
                     return self.s.seq('generator-value', (node, self.s.seq('captured-scopes', self.scopes[1:]), outer))
-                values = tuple(self.comprehension(node))
-                if kind == 'dictcomp':
-                    return self.allocate(self.v.mapping(self.parts(e) for e in values))
-                return self.allocate(self.v.make('list', values))
+                iterator = self.comprehension(node)
+                try:
+                    if kind == 'dictcomp':
+                        return self.allocate(self.v.mapping(self.parts(e) for e in iterator))
+                    return self.allocate(self.v.make('list', iterator))
+                finally:
+                    iterator.close()
         raise NativeProgramRefusal('unrecognized native expression node')
 
     def expand(self, nodes):
         values = []
         for node in nodes:
             if self.tag(node, 'starred'):
-                values.extend(self.iterable(self.expr(self.parts(node)[0])))
+                iterator = self.iterable(self.expr(self.parts(node)[0]))
+                try:
+                    for value in iterator:
+                        self.v.check_size(len(values) + 1)
+                        values.append(value)
+                finally:
+                    iterator.close()
             else:
+                self.v.check_size(len(values) + 1)
                 values.append(self.expr(node))
         return tuple(values)
 
@@ -709,15 +775,18 @@ class Machine:
                 raise NativeProgramRefusal('native method keyword arguments outside profile')
             if self.s.equal(raw, self.s.text('strip')) and not args:
                 return self.v.strip(value)
+            if self.s.equal(raw, self.s.text('strip')) and len(args) == 1:
+                raise NativeProgramRefusal('explicit strip character selection is outside native method profile')
             if self.s.equal(raw, self.s.text('get')) and self.tag(value, 'dict') and len(args) in (1, 2):
                 result = self.v.mapping_find(value, self.materialize(args[0]))
                 return (args[1] if len(args) == 2 else self.v.none()) if result is None else result
             if self.s.equal(raw, self.s.text('values')) and self.tag(value, 'dict') and not args:
                 return self.s.seq('dict-values', (receiver,))
             if self.s.equal(raw, self.s.text('append')) and self.tag(value, 'list') and len(args) == 1:
+                self.v.check_size(len(self.parts(value)) + 1)
                 self.replace(receiver, self.v.make('list', (*self.parts(value), args[0])))
                 return self.v.none()
-            self.fail('TypeError', self.v.string('native method receiver or signature differs'))
+            raise NativeProgramRefusal('native method signature is outside the declared profile')
         if not self.tag(target, 'builtin'):
             self.fail('TypeError', self.v.string('native value is not callable'))
         raw = self.parts(target)[0]
@@ -759,10 +828,20 @@ class Machine:
                 iterator.close()
             return self.v.boolean(not want)
         if match('set') and len(args) <= 1:
-            return self.allocate(self.v.unique(self.materialize(x) for x in (() if not args else self.iterable(args[0]))))
+            iterator = self.iterable(args[0]) if args else None
+            try:
+                return self.allocate(self.v.unique(self.materialize(x) for x in (() if iterator is None else iterator)))
+            finally:
+                if iterator is not None:
+                    iterator.close()
         for name in ('list', 'tuple'):
             if match(name) and len(args) <= 1:
-                return self.allocate(self.v.make(name, () if not args else self.iterable(args[0])))
+                iterator = self.iterable(args[0]) if args else None
+                try:
+                    return self.allocate(self.v.make(name, () if iterator is None else iterator))
+                finally:
+                    if iterator is not None:
+                        iterator.close()
         if match('dict') and not args:
             return self.allocate(self.v.mapping())
         if match('str') and len(args) <= 1:
@@ -889,6 +968,9 @@ class Machine:
             raise Transfer(self.control)
         elif self.tag(node, 'raise'):
             error = self.expr(p[0])
+            if self.tag(error, 'builtin') and any(self.s.equal(self.parts(error)[0], self.s.text(name))
+                                                  for name in EXCEPTION_CONSTRUCTORS):
+                error = self.invoke(error, (), ())
             if not self.tag(error, 'exception'):
                 self.fail('TypeError', self.v.string('exceptions must derive from BaseException'))
             self.control = self.s.seq('raised', (error,))
@@ -955,14 +1037,21 @@ class Machine:
     def run(self, program):
         try:
             return self._run(program)
+        except NativeValueError as error:
+            raise NativeProgramRefusal(str(error)) from error
         except RecursionError as error:
             # Unexpected host stack exhaustion is evaluator availability,
             # never a catchable source exception or a passing case.
             raise NativeProgramRefusal('native construction exceeds host recursion availability') from error
+        except MemoryError as error:
+            raise NativeProgramRefusal('native construction exceeds host memory availability') from error
 
     def _run(self, program):
         source, module, attachments = self.parts(program)
-        admitted = construct_program(self.s, source)
+        admitted = construct_program(self.s, source, value_limits={
+            'max_collection_items': self.v.max_collection_items,
+            'max_scalar_items': self.v.max_scalar_items,
+            'max_constructed_ray_units': self.v.max_constructed_ray_units})
         if not self.s.equal(program, admitted):
             raise NativeProgramRefusal('native syntax or occurrence attachments differ from retained source')
         statements = self.parts(module)
@@ -997,8 +1086,20 @@ class Machine:
 
 
 def execute_native_program(scorer, source, environment, *, max_steps=200000, max_call_depth=64,
-                           max_active_reductions=64):
+                           max_active_reductions=64, max_collection_items=4096,
+                           max_heap_objects=4096, max_heap_slots=32768, max_scalar_items=16384,
+                           max_constructed_ray_units=134217728):
     """Construct all source before effects; execute only admitted native nodes."""
-    program = construct_program(scorer, source)
-    return Machine(scorer, environment, max_steps=max_steps, max_call_depth=max_call_depth,
-                   max_active_reductions=max_active_reductions).run(program)
+    value_limits = {'max_collection_items': max_collection_items,
+                    'max_scalar_items': max_scalar_items,
+                    'max_constructed_ray_units': max_constructed_ray_units}
+    try:
+        program = construct_program(scorer, source, value_limits=value_limits)
+        return Machine(scorer, environment, max_steps=max_steps, max_call_depth=max_call_depth,
+                       max_active_reductions=max_active_reductions,
+                       max_heap_objects=max_heap_objects, max_heap_slots=max_heap_slots,
+                       **value_limits).run(program)
+    except NativeValueError as error:
+        raise NativeProgramRefusal(str(error)) from error
+    except MemoryError as error:
+        raise NativeProgramRefusal('native construction exceeds host memory availability') from error

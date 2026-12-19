@@ -63,3 +63,13 @@ source profile; JSON adapter string support is a separate runtime boundary.
 `native_values.py` supplies literal construction. `native_program.py` owns
 execution, state transitions and source-to-grammar validation before effects.
 This source module does not execute the scorer or perform its decision rule.
+
+The v3 operational profile is configurable. Its qualified default keeps 65,536
+source scalars separate from native value capacities: 4,096 collection children,
+16,384 string/byte occurrences and 134,217,728 cumulative ordinal ray units per
+typed-value constructor instance. Source literal construction and runtime source
+revalidation use the same supplied value limits. Larger deliberately configured
+budgets preserve larger native value admission; they produce a different profile
+and do not enlarge the source grammar limit. Runtime heap limits, terminal
+availability refusal and exact defaults are documented in `README.md` and
+`substrate.PROFILE`. No capacity limit truncates source or values.

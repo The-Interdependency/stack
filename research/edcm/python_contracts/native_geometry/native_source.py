@@ -752,17 +752,22 @@ def _validate_profile(scorer, module):
     visit(module)
 
 
-def construct_program(scorer, native_source_frame):
+def construct_program(scorer, native_source_frame, *, value_limits=None):
     """Construct the admitted source grammar and exact occurrence attachments."""
+    from .native_values import NativeValueError
     try:
-        return _construct_program(scorer, native_source_frame)
+        return _construct_program(scorer, native_source_frame, value_limits=value_limits)
+    except NativeValueError as error:
+        raise SourceError(str(error)) from error
     except RecursionError as error:
         raise SourceError('native source nesting exceeds constructor availability') from error
+    except MemoryError as error:
+        raise SourceError('native source exceeds constructor memory availability') from error
 
 
-def _construct_program(scorer, native_source_frame):
+def _construct_program(scorer, native_source_frame, *, value_limits=None):
     from .native_values import NativeValues
-    values=NativeValues(scorer)
+    values=NativeValues(scorer, **({} if value_limits is None else value_limits))
     source=Source(scorer,native_source_frame)
     attachments=[]
     parser=Parser(scorer,source,source.scan(),values,attachments)

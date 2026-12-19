@@ -157,7 +157,7 @@ def _load_contract(raw):
 
 def check_program_sources(engine, contract_path, program_path, workspace):
     """Interpret supplied source; a required refusal never becomes a passing case."""
-    native = getattr(engine, "execution", None) == "native-geometry-source-v2"
+    native = getattr(engine, "execution", None) == "native-geometry-source-v3"
     if native:
         from .native_geometry.substrate import PROFILE
         from .native_geometry.native_program import NativeProgramRefusal
@@ -178,7 +178,7 @@ def check_program_sources(engine, contract_path, program_path, workspace):
               "execution": "interpreted-program-with-declared-native-library-adapters", "cases": []}
     if native:
         report["execution"] = engine.execution
-        report["native_profile"] = PROFILE
+        report["native_profile"] = engine.profile
     for case in contract["cases"]:
         row = {"id": case["id"], "requirement": case["requirement"], "expected": case["expected"]}
         try:

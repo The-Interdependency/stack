@@ -37,15 +37,39 @@ class NativeValues:
     KINDS = ('str', 'bytes', 'integer', 'float', 'true', 'false', 'none', 'list',
              'tuple', 'dict', 'set', 'capability', 'function', 'exception', 'type')
 
-    def __init__(self, scorer):
+    def __init__(self, scorer, *, max_collection_items=4096, max_scalar_items=16384,
+                 max_constructed_ray_units=134217728):
         self.s = scorer
+        self.max_collection_items = max_collection_items
+        self.max_scalar_items = max_scalar_items
+        self.max_constructed_ray_units = max_constructed_ray_units
+        self.constructed_ray_units = 0
         self.zero = self.s.text('0')
         self.one = self.s.text('1')
         self.tick = self.s.seq('unit')
         self.markers = {}
 
     def make(self, kind, children=()):
+        retained = []
+        for child in children:
+            if kind in ('str', 'bytes', 'list', 'tuple', 'dict', 'set'):
+                self.check_size(len(retained) + 1, scalar=kind in ('str', 'bytes'))
+            retained.append(child)
+        # Ordinal attachment radii have increasing denominator bit lengths.
+        # Charge the complete prospective ray inventory, including the tag,
+        # before allocating its geometry; this is a resource bound only.
+        size = len(retained) + 1
+        units = size * (size + 1) // 2
+        if self.constructed_ray_units + units > self.max_constructed_ray_units:
+            raise NativeValueError('native value construction ray budget exhausted')
+        self.constructed_ray_units += units
+        children = retained
         return self.s.seq(kind, children)
+
+    def check_size(self, size, *, scalar=False):
+        # Inspect retained occurrence cardinality before constructing geometry.
+        if size > (self.max_scalar_items if scalar else self.max_collection_items):
+            raise NativeValueError('native collection occurrence capacity exhausted')
 
     def items(self, value):
         return self.s.children(value)
@@ -76,6 +100,7 @@ class NativeValues:
         # JSON/Python transport also admits isolated UTF-16 surrogate code
         # points. They are distinct native integer constructions, never passed
         # to UCNS as Unicode scalars or silently replaced.
+        self.check_size(len(value), scalar=True)
         return self.make('str', (self.make('surrogate', (self.integer(ord(c)),))
                                 if 0xd800 <= ord(c) <= 0xdfff else self.s.text(c)
                                 for c in value))
@@ -164,7 +189,9 @@ class NativeValues:
         if 'float' in (ka, kb):
             raise NativeValueError('floating-point arithmetic is outside native value algebra')
         if ka == kb and ka in ('str', 'bytes', 'list', 'tuple'):
-            return self.make(ka, (*self.items(a), *self.items(b)))
+            left, right = self.items(a), self.items(b)
+            self.check_size(len(left) + len(right), scalar=ka in ('str', 'bytes'))
+            return self.make(ka, (*left, *right))
         na, aa = self._parts(a)
         nb, bb = self._parts(b)
         if na == nb:
@@ -241,6 +268,7 @@ class NativeValues:
             if self.equal(lhs, key):
                 entries[i] = self.make('entry', (lhs, value))
                 return self.make('dict', entries)
+        self.check_size(len(entries) + 1)
         return self.make('dict', (*entries, self.make('entry', (key, value))))
 
     def mapping(self, entries=()):
@@ -302,6 +330,7 @@ class NativeValues:
         for item in items:
             self.hashable(item)
             if not any(self.equal(item, old) for old in result):
+                self.check_size(len(result) + 1)
                 result.append(item)
         return self.make('set', result)
 
@@ -314,6 +343,8 @@ class NativeValues:
                 self.hashable(item)
         elif kind == 'float':
             raise NativeValueError('floating-point keys are outside native value algebra')
+        elif kind not in ('str', 'bytes', 'integer', 'true', 'false', 'none'):
+            raise NativeValueError('identity-semantic keys are outside native value algebra')
 
     def strip(self, value):
         if self.kind(value) != 'str':
