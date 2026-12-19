@@ -38,7 +38,6 @@ Run the same identity check on a supplied candidate or a downloaded release:
 
 ```sh
 python -I integration/uchc/verify_release.py dist/uchc-0.2.0a11-py3-none-any.whl
-python -I -m unittest discover -s integration/uchc/tests -p test_release_selection.py -v
 python tools/check_stack_consistency.py
 ```
 
@@ -99,21 +98,18 @@ selects a sense or manufactures coordinates.
 
 ## Acceptance
 
-The `uchc-input.yml` workflow installs the locked release wheel, tests the
-consumer in an isolated environment, rebuilds the complete
+The `uchc-input.yml` workflow installs and verifies the locked release wheel
+in an isolated environment, rebuilds the complete
 OEWN corpus, and exhausts the reader across all words, definitions, components
-and evidence rows. It also runs Stack's existing consistency gate with full
+and evidence rows through the producer's existing `verify_inference_corpus.py`.
+It then runs the ZFAE installed consumer on `alpha letter alpha`.
+It also runs Stack's existing consistency gate with full
 Git history; absence of that history is an environment error, never a reason
-to bypass the gate. The two integration tests explicitly check artifact
-mismatch refusal and native input recovery. Unit fixtures do not substitute
-for exhaustive corpus acceptance.
+to bypass the gate.
 
-For a local integration run after installing pytest:
-
-```bash
-UCHC_INPUT_DATABASE=/artifacts/construct.db \
-  .uchc-env/bin/python -I -m pytest -q integration/uchc/tests/test_input.py
-```
+The Stack integration and AHBG installed test suites were retired in
+`23411d5c3105e0321c57c35a522a727c8950c176`. Their recorded historical results
+remain intact; the current workflow does not claim that deleted coverage.
 
 ## Rollback and hmmm
 
