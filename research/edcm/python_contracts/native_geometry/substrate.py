@@ -35,22 +35,25 @@ from .native_source import construct_program, SourceError
 from .native_program import Machine, NativeProgramRefusal
 
 
-EXECUTION = 'native-geometry-source-v1'
+EXECUTION = 'native-geometry-source-v2'
 MAX_SOURCE_SCALARS = 65536
 MAX_REDUCTION_STEPS = 200000
+MAX_CALL_DEPTH = 64
+MAX_ACTIVE_REDUCTIONS = 64
 PINS = {
     'uchc': 'fbeefb61b353d6d314e4084fe976862880e16b1a',
     'ucns': 'f0d9dd4e111b6e15943e65019d084a353bbb8711',
     'edcm': '39a8bbe49560291c516dc79ae84984eb80b029c6',
 }
 PROFILE = {
-    'source': 'stack.native-python-source/1',
-    'values': 'stack.native-python-values/1',
-    'reducer': 'stack.native-python-reduction/1',
+    'source': 'stack.native-python-source/2',
+    'values': 'stack.native-python-values/2',
+    'reducer': 'stack.native-python-reduction/2',
     'geometry': 'uchc.ordinal-halving/1',
     'adapters': 'edcm.program-adapters/1',
     'source_encoding': 'utf-8-sig',
-    'limits': {'source_scalars': MAX_SOURCE_SCALARS, 'reduction_steps': MAX_REDUCTION_STEPS},
+    'limits': {'source_scalars': MAX_SOURCE_SCALARS, 'reduction_steps': MAX_REDUCTION_STEPS,
+               'call_depth': MAX_CALL_DEPTH, 'active_reduction_depth': MAX_ACTIVE_REDUCTIONS},
     'producer_commits': PINS,
     'delegated_operations': ['argparse', 'json.loads', 'json.dumps', 'str.encode', 'bytes.decode'],
 }
@@ -133,7 +136,8 @@ class NativeSubstrate(Substrate):
         return NativeReplay(source, raw, geometry_digest(self.scorer, program), program)
 
     def execute(self, replay, environment):
-        machine = Machine(self.scorer, environment, max_steps=MAX_REDUCTION_STEPS)
+        machine = Machine(self.scorer, environment, max_steps=MAX_REDUCTION_STEPS,
+                          max_call_depth=MAX_CALL_DEPTH, max_active_reductions=MAX_ACTIVE_REDUCTIONS)
         result = machine.run(replay.program)
         _, _, attachments = self.scorer.children(replay.program)
         construction = {

@@ -262,7 +262,15 @@ class NativeValues:
     def contains(self, container, needle):
         if self.kind(container) in ('dict', 'set'):
             self.hashable(needle)
-        if self.kind(container) == 'str' and self.kind(needle) == 'str':
+        if self.kind(container) == 'str':
+            if self.kind(needle) != 'str':
+                kind = self.kind(needle)
+                name = {'integer': 'int', 'true': 'bool', 'false': 'bool', 'none': 'NoneType'}.get(kind, kind)
+                if kind == 'exception':
+                    name = self.s.spell(self.items(needle)[0])  # error-message projection only
+                elif kind == 'capability':
+                    raise NativeValueError('opaque capability typename outside native membership error profile')
+                raise TypeError("'in <string>' requires string as left operand, not " + name)
             a, b = self.items(container), self.items(needle)
             return any(len(a[i:i+len(b)]) == len(b) and all(self.s.equal(x, y) for x, y in zip(a[i:i+len(b)], b))
                        for i in range(len(a)-len(b)+1))

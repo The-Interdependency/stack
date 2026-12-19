@@ -33,6 +33,9 @@ indentation, comments and implicit bracket continuations retain their original
 source positions. Starred expansion is limited to explicit lists, tuple displays
 and positional call arguments. An unparenthesized generator is the sole call
 argument. A try-else requires a handler and bare except must be the last handler.
+Bare handlers have a dedicated native marker, distinct from an explicit handler
+expression such as `None`; runtime type validation applies to every explicit
+handler expression.
 Capability admission belongs to the native runtime.
 
 Generator expressions are admitted only as the sole immediate argument of a
@@ -41,6 +44,9 @@ nested function declarations and bare raise are refused. Binding `any`, `all`, `
 or `set` through assignment, parameters, functions, loop/comprehension targets,
 handler aliases or imports is refused before execution. The runtime also
 validates the resolved generator consumer capability.
+The outermost iterable is evaluated in the enclosing scope and retained before
+the comprehension's target bindings are installed. Every target is local to the
+comprehension, including targets assigned by later generator clauses.
 
 Explicit refusals include classes, lambdas, while/async/with/yield, source
 floats, raw/bytes literals, unadmitted escapes, conversion/specifier fstrings,

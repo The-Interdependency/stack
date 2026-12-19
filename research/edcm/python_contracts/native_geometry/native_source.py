@@ -349,7 +349,7 @@ class Parser:
                     raise SourceError('bare except must be the final handler')
                 hs = self.take().start
                 bare_handler = self.is_(':')
-                kind = self.literal(self.v.none(),hs) if bare_handler else self.expression()
+                kind = self.node('bare_handler', (), hs) if bare_handler else self.expression()
                 name = self.plain('unnamed')
                 if self.is_('as'):
                     self.take()
@@ -754,6 +754,13 @@ def _validate_profile(scorer, module):
 
 def construct_program(scorer, native_source_frame):
     """Construct the admitted source grammar and exact occurrence attachments."""
+    try:
+        return _construct_program(scorer, native_source_frame)
+    except RecursionError as error:
+        raise SourceError('native source nesting exceeds constructor availability') from error
+
+
+def _construct_program(scorer, native_source_frame):
     from .native_values import NativeValues
     values=NativeValues(scorer)
     source=Source(scorer,native_source_frame)

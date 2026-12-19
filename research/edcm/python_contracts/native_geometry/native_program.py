@@ -38,6 +38,31 @@ class NativeProgramRefusal(ValueError):
     pass
 
 
+EXCEPTION_PARENTS = {
+    'BaseException': (), 'Exception': ('BaseException',),
+    'SystemExit': ('BaseException',), 'ValueError': ('Exception',),
+    'TypeError': ('Exception',), 'OSError': ('Exception',),
+    'RuntimeError': ('Exception',), 'LookupError': ('Exception',),
+    'KeyError': ('LookupError',), 'IndexError': ('LookupError',),
+    'ArithmeticError': ('Exception',), 'ZeroDivisionError': ('ArithmeticError',),
+    'NameError': ('Exception',), 'UnboundLocalError': ('NameError',),
+    'AttributeError': ('Exception',), 'UnicodeError': ('ValueError',),
+    'UnicodeDecodeError': ('UnicodeError',), 'UnicodeEncodeError': ('UnicodeError',),
+    'JSONDecodeError': ('ValueError',), 'ArgumentError': ('Exception',),
+    'ArgumentTypeError': ('Exception',), 'FileNotFoundError': ('OSError',),
+    'PermissionError': ('OSError',), 'IsADirectoryError': ('OSError',),
+    'NotADirectoryError': ('OSError',), 'BlockingIOError': ('OSError',),
+    'TimeoutError': ('OSError',), 'ChildProcessError': ('OSError',),
+    'ProcessLookupError': ('OSError',), 'InterruptedError': ('OSError',),
+    'ConnectionError': ('OSError',), 'BrokenPipeError': ('ConnectionError',),
+    'ConnectionAbortedError': ('ConnectionError',),
+    'ConnectionRefusedError': ('ConnectionError',),
+    'ConnectionResetError': ('ConnectionError',),
+}
+EXCEPTION_CONSTRUCTORS = ('ValueError', 'TypeError', 'OSError', 'Exception',
+                          'BaseException', 'SystemExit', 'KeyError', 'IndexError', 'RuntimeError')
+
+
 class Transfer(BaseException):
     def __init__(self, packet):
         self.packet = packet
@@ -53,7 +78,8 @@ class Execution:
 class Machine:
     """Bounded reducer; scheduling is host control, language state is native."""
 
-    def __init__(self, scorer, environment, *, max_steps=200000):
+    def __init__(self, scorer, environment, *, max_steps=200000, max_call_depth=64,
+                 max_active_reductions=64):
         from ..program_runtime import ProgramRuntime
         self.s, self.v = scorer, NativeValues(scorer)
         self.scopes = [self.v.mapping()]
@@ -61,6 +87,13 @@ class Machine:
         self.callbacks = self.v.mapping()
         self.next_object = self.v.integer(0)
         self.adapters = []             # opaque external capabilities only
+        self.adapter_objects = []      # retained adapter object/native reference pairs
+        self.adapter_error_arguments = []  # opaque library-owned exception constituents
+        self.process_values = self.v.mapping()
+        self.calls = []                # complete native caller frames
+        self.max_call_depth = max_call_depth
+        self.active_reductions = []
+        self.max_active_reductions = max_active_reductions
         self.runtime = ProgramRuntime(environment, self.callback)
         self.steps, self.max_steps = 0, max_steps
         self.current = self.s.seq('start')
@@ -81,7 +114,14 @@ class Machine:
 
     def state(self):
         return self.s.seq('machine-state', (self.current, self.control,
-                          self.s.seq('scopes', self.scopes), self.heap, self.callbacks))
+                          self.s.seq('scopes', self.scopes), self.heap, self.callbacks,
+                          self.s.seq('calls', self.calls), self.process_values,
+                          self.s.seq('active-reductions', self.active_reductions)))
+
+    def enter_reduction(self, node):
+        if len(self.active_reductions) >= self.max_active_reductions:
+            raise NativeProgramRefusal('native active reduction depth budget exhausted')
+        self.active_reductions.append(node)
 
     def tag(self, node, tag):
         return self.v.is_kind(node, tag)
@@ -155,13 +195,21 @@ class Machine:
         return value
 
     def admit_value(self, value):
-        if type(value) in (list, tuple):
-            result = self.v.make('list' if type(value) is list else 'tuple',
-                                 (self.admit_value(x) for x in value))
-            return self.allocate(result)
-        if type(value) is dict:
-            return self.allocate(self.v.mapping((self.admit_value(k), self.admit_value(v))
-                                                for k, v in value.items()))
+        # Object identity is an adapter-boundary relation only. The returned
+        # reference and every later mutation remain native heap geometry.
+        if type(value) in (list, dict):
+            for previous, reference in self.adapter_objects:
+                if previous is value:
+                    return reference
+            reference = self.allocate(self.v.make('list') if type(value) is list else self.v.mapping())
+            self.adapter_objects.append((value, reference))
+            result = (self.v.make('list', (self.admit_value(x) for x in value))
+                      if type(value) is list else
+                      self.v.mapping((self.admit_value(k), self.admit_value(v)) for k, v in value.items()))
+            self.replace(reference, result)
+            return reference
+        if type(value) is tuple:
+            return self.v.make('tuple', (self.admit_value(x) for x in value))
         return self.v.from_python(value)
 
     def truth(self, value):
@@ -212,13 +260,60 @@ class Machine:
             key = self.format(self.v.length(self.callbacks))
             self.callbacks = self.v.mapping_set(self.callbacks, key, value)
             return FunctionRef(self.v.to_python(key))
+        if self.tag(value, 'exception') or self.tag(value, 'adapter-error-argument'):
+            raise NativeProgramRefusal('exception constituent inspection is outside the declared adapter profile')
+        return self.project_value(value)
+
+    def project_value(self, value, active=()):
+        """Project data while retaining aliases across the declared adapter."""
+        if self.tag(value, 'reference'):
+            key = self.parts(value)[0]
+            if any(self.v.equal(key, old) for old in active):
+                raise NativeProgramRefusal('cyclic native value outside bounded tree profile')
+            current = self.deref(value)
+            if self.tag(current, 'list') or self.tag(current, 'dict'):
+                result = next((old for old, ref in self.adapter_objects if self.s.equal(ref, value)), None)
+                if result is None:
+                    result = [] if self.tag(current, 'list') else {}
+                    self.adapter_objects.append((result, value))
+                if self.tag(current, 'list'):
+                    result[:] = [self.project_value(child, (*active, key)) for child in self.parts(current)]
+                else:
+                    items = [(self.project_value(self.parts(entry)[0], (*active, key)),
+                              self.project_value(self.parts(entry)[1], (*active, key))) for entry in self.parts(current)]
+                    result.clear(); result.update(items)
+                return result
+            return self.project_value(current, (*active, key))
+        if self.tag(value, 'tuple'):
+            return tuple(self.project_value(child, active) for child in self.parts(value))
         return self.v.to_python(self.materialize(value))
 
     def adapter(self, operation, *args):
-        from ..program_runtime import PROGRAM_EXCEPTION_TYPES, ProgramExit
+        from ..program_runtime import PROGRAM_EXCEPTION_TYPES, ProgramExit, Capability
         from ..profile import Unsupported
         try:
-            return self.adapter_value(operation(*args))
+            argv_key = self.v.string('argv')
+            argv = self.v.mapping_find(self.process_values, argv_key)
+            argv_attribute = (operation == self.runtime.attribute and len(args) == 2
+                              and type(args[0]) is Capability and self.runtime._owns(args[0])
+                              and args[0].kind == 'module' and args[0].value == 'sys' and args[1] == 'argv')
+            if argv_attribute and argv is not None:
+                return argv
+            default_parse = False
+            if (operation == self.runtime.call and len(args) == 3 and type(args[0]) is Capability
+                    and self.runtime._owns(args[0]) and args[0].kind == 'parser_parse_args'):
+                positional, keywords = args[1:]
+                default_parse = ((not positional and (not keywords or
+                                  set(keywords) == {'args'} and keywords['args'] is None))
+                                 or len(positional) == 1 and positional[0] is None and not keywords)
+            if argv is not None and default_parse:
+                # The process adapter consumes the current native argv, including
+                # mutations before argparse's default parse_args()/parse_args(None).
+                self.runtime.argv = tuple(self.project_value(argv))
+            result = self.adapter_value(operation(*args))
+            if argv_attribute:
+                self.process_values = self.v.mapping_set(self.process_values, argv_key, result)
+            return result
         except Unsupported:
             raise
         except ProgramExit as exc:
@@ -227,7 +322,16 @@ class Machine:
             if type(exc) not in PROGRAM_EXCEPTION_TYPES:
                 raise
             self.fail(type(exc).__name__, self.v.string(str(exc)),
-                      (self.admit_value(x) for x in exc.args))
+                      (self.admit_error_argument(x) for x in exc.args))
+
+    def admit_error_argument(self, value):
+        """Retain opaque adapter-owned constituents without executing them."""
+        try:
+            return self.admit_value(value)
+        except TypeError:
+            index = self.v.integer(len(self.adapter_error_arguments))
+            self.adapter_error_arguments.append(value)
+            return self.s.seq('adapter-error-argument', (index,))
 
     def callback(self, reference, args):
         function = self.v.mapping_find(self.callbacks, self.v.string(reference.name))
@@ -258,7 +362,10 @@ class Machine:
         if self.tag(value, 'str'):
             return value
         if self.tag(value, 'exception'):
-            return self.parts(value)[1]
+            message = self.parts(value)[1]
+            if not self.tag(message, 'str'):
+                raise NativeProgramRefusal('exception message representation is outside native profile')
+            return message
         if self.tag(value, 'none'):
             return self.v.string('None')
         if self.tag(value, 'true') or self.tag(value, 'false'):
@@ -279,6 +386,55 @@ class Machine:
                 result = self.v.add(result, digit)
             return result
         raise NativeProgramRefusal('format conversion outside native source profile')
+
+    def representation(self, value):
+        """Native bounded repr for exception arguments; no host value readout."""
+        value = self.materialize(value)
+        if self.tag(value, 'str'):
+            chars = self.parts(value)
+            has = lambda c: any(self.s.equal(char, self.s.text(c)) for char in chars)
+            quote = '"' if has("'") and not has('"') else "'"
+            result = self.v.string(quote)
+            for char in chars:
+                for i in range(128):
+                    if self.s.equal(char, self.s.text(chr(i))):
+                        glyph = chr(i)
+                        if glyph in (quote, '\\'):
+                            rendered = '\\' + glyph
+                        elif i in (9, 10, 13):
+                            rendered = {9: '\\t', 10: '\\n', 13: '\\r'}[i]
+                        elif i < 32 or i == 127:
+                            rendered = '\\x' + format(i, '02x')
+                        else:
+                            rendered = glyph
+                        result = self.v.add(result, self.v.string(rendered))
+                        break
+                else:
+                    raise NativeProgramRefusal('non-ASCII repr escaping is outside native exception-message profile')
+            return self.v.add(result, self.v.string(quote))
+        for kind, opening, closing in (('tuple', '(', ')'), ('list', '[', ']')):
+            if self.tag(value, kind):
+                items = self.parts(value)
+                result = self.v.string(opening)
+                for index, child in enumerate(items):
+                    if index:
+                        result = self.v.add(result, self.v.string(', '))
+                    result = self.v.add(result, self.representation(child))
+                if kind == 'tuple' and len(items) == 1:
+                    result = self.v.add(result, self.v.string(','))
+                return self.v.add(result, self.v.string(closing))
+        if self.tag(value, 'dict'):
+            result = self.v.string('{')
+            for index, entry in enumerate(self.parts(value)):
+                if index:
+                    result = self.v.add(result, self.v.string(', '))
+                key, item = self.parts(entry)
+                result = self.v.add(result, self.v.add(self.representation(key),
+                           self.v.add(self.v.string(': '), self.representation(item))))
+            return self.v.add(result, self.v.string('}'))
+        if any(self.tag(value, kind) for kind in ('integer', 'none', 'true', 'false')):
+            return self.format(value)
+        raise NativeProgramRefusal('argument repr type is outside native exception-message profile')
 
     def divide(self, a, b):
         if not self.v.truth(b):
@@ -301,6 +457,7 @@ class Machine:
         return quotient, self.v.negate(remainder) if nb else remainder
 
     def expr(self, node):
+        self.enter_reduction(node)
         try:
             return self._expr(node)
         except NativeValueError as error:
@@ -310,6 +467,8 @@ class Machine:
             # language errors. Their payload crosses only the error adapter;
             # subsequent except selection is native type-frame congruence.
             self.fail(type(error).__name__, self.v.string(str(error)))
+        finally:
+            self.active_reductions.pop()
 
     def _expr(self, node):
         self.checkpoint(node)
@@ -384,7 +543,8 @@ class Machine:
             return result
         for kind in ('add', 'subtract', 'multiply', 'floor_divide', 'modulo'):
             if self.tag(node, kind):
-                a, b = (self.deref(self.expr(child)) for child in p)
+                left, right = (self.expr(child) for child in p)
+                a, b = self.deref(left), self.deref(right)
                 if kind in ('add', 'subtract'):
                     return self.allocate(self.v.add(a, self.v.negate(b) if kind == 'subtract' else b))
                 if kind == 'multiply':
@@ -404,7 +564,9 @@ class Machine:
                 if kind == 'generator':
                     # Delayed body; the native captured binding frame retains
                     # the lexical scope and native generator clauses.
-                    return self.s.seq('generator-value', (node, self.s.seq('captured-scopes', self.scopes[1:])))
+                    first = self.parts(self.parts(p[-1])[0])[1]
+                    outer = self.expr(first)
+                    return self.s.seq('generator-value', (node, self.s.seq('captured-scopes', self.scopes[1:]), outer))
                 values = tuple(self.comprehension(node))
                 if kind == 'dictcomp':
                     return self.allocate(self.v.mapping(self.parts(e) for e in values))
@@ -420,11 +582,22 @@ class Machine:
                 values.append(self.expr(node))
         return tuple(values)
 
-    def comprehension(self, node, captured=None):
+    def target_names(self, node):
+        if self.tag(node, 'name'):
+            return (self.parts(node)[0],)
+        if self.tag(node, 'tuple'):
+            return tuple(name for child in self.parts(node) for name in self.target_names(child))
+        return ()
+
+    def comprehension(self, node, captured=None, outer=None):
         p = self.parts(node)
         clauses = self.parts(p[-1])
         saved = self.scopes
-        self.scopes = [saved[0], *(saved[1:] if captured is None else self.parts(captured)), self.v.mapping()]
+        if outer is None:
+            outer = self.expr(self.parts(clauses[0])[1])
+        local = self.v.mapping((self.name_value(name), self.s.seq('unbound'))
+                               for clause in clauses for name in self.target_names(self.parts(clause)[0]))
+        self.scopes = [saved[0], *(saved[1:] if captured is None else self.parts(captured)), local]
         def walk(index):
             if index == len(clauses):
                 if self.tag(node, 'dictcomp'):
@@ -433,7 +606,7 @@ class Machine:
                     yield self.expr(p[0])
                 return
             target, iterable, filters = self.parts(clauses[index])
-            for value in self.iterable(self.expr(iterable)):
+            for value in self.iterable(outer if index == 0 else self.expr(iterable)):
                 self.target(target, value)
                 if all(self.truth(self.expr(test)) for test in self.parts(filters)):
                     yield from walk(index + 1)
@@ -446,8 +619,8 @@ class Machine:
 
     def iterable(self, value):
         if self.tag(value, 'generator-value'):
-            node, captured = self.parts(value)
-            yield from self.comprehension(node, captured)
+            node, captured, outer = self.parts(value)
+            yield from self.comprehension(node, captured, outer)
         elif self.tag(value, 'dict-values'):
             receiver = self.parts(value)[0]
             size, position = self.v.length(self.deref(receiver)), self.v.integer(0)
@@ -490,6 +663,8 @@ class Machine:
                                 tuple(self.project_adapter(v) for v in args),
                                 {self.s.spell(k): self.project_adapter(v) for k, v in kwargs})
         if self.tag(target, 'function'):
+            if len(self.calls) >= self.max_call_depth:
+                raise NativeProgramRefusal('native call depth budget exhausted')
             raw, parameters, defaults, body = self.parts(target)
             parameters, defaults = self.parts(parameters), self.parts(defaults)
             if len(args) > len(parameters):
@@ -512,6 +687,8 @@ class Machine:
                         self.fail('TypeError', self.v.string('missing required argument'))
                     local = self.v.mapping_set(local, self.name_value(raw), defaults[i-len(parameters)])
             saved, self.scopes = self.scopes, [self.scopes[0], local]
+            self.calls.append(self.s.seq('call-frame', (target, self.v.make('tuple', args),
+                              self.s.seq('caller-scopes', saved))))
             try:
                 self.body(body)
             except Transfer as signal:
@@ -523,6 +700,7 @@ class Machine:
                 global_scope = self.scopes[0]
                 self.scopes = saved
                 self.scopes[0] = global_scope
+                self.calls.pop()
             return self.v.none()
         if self.tag(target, 'method'):
             receiver, raw = self.parts(target)
@@ -554,6 +732,12 @@ class Machine:
                     self.fail('TypeError', self.v.string('isinstance arg 2 must be a type'))
                 wanted = self.parts(type_value)[0]
                 value = self.deref(args[0])
+                if self.tag(value, 'exception') and any(self.s.equal(wanted, self.s.text(name))
+                                                        for name in EXCEPTION_CONSTRUCTORS):
+                    return self.exception_matches(value, type_value)
+                allowed = ('str', 'list', 'tuple', 'dict', 'set', 'int', 'bool', *EXCEPTION_CONSTRUCTORS)
+                if not any(self.s.equal(wanted, self.s.text(name)) for name in allowed):
+                    self.fail('TypeError', self.v.string('isinstance() arg 2 must be a type, a tuple of types, or a union'))
                 for name, kind in (('str','str'),('list','list'),('tuple','tuple'),('dict','dict'),('set','set'),
                                    ('int','integer'),('bool','true'),('bool','false')):
                     if self.s.equal(wanted, self.s.text(name)) and self.tag(value, kind):
@@ -585,10 +769,25 @@ class Machine:
             return self.v.string('') if not args else self.format(args[0])
         if match('bool') and len(args) <= 1:
             return self.v.boolean(bool(args) and self.truth(args[0]))
-        for name in ('ValueError','TypeError','OSError','Exception','BaseException','SystemExit',
-                     'KeyError','IndexError','RuntimeError'):
+        for name in EXCEPTION_CONSTRUCTORS:
             if match(name):
-                message = self.v.string('') if not args else self.format(args[0])
+                if name == 'OSError' and len(args) > 1:
+                    raise NativeProgramRefusal('errno-based OSError construction is outside native exception profile')
+                if not args:
+                    message = self.v.string('')
+                elif len(args) > 1:
+                    try:
+                        message = self.representation(self.v.make('tuple', args))
+                    except NativeProgramRefusal:
+                        if name != 'SystemExit':
+                            raise
+                        message = self.s.seq('unavailable-exception-message')
+                elif name == 'KeyError':
+                    message = self.representation(args[0])
+                elif any(self.tag(self.deref(args[0]), kind) for kind in ('list', 'tuple', 'dict')):
+                    message = self.representation(args[0])
+                else:
+                    message = self.format(args[0])
                 return self.s.seq('exception', (raw, message, self.v.make('tuple', args)))
         raise NativeProgramRefusal('builtin signature outside native source profile')
 
@@ -638,32 +837,38 @@ class Machine:
         return names
 
     def exception_matches(self, error, expected):
+        def validate(value):
+            if not self.tag(value, 'builtin') or not any(
+                    self.s.equal(self.parts(value)[0], self.s.text(name)) for name in EXCEPTION_CONSTRUCTORS):
+                self.fail('TypeError', self.v.string('catching classes that do not inherit from BaseException is not allowed'))
         if self.tag(expected, 'tuple'):
-            return any(self.exception_matches(error, item) for item in self.parts(expected))
-        if not self.tag(expected, 'builtin'):
-            self.fail('TypeError', self.v.string('invalid exception handler type'))
+            items = self.parts(expected)
+            for item in items:
+                validate(item)
+            return any(self.exception_matches(error, item) for item in items)
+        validate(expected)
         actual, wanted = self.parts(error)[0], self.parts(expected)[0]
-        if self.s.equal(actual, wanted) or self.s.equal(wanted, self.s.text('BaseException')):
-            return True
-        if self.s.equal(wanted, self.s.text('Exception')):
-            return not self.s.equal(actual, self.s.text('SystemExit'))
-        families = {
-            'ValueError': ('UnicodeError','UnicodeDecodeError','UnicodeEncodeError','JSONDecodeError'),
-            'OSError': ('FileNotFoundError','PermissionError','IsADirectoryError','NotADirectoryError',
-                        'BrokenPipeError','BlockingIOError','TimeoutError','ConnectionError',
-                        'ConnectionAbortedError','ConnectionRefusedError','ConnectionResetError',
-                        'ChildProcessError','ProcessLookupError','InterruptedError'),
-        }
-        return any(self.s.equal(wanted,self.s.text(parent)) and any(self.s.equal(actual,self.s.text(child))
-                   for child in children) for parent,children in families.items())
+        pending = [actual]
+        while pending:
+            current = pending.pop()
+            if self.s.equal(current, wanted):
+                return True
+            for name, parents in EXCEPTION_PARENTS.items():
+                if self.s.equal(current, self.s.text(name)):
+                    pending.extend(self.s.text(parent) for parent in parents)
+                    break
+        return False
 
     def statement(self, node):
+        self.enter_reduction(node)
         try:
             return self._statement(node)
         except NativeValueError as error:
             raise NativeProgramRefusal(str(error)) from error
         except (KeyError, IndexError, TypeError, ZeroDivisionError) as error:
             self.fail(type(error).__name__, self.v.string(str(error)))
+        finally:
+            self.active_reductions.pop()
 
     def _statement(self, node):
         self.checkpoint(node)
@@ -698,6 +903,7 @@ class Machine:
             self.body(otherwise)
         elif self.tag(node, 'try'):
             body, handlers, otherwise, final = p
+            evaluator_failed = False
             try:
                 try:
                     self.body(body)
@@ -707,8 +913,8 @@ class Machine:
                     error = self.parts(signal.packet)[0]
                     for handler in self.parts(handlers):
                         type_expr, raw, suite = self.parts(handler)
-                        expected = self.expr(type_expr)
-                        if self.tag(expected, 'none') or self.exception_matches(error, expected):
+                        bare = self.tag(type_expr, 'bare_handler')
+                        if bare or self.exception_matches(error, self.expr(type_expr)):
                             if not self.tag(raw, 'unnamed'):
                                 self.bind(raw, error)
                             self.control = self.s.seq('normal')
@@ -722,8 +928,16 @@ class Machine:
                         raise
                 else:
                     self.body(otherwise)
+            except Transfer:
+                raise
+            except BaseException:
+                # Source cleanup may override source return/raise, but cannot
+                # turn evaluator unavailability or cancellation into success.
+                evaluator_failed = True
+                raise
             finally:
-                self.body(final)
+                if not evaluator_failed:
+                    self.body(final)
         elif self.tag(node, 'import'):
             for alias in p:
                 module, name = self.parts(alias)
@@ -739,6 +953,14 @@ class Machine:
             raise NativeProgramRefusal('unrecognized native statement node')
 
     def run(self, program):
+        try:
+            return self._run(program)
+        except RecursionError as error:
+            # Unexpected host stack exhaustion is evaluator availability,
+            # never a catchable source exception or a passing case.
+            raise NativeProgramRefusal('native construction exceeds host recursion availability') from error
+
+    def _run(self, program):
         source, module, attachments = self.parts(program)
         admitted = construct_program(self.s, source)
         if not self.s.equal(program, admitted):
@@ -760,14 +982,23 @@ class Machine:
                 values = self.parts(args)
                 code = None if not values else self.project_adapter(values[0]) if len(values) == 1 else tuple(self.project_adapter(x) for x in values)
             else:
-                # Observation construction only: no source exception is executed.
-                import builtins
-                exception_type = getattr(builtins, self.s.spell(kind), RuntimeError)
-                exception = exception_type(self.v.to_python(message))
-        return Execution(program, self.state(), self.runtime.observation(exit_code=code, exception=exception))
+                # Retained native error fields are the observation. Rebuilding
+                # a host exception would reinterpret its message/arguments and
+                # lose adapter classes outside builtins.
+                exception = {'kind': 'exception', 'type': self.s.spell(kind),
+                             'message': self.v.to_python(message), 'code': 1}
+                code = 1
+        observation = self.runtime.observation(exit_code=code)
+        if exception is not None and 'flush_errors' not in observation['termination']:
+            observation['termination'] = exception
+            observation['effects'][-1] = exception
+            self.runtime.effects[-1] = exception
+        return Execution(program, self.state(), observation)
 
 
-def execute_native_program(scorer, source, environment, *, max_steps=200000):
+def execute_native_program(scorer, source, environment, *, max_steps=200000, max_call_depth=64,
+                           max_active_reductions=64):
     """Construct all source before effects; execute only admitted native nodes."""
     program = construct_program(scorer, source)
-    return Machine(scorer, environment, max_steps=max_steps).run(program)
+    return Machine(scorer, environment, max_steps=max_steps, max_call_depth=max_call_depth,
+                   max_active_reductions=max_active_reductions).run(program)
