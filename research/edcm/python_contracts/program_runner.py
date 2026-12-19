@@ -1,7 +1,8 @@
 """Recover and qualify complete programs against separate process obligations.
 
-The public check_program_sources path interprets target source and virtual inputs.
-Only qualify_programs executes hash-pinned trusted scorer variants under CPython.
+The public path selects the historical interpreter or explicit native-frame
+source reduction with virtual inputs. Fixed qualification alone executes
+hash-pinned trusted scorer variants under the separate CPython oracle.
 Use the check-program / qualify-program CLI commands; reports encode bytes as hex.
 """
 
@@ -28,7 +29,7 @@ from .substrate import UnsupportedObservation
 # === CONTRACTS ===
 # id: program_public_interpretation
 #   given: separate process obligations and supplied program bytes
-#   then: UCHC recovers the source, the interpreter produces observations, and typed equality decides every case without native target execution
+#   then: the explicit source lane produces observations and typed equality decides every case without running target Python under CPython
 # id: program_native_qualification_boundary
 #   given: the exact pinned scorer and fixed registered variants
 #   then: CPython witnesses output bytes and exit status while independent obligations expose each named defect
@@ -156,6 +157,14 @@ def _load_contract(raw):
 
 def check_program_sources(engine, contract_path, program_path, workspace):
     """Interpret supplied source; a required refusal never becomes a passing case."""
+    native = getattr(engine, "execution", None) == "native-geometry-source-v1"
+    if native:
+        from .native_geometry.substrate import PROFILE
+        from .native_geometry.native_program import NativeProgramRefusal
+        from .native_geometry.native_source import SourceError
+        refusals = (Unsupported, UnsupportedObservation, NativeProgramRefusal, SourceError)
+    else:
+        refusals = (Unsupported, UnsupportedObservation)
     try:
         raw = _read(program_path, 4 * MAX_SOURCE + 3)
         declaration = _read(contract_path, MAX_CONTRACT_BYTES)
@@ -167,10 +176,17 @@ def check_program_sources(engine, contract_path, program_path, workspace):
               "program_sha256": _sha(raw), "program_receipt": target.receipt,
               "contract_sha256": _sha(declaration), "obligation_source": contract["obligation_source"],
               "execution": "interpreted-program-with-declared-native-library-adapters", "cases": []}
+    if native:
+        report["execution"] = engine.execution
+        report["native_profile"] = PROFILE
     for case in contract["cases"]:
         row = {"id": case["id"], "requirement": case["requirement"], "expected": case["expected"]}
         try:
-            observed = execute_program(target.source, _environment(case["environment"]))
+            if native:
+                observed, construction = engine.execute(target, _environment(case["environment"]))
+                row["native_construction"] = construction
+            else:
+                observed = execute_program(target.source, _environment(case["environment"]))
             expected = case["expected"]
             projection = {"exit_code": observed["exit_code"], "stdout_hex": observed["stdout"].hex(),
                           "stderr_hex": observed["stderr"].hex(), "effects": effect_signatures(observed)}
@@ -186,7 +202,7 @@ def check_program_sources(engine, contract_path, program_path, workspace):
                 differences.append("termination")
             row.update(standing="FAIL" if differences else "PASS", failures=differences,
                        observed=wire(observed), observation_jaccard=compared.similarity)
-        except (Unsupported, UnsupportedObservation) as error:
+        except refusals as error:
             row.update(standing="UNRESOLVED", reason=str(error))
         report["cases"].append(row)
     statuses = {row["standing"] for row in report["cases"]}

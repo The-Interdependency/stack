@@ -2,7 +2,16 @@
 
 **Area:** EDCM, Stack-local research. The instrument compares source-owned expectations and observations of Python programs recovered through UCHC. It retains a counterexample's input, expected and observed result, and source location. A passing qualification means the instrument reported the declared failures, survivors, refusals and controls correctly.
 
-## What ran
+## Explicit geometric source lane
+
+`check-program --execution native-geometry` constructs source syntax and executes
+the scoped rule-scorer grammar through native UCNS frames, binding maps, heap and
+control transitions. It has independent current producer pins and no fallback to
+the historical evaluator. [Native scope, dependencies and replay](native_geometry/README.md)
+declare the retained library adapters and remaining unsupported language scope.
+The historical default API, producer pins and receipts below remain available.
+
+## Historical evaluator and qualifications
 
 - The UCHC producer rebuilds and independently verifies a construct for every program variant and each source of obligations. The instrument recovers text in occurrence order from the native UTF-32BE character records and checks the retained original bytes against the supplied Python source and its declared encoding.
 - A separate source reader collects literal function examples, expected returns, and expected exception classes and messages from the original function docstrings. Candidate edits cannot change that reference. The public checking command never imports or executes its supplied programs.
@@ -42,7 +51,7 @@ Fifteen independently authored [process obligations](program_cases.py) cover std
 
 The report also retains the interpreted read/write/flush/termination ledger. Qualification checks event order and addressed streams or files; independent runtime tests check payloads, partial delivery and injected read/write/flush failures. Native subprocess capture witnesses output bytes and exit status, **not** a native syscall trace. An uncaught admitted program exception has a structured type/message observation; native traceback rendering is outside the profile. A failed final flush exits 120. Unknown instrument failures escape target handlers and produce an instrument error.
 
-The declared process is an in-memory POSIX file snapshot with UTF-8 text streams and byte buffers. It cannot open a target-named host file, import a target-named host module, launch a process or use the network. Arbitrary supplied programs only use the interpreter. Native execution is confined to the exact pinned scorer and registered fixed qualification edits; that trusted lane is not an isolation service for user programs.
+The declared process is an in-memory POSIX file snapshot with UTF-8 text streams and byte buffers. It cannot open a target-named host file, import a target-named host module, launch a process or use the network. Supplied programs use the historical interpreter or the explicitly selected native-frame source lane. Isolated CPython oracle execution is confined to the exact pinned scorer and registered fixed qualification edits; that trusted oracle is not an isolation service for user programs.
 
 | Bound | Limit |
 |---|---:|
