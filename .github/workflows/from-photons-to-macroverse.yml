@@ -28,5 +28,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - name: Validate From Photons to the Macroverse research boundaries
-        run: python -m unittest discover -s research/from-photons-to-macroverse/tests -q
+      - name: Validate paper fragment identities and assemble
+        run: python research/from-photons-to-macroverse/tools/assemble_paper.py --output "$RUNNER_TEMP/from-photons-to-macroverse.md"

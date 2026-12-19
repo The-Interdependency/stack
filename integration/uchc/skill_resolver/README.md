@@ -12,7 +12,7 @@ The operator defines the discovery scope and grants disclosure of exact source-d
 
 ## Run a session
 
-Use Python 3.12 from Stack with the [hash-pinned UCHC wheel](../construction-requirements.txt) installed. Supply the UCNS checkout named in [source.json](source.json) and the exact skill-lib checkout named there. The existing [release workflow](../../../.github/workflows/uchc-halving.yml) installs these and runs the complete acceptance.
+Use Python 3.12 from Stack with the [hash-pinned UCHC wheel](../construction-requirements.txt) installed. Supply the UCNS checkout named in [source.json](source.json) and the exact skill-lib checkout named there. The existing [release workflow](../../../.github/workflows/uchc-halving.yml) installs these and replays the resolver comparison.
 
 ```bash
 export AHBG_SKILL_CATALOG=/path/to/pinned/skill-lib
@@ -43,17 +43,15 @@ The host sends the full disclosure on first use. Before later calls it asks the 
 
 The byte counts cover compact JSON for the skill field. The token counts use `o200k_base` on the individual skill-message contents, excluding board state, transport probes and chat framing. The full skill contents remained available in the assembled request on every successful turn. A stateless model API may still charge for prior messages included in each request.
 
-Each turn records the full-view digest and size, the delivered digest and size, and the names of the transmitted and retained bodies. The [installed test](../../../ahbg/integration/tests/test_skill_retention_installed.py) checks recovery after eviction and after context loss between acknowledgment and planning.
+Each turn records the full-view digest and size, the delivered digest and size, and the names of the transmitted and retained bodies. The former installed test checked recovery after eviction and after context loss between acknowledgment and planning. That suite was retired in `23411d5c3105e0321c57c35a522a727c8950c176`; its historical results are retained, but CI does not claim that deleted coverage.
 
-## Reproduce the evidence
+## Replay the resolver comparison
 
 ```bash
-python -m unittest discover -s integration/uchc/skill_resolver -p 'test_*.py'
-python -m unittest discover -s ahbg/integration/tests -p '*skill*.py'
 python -m integration.uchc.skill_resolver.acceptance "$AHBG_SKILL_CATALOG" "$AHBG_SKILL_UCNS_SOURCE"
 ```
 
-The installed harness test sends both task roots to an external JSON-lines planner. That process checks the six instruction bodies, both relation types and the runner grant, then returns the hash of the view it actually received. A third session with the runner withheld must fail before planning. Structural tests distinguish groupings with equal additive vectors and refuse a natively valid packet whose reasons contradict its source. The [comparison receipt](comparison.json) records separate single-root decisions and a controlled revision of one shared prerequisite.
+The retired installed harness test sent both task roots to an external JSON-lines planner. That process checked the six instruction bodies, both relation types and the runner grant, then returned the hash of the view it received. Its third session with the runner withheld had to fail before planning. The retired structural tests distinguished groupings with equal additive vectors and refused a natively valid packet whose reasons contradicted its source. The surviving [comparison receipt](comparison.json) records separate single-root decisions and a controlled revision of one shared prerequisite.
 
 | Task root | Active skills | Planner view, both arms | Graph record | UCHC record |
 |---|---:|---:|---:|---:|
