@@ -17,7 +17,7 @@ Provenance and authority-boundary record for `The-Interdependency/stack`.
 - English four-view complete-corpus audit UTC: `2026-09-22`, exact view source `1f9a35eb355296fc88d09784c7a3e2e95511ca31`; all 164,864 words, native and independent agreement.
 - Stack-manifest schema: `the-interdependency.stack-manifest` version `1.1.0`
 - Work-graph digest (SHA-256 over canonical `repositories` + `research_participants` + `boundaries` JSON):
-Work-graph SHA-256: `f5779575d429d0ac417513c7a1fb0c77656d923596f576685acaa7a5faa02026`
+Work-graph SHA-256: `2299873a556215a9f301f18fa9c82fb5fd91a3b3258fcbd2fe432018b67d35b2`
 - Weave workspace creation UTC: `2026-09-28`; new specification-first research starts from the intended multi-arity interleaving mechanism without URPCS inheritance
 - Pi radix workspace creation UTC: `2026-10-10`; bounded cross-base computation starts from Stack `ccf707f933a9611d7b7fe13a0417378d8b453a14`
 - Machine-readable copy: [`stack-manifest.json`](stack-manifest.json)
@@ -504,3 +504,37 @@ only projection coherence.
 **hmmm:** Unrestricted Python and native replacements for the declared adapters
 remain outside this finite profile; no general Python construction or canonical
 authority transfers.
+
+## UCHC complete-primary source candidate
+
+The explicit current-source profile is recorded under `integration/uchc/`.
+It consumes the complete native zero-scale, octave, reciprocal, exact-ray and
+near-ray fields before directional energy readout. This is a separately
+declared source candidate, not a replacement identity for the installed a11
+artifact, historical ComplexSweep, ZFAE thirteen-shape-field replay, or frozen
+native source-execution experiment.
+
+| Participant | Repository | Exact source | Authority | Relation |
+| --- | --- | --- | --- | --- |
+| `complete-primary-ucns` | `The-Interdependency/ucns` | `f99929699932ede8c1ad93e65811947c190caf6b` | native full-coordinate packets, five-channel coupling, physical attachment and common-SPACE gluing | exact geometric source producer for the separately declared complete-primary candidate; historical and other experimental pins remain unchanged |
+| `complete-primary-uchc` | `The-Interdependency/uchc` | `b2dd74060949d9db335762b2e19e04f2cbbdd7bb` | source candidate for English contexts, six distinct temperature-field streams and actual source-context shared-occurrence observations | exact five-channel consumer with separate fourteen-condition Boolean admission and separately reported source-context support; no joint six-exposure field or semantic validity follows |
+
+The [integration guide](integration/uchc/README.md#complete-native-primary-source-candidate)
+records the current structured entrypoint. It retains six independent
+temperature-field streams and separately reports actual source-context
+shared-occurrence support. It neither combines the six admission decisions nor
+assigns corpus roles new phases or coordinate axes. Historical sum and selected
+coordinate projections remain explicit controls. Fourteen
+Boolean observations and their availability/nonzero conditions remain distinct
+from the five raw coherent fields. Historical support modes and all previously
+recorded source/evidence pins retain their original meanings.
+
+UCNS owns the geometric candidate; UCHC owns this source consumer. Stack records
+the integration provenance without transferring canonical, semantic, proof,
+empirical, certification, measurement or release standing. Recompute and replay
+the manifest-bound digital-metrics lock after these exact participants are
+frozen; an older graph's receipt cannot attest this graph.
+
+**hmmm:** Static geometric participation does not establish a completed motion
+law, unrestricted inference, whole-corpus discrimination or whole-domain
+graduation. Outcome receipts identify their own exact profile and scope.

@@ -1,7 +1,7 @@
 {
   "schema": "the-interdependency.stack-manifest",
   "version": "1.1.0",
-  "work_graph_sha256": "f5779575d429d0ac417513c7a1fb0c77656d923596f576685acaa7a5faa02026",
+  "work_graph_sha256": "2299873a556215a9f301f18fa9c82fb5fd91a3b3258fcbd2fe432018b67d35b2",
   "repositories": [
     {
       "repository": "The-Interdependency/skill-lib",
@@ -74,7 +74,8 @@
       "Weave native public/private key derivation and source of asymmetry remain unresolved; source-bound key metadata does not establish a native asymmetric law.",
       "a0 Municipality is specification-first composition research; native semantic-origin/affixiation integration, operational authorities and its fifth workflow remain unresolved; no runtime or six-month proof is established by placement.",
       "Pi radix research has measured finite cross-base recurrences; a base-independent segmentation or generating law remains unestablished, and no pi normality or cryptographic security follows from the finite prefixes.",
-      "The native source-execution lane in research/edcm/python_contracts/native_geometry/ remains a bounded Stack research evaluator; unrestricted Python and native replacements for its declared process/library adapters are not established, and no general Python construction or canonical authority transfers."
+      "The native source-execution lane in research/edcm/python_contracts/native_geometry/ remains a bounded Stack research evaluator; unrestricted Python and native replacements for its declared process/library adapters are not established, and no general Python construction or canonical authority transfers.",
+      "The current complete-primary source candidate in integration/uchc/ preserves six separate static five-channel temperature streams and separately reports actual source-context shared-occurrence coupling. It supplies no combined decision or invented phase across the six streams. Fourteen Boolean conditions remain distinct observations. Historical scalar projections remain explicit controls. This entry neither rebases frozen experiments nor establishes whole-domain graduation, semantic discrimination or a unique field law."
     ]
   },
   "research_participants": [
@@ -1360,6 +1361,26 @@
       "commit": "4f660b3c74a0c877d3e624032928c8bb03f1b9f2",
       "authority": "cross-repository work-graph, construction-performance and evidence doctrine",
       "relation": "exact current doctrine for this scoped structural integration; does not refresh the operational skill snapshot",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/",
+      "participant_id": "complete-primary-ucns",
+      "repository": "The-Interdependency/ucns",
+      "commit": "f99929699932ede8c1ad93e65811947c190caf6b",
+      "authority": "native full-coordinate packets, five-channel coupling, physical attachment and common-SPACE gluing",
+      "relation": "exact geometric source producer for the separately declared complete-primary candidate; historical and other experimental pins remain unchanged",
+      "canonical_release": false,
+      "authority_transfer": false
+    },
+    {
+      "workspace": "integration/uchc/",
+      "participant_id": "complete-primary-uchc",
+      "repository": "The-Interdependency/uchc",
+      "commit": "b2dd74060949d9db335762b2e19e04f2cbbdd7bb",
+      "authority": "source candidate for English contexts, six distinct temperature-field streams and actual source-context shared-occurrence observations",
+      "relation": "exact five-channel consumer with separate fourteen-condition Boolean admission and separately reported source-context support; no joint six-exposure field or semantic validity follows",
       "canonical_release": false,
       "authority_transfer": false
     }
