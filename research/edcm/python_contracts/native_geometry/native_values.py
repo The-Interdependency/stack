@@ -285,11 +285,51 @@ class NativeValues:
             return self.items(value)
         if kind == 'str':
             return tuple(self.make('str', (char,)) for char in self.items(value))
+        if kind == 'bytes':
+            return tuple(self.byte_integer(char) for char in self.items(value))
         raise TypeError('native value is not iterable')
+
+    def type_name(self, value):
+        """Error-observation name derived from retained native type geometry."""
+        for marker, name in (('dict-values', 'dict_values'), ('generator-value', 'generator'),
+                             ('method', 'builtin_function_or_method')):
+            if self.is_kind(value, marker):
+                return name
+        if self.is_kind(value, 'builtin'):
+            raw = self.items(value)[0]
+            classes = ('int', 'str', 'bool', 'list', 'tuple', 'dict', 'set', 'ValueError',
+                       'TypeError', 'OSError', 'Exception', 'BaseException', 'SystemExit',
+                       'KeyError', 'IndexError', 'RuntimeError', 'AttributeError')
+            return 'type' if any(self.s.equal(raw, self.s.text(name)) for name in classes) else 'builtin_function_or_method'
+        kind = self.kind(value)
+        if kind == 'capability':
+            raise NativeValueError('opaque type name is outside native value algebra')
+        if kind == 'exception':
+            return self.s.spell(self.items(value)[0])
+        return {'integer': 'int', 'true': 'bool', 'false': 'bool', 'none': 'NoneType'}.get(kind, kind)
+
+    def byte_integer(self, char):
+        # Match retained geometry against the declared 256-position carrier.
+        for ordinal in range(256):
+            if self.s.equal(char, self.s.text(chr(ordinal))):
+                return self.integer(ordinal)
+        raise NativeValueError('byte occurrence lies outside the declared carrier')
 
     def contains(self, container, needle):
         if self.kind(container) in ('dict', 'set'):
             self.hashable(needle)
+        if self.kind(container) == 'bytes':
+            kind = next((name for name in ('integer', 'true', 'false', 'bytes')
+                         if self.is_kind(needle, name)), None)
+            if kind in ('integer', 'true', 'false'):
+                if self.compare_integer(needle, self.integer(0)) < 0 or self.compare_integer(needle, self.integer(255)) > 0:
+                    raise ValueError('byte must be in range(0, 256)')
+                return any(self.equal(self.byte_integer(item), needle) for item in self.items(container))
+            if kind != 'bytes':
+                raise TypeError("a bytes-like object is required, not '" + self.type_name(needle) + "'")
+            a, b = self.items(container), self.items(needle)
+            return any(len(a[i:i+len(b)]) == len(b) and all(self.s.equal(x, y) for x, y in zip(a[i:i+len(b)], b))
+                       for i in range(len(a)-len(b)+1))
         if self.kind(container) == 'str':
             if self.kind(needle) != 'str':
                 kind = self.kind(needle)
@@ -311,8 +351,15 @@ class NativeValues:
                 raise KeyError(self.to_python(key))
             return found
         kind = self.kind(container)
-        if kind not in ('list', 'tuple', 'str'):
-            raise TypeError('native value is not subscriptable')
+        if kind not in ('list', 'tuple', 'str', 'bytes'):
+            raise TypeError("'" + self.type_name(container) + "' object is not subscriptable")
+        if kind != 'bytes' and self.is_kind(key, 'float'):
+            raise NativeValueError('floating-point indexing is outside native value algebra')
+        if not any(self.is_kind(key, name) for name in ('integer', 'true', 'false')):
+            name = self.type_name(key)
+            if kind in ('bytes', 'list', 'tuple'):
+                raise TypeError(('byte' if kind == 'bytes' else kind) + ' indices must be integers or slices, not ' + name)
+            raise TypeError("string indices must be integers, not '" + name + "'")
         negative, bits = self._parts(key)
         values = self.items(container)
         count = self.negate(key) if negative else key
@@ -321,9 +368,9 @@ class NativeValues:
             count = self.add(count, self.integer(-1))
         for item in values:
             if not self.truth(count):
-                return self.make('str', (item,)) if kind == 'str' else item
+                return self.make('str', (item,)) if kind == 'str' else self.byte_integer(item) if kind == 'bytes' else item
             count = self.add(count, self.integer(-1))
-        raise IndexError('native sequence index out of range')
+        raise IndexError('index out of range' if kind == 'bytes' else ('string' if kind == 'str' else kind) + ' index out of range')
 
     def unique(self, items):
         result = []

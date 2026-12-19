@@ -79,7 +79,7 @@ class Machine:
     """Bounded reducer; scheduling is host control, language state is native."""
 
     def __init__(self, scorer, environment, *, max_steps=200000, max_call_depth=64,
-                 max_active_reductions=64, max_collection_items=4096,
+                 max_active_reductions=64, max_value_observation_depth=256, max_collection_items=4096,
                  max_heap_objects=4096, max_heap_slots=32768, max_scalar_items=16384,
                  max_constructed_ray_units=134217728):
         from ..program_runtime import ProgramRuntime
@@ -100,6 +100,7 @@ class Machine:
         self.max_call_depth = max_call_depth
         self.active_reductions = []
         self.max_active_reductions = max_active_reductions
+        self.max_value_observation_depth = max_value_observation_depth
         self.runtime = ProgramRuntime(environment, self.callback)
         self.steps, self.max_steps = 0, max_steps
         self.current = self.s.seq('start')
@@ -208,18 +209,20 @@ class Machine:
         self.heap = self.v.mapping_set(self.heap, self.parts(reference)[0], value)
         self.heap_slots = slots
 
-    def materialize(self, value, seen=()):
+    def materialize(self, value, seen=(), depth=0):
+        if depth >= self.max_value_observation_depth:
+            raise NativeProgramRefusal('native value observation depth exhausted')
         if self.tag(value, 'reference'):
             key = self.parts(value)[0]
             if any(self.v.equal(key, old) for old in seen):
                 raise NativeProgramRefusal('cyclic native value outside bounded tree profile')
-            return self.materialize(self.deref(value), (*seen, key))
+            return self.materialize(self.deref(value), (*seen, key), depth)
         for kind in ('list', 'tuple', 'set'):
             if self.tag(value, kind):
-                return self.v.make(kind, (self.materialize(x, seen) for x in self.parts(value)))
+                return self.v.make(kind, (self.materialize(x, seen, depth + 1) for x in self.parts(value)))
         if self.tag(value, 'dict'):
-            return self.v.mapping((self.materialize(self.parts(e)[0], seen),
-                                   self.materialize(self.parts(e)[1], seen)) for e in self.parts(value))
+            return self.v.mapping((self.materialize(self.parts(e)[0], seen, depth + 1),
+                                   self.materialize(self.parts(e)[1], seen, depth + 1)) for e in self.parts(value))
         return value
 
     def admit_value(self, value):
@@ -266,6 +269,16 @@ class Machine:
                             self.v.make('tuple', (message,) if args is None else args)))
         self.control = self.s.seq('raised', (value,))
         raise Transfer(self.control)
+
+    def language_error(self, error):
+        """Only exact declared language errors enter source exception control.
+
+        NativeProgramRefusal retains its public ValueError compatibility, but
+        no evaluator error subclass inherits authority from a catch clause.
+        """
+        if type(error) not in (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError):
+            raise error
+        self.fail(type(error).__name__, self.v.string(str(error)))
 
     def adapter_value(self, value):
         from ..program_runtime import Capability
@@ -387,15 +400,14 @@ class Machine:
         else:
             raise NativeProgramRefusal('native assignment target outside profile')
 
-    def format(self, value):
+    def format(self, value, depth=0):
+        if depth >= self.max_value_observation_depth:
+            raise NativeProgramRefusal('native value observation depth exhausted')
         value = self.deref(value)
         if self.tag(value, 'str'):
             return value
         if self.tag(value, 'exception'):
-            message = self.parts(value)[1]
-            if not self.tag(message, 'str'):
-                raise NativeProgramRefusal('exception message representation is outside native profile')
-            return message
+            return self.exception_message(value, depth)
         if self.tag(value, 'none'):
             return self.v.string('None')
         if self.tag(value, 'true') or self.tag(value, 'false'):
@@ -417,8 +429,30 @@ class Machine:
             return result
         raise NativeProgramRefusal('format conversion outside native source profile')
 
-    def representation(self, value):
+    def exception_message(self, value, depth=0):
+        """Project source errors from live native arguments; preserve adapter text."""
+        if depth >= self.max_value_observation_depth:
+            raise NativeProgramRefusal('native value observation depth exhausted')
+        kind, message, arguments = self.parts(value)
+        if not self.tag(message, 'source-exception-message'):
+            if not self.tag(message, 'str'):
+                raise NativeProgramRefusal('exception message representation is outside native profile')
+            return message
+        args = self.parts(arguments)
+        if not args:
+            return self.v.string('')
+        if len(args) > 1:
+            return self.representation(arguments, depth + 1)
+        value = self.deref(args[0])
+        if self.s.equal(kind, self.s.text('KeyError')) or any(
+                self.tag(value, name) for name in ('list', 'tuple', 'dict')):
+            return self.representation(args[0], depth + 1)
+        return self.format(args[0], depth + 1)
+
+    def representation(self, value, depth=0):
         """Native bounded repr for exception arguments; no host value readout."""
+        if depth >= self.max_value_observation_depth:
+            raise NativeProgramRefusal('native value observation depth exhausted')
         value = self.materialize(value)
         if self.tag(value, 'str'):
             chars = self.parts(value)
@@ -449,7 +483,7 @@ class Machine:
                 for index, child in enumerate(items):
                     if index:
                         result = self.v.add(result, self.v.string(', '))
-                    result = self.v.add(result, self.representation(child))
+                    result = self.v.add(result, self.representation(child, depth + 1))
                 if kind == 'tuple' and len(items) == 1:
                     result = self.v.add(result, self.v.string(','))
                 return self.v.add(result, self.v.string(closing))
@@ -459,14 +493,14 @@ class Machine:
                 if index:
                     result = self.v.add(result, self.v.string(', '))
                 key, item = self.parts(entry)
-                result = self.v.add(result, self.v.add(self.representation(key),
-                           self.v.add(self.v.string(': '), self.representation(item))))
+                result = self.v.add(result, self.v.add(self.representation(key, depth + 1),
+                           self.v.add(self.v.string(': '), self.representation(item, depth + 1))))
             return self.v.add(result, self.v.string('}'))
         if any(self.tag(value, kind) for kind in ('integer', 'none', 'true', 'false')):
             return self.format(value)
         raise NativeProgramRefusal('argument repr type is outside native exception-message profile')
 
-    def divide(self, a, b, operator='//'):
+    def integer_operands(self, a, b, operator):
         kinds = self.v.kind(a), self.v.kind(b)
         if 'float' in kinds:
             raise NativeProgramRefusal('floating-point arithmetic is outside native value algebra')
@@ -481,8 +515,10 @@ class Machine:
                              {'integer': 'int', 'true': 'bool', 'false': 'bool', 'none': 'NoneType'}.get(kind, kind))
             self.fail('TypeError', self.v.string("unsupported operand type(s) for " + operator +
                        ": '" + names[0] + "' and '" + names[1] + "'"))
-        na, aa = self.v._parts(a)
-        nb, bb = self.v._parts(b)
+        return self.v._parts(a), self.v._parts(b)
+
+    def divide(self, a, b, operator='//'):
+        (na, aa), (nb, bb) = self.integer_operands(a, b, operator)
         if not bb:
             self.fail('ZeroDivisionError', self.v.string('integer modulo by zero' if operator == '%'
                                                         else 'integer division or modulo by zero'))
@@ -507,11 +543,11 @@ class Machine:
             return self._expr(node)
         except NativeValueError as error:
             raise NativeProgramRefusal(str(error)) from error
-        except (KeyError, IndexError, TypeError, ZeroDivisionError) as error:
+        except (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError) as error:
             # Operations in the native value algebra signal these finite
             # language errors. Their payload crosses only the error adapter;
             # subsequent except selection is native type-frame congruence.
-            self.fail(type(error).__name__, self.v.string(str(error)))
+            self.language_error(error)
         finally:
             self.active_reductions.pop()
 
@@ -601,12 +637,16 @@ class Machine:
             if self.tag(node, kind):
                 left, right = (self.expr(child) for child in p)
                 a, b = self.deref(left), self.deref(right)
+                if kind == 'subtract' and all(self.tag(value, 'set') for value in (a, b)):
+                    raise NativeProgramRefusal('set difference is outside native integer subtraction')
+                if kind == 'subtract':
+                    self.integer_operands(a, b, '-')
                 if kind in ('add', 'subtract'):
                     return self.allocate(self.v.add(a, self.v.negate(b) if kind == 'subtract' else b))
                 if kind == 'multiply':
                     if any(self.tag(value, k) for value in (a, b) for k in ('str', 'bytes', 'list', 'tuple')):
                         raise NativeProgramRefusal('sequence repetition is outside native integer multiplication')
-                    negative, bits = self.v._parts(b)
+                    (_, _), (negative, bits) = self.integer_operands(a, b, '*')
                     result = self.v.integer(0)
                     for bit in bits:
                         result = self.v.add(result, result)
@@ -852,22 +892,8 @@ class Machine:
             if match(name):
                 if name == 'OSError' and len(args) > 1:
                     raise NativeProgramRefusal('errno-based OSError construction is outside native exception profile')
-                if not args:
-                    message = self.v.string('')
-                elif len(args) > 1:
-                    try:
-                        message = self.representation(self.v.make('tuple', args))
-                    except NativeProgramRefusal:
-                        if name != 'SystemExit':
-                            raise
-                        message = self.s.seq('unavailable-exception-message')
-                elif name == 'KeyError':
-                    message = self.representation(args[0])
-                elif any(self.tag(self.deref(args[0]), kind) for kind in ('list', 'tuple', 'dict')):
-                    message = self.representation(args[0])
-                else:
-                    message = self.format(args[0])
-                return self.s.seq('exception', (raw, message, self.v.make('tuple', args)))
+                return self.s.seq('exception', (raw, self.s.seq('source-exception-message'),
+                                               self.v.make('tuple', args)))
         raise NativeProgramRefusal('builtin signature outside native source profile')
 
     def body(self, node):
@@ -944,8 +970,8 @@ class Machine:
             return self._statement(node)
         except NativeValueError as error:
             raise NativeProgramRefusal(str(error)) from error
-        except (KeyError, IndexError, TypeError, ZeroDivisionError) as error:
-            self.fail(type(error).__name__, self.v.string(str(error)))
+        except (KeyError, IndexError, TypeError, ValueError, ZeroDivisionError) as error:
+            self.language_error(error)
         finally:
             self.active_reductions.pop()
 
@@ -1075,7 +1101,7 @@ class Machine:
                 # a host exception would reinterpret its message/arguments and
                 # lose adapter classes outside builtins.
                 exception = {'kind': 'exception', 'type': self.s.spell(kind),
-                             'message': self.v.to_python(message), 'code': 1}
+                             'message': self.v.to_python(self.exception_message(error)), 'code': 1}
                 code = 1
         observation = self.runtime.observation(exit_code=code)
         if exception is not None and 'flush_errors' not in observation['termination']:
@@ -1086,7 +1112,7 @@ class Machine:
 
 
 def execute_native_program(scorer, source, environment, *, max_steps=200000, max_call_depth=64,
-                           max_active_reductions=64, max_collection_items=4096,
+                           max_active_reductions=64, max_value_observation_depth=256, max_collection_items=4096,
                            max_heap_objects=4096, max_heap_slots=32768, max_scalar_items=16384,
                            max_constructed_ray_units=134217728):
     """Construct all source before effects; execute only admitted native nodes."""
@@ -1097,6 +1123,7 @@ def execute_native_program(scorer, source, environment, *, max_steps=200000, max
         program = construct_program(scorer, source, value_limits=value_limits)
         return Machine(scorer, environment, max_steps=max_steps, max_call_depth=max_call_depth,
                        max_active_reductions=max_active_reductions,
+                       max_value_observation_depth=max_value_observation_depth,
                        max_heap_objects=max_heap_objects, max_heap_slots=max_heap_slots,
                        **value_limits).run(program)
     except NativeValueError as error:
