@@ -142,7 +142,8 @@ python -m pip install --no-deps 'ucns @ git+https://github.com/The-Interdependen
 python -I integration/uchc/verify_halving.py dist/uchc-0.2.0a11-py3-none-any.whl /path/to/encoding-ucns
 ```
 
-The encoding checkout is UCNS `300877066436a03d046b8951772c1e2aed2c5166`.
+The encoding checkout is UCNS `4ac92bc262b0f30eb674df54f24bb26d1d5091a0`,
+matching the active Unicode adapter and its complete source-hash closure.
 The verifier replays a sentence made of two closed words and checks its
 ordinal radii, placed endpoint, and full additive vector. It also verifies
 Stack's four-byte ASCII result. To roll back, restore the
