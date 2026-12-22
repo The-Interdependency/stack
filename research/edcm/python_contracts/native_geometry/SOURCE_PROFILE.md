@@ -73,3 +73,10 @@ budgets preserve larger native value admission; they produce a different profile
 and do not enlarge the source grammar limit. Runtime heap limits, terminal
 availability refusal and exact defaults are documented in `README.md` and
 `substrate.PROFILE`. No capacity limit truncates source or values.
+
+The v4 values/reducer profile retains this source grammar. Byte operations use
+the retained byte carrier; slices still refuse at source admission. Source
+exception arguments remain live native references, and their readout has a
+separate configurable `value_observation_depth` capacity of 256 by default.
+Exact-type source-error conversion excludes evaluator unavailability, including
+subclasses of otherwise admitted language error types.

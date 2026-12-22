@@ -99,6 +99,46 @@ demanded. No native refusal falls back to the historical interpreter.
 
 ## Replay
 
+### Native v4 value and observation construction
+
+The v4 value/reducer profile validates both integer multiplication operands
+before any zero shortcut. Integer subtraction also validates both operands;
+set difference remains an explicit unsupported operation. Mixed invalid
+operands retain their source `TypeError` rather than being mistaken for set
+difference. The source grammar remains `stack.native-python-source/3`.
+
+Byte indexing, iteration and membership use the retained byte scalar
+occurrences. Each occurrence is matched against the declared 256-position
+carrier before constructing its native integer. Negative and Boolean indices,
+UTF-8 bytes, byte subsequences, and range/type errors retain their distinctions.
+Slices remain grammar refusals; no host byte-indexing evaluator is used.
+Known invalid receivers, keys and byte-membership needles retain their native
+source error types and exact messages. Native type frames distinguish views,
+generators, methods, functions, builtin classes and exception instances for
+these error observations. Opaque type authority still refuses explicitly.
+The prior non-byte floating-point index refusal remains outside this profile.
+
+Source-constructed exceptions retain their argument references. Formatting or
+observing an exception reads those arguments from the current native heap,
+including mutations through aliases, repeated reads and nested arguments.
+Adapter-generated exception messages remain exact boundary observations.
+Source exception messages are never cached as authority over their arguments.
+
+The additional operational capacity `value_observation_depth` defaults to 256
+and is independently configurable through `native_limits`. It applies to
+materialization and exception readout, separate from active reductions and call
+depth. Cycles and exhausted capacity produce terminal evaluator refusal. The
+declared default preserves the observed depth-32, depth-64 and depth-128 cases;
+larger deliberate configurations remain available without promising host
+resource availability.
+
+Native language-error conversion has one exact-type boundary. Only the declared
+`KeyError`, `IndexError`, `TypeError`, `ValueError` and `ZeroDivisionError` classes
+may enter source exception control. Evaluator error subclasses are rethrown.
+`NativeProgramRefusal` retains its public `ValueError` compatibility, but it
+cannot inherit source-language validity from a catch clause. Adapter exceptions
+retain their separate exact-type admission boundary.
+
 ### Native v3 resource configuration
 
 The v3 profile repairs receiver-specific method dispatch, exception-class
@@ -181,7 +221,37 @@ suite. Independent focused review probes remain external, reproducible evidence.
 Rollback selects the historical explicit lane while retaining native receipts.
 The consumer must update its Stack pin and validator before activating this lane.
 
-## Observed v3 result
+## Observed v4 result
+
+The [v4 receipt](../../evidence/native-source-execution-v4.json.gz) records
+**120/120** exact CPython matches across the unchanged eight source variants
+and fifteen process cases. Every complete observation, obligation failure and
+effect address equals the historical v3 result. All 27 fixed function probes
+and all three actual public CLI cases also pass on the final corrected source.
+The source grammar, qualifier cases and independent process obligations are
+unchanged; no repository test suite was added.
+
+The matrix used two workers capped at 256 MiB each and took 283.493 seconds.
+The fixed function replay overlapped in a third 256 MiB slot; the public CLI
+reused that slot after it completed. Function and public replay peaked at
+71,740 KiB and 76,204 KiB respectively. Explicit concurrency records distinguish
+qualification workers from a brief independent-review refresh that was stopped;
+the interrupted refresh is not counted as completed evidence.
+
+The final source passes 415 established semantic checks, 34 resource checks,
+six capped growth scenarios, and independent native-operation, bytes/alias,
+type-family preservation and terminal-refusal reviews. That review preserves
+the earlier 169-case neighbor sweep alongside final 78-case and 40-case type
+corrections and 26 exact-type boundary checks; it does not relabel an earlier
+or interrupted sweep as a replay of the final source. An unpublished v4 draft
+with source-error-handler regressions was retained separately and was not
+promoted into this receipt.
+
+Historical v1, v2 and v3 receipts retain their original bytes. These finite
+observations do not establish unrestricted Python compatibility. Hosted review,
+publication and the exact downstream consumer archive replay remain separate.
+
+## Historical v3 result
 
 The [v3 receipt](../../evidence/native-source-execution-v3.json.gz) records
 **120/120** exact CPython matches across the same eight source variants and

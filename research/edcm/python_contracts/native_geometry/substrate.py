@@ -36,7 +36,7 @@ from .native_program import Machine, NativeProgramRefusal
 from .native_values import NativeValueError
 
 
-EXECUTION = 'native-geometry-source-v3'
+EXECUTION = 'native-geometry-source-v4'
 MAX_SOURCE_SCALARS = 65536
 MAX_REDUCTION_STEPS = 200000
 MAX_CALL_DEPTH = 64
@@ -48,13 +48,14 @@ PINS = {
 }
 PROFILE = {
     'source': 'stack.native-python-source/3',
-    'values': 'stack.native-python-values/3',
-    'reducer': 'stack.native-python-reduction/3',
+    'values': 'stack.native-python-values/4',
+    'reducer': 'stack.native-python-reduction/4',
     'geometry': 'uchc.ordinal-halving/1',
     'adapters': 'edcm.program-adapters/1',
     'source_encoding': 'utf-8-sig',
     'limits': {'source_scalars': MAX_SOURCE_SCALARS, 'reduction_steps': MAX_REDUCTION_STEPS,
                'call_depth': MAX_CALL_DEPTH, 'active_reduction_depth': MAX_ACTIVE_REDUCTIONS,
+               'value_observation_depth': 256,
                'collection_items': 4096, 'scalar_items': 16384, 'heap_objects': 4096,
                'heap_slots': 32768, 'constructed_ray_units': 134217728},
     'producer_commits': PINS,
@@ -168,6 +169,7 @@ class NativeSubstrate(Substrate):
         limits = self.profile['limits']
         machine = Machine(self.scorer, environment, max_steps=limits['reduction_steps'],
                           max_call_depth=limits['call_depth'], max_active_reductions=limits['active_reduction_depth'],
+                          max_value_observation_depth=limits['value_observation_depth'],
                           max_heap_objects=limits['heap_objects'], max_heap_slots=limits['heap_slots'],
                           **self.value_limits)
         result = machine.run(replay.program)
