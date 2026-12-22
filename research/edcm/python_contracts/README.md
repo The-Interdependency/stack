@@ -2,7 +2,16 @@
 
 **Area:** EDCM, Stack-local research. The instrument compares source-owned expectations and observations of Python programs recovered through UCHC. It retains a counterexample's input, expected and observed result, and source location. A passing qualification means the instrument reported the declared failures, survivors, refusals and controls correctly.
 
-## What ran
+## Explicit geometric source lane
+
+`check-program --execution native-geometry` constructs source syntax and executes
+the scoped rule-scorer grammar through native UCNS frames, binding maps, heap and
+control transitions. It has independent current producer pins and no fallback to
+the historical evaluator. [Native scope, dependencies and replay](native_geometry/README.md)
+declare the retained library adapters and remaining unsupported language scope.
+The historical default API, producer pins and receipts below remain available.
+
+## Historical evaluator and qualifications
 
 - The UCHC producer rebuilds and independently verifies a construct for every program variant and each source of obligations. The instrument recovers text in occurrence order from the native UTF-32BE character records and checks the retained original bytes against the supplied Python source and its declared encoding.
 - A separate source reader collects literal function examples, expected returns, and expected exception classes and messages from the original function docstrings. Candidate edits cannot change that reference. The public checking command never imports or executes its supplied programs.
@@ -42,7 +51,7 @@ Fifteen independently authored [process obligations](program_cases.py) cover std
 
 The report also retains the interpreted read/write/flush/termination ledger. Qualification checks event order and addressed streams or files; independent runtime tests check payloads, partial delivery and injected read/write/flush failures. Native subprocess capture witnesses output bytes and exit status, **not** a native syscall trace. An uncaught admitted program exception has a structured type/message observation; native traceback rendering is outside the profile. A failed final flush exits 120. Unknown instrument failures escape target handlers and produce an instrument error.
 
-The declared process is an in-memory POSIX file snapshot with UTF-8 text streams and byte buffers. It cannot open a target-named host file, import a target-named host module, launch a process or use the network. Arbitrary supplied programs only use the interpreter. Native execution is confined to the exact pinned scorer and registered fixed qualification edits; that trusted lane is not an isolation service for user programs.
+The declared process is an in-memory POSIX file snapshot with UTF-8 text streams and byte buffers. It cannot open a target-named host file, import a target-named host module, launch a process or use the network. Supplied programs use the historical interpreter or the explicitly selected native-frame source lane. Isolated CPython oracle execution is confined to the exact pinned scorer and registered fixed qualification edits; that trusted oracle is not an isolation service for user programs.
 
 | Bound | Limit |
 |---|---:|
@@ -86,19 +95,44 @@ Use CPython 3.12.16, Git and clean checkouts at the following revisions. Executi
 | skill-lib for the #160 scorer | `32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf` |
 | CPython upstream holdout | [v3.12.16 difflib.py](https://github.com/python/cpython/blob/2c2462afc5d978d31f3d073001fc202d269917ff/Lib/difflib.py#L1061-L1077) |
 
-From the Stack root, point the variables at those local checkouts. Choose a new output path for each run.
+The test suite was retired in `23411d5c3105e0321c57c35a522a727c8950c176`,
+and the four local fixtures' literal obligations were retired in
+`0ea4c2472a146b0c0bb4fc75446023f58425592e`. The v3 report remains historical
+evidence for Stack `2dcfc8212592cbfccba175313e3002b1edc29fab`, whose complete
+instrument and fixture hashes match that report. Replay the full qualification
+from a separate checkout at that commit; do not restore the retired cases to
+the active tree or rewrite the historical report.
+
+From that historical Stack checkout, point the variables at the producer
+checkouts above. Choose a new output path for each run.
 
 ```sh
 export UCHC_SOURCE_ROOT=/path/to/uchc UCNS_SOURCE_ROOT=/path/to/ucns
 export EDCM_SOURCE_ROOT=/path/to/edcm
 SKILL_LIB_SOURCE=/path/to/skill-lib-at-142-pin
 export RULE_SCORER_SOURCE=/path/to/skill-lib-at-160-pin
-python3.12 -m unittest discover -s research/edcm/python_contracts -p 'test_*.py'
 python3.12 -m research.edcm.python_contracts qualify \
   --uchc "$UCHC_SOURCE_ROOT" --ucns "$UCNS_SOURCE_ROOT" --edcm "$EDCM_SOURCE_ROOT" \
   --skill-lib "$SKILL_LIB_SOURCE" --rule-scorer "$RULE_SCORER_SOURCE" --output /tmp/python-contract-report.json
 gzip -dc research/edcm/evidence/python-contract-evaluation-v3.json.gz | cmp - /tmp/python-contract-report.json
 ```
+
+The current checkout retains complete-program qualification:
+
+```sh
+python3.12 -m research.edcm.python_contracts qualify-program \
+  --uchc "$UCHC_SOURCE_ROOT" --ucns "$UCNS_SOURCE_ROOT" --edcm "$EDCM_SOURCE_ROOT" \
+  --rule-scorer "$RULE_SCORER_SOURCE" --output /tmp/python-program-report.json
+```
+
+CI repeats both qualifications in fresh processes. It compares the historical
+full report byte-for-byte with v3, validates the current report's complete
+instrument hash map, and compares every remaining current program field with
+v3's `program_boundary`. Cases, variants, results, errors, effects, provenance,
+receipts and public controls are all retained in that equality. Both complete
+reports keep their own source identities. This checks compatibility of the
+historical interpreted lane; the separately recorded native lane has its own
+qualification evidence. CI does not claim the retired unit-test coverage.
 
 ## Check another function contract
 
@@ -123,6 +157,6 @@ python3.12 -m research.edcm.python_contracts check-program \
 
 Each contract case names its requirement, argv (including the program name), stdin bytes as lowercase hexadecimal, a virtual file snapshot, cwd, and expected stdout/stderr bytes, exit status and ordered effect signatures. JSON schema field order is immaterial. Every case is required: missing evidence, unsupported source and unavailable typed observations remain unresolved. Exit 0 means all declared cases pass; 1 means an observed counterexample; 2 means unresolved evidence or an instrument error. A high EDCM similarity cannot override exact disagreement. The v3 report exercises this public command path with both the byte-copy program and an incorrect output-stream variant.
 
-Use `qualify-program` with the three producer arguments and `--rule-scorer "$RULE_SCORER_SOURCE"` to run only the complete-program qualification. The main `qualify` command includes it whenever `--rule-scorer` is supplied. Reports are deterministic JSON and create new output files rather than overwriting evidence.
+Use `qualify-program` with the three producer arguments and `--rule-scorer "$RULE_SCORER_SOURCE"` to run only the complete-program qualification. In the frozen v3 checkout, the full `qualify` command also includes it when `--rule-scorer` is supplied. Reports are deterministic JSON and create new output files rather than overwriting evidence.
 
 **hmmm** — Human intent without an independent observable obligation remains unresolved. The full pinned scorer is now evaluated through its declared process boundary. Arbitrary package execution, unrestricted heap identity, symlinks/devices, concurrent programs, native traceback rendering and empirical calibration of EDCM scores remain outside this profile. CPython differential agreement, interpreted effect obligations and source replay support separate claims.

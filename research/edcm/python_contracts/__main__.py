@@ -27,11 +27,18 @@ def main(argv=None):
         else:
             command.add_argument("--contract", type=Path, required=True)
             command.add_argument("--program", type=Path, required=True)
+            if name == "check-program":
+                command.add_argument("--execution", choices=("interpreted", "native-geometry"),
+                                     default="interpreted", help="explicit execution construction; no fallback")
     args = parser.parse_args(argv)
     if args.output is not None and args.output.exists():
         parser.error("output already exists")
     try:
-        engine = Substrate(args.uchc, args.ucns, args.edcm)
+        if getattr(args, "execution", "interpreted") == "native-geometry":
+            from .native_geometry.substrate import NativeSubstrate
+            engine = NativeSubstrate(args.uchc, args.ucns, args.edcm)
+        else:
+            engine = Substrate(args.uchc, args.ucns, args.edcm)
         if args.action == "qualify":
             report = qualify(engine, args.skill_lib, args.rule_scorer)
             code = 0

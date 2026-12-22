@@ -28,6 +28,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check out the frozen v3 qualification instrument
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: The-Interdependency/stack
+          ref: 2dcfc8212592cbfccba175313e3002b1edc29fab
+          path: historical-contracts
+          persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12.16'
@@ -66,15 +73,9 @@ jobs:
           ref: 32aea61b19aca6c432ac0aa9ff3d5951b1b0eadf
           path: producers/rule-scorer
           persist-credentials: false
-      - name: Run evaluator and witness tests
-        env:
-          UCHC_SOURCE_ROOT: ${{ github.workspace }}/producers/uchc
-          UCNS_SOURCE_ROOT: ${{ github.workspace }}/producers/ucns
-          EDCM_SOURCE_ROOT: ${{ github.workspace }}/producers/edcm
-          RULE_SCORER_SOURCE: ${{ github.workspace }}/producers/rule-scorer
-        run: python -m unittest discover -s research/edcm/python_contracts -p 'test_*.py' -v
-      - name: Qualify pinned programs and repeat in a fresh process
-        id: qualification
+      - name: Replay the complete frozen v3 qualification in fresh processes
+        id: historical_qualification
+        working-directory: historical-contracts
         shell: bash
         run: |
           set -euo pipefail
@@ -85,23 +86,54 @@ jobs:
             --skill-lib "$GITHUB_WORKSPACE/producers/skill-lib"
             --rule-scorer "$GITHUB_WORKSPACE/producers/rule-scorer"
           )
-          for result in contract-results contract-replay; do
+          for result in historical-contract-results historical-contract-replay; do
             python -m research.edcm.python_contracts qualify "${sources[@]}" --output "$RUNNER_TEMP/$result.json"
           done
+          cmp "$RUNNER_TEMP/historical-contract-results.json" "$RUNNER_TEMP/historical-contract-replay.json"
+          gzip -dc "$GITHUB_WORKSPACE/research/edcm/evidence/python-contract-evaluation-v3.json.gz" | cmp - "$RUNNER_TEMP/historical-contract-results.json"
+      - name: Qualify current complete programs with fresh source identity
+        id: qualification
+        shell: bash
+        run: |
+          set -euo pipefail
+          sources=(
+            --uchc "$GITHUB_WORKSPACE/producers/uchc"
+            --ucns "$GITHUB_WORKSPACE/producers/ucns"
+            --edcm "$GITHUB_WORKSPACE/producers/edcm"
+            --rule-scorer "$GITHUB_WORKSPACE/producers/rule-scorer"
+          )
+          for result in contract-results contract-replay; do
+            python -m research.edcm.python_contracts qualify-program "${sources[@]}" --output "$RUNNER_TEMP/$result.json"
+          done
           cmp "$RUNNER_TEMP/contract-results.json" "$RUNNER_TEMP/contract-replay.json"
-          gzip -dc research/edcm/evidence/python-contract-evaluation-v3.json.gz | cmp - "$RUNNER_TEMP/contract-results.json"
+          python - <<'PY'
+          import gzip, hashlib, json, os
+          from pathlib import Path
+          root = Path('research/edcm/python_contracts')
+          current = json.loads((Path(os.environ['RUNNER_TEMP'])/'contract-results.json').read_text())
+          historical = json.loads(gzip.decompress(Path('research/edcm/evidence/python-contract-evaluation-v3.json.gz').read_bytes()))['program_boundary']
+          instrument = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in sorted(root.glob('*.py')) if not p.name.startswith('test_')}
+          assert current.pop('instrument_sha256') == instrument, 'current instrument identity differs'
+          historical.pop('instrument_sha256')  # Bound by the exact historical replay above.
+          assert current == historical, 'complete-program observations differ from the preserved v3 report'
+          PY
       - name: Preserve the verified qualification report
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: edcm-python-contract-results-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/contract-results.json
+          path: |
+            ${{ runner.temp }}/contract-results.json
+            ${{ runner.temp }}/historical-contract-results.json
           if-no-files-found: error
       - name: Preserve reports from the failed qualification or replay
-        if: ${{ failure() && steps.qualification.outcome == 'failure' }}
+        if: ${{ failure() && (steps.historical_qualification.outcome == 'failure' || steps.qualification.outcome == 'failure') }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: edcm-python-contract-failure-diagnostics-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/contract-results.json
             ${{ runner.temp }}/contract-replay.json
+            ${{ runner.temp }}/historical-contract-results.json
+            ${{ runner.temp }}/historical-contract-replay.json
           if-no-files-found: warn
