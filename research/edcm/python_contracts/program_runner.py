@@ -157,7 +157,7 @@ def _load_contract(raw):
 
 def check_program_sources(engine, contract_path, program_path, workspace):
     """Interpret supplied source; a required refusal never becomes a passing case."""
-    native = getattr(engine, "execution", None) == "native-geometry-source-v4"
+    native = getattr(engine, "execution", None) == "native-geometry-source-v5"
     if native:
         from .native_geometry.substrate import PROFILE
         from .native_geometry.native_program import NativeProgramRefusal
