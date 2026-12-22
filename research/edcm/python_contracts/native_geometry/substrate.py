@@ -36,7 +36,7 @@ from .native_program import Machine, NativeProgramRefusal
 from .native_values import NativeValueError
 
 
-EXECUTION = 'native-geometry-source-v4'
+EXECUTION = 'native-geometry-source-v5'
 MAX_SOURCE_SCALARS = 65536
 MAX_REDUCTION_STEPS = 200000
 MAX_CALL_DEPTH = 64
@@ -49,7 +49,7 @@ PINS = {
 PROFILE = {
     'source': 'stack.native-python-source/3',
     'values': 'stack.native-python-values/4',
-    'reducer': 'stack.native-python-reduction/4',
+    'reducer': 'stack.native-python-reduction/5',
     'geometry': 'uchc.ordinal-halving/1',
     'adapters': 'edcm.program-adapters/1',
     'source_encoding': 'utf-8-sig',

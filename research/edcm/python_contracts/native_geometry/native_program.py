@@ -94,6 +94,8 @@ class Machine:
         self.next_object = self.v.integer(0)
         self.adapters = []             # opaque external capabilities only
         self.adapter_objects = []      # retained adapter object/native reference pairs
+        self.adapter_retained = []     # opaque owner/native default roots
+        self.adapter_callbacks = []    # callback result roots for active adapter calls
         self.adapter_error_arguments = []  # opaque library-owned exception constituents
         self.process_values = self.v.mapping()
         self.calls = []                # complete native caller frames
@@ -307,8 +309,10 @@ class Machine:
             raise NativeProgramRefusal('exception constituent inspection is outside the declared adapter profile')
         return self.project_value(value)
 
-    def project_value(self, value, active=()):
+    def project_value(self, value, active=(), depth=0):
         """Project data while retaining aliases across the declared adapter."""
+        if depth >= self.max_value_observation_depth:
+            raise NativeProgramRefusal('native value observation depth exhausted')
         if self.tag(value, 'reference'):
             key = self.parts(value)[0]
             if any(self.v.equal(key, old) for old in active):
@@ -320,21 +324,51 @@ class Machine:
                     result = [] if self.tag(current, 'list') else {}
                     self.adapter_objects.append((result, value))
                 if self.tag(current, 'list'):
-                    result[:] = [self.project_value(child, (*active, key)) for child in self.parts(current)]
+                    result[:] = [self.project_value(child, (*active, key), depth + 1) for child in self.parts(current)]
                 else:
-                    items = [(self.project_value(self.parts(entry)[0], (*active, key)),
-                              self.project_value(self.parts(entry)[1], (*active, key))) for entry in self.parts(current)]
+                    items = [(self.project_value(self.parts(entry)[0], (*active, key), depth + 1),
+                              self.project_value(self.parts(entry)[1], (*active, key), depth + 1)) for entry in self.parts(current)]
                     result.clear(); result.update(items)
                 return result
-            return self.project_value(current, (*active, key))
+            return self.project_value(current, (*active, key), depth)
         if self.tag(value, 'tuple'):
-            return tuple(self.project_value(child, active) for child in self.parts(value))
-        return self.v.to_python(self.materialize(value))
+            return tuple(self.project_value(child, active, depth + 1) for child in self.parts(value))
+        return self.v.to_python(self.materialize(value, seen=active, depth=depth))
 
-    def adapter(self, operation, *args):
+    def refresh_adapter(self, capability, attribute=None):
+        """Refresh only data retained by the capability about to consume it.
+
+        Native references supply every updated value. Host identity only joins
+        an opaque adapter owner or its retained data to that boundary projection.
+        """
+        from ..program_runtime import Capability
+        if type(capability) is not Capability or not self.runtime._owns(capability):
+            return
+        if capability.kind == 'parser_parse_args':
+            for owner, value in self.adapter_retained:
+                if owner is capability.value:
+                    self.project_value(value)
+        elif capability.kind == 'namespace' and attribute in capability.value:
+            pending, seen = [capability.value[attribute]], set()
+            while pending:
+                value = pending.pop()
+                if id(value) in seen:
+                    continue
+                seen.add(id(value))
+                reference = next((ref for old, ref in self.adapter_objects if old is value), None)
+                if reference is not None:
+                    self.project_value(reference)
+                elif type(value) is dict:
+                    pending.extend(value.values())
+                elif type(value) in (list, tuple):
+                    pending.extend(value)
+
+    def adapter(self, operation, *args, retained=()):
         from ..program_runtime import PROGRAM_EXCEPTION_TYPES, ProgramExit, Capability
         from ..profile import Unsupported
         try:
+            if args and operation in (self.runtime.call, self.runtime.attribute):
+                self.refresh_adapter(args[0], args[1] if operation == self.runtime.attribute else None)
             argv_key = self.v.string('argv')
             argv = self.v.mapping_find(self.process_values, argv_key)
             argv_attribute = (operation == self.runtime.attribute and len(args) == 2
@@ -353,7 +387,14 @@ class Machine:
                 # The process adapter consumes the current native argv, including
                 # mutations before argparse's default parse_args()/parse_args(None).
                 self.runtime.argv = tuple(self.project_value(argv))
-            result = self.adapter_value(operation(*args))
+            self.adapter_callbacks.append([])
+            try:
+                observed = operation(*args)
+            finally:
+                self.adapter_callbacks.pop()
+            for value in retained:
+                self.adapter_retained.append((args[0].value, value))
+            result = self.adapter_value(observed)
             if argv_attribute:
                 self.process_values = self.v.mapping_set(self.process_values, argv_key, result)
             return result
@@ -380,7 +421,30 @@ class Machine:
         function = self.v.mapping_find(self.callbacks, self.v.string(reference.name))
         if function is None:
             raise NativeProgramRefusal('unknown native callback capability')
-        return self.project_adapter(self.invoke(function, tuple(self.admit_value(x) for x in args), ()))
+        retained = self.adapter_callbacks[-1]
+        # The decoder replaces the object handed to this callback. Retire each
+        # returned root occurrence contained in its arguments: it survives only
+        # if the current result retains it. Other decoder branches remain live.
+        # Host identity joins boundary aliases only; native frames own content.
+        pending = list(args)
+        while pending:
+            value = pending.pop()
+            index = next((i for i, (old, _) in enumerate(retained) if old is value), None)
+            if index is not None:
+                retained.pop(index)
+            elif type(value) is dict:
+                pending.extend(value.values())
+            elif type(value) in (list, tuple):
+                pending.extend(value)
+        result = self.invoke(function, tuple(self.admit_value(x) for x in args), ())
+        # The active library operation may still hold earlier callback results.
+        # Refresh those native roots before returning control to that consumer.
+        for _, value in retained:
+            self.project_value(value)
+        projected = self.project_adapter(result)
+        if type(projected) in (list, dict, tuple):
+            retained.append((projected, result))
+        return projected
 
     def target(self, target, value):
         if self.tag(target, 'name'):
@@ -765,9 +829,11 @@ class Machine:
                     for name in ('any', 'all', 'tuple', 'list', 'set')):
                 raise NativeProgramRefusal('native generator requires an immediate admitted consumer')
         if self.tag(target, 'capability'):
-            return self.adapter(self.runtime.call, self.project_adapter(target),
+            capability = self.project_adapter(target)
+            retained = tuple(v for k, v in kwargs if self.s.equal(k, self.s.text('default'))) if capability.kind == 'parser_add_argument' else ()
+            return self.adapter(self.runtime.call, capability,
                                 tuple(self.project_adapter(v) for v in args),
-                                {self.s.spell(k): self.project_adapter(v) for k, v in kwargs})
+                                {self.s.spell(k): self.project_adapter(v) for k, v in kwargs}, retained=retained)
         if self.tag(target, 'function'):
             if len(self.calls) >= self.max_call_depth:
                 raise NativeProgramRefusal('native call depth budget exhausted')
