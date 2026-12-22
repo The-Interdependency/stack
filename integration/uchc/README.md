@@ -185,3 +185,87 @@ scheduler. The running guest builds its successor and measures process wake orde
 on each side of the reboot. A host operator can promote a verified image to the
 cold-boot default. A denied kernel handoff leaves PID 1 alive and reporting in
 the running guest. The experiment pins its producer revisions.
+
+## Complete native primary source candidate
+
+The structured `english_gonol.complete_run` source profile uses
+UCHC `b2dd74060949d9db335762b2e19e04f2cbbdd7bb` with UCNS `f99929699932ede8c1ad93e65811947c190caf6b`. These exact source identities are
+recorded in the root work graph. They do not replace the installed a11 selection
+or rebind historical, ZFAE, or native source-runtime evidence.
+
+Use the producer-owned [complete inference contract](https://github.com/The-Interdependency/uchc/blob/b2dd74060949d9db335762b2e19e04f2cbbdd7bb/docs/graduation/complete-native-inference.md)
+and [geometric field law](https://github.com/The-Interdependency/ucns/blob/f99929699932ede8c1ad93e65811947c190caf6b/docs/native-five-field.md).
+At these source pins, the current no-mode swept CLI selects the structured
+complete-native profile: six independent temperature-field streams and a
+separately named actual source-context result. The dataset API is
+`english_gonol.complete_run.experiment`; the older `swept_inference.experiment`
+remains a documented compatibility API. The projection module's `select`,
+`candidates`, and `combinations` entrypoints use `complete_primary` for one
+explicit temperature projection, and do not alone supply the structured result.
+Historical signed/coherent and motion modes remain explicit controls with their
+original evidence and source identities.
+Within each temperature stream it retains the seventeen historical outputs and
+appends one static 0/1 support observation, not an angular width, sampled
+frequency or confidence score.
+
+The no-mode command dispatches `english_gonol.complete_run`; invoking that
+module directly is equivalent. The current structured profile requires actual
+EWT and GUM source folders plus a declared record scope. It retains their original
+file, line and occurrence addresses. Missing actual source geometry refuses;
+aggregated counts do not substitute for those source wholes. Follow the owning
+contract's resource preflight and then add `--run` for execution.
+
+```sh
+python -m english_gonol.swept_inference DB HEAT --workers 1 --scope owners --job-limit 1 --ewt EWT --gum GUM --records-per-corpus 8 --output OUT
+```
+
+This example declares one owner job with its complete proposal pool and the
+first eight admitted source records per corpus. `--heat all` is the default;
+it means six distinct coordinate streams, not summed heat. Exact outcome
+coverage remains the scope recorded by that execution. To select an original
+job within the chosen `owners` or `all` scope, replace `--job-limit 1` with
+`--job-index INDEX`. These selectors are mutually exclusive; an index retains
+the entire selected proposal pool. Selection and its resource preflight occur
+before the outcome run.
+
+`--coherent`, `--historical`, `--space`, `--harmonics`,
+`--perspective`, `--nested`, `--coupled`, and `--axial` select their explicit
+historical controls. Legacy `--layout-seed` or `--aggregate-only` require
+`--coherent` or `--historical` rather than silently selecting an old primary.
+
+For an explicit single-coordinate control using the lower-level projection API:
+
+```python
+from english_gonol.complete_inference import select, trace
+from english_gonol.inheritance import Policy
+
+accepted = select(masked_job, heat_maps, channel=0, policy=Policy(), rule='available')
+field = trace(masked_job, heat_maps, 0, channel=0)
+print(field.heat_projection)
+```
+
+The consumer retains complete contexts and actual candidate SPACE observers.
+UCNS constructs the full zero-scale, octave, reciprocal, exact-ray and near-ray
+vector packets, their actual attachments, common-SPACE maps and coherent sum
+before norms. The structured default evaluates all six temperature coordinates
+separately; each keeps its own full fields, masks and support outcomes. The
+lower-level projection input can explicitly select the historical sum of six
+counts (`channel=None`) or one independent coordinate (`channel=0..5`). A
+sum-control receipt is not qualification of the structured default.
+
+The existing source-context shared-occurrence construction separately evaluates
+actual source and lexical wholes through exact shared occurrence paths, retaining
+every native support outcome and ambiguity. No AND/OR reduction across the six
+temperature streams, corpus-label phase, or new joint five-channel/source law is
+introduced. Saved JSON/NPZ observations retain exact frames, maps, packet factors
+and source paths; only live geometric fields supply decisions. Fourteen native Boolean observations and
+all-subset admission remain separate conditions; they are not fourteen waves.
+
+This is source-candidate provenance, not a new hash-locked public wheel
+selection or whole-domain graduation. Replaying a historical result keeps its
+original source and artifact pins. Any new outcome receipt must identify this
+profile, exact producer revisions, separate temperature/source-context outputs,
+and admitted scope.
+
+**hmmm:** Complete participation within this static field does not establish
+semantic accuracy, a completed motion law, or a unique physical coupling law.
