@@ -99,6 +99,36 @@ demanded. No native refusal falls back to the historical interpreter.
 
 ## Replay
 
+### Native v5 retained adapter arguments
+
+The review completed after v4 merged identified a remaining admitted-program
+defect: a mutable `argparse` default could retain an old host projection after
+its native list or dictionary changed. Help output could therefore report `[]`
+where the live source argument was `[1]`. The v5 reducer repairs this forward;
+the original v4 source identity and receipt remain historical evidence.
+
+Native heap references remain authoritative. Before `parse_args` consumes a
+parser's retained defaults, their current native contents refresh the same host
+list/dictionary identities. Nested aliases and immutable tuple wrappers retain
+their mutable children. A namespace read refreshes only the requested value.
+Adding another argument, exiting a parser or using an unrelated capability does
+not refresh data those operations do not consume.
+
+JSON object-pairs callbacks also retain live native result roots while the
+declared decoder may still consume them. A root occurrence passed into a later
+object-pairs callback is retired as that callback replaces its parent object;
+it survives only if the current return retains it. Other decoder branches and
+duplicate aliased occurrences remain live. This permits discarding a mutated
+cyclic child while still refusing a cycle that a returned or retained tree
+actually consumes. These alias joins use host identity only at the declared
+adapter boundary; they do not replace native language-state construction.
+
+Projection uses the existing value-observation depth limit. Cycles or exhausted
+capacity remain terminal evaluator refusals. No arbitrary heap refresh, new
+adapter capability, host evaluator fallback or source exception conversion is
+introduced. Execution and reducer profiles advance to v5 and `/5`; source `/3`,
+values `/4`, all ten limits and exact producer pins remain unchanged.
+
 ### Native v4 value and observation construction
 
 The v4 value/reducer profile validates both integer multiplication operands
@@ -221,7 +251,29 @@ suite. Independent focused review probes remain external, reproducible evidence.
 Rollback selects the historical explicit lane while retaining native receipts.
 The consumer must update its Stack pin and validator before activating this lane.
 
-## Observed v4 result
+## Observed v5 result
+
+The [v5 receipt](../../evidence/native-source-execution-v5.json.gz) binds the
+corrected source and records **120/120** exact CPython process comparisons.
+Every complete observation, obligation failure and effect address equals v4.
+All 27 existing fixed function probes and three public CLI cases also pass.
+The process matrix completed in 303.967 seconds with two workers capped at
+256 MiB each; peak worker residency was 77,864 KiB. The function/public lane
+used a separate 256 MiB slot. Final instrument hashes were verified unchanged.
+
+Independent process reviews cover nested and shared defaults, tuple wrappers,
+namespace aliases, callback mutation and root retirement, duplicate aliased
+occurrences, and noninterference from unrelated cycles. Consumed cyclic trees
+retain terminal refusal. The explicit observation-depth boundary also applies
+through set/tuple fallback projection; it does not reset at that boundary.
+
+The original postmerge finding was reproduced on the immutable v4 source before
+the corrected witness was checked. Historical v1/v2/v3/v4 receipt bytes remain
+unchanged. No repository test suite was added. This finite qualification does
+not establish unrestricted Python compatibility or native implementations of
+the explicitly delegated adapters. Consumer repinning and replay remain separate.
+
+## Historical v4 result
 
 The [v4 receipt](../../evidence/native-source-execution-v4.json.gz) records
 **120/120** exact CPython matches across the unchanged eight source variants
