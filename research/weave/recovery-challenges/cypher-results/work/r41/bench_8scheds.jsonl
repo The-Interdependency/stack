@@ -1,0 +1,16 @@
+{"mode": "pos", "sched": "JCIWXJCIWX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.2, "err": ""}
+{"mode": "neg", "sched": "JCIWXJCIWX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.2, "err": ""}
+{"mode": "pos", "sched": "JCWIXJCWIX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.2, "err": ""}
+{"mode": "neg", "sched": "JCWIXJCWIX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.2, "err": ""}
+{"mode": "pos", "sched": "JCWXIJCWXI", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.19, "err": ""}
+{"mode": "neg", "sched": "JCWXIJCWXI", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.19, "err": ""}
+{"mode": "pos", "sched": "JICWXJICWX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.19, "err": ""}
+{"mode": "neg", "sched": "JICWXJICWX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.19, "err": ""}
+{"mode": "pos", "sched": "JIWCXJIWCX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.16, "err": ""}
+{"mode": "neg", "sched": "JIWCXJIWCX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.16, "err": ""}
+{"mode": "pos", "sched": "JWCIXJWCIX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.16, "err": ""}
+{"mode": "neg", "sched": "JWCIXJWCIX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.16, "err": ""}
+{"mode": "pos", "sched": "JWCXIJWCXI", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.19, "err": ""}
+{"mode": "neg", "sched": "JWCXIJWCXI", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.19, "err": ""}
+{"mode": "pos", "sched": "JWICXJWICX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.19, "err": ""}
+{"mode": "neg", "sched": "JWICXJWICX", "t": 7, "seed": 107, "rc": 137, "wall_s": 45.19, "err": ""}

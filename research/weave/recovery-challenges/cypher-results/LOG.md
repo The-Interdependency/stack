@@ -1396,3 +1396,69 @@ child CPU instead of exiting before reaping (0.0 s in r32);
 fingerprint;
 (4) publication verification: before publishing, re-run rebuild checks from a clean
 copy of only the published files plus the challenge input.
+
+
+## Round 40 — Dec 21–22, 2026 (America/Los_Angeles), pre-reset window (RECONSTRUCTED)
+The pre-reset routine run on Dec 21 (~7:45 AM PST, ahead of the 9:10 AM PST weekly reset) launched
+this round and left no log or diary entry; this entry is rebuilt from `work/r40` files, which are
+left unedited.
+Target: 2-cycle 5-layer J-start schedules with `C` after `X` (`JWXICJWXIC`, `JWIXCJWIXC`,
+`JIWXCJIWXC`, `JWXCIJWXCI`) on all 12 unrecovered `t=7` (7-lane) v2 blind files (`04be9cd9…`,
+`05ae019f…`, `2535d6a6…`, `36dc1c83…`, `53952321…`, `66d11861…`, `838679bd…`, `86a7a9f4…`,
+`c05d5e97…`, `c7c28c18…`, `cd451d1b…`, `dc627fcc…`) across all 7 rotations (0..6) and 3 arities
+(3, 5, 7) = 252 jobs per schedule (1,008 jobs total), using `wln_sat2.py` + `kissat404`.
+- Planted controls (`work/r40/planted_t7.jsonl`, seed 107, `rot_true=2`, `ar_true=5`, wrong-rot
+  negative):
+  - `JWXICJWXIC`: pos SAT 6.73 s (`rec_eq_planted=true`, `fwd_wire_exact=true`, `unique=true` in 8.15 s); neg UNSAT 8.95 s.
+  - `JWIXCJWIXC`: pos SAT 14.64 s (`rec_eq_planted=true`, `fwd_wire_exact=true`, `unique=true` in 19.43 s); neg UNSAT 9.27 s.
+  - `JIWXCJIWXC`: pos SAT 41.48 s (`rec_eq_planted=false`, `fwd_wire_exact=true`, `unique=false` in 27.21 s — a colliding corpus+plaintext witness reproduces the wire bit-for-bit); neg UNSAT 43.81 s.
+  - `JWXCIJWXCI`: pos SAT 24.05 s (`rec_eq_planted=true`, `fwd_wire_exact=true`, `unique=true` in 57.88 s); neg UNSAT 59.87 s.
+- Real batch 1 (`work/r40/real_p1.jsonl`, finished Dec 21 08:05 AM PST): 504/504 rows returned
+  `none` (0 hits): `JWXICJWXIC` (252/252 `none`, 4.3–66.2 s, med 12.6 s) and `JWIXCJWIXC`
+  (252/252 `none`, 4.7–48.9 s, med 11.2 s).
+- Real batch 2 (`work/r40/real_p2.jsonl`, finished Dec 22 09:21 AM PST): 504 rows (0 hits):
+  `JIWXCJIWXC` (198 `none`, 54 `rc137`) and `JWXCIJWXCI` (221 `none`, 31 `rc137`). All 336
+  `ar=5` and `ar=7` rows returned `none`; all 85 `rc137` kills were on `ar=3`.
+Caveats: kissat UNSAT is not DRAT proof-checked; planted controls in r40 covered 1 seed at `ar=5`
+only (no `ar=3` planted control).
+
+## Round 41 — Dec 22, 2026 ~10:29 AM (America/Los_Angeles), daily check
+Shared weekly usage 1.7% at start (resets Mon Dec 28, 9:10 AM PST); ceiling frozen at the 35% bot
+cap (below half of remaining). Re-checked mid-session: 2.1%. No other Cypher session running.
+### Challenge & branch check
+- Original challenge folder `research/weave/recovery-challenges` on
+  `codex/weave-recovery-challenges-v1-20261029`: unchanged (last commit `978951d`, Nov 16; 49 tree
+  entries, `README.md` `897241dd73`).
+- Branch list of `The-Interdependency/stack`: 213 branches across 3 pages (100, 100, 13; page 4
+  empty). No new `puzzles/`, challenge, or cypher branches; `puzzles/case-7c19` still `006bac47c14f`,
+  `puzzles/case-f38b` still `d11170de5e5f`.
+### Planted controls & benchmarks (`work/r41/`)
+1. **Other 8 `len=10` J-start schedules at `t=7`** (`bench_8scheds.jsonl`, seed 107, cap 45 s):
+   all 8 schedules with `C` before `X` (`JCIWXJCIWX`, `JCWIXJCWIX`, `JCWXIJCWXI`, `JICWXJICWX`,
+   `JIWCXJIWCX`, `JWCIXJWCIX`, `JWCXIJWCXI`, `JWICXJWICX`) hit `rc=137` at 45 s on both `pos`
+   and `neg`, confirming only the 4 `C`-after-`X` 2-cycle schedules are fast at `t=7`.
+2. **2nd planted seed (`seed=108`, `ar=5`) for r40 `t=7` schedules** (`bench_t7s108_t5_t3.jsonl`,
+   `bench_t5_and_s108.jsonl`):
+   - `JWXICJWXIC`: pos SAT 7.44 s (`rec_eq_planted=true`, `fwd_wire_exact=true`, `unique=true` 10.71 s); neg UNSAT 10.71 s.
+   - `JWIXCJWIXC`: pos SAT 6.41 s (`rec_eq_planted=true`, `fwd_wire_exact=true`, `unique=true` 6.49 s); neg UNSAT 20.59 s.
+   - `JIWXCJIWXC`: pos SAT 19.82 s (`rec_eq_planted=true`, `fwd_wire_exact=true`, `unique=true` 34.94 s); neg UNSAT 22.83 s.
+   - `JWXCIJWXCI`: pos SAT 50.77 s (`rec_eq_planted=true`, `fwd_wire_exact=true`, `unique=true` 46.26 s); neg UNSAT 37.90 s.
+   This upgrades r40's real `t=7` `none` results on `JWXICJWXIC`, `JWIXCJWIXC`, and `ar=5,7` of
+   `JIWXCJIWXC`/`JWXCIJWXCI` to `none_CONDITIONAL_2SEED` (at `ar=5` planted controls; `ar=3`
+   planted control still untested, UNSAT not DRAT proof-checked).
+3. **Planted `t=5` and `t=3` for `JWIXCJWIXC` and `JWXICJWXIC`** (`bench_t7s108_t5_t3.jsonl`,
+   `bench_t5_and_s108.jsonl`, `ar=5`):
+   - `t=3` seed 107: both schedules hit 60 s cap on `pos` and `neg`.
+   - `t=5` `JWIXCJWIXC`: seed 107 pos SAT 73.42 s (`rec_eq_planted=true`, `fwd_wire_exact=true`,
+     `unique=true` 104.96 s), neg UNSAT 7.48 s; seed 108 pos SAT 12.49 s (`rec_eq_planted=true`,
+     `fwd_wire_exact=true`, `unique=true` 19.94 s), neg killed at 180 s cap.
+   - `t=5` `JWXICJWXIC`: seed 107 pos SAT 77.86 s (`rec_eq_planted=true`, `fwd_wire_exact=true`,
+     `unique=true` 111.78 s), neg UNSAT 36.55 s; seed 108 pos SAT 124.25 s (`rec_eq_planted=true`,
+     `fwd_wire_exact=true`, uniq killed at 240 s cap).
+### Launched (`work/r41/driver_t5.py`, background)
+Verified that all 7 `lane_rotation` values (0..6) produce distinct ciphertexts at `t=5` (because
+`initial_lanes=3` uses `rot % 3` and `t=5` uses `rot % 5`, with `gcd(3,5)=1`). Launched detached
+sweep (`nice -n 10`, 3 workers, `timeout --foreground -s KILL 300`) across all 14 unrecovered
+`t=5` WLN files × 2 schedules (`JWIXCJWIXC`, `JWXICJWXIC`) × 7 rotations × 3 arities (`ar=5,7,3`
+order) = 588 jobs. Spot-checked at ~35 s: 3 workers at ~99% CPU, `driver.err` empty, first 2 jobs
+returned `none` in 11.58 s and 16.52 s. Results will be written up next session.

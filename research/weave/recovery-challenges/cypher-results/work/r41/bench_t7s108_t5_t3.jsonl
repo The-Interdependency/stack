@@ -1,0 +1,16 @@
+{"mode": "pos", "sched": "JWXICJWXIC", "t": 7, "seed": 108, "clauses": 1464514, "build_s": 0.95, "solve_s": 7.44, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true, "unique": true, "uniq_s": 10.71}
+{"mode": "neg", "sched": "JWXICJWXIC", "t": 7, "seed": 108, "clauses": 1464514, "build_s": 0.97, "solve_s": 10.71, "sat": false}
+{"mode": "pos", "sched": "JWIXCJWIXC", "t": 7, "seed": 108, "clauses": 1464514, "build_s": 1.05, "solve_s": 6.41, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true, "unique": true, "uniq_s": 6.49}
+{"mode": "neg", "sched": "JWIXCJWIXC", "t": 7, "seed": 108, "clauses": 1464514, "build_s": 0.95, "solve_s": 20.59, "sat": false}
+{"mode": "pos", "sched": "JIWXCJIWXC", "t": 7, "seed": 108, "clauses": 1464514, "build_s": 0.72, "solve_s": 19.82, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true, "unique": true, "uniq_s": 34.94}
+{"mode": "neg", "sched": "JIWXCJIWXC", "t": 7, "seed": 108, "clauses": 1464514, "build_s": 0.71, "solve_s": 22.83, "sat": false}
+{"mode": "pos", "sched": "JWXCIJWXCI", "t": 7, "seed": 108, "rc": 137, "wall_s": 60.04, "err": ""}
+{"mode": "neg", "sched": "JWXCIJWXCI", "t": 7, "seed": 108, "clauses": 1464514, "build_s": 0.79, "solve_s": 37.9, "sat": false}
+{"mode": "pos", "sched": "JWXICJWXIC", "t": 5, "seed": 107, "rc": 137, "wall_s": 60.03, "err": ""}
+{"mode": "neg", "sched": "JWXICJWXIC", "t": 5, "seed": 107, "clauses": 2046182, "build_s": 1.01, "solve_s": 36.55, "sat": false}
+{"mode": "pos", "sched": "JWIXCJWIXC", "t": 5, "seed": 107, "rc": 137, "wall_s": 60.03, "err": ""}
+{"mode": "neg", "sched": "JWIXCJWIXC", "t": 5, "seed": 107, "clauses": 2046182, "build_s": 1.0, "solve_s": 7.48, "sat": false}
+{"mode": "pos", "sched": "JWXICJWXIC", "t": 3, "seed": 107, "rc": 137, "wall_s": 60.06, "err": ""}
+{"mode": "neg", "sched": "JWXICJWXIC", "t": 3, "seed": 107, "rc": 137, "wall_s": 60.05, "err": ""}
+{"mode": "pos", "sched": "JWIXCJWIXC", "t": 3, "seed": 107, "rc": 137, "wall_s": 60.04, "err": ""}
+{"mode": "neg", "sched": "JWIXCJWIXC", "t": 3, "seed": 107, "rc": 137, "wall_s": 60.04, "err": ""}

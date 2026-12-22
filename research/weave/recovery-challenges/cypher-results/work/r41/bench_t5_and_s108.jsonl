@@ -1,0 +1,11 @@
+{"stage": "first", "mode": "pos", "sched": "JWXCIJWXCI", "t": 7, "ar": 5, "seed": 108, "clauses": 1464514, "build_s": 0.9, "solve_s": 50.77, "cpu_s": 51.74, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true}
+{"stage": "uniq", "mode": "pos", "sched": "JWXCIJWXCI", "t": 7, "ar": 5, "seed": 108, "unique": true, "uniq_s": 46.26}
+{"stage": "first", "mode": "pos", "sched": "JWIXCJWIXC", "t": 5, "ar": 5, "seed": 107, "clauses": 2046182, "build_s": 1.29, "solve_s": 73.42, "cpu_s": 74.78, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true}
+{"stage": "uniq", "mode": "pos", "sched": "JWIXCJWIXC", "t": 5, "ar": 5, "seed": 107, "unique": true, "uniq_s": 104.96}
+{"stage": "first", "mode": "pos", "sched": "JWIXCJWIXC", "t": 5, "ar": 5, "seed": 108, "clauses": 2046182, "build_s": 1.27, "solve_s": 12.49, "cpu_s": 13.83, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true}
+{"stage": "uniq", "mode": "pos", "sched": "JWIXCJWIXC", "t": 5, "ar": 5, "seed": 108, "unique": true, "uniq_s": 19.94}
+{"stage": "killed", "mode": "neg", "sched": "JWIXCJWIXC", "t": 5, "ar": 5, "seed": 108, "rc": 137, "wall_s": 180.03, "err": ""}
+{"stage": "first", "mode": "pos", "sched": "JWXICJWXIC", "t": 5, "ar": 5, "seed": 107, "clauses": 2046182, "build_s": 1.25, "solve_s": 77.86, "cpu_s": 79.2, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true}
+{"stage": "uniq", "mode": "pos", "sched": "JWXICJWXIC", "t": 5, "ar": 5, "seed": 107, "unique": true, "uniq_s": 111.78}
+{"stage": "first", "mode": "pos", "sched": "JWXICJWXIC", "t": 5, "ar": 5, "seed": 108, "clauses": 2046182, "build_s": 1.09, "solve_s": 124.25, "cpu_s": 125.4, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true}
+{"stage": "killed", "mode": "pos", "sched": "JWXICJWXIC", "t": 5, "ar": 5, "seed": 108, "rc": 137, "wall_s": 240.04, "err": ""}

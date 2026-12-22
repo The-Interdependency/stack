@@ -1,0 +1,8 @@
+{"mode": "neg", "sched": "JWXICJWXIC", "t": 7, "seed": 107, "clauses": 1464514, "build_s": 1.28, "solve_s": 8.95, "sat": false}
+{"mode": "neg", "sched": "JWIXCJWIXC", "t": 7, "seed": 107, "clauses": 1464514, "build_s": 1.1, "solve_s": 9.27, "sat": false}
+{"mode": "pos", "sched": "JWXICJWXIC", "t": 7, "seed": 107, "clauses": 1464514, "build_s": 1.21, "solve_s": 6.73, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true, "unique": true, "uniq_s": 8.15}
+{"mode": "pos", "sched": "JWIXCJWIXC", "t": 7, "seed": 107, "clauses": 1464514, "build_s": 1.2, "solve_s": 14.64, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true, "unique": true, "uniq_s": 19.43}
+{"mode": "neg", "sched": "JIWXCJIWXC", "t": 7, "seed": 107, "clauses": 1464514, "build_s": 1.36, "solve_s": 43.81, "sat": false}
+{"mode": "neg", "sched": "JWXCIJWXCI", "t": 7, "seed": 107, "clauses": 1464514, "build_s": 1.16, "solve_s": 59.87, "sat": false}
+{"mode": "pos", "sched": "JIWXCJIWXC", "t": 7, "seed": 107, "clauses": 1464514, "build_s": 1.2, "solve_s": 41.48, "sat": true, "rec_eq_planted": false, "fwd_wire_exact": true, "unique": false, "uniq_s": 27.21}
+{"mode": "pos", "sched": "JWXCIJWXCI", "t": 7, "seed": 107, "clauses": 1464514, "build_s": 1.22, "solve_s": 24.05, "sat": true, "rec_eq_planted": true, "fwd_wire_exact": true, "unique": true, "uniq_s": 57.88}
