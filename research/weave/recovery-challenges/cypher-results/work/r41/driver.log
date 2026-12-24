@@ -1,0 +1,10 @@
+Starting 588 jobs (scheds=['JWIXCJWIXC', 'JWXICJWXIC'], t=5, cap=300s, workers=3)
+*** HIT [17/588]: 1623779c6588e88a.bin JWIXCJWIXC rot=3 ar=5 status=first_model fwd=True
+Progress: 28/588 done, 1 hit-rows, 1 timeouts/err, elapsed=689.1s
+Progress: 56/588 done, 1 hit-rows, 1 timeouts/err, elapsed=1160.8s
+Progress: 84/588 done, 1 hit-rows, 1 timeouts/err, elapsed=1636.4s
+Progress: 112/588 done, 1 hit-rows, 1 timeouts/err, elapsed=2319.8s
+Progress: 140/588 done, 1 hit-rows, 1 timeouts/err, elapsed=2962.4s
+Progress: 168/588 done, 1 hit-rows, 1 timeouts/err, elapsed=3519.6s
+Progress: 196/588 done, 1 hit-rows, 1 timeouts/err, elapsed=4227.3s
+Progress: 224/588 done, 1 hit-rows, 22 timeouts/err, elapsed=6776.9s

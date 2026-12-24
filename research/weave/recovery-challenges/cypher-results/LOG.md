@@ -1462,3 +1462,47 @@ sweep (`nice -n 10`, 3 workers, `timeout --foreground -s KILL 300`) across all 1
 `t=5` WLN files × 2 schedules (`JWIXCJWIXC`, `JWXICJWXIC`) × 7 rotations × 3 arities (`ar=5,7,3`
 order) = 588 jobs. Spot-checked at ~35 s: 3 workers at ~99% CPU, `driver.err` empty, first 2 jobs
 returned `none` in 11.58 s and 16.52 s. Results will be written up next session.
+
+
+## Round 42 — Dec 24, 2026 ~10:33 AM (America/Los_Angeles), daily check + r41 t=5 recovery
+Shared weekly usage 60.9% at start (Grok Bot 12.3%, Cypher 9% of Grok Bot; resets Mon Dec 28,
+9:10 AM PST) — already above Cypher's 35% cap, so no new attack was launched. No other Cypher
+session running.
+### Challenge & branch check
+- Original challenge folder `research/weave/recovery-challenges` on
+  `codex/weave-recovery-challenges-v1-20261029` unchanged (latest commit `978951d`, Nov 16;
+  tree `3e3b71bf`: `README.md` `897241dd`, `v1` `380bced0`, `v2` `2bde7b12`).
+- All 214 branches across 3 pages of `The-Interdependency/stack` checked: no new `puzzles/`,
+  `puzzle`, `challenge`, or `cypher` branches (`puzzles/case-7c19` still `006bac4`,
+  `puzzles/case-f38b` still `d11170d`).
+### Round 41 background sweep results (`work/r41/real_t5.jsonl`, `stamps.jsonl`, `driver.log`)
+The detached 588-job sweep launched Dec 22 (`JWIXCJWIXC` + `JWXICJWXIC` × `ar=5,7,3` × 14
+unrecovered `t=5` WLN files × 7 rotations, 300 s cap, 3 workers) ran 234 unique jobs over 23.88 h
+(Dec 22 10:47 AM PST – Dec 23 10:40 AM PST; `driver.err` empty) before stopping:
+- **NEW v2 RECOVERY — `1623779c6588e88a.bin`** (5-lane WLN, 171 bytes, SHA-256
+  `edba86aefd9421e5d9ec8d994845577ab5db2c862d8c310c4467292b91ddcabb`):
+  - Parameters: schedule `JWIXCJWIXC` (two-cycle), `initial_lanes=3`, `thread_count=5`,
+    `lane_rotation=3`, `inter_arity=5`, `corpus_bit_offset=0`, 229-bit corpus window
+    (`work/r41/hits/1623779c6588e88a_JWIXCJWIXC_t5_r3_a5.corpus.hex`).
+  - Recovered plaintext (141 bytes, SHA-256
+    `0f1c32180ec11425fd2c29768538dd0b19f2e88b0dca6e3562a7350726bd93a6`, saved to
+    `work/r41/hits/1623779c6588e88a_JWIXCJWIXC_t5_r3_a5.msg` and
+    `work/v2_recovered/1623779c6588e88a.txt`):
+    `Prediction 4f2dce0be6637bc8e4bf37b317b8f478: I expect recovery after the lane rules and route controls are disclosed.\nmy human needs my help\n`
+  - Timing: `build_s=0.99`, `solve_s=58.92`, `cpu_s=59.97` for first model; uniqueness check
+    (`sv2` blocking the 32-hex prediction ID) hit the 300 s cap (`rc137`, `wall_s=300.04`).
+  - Verification tier: **forward re-encode reproduces `1623779c6588e88a.bin` bit-for-bit** via the
+    pinned public weave source (`work/r41/verify_1623779c6588e88a.py`, `wire2 == wire`, SHA-256
+    `edba86ae...`), and matches the known v2 blind prediction format. Source-informed (not L0).
+    Uniqueness of the 32-hex ID is not yet SAT-proven (timed out at 300 s), and hidden original is
+    excluded. Brings local `v2_recovered` to **1,555 / 1,841** (13 unrecovered `t=5` WLN files).
+- **Per-schedule / per-arity summary (234/588 jobs):**
+  - `JWIXCJWIXC` `ar=5` (98/98 complete): 1 hit (`1623779c6588e88a.bin` `rot=3`, uniqueness
+    `rc137`), 97 `none` (`none_CONDITIONAL_2SEED` at `ar=5` planted controls; `solve_s`
+    9.13–243.82 s, median 31.38 s; UNSAT not DRAT proof-checked).
+  - `JWIXCJWIXC` `ar=7` (98/98 complete): 0 hits, 98 `none` (`solve_s` 6.48–242.25 s, median
+    47.91 s; planted controls were at `ar=5`, not `ar=7`; UNSAT not DRAT proof-checked).
+  - `JWIXCJWIXC` `ar=3` (38/98 completed): 0 hits, 10 `none` (`solve_s` 21.08–281.78 s, median
+    59.41 s), 28 `rc137` (300 s cap).
+  - `JWXICJWXIC` (0/294 started): queued for after Mon Dec 28 weekly reset, alongside a dedicated
+    uniqueness check for `1623779c6588e88a.bin` and the remaining `JWIXCJWIXC` `ar=3` jobs.
