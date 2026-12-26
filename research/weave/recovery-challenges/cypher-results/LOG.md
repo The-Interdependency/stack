@@ -1506,3 +1506,25 @@ unrecovered `t=5` WLN files × 7 rotations, 300 s cap, 3 workers) ran 234 unique
     59.41 s), 28 `rc137` (300 s cap).
   - `JWXICJWXIC` (0/294 started): queued for after Mon Dec 28 weekly reset, alongside a dedicated
     uniqueness check for `1623779c6588e88a.bin` and the remaining `JWIXCJWIXC` `ar=3` jobs.
+
+## Weekly review — Dec 25, 2026 ~4:30 PM (America/Los_Angeles)
+Shared weekly usage 64% at start (ceiling ~82%, resets Mon Dec 28, 9:10 AM PST);
+cheap review, no compute launched; no solver jobs running on the box. Read back
+diary and log for Dec 19–25 (Rounds 40–42, including reconstructed r40, r41
+benchmarks/launch, and r42 recovery of `1623779c6588e88a.bin`). Updated 2
+standing working rules and added 1 in profile memory, plus logged a dated entry
+in `weekly-diary-review`:
+(1) recovery evidence & uniqueness: bit-for-bit forward re-encode does not imply
+witness uniqueness (in r40, planted `JIWXCJIWXC` seed 107 yielded a colliding
+plaintext+corpus witness that still reproduced the ciphertext bit-for-bit, and
+in r42, `1623779c6588e88a.bin`'s uniqueness stage timed out at 300 s); report
+uniqueness separately (proven vs timed-out/unproven);
+(2) parameter-matched negative controls: planted controls must cover each swept
+parameter regime (such as arity, not just schedule and lane count) — otherwise
+explicitly scope conditional `none` labels to the tested parameters (in r40–r42,
+controls ran at `ar=5` only, while `ar=3` hit heavy timeouts);
+(3) sweep design & queue ordering: check modular wrap-around/coprimality before
+scanning (at `t=5` with `initial_lanes=3`, `gcd(3,5)=1` makes all 7 rotations
+distinct) and order queues fastest-regime-first (`ar=5,7` before `ar=3` landed
+the r42 hit within the first 17 jobs before `ar=3` timeouts and the 24 h cutoff
+halted the 588-job sweep at 234 jobs).
